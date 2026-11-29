@@ -297,6 +297,12 @@
   </url>
   <!-- NOVINI:SITEMAP — новите статии се добавят непосредствено под този ред -->
   <url>
+    <loc>https://pesenta.bg/novini/kak-pishem-pesnite.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://pesenta.bg/novini/elfite-pishat-pesni-koleden-podarak.html</loc>
     <lastmod>2026-11-23</lastmod>
     <changefreq>yearly</changefreq>
