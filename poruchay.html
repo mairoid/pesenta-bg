@@ -73,6 +73,28 @@
     .stapki form.posledna .video-pod { display: block; }
     /* Знакът пред надписа помага окото да намери своя отговор сред десетина чипа. */
     .stapki .chip .em { margin-right: 0.4em; font-style: normal; }
+    /* Мостът преди Stripe (30.11.2026): поръчката е приета, остава плащането.
+       До тогава формата пращаше направо на касата и човек виждаше изведнъж чужда
+       страница; всички неплатили от 21.11 са стигали до нея и са я затваряли. */
+    /* На телефон бутонът трябва да е в първия екран: по-малка отметка и заглавие,
+       а лентата със стъпките изчезва (атрибутът hidden губеше от display:flex). */
+    .stapki .wizard-progress[hidden], .stapki:has(#success-box:not([hidden])) .stapka-broi { display: none; }
+    .stapki .success-box { padding: var(--sp-6) 0 var(--sp-8); }
+    .stapki .success-box .check { width: 56px; height: 56px; margin-bottom: var(--sp-4); }
+    .stapki .success-box .check svg { width: 28px; height: 28px; }
+    .stapki .success-box h2 { font-size: clamp(1.35rem, 5.2vw, 1.8rem); margin-bottom: var(--sp-2); }
+    .stapki .success-box .order-no { margin: var(--sp-2) 0 var(--sp-5); font-size: var(--fs-sm); }
+    .success-box .most-garancii { list-style: none; padding: 0; margin: 0 auto var(--sp-6); max-width: 26rem; text-align: left; }
+    .success-box .most-garancii li { position: relative; padding: 0 0 0 1.9rem; margin: 0 0 var(--sp-3); color: var(--text); line-height: 1.45; }
+    .success-box .most-garancii li::before { content: "✓"; position: absolute; left: 0; top: 0; width: 1.35rem; height: 1.35rem; border-radius: 50%; background: rgba(210, 87, 127, 0.18); color: var(--pink); font-weight: 700; font-size: 0.85rem; display: grid; place-items: center; }
+    .success-box .most-garancii .tih { color: var(--muted); font-size: var(--fs-sm); }
+    .success-box #success-pay { min-width: min(100%, 19rem); }
+    .success-box .most-pod { font-size: var(--fs-sm); margin-top: var(--sp-3); }
+    .success-box .most-app { margin: var(--sp-6) auto 0; max-width: 26rem; padding: var(--sp-4); border-radius: 14px; border: 1px solid rgba(242, 196, 109, 0.45); background: rgba(242, 196, 109, 0.08); text-align: left; font-size: var(--fs-sm); color: var(--text); }
+    .success-box .most-app p { color: var(--text); margin: 0 0 var(--sp-3); max-width: none; }
+    .success-box .most-app button { font: inherit; font-weight: 700; color: #16091c; background: #F2C46D; border: 0; border-radius: 999px; padding: 0.55rem 1.1rem; cursor: pointer; }
+    .success-box .most-drugo { font-size: var(--fs-sm); margin-top: var(--sp-6); }
+    .success-box .most-drugo a { color: var(--orange); text-decoration: underline; }
   </style>
 
   <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js"
@@ -106,7 +128,8 @@
        да я научава чак на последния екран. -->
   <p class="stapka-broi"><span id="stapka-broi" aria-live="polite">Стъпка 1 от 5</span> · 19,90 €, готова до 24 часа</p>
 
-  <!-- data-napravo-kasa: след изпращането order.js води право на касата на Stripe. -->
+  <!-- data-napravo-kasa: след изпращането order.js показва моста (#success-box) с бутон
+       право към касата на Stripe. До 30.11.2026 пращаше на касата автоматично. -->
   <form id="order-form" novalidate data-napravo-kasa>
 
     <!-- 1: ЗА КОГО -->
@@ -461,17 +484,30 @@
     </div>
   </form>
 
-  <!-- УСПЕХ: вижда се само ако касата не може да се отвори направо (промо код или
-       изключени плащания) — тогава важи старият път през plati.html. -->
+  <!-- МОСТ ПРЕДИ ПЛАЩАНЕТО (30.11.2026): след изпращането човек вижда тази кутия,
+       а не се озовава изведнъж на Stripe. Бутонът води право на касата (order.js
+       слага адреса), а при промо код или изключени плащания — към plati.html. -->
   <div class="success-box" id="success-box" hidden>
     <div class="check">
       <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#16091c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
     </div>
-    <h2>Остана плащането</h2>
+    <h2>Поръчката е приета — остава плащането</h2>
     <div class="order-no" id="success-no">PSN-000000-0000</div>
-    <p>Разказът ти стигна до нас. Плати с карта, за да започнем — веднага след това получаваш документа за продажбата на имейла си, а песента е готова до <strong id="success-eta">24 часа</strong>.</p>
-    <p style="margin-top:1.2rem;"><a class="btn btn-primary btn-lg" id="success-pay" href="plati.html">Плати с карта</a></p>
-    <p class="hint" style="margin-top:0.8rem;">Предпочиташ банков превод? Пиши ни на <a href="mailto:sales@pesenta.bg" style="color:var(--orange);text-decoration:underline;">sales@pesenta.bg</a> и ти изпращаме фактура.</p>
+    <ul class="most-garancii">
+      <li>Песента е при теб до <strong id="success-eta">24 часа</strong> — или ти връщаме парите.</li>
+      <li>Не е точно? Коригираме безплатно.</li>
+      <li>Защитено плащане през Stripe <span class="tih">· карта, Google Pay, Apple Pay, PayPal, Revolut</span></li>
+    </ul>
+    <p><a class="btn btn-primary btn-lg" id="success-pay" href="plati.html">Плащам <span id="success-suma">19,90 €</span> →</a></p>
+    <p class="most-pod">Документът за продажбата идва на имейла ти веднага след плащането.</p>
+    <!-- Само във вградения браузър на Facebook/Instagram (order.js го показва):
+         там Google Pay и Apple Pay често ги няма, а „Отвори в браузъра“ губи
+         поръчката, защото тя е запазена в този браузър. Затова — линкът за плащане. -->
+    <div class="most-app" id="most-app" hidden>
+      <p>Страницата е отворена във Facebook или Instagram. Ако на плащането не виждаш Google Pay или Apple Pay, копирай линка и го отвори в Chrome или Safari — поръчката ти е вътре.</p>
+      <button type="button" id="most-kopiray">Копирай линка за плащане</button>
+    </div>
+    <p class="most-drugo">Въпрос? Звънни ни на <a href="tel:+359899456326">+359 899 456 326</a>.<br>Предпочиташ банков превод? Пиши на <a href="mailto:sales@pesenta.bg">sales@pesenta.bg</a> и ти пращаме фактура.</p>
     <p style="margin-top:1rem;"><a class="btn btn-ghost" href="index.html">← Обратно към началото</a></p>
   </div>
 

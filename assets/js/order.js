@@ -1032,12 +1032,12 @@
     var kasaCfg = window.PESENTA_PAYMENTS;
     var kasaLink = NAPRAVO_KASA && !state.promoPct && kasaCfg && kasaCfg.enabled && kasaCfg.paymentLinks &&
                    (state.plan === "pesenVideo" ? kasaCfg.paymentLinks.pesenVideo : kasaCfg.paymentLinks.pesen);
+    var kasaUrl = "";
     if (kasaLink) {
       var kasaEmail = val("cust-email");
-      window.location.href = kasaLink + (kasaLink.indexOf("?") === -1 ? "?" : "&") +
+      kasaUrl = kasaLink + (kasaLink.indexOf("?") === -1 ? "?" : "&") +
         "client_reference_id=" + encodeURIComponent(orderNo) +
         (kasaEmail ? "&prefilled_email=" + encodeURIComponent(kasaEmail) : "") + "&locale=bg";
-      return;
     }
 
     document.getElementById("success-no").textContent = orderNo;
@@ -1051,6 +1051,34 @@
     if (payBtn) {
       payBtn.href = "plati.html?order=" + encodeURIComponent(orderNo) +
                     "&plan=" + encodeURIComponent(state.plan);
+    }
+    /* Мостът (30.11.2026): с касата човек вече не отива на Stripe сам, а вижда
+       „поръчката е приета“ и бутона със сумата. Бутонът води право на касата. */
+    var sumaEl = document.getElementById("success-suma");
+    if (sumaEl && t && typeof t.total === "number") sumaEl.textContent = t.total.toFixed(2).replace(".", ",") + " €";
+    if (payBtn && kasaUrl) {
+      payBtn.href = kasaUrl;
+      payBtn.addEventListener("click", function () { funiya("Bridge Pay Click", state.plan); });
+      funiya("Bridge Shown", state.plan);
+      /* Вграденият браузър на Facebook/Instagram: Google Pay и Apple Pay там често
+         ги няма. „Отвори в браузъра“ би загубил поръчката (тя е в този браузър),
+         затова даваме самия линк за плащане — с номера и имейла вътре. */
+      var appBox = document.getElementById("most-app");
+      var ua = navigator.userAgent || "";
+      if (appBox && /FBAN|FBAV|FB_IAB|FBIOS|Instagram/i.test(ua)) {
+        appBox.hidden = false;
+        funiya("Bridge In-App", /Instagram/i.test(ua) ? "instagram" : "facebook");
+        var kopBtn = document.getElementById("most-kopiray");
+        if (kopBtn) kopBtn.addEventListener("click", function () {
+          var gotovo = function () { kopBtn.textContent = "Копирано ✓ — постави го в Chrome или Safari"; };
+          funiya("Bridge Copy Link", "");
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(kasaUrl).then(gotovo, function () { window.prompt("Копирай линка:", kasaUrl); });
+          } else {
+            window.prompt("Копирай линка:", kasaUrl);
+          }
+        });
+      }
     }
     form.hidden = true;
     document.querySelector(".wizard-progress").hidden = true;
