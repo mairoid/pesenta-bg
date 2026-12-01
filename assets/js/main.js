@@ -295,7 +295,7 @@
     var bar = wrap.querySelector(".progress");
     var fill = wrap.querySelector(".progress-fill");
     var time = wrap.querySelector(".time");
-    var titleEl = wrap.querySelector(".track-info h3");
+    var titleEl = wrap.querySelector(".track-info h3, .track-info h2");
     var trackTitle = titleEl ? titleEl.textContent.trim() : srcUrl.split("/").pop();
 
     var vlacha = false;   /* тегли ли се в момента лентата — вж. превъртането долу */
