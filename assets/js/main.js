@@ -865,7 +865,7 @@
   var otzivi = document.getElementById("quotes-rail");
   /* Отзивите вървят по-бавно от рождениците — те се четат, а не се разглеждат. */
   if (otzivi) kogatoBlizo(otzivi, function () {
-    window.lenta(otzivi, document.getElementById("quotes-track"), { skorost: 26 });
+    window.lenta(otzivi, document.getElementById("quotes-track"), { skorost: 26, strelki: true });
   });
 
   var povodi = document.getElementById("povodi-rail");
@@ -1061,4 +1061,35 @@
   }
   if (document.readyState === "complete") saitFon();
   else window.addEventListener("load", saitFon, { once: true });
+})();
+
+/* „Още N…“ за дългите списъци на телефон (одит 01.12, П4): началната беше 16,5 екрана,
+   /novini/ — 16. На телефон въпросите показват първите 5, новините — първите 8; останалите
+   са в HTML-а (за търсачките и за Ctrl+F) и излизат с бутон. На компютър нищо не се крие. */
+(function () {
+  var tesno = window.matchMedia("(max-width: 768px)");
+  if (!tesno.matches) return;
+  var en = document.documentElement.lang === "en";
+  [[".faq-list", "details", 5, en ? ["more question", "more questions"] : ["въпрос", "въпроса"]],
+   [".news-grid", ".news-card", 8, en ? ["more article", "more articles"] : ["статия", "статии"]]]
+  .forEach(function (s) {
+    document.querySelectorAll(s[0]).forEach(function (spisak) {
+      var deca = [].slice.call(spisak.querySelectorAll(":scope > " + s[1]));
+      if (deca.length <= s[2] + 1) return;
+      try { if (location.hash && spisak.querySelector(location.hash)) return; } catch (e) {}
+      var skriti = deca.slice(s[2]);
+      skriti.forEach(function (d) { d.hidden = true; });
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "btn btn-ghost tracks-more oshte-btn";
+      b.textContent = (en ? "Show " : "Покажи още ") + skriti.length + " " + (skriti.length === 1 ? s[3][0] : s[3][1]);
+      b.addEventListener("click", function () {
+        skriti.forEach(function (d) { d.hidden = false; });
+        b.remove();
+        var p = skriti[0].querySelector("summary, h2, h3") || skriti[0];
+        if (p.focus) { if (!p.hasAttribute("tabindex") && p.tagName !== "SUMMARY" && p.tagName !== "A") p.setAttribute("tabindex", "-1"); p.focus({ preventScroll: true }); }
+      });
+      spisak.parentNode.insertBefore(b, spisak.nextSibling);
+    });
+  });
 })();

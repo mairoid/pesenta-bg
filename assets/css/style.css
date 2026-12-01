@@ -722,6 +722,11 @@ h3 { font-size: var(--fs-xl); font-weight: 600; }
 }
 .styles-cloud.styles-row::-webkit-scrollbar { display: none; }
 .styles-row .style-chip, .styles-row .style-group { flex: none; white-space: nowrap; }
+/* Одит 01.12 (П1): на компютър с мишка лентата беше 2807 px в 1120, без стрелки и без видима
+   лента за превъртане — повечето стилове не се виждаха. Там облакът пак се пренася на 3 реда. */
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  .styles-cloud.styles-row { flex-wrap: wrap; overflow: visible; padding-right: 0; -webkit-mask-image: none; mask-image: none; }
+}
 
 /* Стил с демо: кръгъл бутон за пускане + етикетът-линк (main.js, „Стиловете се
    чуват“). Бутонът е действие — градиентът е разрешен (вж. --grad). 44 px е и
@@ -3583,3 +3588,17 @@ h1, h2, h3, h4, p, li { overflow-wrap: break-word; }
     .nav-cta { display: inline-flex; }
   }
 }
+
+/* ===== Одит 01.12 (П3): полета за пръст 44 px ===== */
+/* Коледната лента 36 → 44 px. Осемте пиксела се вземат от горното поле на началото (64 → 56),
+   затова „Поръчай песен“ остава на 637 px при 360 × 640, както беше. */
+@media (max-width: 960px) {
+  .novo-lenta { min-height: 44px; padding-block: 0; }
+  .novo-lenta.na-glavnata ~ * .hero, body:has(.novo-lenta.na-glavnata) .hero { padding-top: 56px; }
+}
+/* Бутоните-връзки („Виж всички от този ден“) и връзките във въпросите: поле отгоре и отдолу,
+   което с отрицателния margin не мести реда. */
+.link-btn { padding: 10px 0; margin: -10px 0; }
+.faq-body a { display: inline-block; padding: 10px 0; margin: -10px 0; }
+/* „Покажи още…“ (main.js): .news-card има свой display и иначе не се скрива с [hidden]. */
+.news-card[hidden], .faq-list > details[hidden] { display: none !important; }

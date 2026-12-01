@@ -214,6 +214,16 @@
   });
 
   var izbor = chetene();
-  if (!izbor) pokaji();
+  /* Одит 01.12 (П2): на телефон при първо идване лентата заемаше 58 от 812 px заедно с коледната
+     лента и главата и покриваше реда под заглавието. Сега излиза при първото превъртане или
+     докосване, или след 6 s — до тогава нищо не се зарежда (пикселът чака съгласие). */
+  if (!izbor) {
+    var izlez = function () {
+      window.removeEventListener("scroll", izlez); window.removeEventListener("pointerdown", izlez); window.removeEventListener("keydown", izlez);
+      clearTimeout(tm); pokaji();
+    };
+    var tm = setTimeout(izlez, 6000);
+    window.addEventListener("scroll", izlez, { passive: true }); window.addEventListener("pointerdown", izlez); window.addEventListener("keydown", izlez);
+  }
   else if (izbor.prie) pusni();
 })();
