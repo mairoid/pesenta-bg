@@ -29,7 +29,7 @@
     });
   }
 
-  function dvizhi(rail, track, skorost) {
+  function dvizhi(rail, track, skorost, strelki) {
     var tih = window.matchMedia("(prefers-reduced-motion: reduce)");
     var vidimo = true, nadvesen = false, vlacha = false;
     /* pozicia се чете в първия кадър, не тук: веднага след клонирането
@@ -156,6 +156,51 @@
       rail.addEventListener("mouseleave", function () { nadvesen = false; });
     }
 
+    /* Стрелки (01.12.2026, одитът): на компютър лентата с поводите е 11 508 px
+       в прозорец 1120 px, а при надвесена мишка спира — до конкретен повод се
+       стигаше само с влачене, за което нищо не подсказва. Двата бутона местят
+       с по един екран карти. Позицията се смята в дробно число и се увива през
+       шева тук, а не с scrollBy({behavior: "smooth"}): шевът прекъсва
+       плавното превъртане на браузъра и лентата спира по средата. */
+    if (strelki && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      var en = (document.documentElement.lang || "").slice(0, 2) === "en";
+      var kutia = document.createElement("div");
+      kutia.className = "lenta-strelki";
+      [[-1, en ? "Previous" : "Предишни", "M15 5l-7 7 7 7"], [1, en ? "Next" : "Следващи", "M9 5l7 7-7 7"]].forEach(function (s) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "lenta-strelka";
+        b.setAttribute("aria-label", s[1]);
+        b.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="' + s[2] +
+          '" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+        b.addEventListener("click", function () { stapka(s[0]); });
+        kutia.appendChild(b);
+      });
+      rail.parentNode.insertBefore(kutia, rail.nextSibling);
+    }
+    var stapkaNomer = 0;
+    function stapka(posoka) {
+      var moya = ++stapkaNomer;
+      var obshto = Math.round(rail.clientWidth * 0.8) * posoka;
+      var trae = tih.matches ? 1 : 420;
+      var ot = null, izminato = 0, poz = rail.scrollLeft;
+      function kadar(t) {
+        if (moya !== stapkaNomer) return;   /* ново натискане — старото движение спира */
+        if (ot === null) ot = t;
+        var k = Math.min(1, (t - ot) / trae);
+        var cel = obshto * (1 - Math.pow(1 - k, 3));
+        var p = polovina();
+        poz += cel - izminato;
+        izminato = cel;
+        if (p > 1) { if (poz >= p) poz -= p; else if (poz < 1) poz += p; }
+        rail.scrollLeft = poz;
+        pozicia = poz;
+        pipna();
+        if (k < 1) requestAnimationFrame(kadar);
+      }
+      requestAnimationFrame(kadar);
+    }
+
     /* Наблюдателят само ГАСИ движението, когато лентата излезе от екрана — не
        го пали. Ако тръгвахме от „невидимо“ и някъде наблюдателят не се обади
        (стар браузър, среда без композиране), лентата оставаше замръзнала
@@ -170,6 +215,6 @@
   window.lenta = function (rail, track, nastroiki) {
     if (!rail || !track || !track.children.length) return;
     klonirai(track);
-    dvizhi(rail, track, (nastroiki && nastroiki.skorost) || 38);
+    dvizhi(rail, track, (nastroiki && nastroiki.skorost) || 38, !!(nastroiki && nastroiki.strelki));
   };
 })();

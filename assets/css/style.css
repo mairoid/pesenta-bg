@@ -994,6 +994,17 @@ h3 { font-size: var(--fs-xl); font-weight: 600; }
    местиш картите, ги избираш. */
 .lenta-rail.vlacha, .lenta-rail.vlacha * { user-select: none; }
 
+/* Стрелките под лентата (lenta.js ги слага само при мишка) — 01.12.2026. */
+.lenta-strelki { display: flex; justify-content: flex-end; gap: 10px; margin-top: var(--sp-4); }
+.lenta-strelka {
+  width: 44px; height: 44px; display: grid; place-items: center;
+  border-radius: 50%; border: 1px solid var(--border);
+  background: var(--surface-strong); color: var(--text); cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease);
+}
+.lenta-strelka:hover { border-color: var(--pink); background: rgba(255, 77, 141, 0.14); }
+.lenta-strelka:focus-visible { outline: 2px solid var(--pink); outline-offset: 3px; }
+
 /* Картите избледняват към двата ръба, вместо да се отрязват рязко. */
 .rojdendni-rail,
 .quotes-rail,

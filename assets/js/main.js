@@ -870,7 +870,7 @@
 
   var povodi = document.getElementById("povodi-rail");
   if (povodi) kogatoBlizo(povodi, function () {
-    window.lenta(povodi, document.getElementById("povodi-track"), { skorost: 34 });
+    window.lenta(povodi, document.getElementById("povodi-track"), { skorost: 34, strelki: true });
   });
 })();
 
