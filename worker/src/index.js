@@ -816,7 +816,9 @@ export const SABITIYA = [
   /* фунията на poruchka.html (10.11.2026): стъпка напред и полето, което спира изпращането */
   "Order Step",
   /* магнитите (11.11.2026): имейлът за гайда е оставен успешно */
-  "Magnet Lead"
+  "Magnet Lead",
+  /* мостът преди Stripe (30.11.2026): order.js и text-order.js */
+  "Bridge Shown", "Bridge Pay Click", "Bridge In-App", "Bridge Copy Link"
 ];
 
 export async function handleSabitie(request, env) {
