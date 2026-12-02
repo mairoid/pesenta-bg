@@ -964,63 +964,7 @@
     function toPayment() {
       if (window.plausible) window.plausible("Order Submitted", { props: { method: "text-quick" } });
       if (window.psnSabitie) window.psnSabitie("Order Submitted", "бърза" + (glasBlob ? " + глас" : "") + (snimki.length ? " + снимки" : "") + (EN ? " · en" : ""));
-      var url = paymentUrl(orderNo, email);
-      /* Без връзка към Stripe (plati.html) — старият път. С връзка — мостът. */
-      if (url.indexOf("buy.stripe.com") === -1) { window.location.href = url; return; }
-      pokaziMost(url);
-    }
-
-    /* Мостът преди Stripe (30.11.2026), същият като в poruchay.html: човек не
-       отива изведнъж на чужда страница, а вижда „поръчката е приета“, гаранцията
-       и бутона със сумата. Картата с формата се заменя с него. */
-    function pokaziMost(url) {
-      var sab = function (ime, d) { if (window.psnSabitie) window.psnSabitie(ime, d || ""); };
-      var suma = EN ? (sasVideo() ? "€24.90" : "€19.90") : (sasVideo() ? "24,90 €" : "19,90 €");
-      var tel = '<a href="tel:+359899456326">+359 899 456 326</a>';
-      var box = document.createElement("div");
-      box.className = "success-box most-box";
-      box.setAttribute("role", "status");
-      box.innerHTML =
-        '<div class="check"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#16091c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></div>' +
-        '<h2>' + t("Поръчката е приета — остава плащането", "Order received — just the payment left") + '</h2>' +
-        '<div class="order-no"></div>' +
-        '<ul class="most-garancii">' +
-          '<li>' + t("Песента е при теб до ", "Your song arrives by ") + '<strong class="most-eta"></strong>' + t(" — или ти връщаме парите.", " — or your money back.") + '</li>' +
-          '<li>' + t("Не е точно? Коригираме безплатно.", "Not quite right? We fix it for free.") + '</li>' +
-          '<li>' + t("Защитено плащане през Stripe", "Secure payment by Stripe") + ' <span class="tih">· ' + t("карта", "card") + ', Google Pay, Apple Pay, PayPal, Revolut</span></li>' +
-        '</ul>' +
-        '<p><a class="btn btn-primary btn-lg most-plati">' + t("Плащам ", "Pay ") + suma + ' →</a></p>' +
-        '<p class="most-pod">' + t("Документът за продажбата идва на имейла ти веднага след плащането.", "Your receipt arrives by email right after payment.") + '</p>' +
-        '<div class="most-app" hidden><p>' + t("Страницата е отворена във Facebook или Instagram. Ако на плащането не виждаш Google Pay или Apple Pay, копирай линка и го отвори в Chrome или Safari — поръчката ти е вътре.", "This page is open inside Facebook or Instagram. If Google Pay or Apple Pay don't show up at checkout, copy the link and open it in Chrome or Safari — your order is in it.") + '</p>' +
-          '<button type="button" class="most-kopiray">' + t("Копирай линка за плащане", "Copy the payment link") + '</button></div>' +
-        '<p class="most-drugo">' + t("Въпрос? Звънни ни на " + tel + ".<br>Предпочиташ банков превод? Пиши на <a href=\"mailto:sales@pesenta.bg\">sales@pesenta.bg</a> и ти пращаме фактура.",
-                                     "Questions? Write to <a href=\"mailto:sales@pesenta.bg\">sales@pesenta.bg</a>.") + '</p>';
-      box.querySelector(".order-no").textContent = orderNo;
-      box.querySelector(".most-eta").textContent = denBG(dostavkaDo(new Date()));
-      var plati = box.querySelector(".most-plati");
-      plati.href = url;
-      plati.addEventListener("click", function () { sab("Bridge Pay Click", "бърза" + (EN ? " · en" : "")); });
-
-      var ua = navigator.userAgent || "";
-      if (/FBAN|FBAV|FB_IAB|FBIOS|Instagram/i.test(ua)) {
-        box.querySelector(".most-app").hidden = false;
-        sab("Bridge In-App", /Instagram/i.test(ua) ? "instagram" : "facebook");
-        var kop = box.querySelector(".most-kopiray");
-        kop.addEventListener("click", function () {
-          var gotovo = function () { kop.textContent = t("Копирано ✓ — постави го в Chrome или Safari", "Copied ✓ — paste it in Chrome or Safari"); };
-          var ruchno = function () { window.prompt(t("Копирай линка:", "Copy the link:"), url); };
-          sab("Bridge Copy Link", "бърза");
-          if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(gotovo, ruchno);
-          else ruchno();
-        });
-      }
-
-      /* Картата с формата отстъпва мястото си. Децата се крият, не се трият —
-         „назад“ от Stripe връща страницата от кеша на браузъра с моста. */
-      Array.prototype.forEach.call(card.children, function (el) { el.hidden = true; });
-      card.appendChild(box);
-      sab("Bridge Shown", "бърза" + (EN ? " · en" : ""));
-      try { box.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) { box.scrollIntoView(); }
+      window.location.href = paymentUrl(orderNo, email);
     }
 
     /* Разказът отива И в нашата база, преди клиентът да тръгне към касата.
