@@ -206,6 +206,13 @@ textarea.pole { min-height: 150px; resize: none; font-weight: 500; line-height: 
 .cena { text-align: center; font-size: .8125rem; color: var(--muted); margin-top: 8px; }
 .cena b { color: var(--text); }
 
+/* Лентите за превъртане: тънки и тъмни. Системната бяла лента стоеше грубо върху
+   тъмния фон в прозореца „Още поводи“ на компютър (проба 04.12.2026). */
+.sreda, .list .telo, .success-box { scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+.sreda::-webkit-scrollbar, .list .telo::-webkit-scrollbar { width: 8px; }
+.sreda::-webkit-scrollbar-thumb, .list .telo::-webkit-scrollbar-thumb { background: var(--line); border-radius: 4px; }
+.sreda::-webkit-scrollbar-track, .list .telo::-webkit-scrollbar-track { background: transparent; }
+
 /* ---------- листът „Още“ ---------- */
 .zavesa { position: absolute; inset: 0; background: rgba(5, 4, 13, .6); display: none; align-items: flex-end; z-index: 5; }
 .zavesa.otvoren { display: flex; }
@@ -251,9 +258,16 @@ textarea.pole { min-height: 150px; resize: none; font-weight: 500; line-height: 
   .glava .pr:hover { color: var(--text); }
 
   .app { width: min(980px, 100% - 48px); max-width: none; height: min(720px, 100dvh - 112px); margin: auto 0; border-radius: 28px; border: 1px solid var(--line); box-shadow: 0 30px 80px rgba(0, 0, 0, .45); display: grid; grid-template-columns: 340px minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
-  /* лентата за бисквитките е долу в средата — картата се вдига над нея, вместо да се крие бутонът */
-  body:has(.saglasie) { padding-bottom: 72px !important; align-items: center; }
-  body:has(.saglasie) .app { height: min(720px, 100dvh - 184px); }
+  /* Лентата за бисквитките на компютър стои в долния край на лявата колона, върху
+     декоративната част, и НЕ пипа размера на картата. Преди картата се свиваше, докато
+     лентата е на екрана, и при затварянето ѝ бутонът „Напред“ слизаше с около 40 px изпод
+     мишката (проба 04.12.2026). Двете сметки следват точно мястото на картата: тя е или
+     опряна на 24 px от дъното, или центрирана при височина 720 px. */
+  body:has(.saglasie) { padding-bottom: 0 !important; align-items: center; }
+  body:has(.saglasie) .app { height: min(720px, 100dvh - 112px); }
+  body .saglasie { left: calc(max(24px, (100vw - 980px) / 2) + 12px); right: auto; margin: 0; width: 316px; max-width: 316px; bottom: calc(max(24px, (100dvh - 784px) / 2) + 12px); }
+  /* на нисък екран обложката се качва нагоре, за да не остават обещанията под лентата */
+  @media (max-height: 800px) { body:has(.saglasie) .app .hero { justify-content: flex-start; } }
 
   .app > .top { grid-column: 2; grid-row: 1; padding: 14px 28px 6px 12px; }
   .app > form, .app > .success-box { grid-column: 2; grid-row: 2; min-height: 0; }
