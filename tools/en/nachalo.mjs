@@ -88,11 +88,29 @@ export function nachalo() {
         <div id="hero-intro">
           <span class="kicker">From friends, for friends</span>
           <h1>Your story, turned into a <span class="grad-text">song</span> for ${CENA}</h1>
-          <p class="lead">Tell us about the person and the occasion. We write the lyrics — word by word, from your story — and make the music in the style you choose. <strong class="garancia">Yours within 24 hours — or your money back.</strong></p>
         </div>
         <div id="voice-card">
-          <div class="hero-ctas" id="order">
-            <button type="button" class="btn btn-primary btn-lg" id="fast-text">Order a song</button>
+          <!-- 04.12.2026: както на българската начална — първият въпрос от формата с плочки
+               стои тук; плочката води към en/order.html?za=… (assets/js/forma.js на английски).
+               id="order": всички „Order a song“ стигат до плочките. -->
+          <div class="nachalo" id="order">
+            <h2 class="nachalo-zag" id="nachalo-zag">Who is the song for?</h2>
+            <p class="nachalo-pod">Pick one and we'll go on.</p>
+            <svg class="ikona-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs><linearGradient id="ikona-grad" gradientUnits="userSpaceOnUse" x1="4" y1="3" x2="20" y2="21"><stop offset="0" stop-color="#ff4d8d"/><stop offset="1" stop-color="#ffa14d"/></linearGradient></defs></svg>
+            <div class="nachalo-plochki" role="group" aria-labelledby="nachalo-zag">
+              <a class="nachalo-plochka" href="order.html?za=polovinka"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="g" d="M12 20.6c-.3 0-.56-.1-.78-.3C7.4 17 3.6 13.9 3.6 10.1 3.6 7.5 5.6 5.4 8.1 5.4c1.55 0 2.95.78 3.9 2.05.95-1.27 2.35-2.05 3.9-2.05 2.5 0 4.5 2.1 4.5 4.7 0 3.8-3.8 6.9-7.62 10.2-.22.2-.48.3-.78.3z"/><path class="h" d="M7.9 8.3c-1 .15-1.75.95-1.8 2"/></svg><span>Partner</span></a>
+              <a class="nachalo-plochka" href="order.html?za=roditel"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="g" d="M5.6 10.7 12 5.3l6.4 5.4v7.8a1.5 1.5 0 0 1-1.5 1.5H7.1a1.5 1.5 0 0 1-1.5-1.5z"/><path class="t" d="M3.2 11.1 12 3.6l8.8 7.5"/><path class="w" d="M12 17.3c-.13 0-.26-.04-.36-.13-1.45-1.2-2.8-2.27-2.8-3.72a1.7 1.7 0 0 1 3.16-.9 1.7 1.7 0 0 1 3.16.9c0 1.45-1.35 2.52-2.8 3.72-.1.09-.23.13-.36.13z"/></svg><span>Mom / Dad</span></a>
+              <a class="nachalo-plochka" href="order.html?za=priyatel"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="t" cx="16.9" cy="8.6" r="2.7"/><path class="t" d="M17.3 14c2.3.25 3.9 2.1 4.1 4.7"/><circle class="g" cx="9" cy="8" r="3.5"/><path class="g" d="M2.8 19.2c.25-3.5 2.9-5.9 6.2-5.9s5.95 2.4 6.2 5.9c.03.45-.32.8-.75.8H3.55c-.43 0-.78-.35-.75-.8z"/></svg><span>Friend</span></a>
+              <a class="nachalo-plochka" href="order.html?za=brat"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="t" cx="16.6" cy="13.2" r="4.9"/><path class="t" d="M15 14.6c.45.7 1.05 1.05 1.75 1.05s1.3-.35 1.75-1.05"/><circle class="w" cx="15" cy="12" r=".8"/><circle class="w" cx="18.5" cy="12" r=".8"/><circle class="g" cx="7.7" cy="10.8" r="5.5"/><path class="d" d="M5.7 12.3c.5.85 1.2 1.25 2 1.25s1.5-.4 2-1.25"/><circle class="df" cx="5.9" cy="9.5" r=".9"/><circle class="df" cx="9.5" cy="9.5" r=".9"/></svg><span>Sibling</span></a>
+              <a class="nachalo-plochka" href="order.html?za=baba"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="t" d="M4.3 11.5 5.5 7.1c.2-.7.8-1.15 1.5-1.15M19.7 11.5l-1.2-4.4c-.2-.7-.8-1.15-1.5-1.15"/><circle class="g" cx="6.9" cy="14.8" r="3.9"/><circle class="g" cx="17.1" cy="14.8" r="3.9"/><path class="t" d="M10.7 14.1c.75-.8 1.85-.8 2.6 0"/><path class="h" d="M5 13.4c.3-.7.9-1.15 1.6-1.25M15.2 13.4c.3-.7.9-1.15 1.6-1.25"/></svg><span>Grandparent</span></a>
+              <a class="nachalo-plochka" href="order.html?za=dete"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="g" d="M12 2.8c3.3 0 6 2.6 6 5.9 0 3.5-2.8 6.5-6 6.5s-6-3-6-6.5c0-3.3 2.7-5.9 6-5.9z"/><path class="h" d="M9.2 6.3c-.75.65-1.15 1.5-1.2 2.5"/><path class="t" d="M11 15.3h2l-1 1.5z"/><path class="t" d="M12 16.8c-1.6 1.5 1.6 2.7 0 4.4"/></svg><span>Son / Daughter</span></a>
+              <a class="nachalo-plochka" href="order.html?za=kolega"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="t" d="M9 7.5V6.2c0-.94.76-1.7 1.7-1.7h2.6c.94 0 1.7.76 1.7 1.7v1.3"/><path class="t" d="M3.3 12.6v-2.5a2.6 2.6 0 0 1 2.6-2.6h12.2a2.6 2.6 0 0 1 2.6 2.6v2.5"/><path class="g" d="M2.5 12.6h19v4.5a2.9 2.9 0 0 1-2.9 2.9H5.4a2.9 2.9 0 0 1-2.9-2.9z"/><rect class="w" x="10.4" y="11.1" width="3.2" height="3.4" rx="1"/></svg><span>Coworker</span></a>
+              <a class="nachalo-plochka" href="order.html?za=men"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="g" cx="11" cy="8.2" r="3.7"/><path class="g" d="M4 19.6c.3-3.7 3.2-6.2 7-6.2s6.7 2.5 7 6.2c.03.22-.15.4-.37.4H4.37c-.22 0-.4-.18-.37-.4z"/><path class="t" d="M19.3 2.8l.55 1.65 1.65.55-1.65.55-.55 1.65-.55-1.65L17.1 5l1.65-.55z"/></svg><span>For me</span></a>
+              <a class="nachalo-plochka" href="order.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="g" cx="5.3" cy="12" r="2.2"/><circle class="g" cx="12" cy="12" r="2.2"/><circle class="g" cx="18.7" cy="12" r="2.2"/></svg><span>Someone else</span></a>
+            </div>
+            <p class="lead nachalo-lead">Tell us about the person and the occasion. We write the lyrics — word by word, from your story — and make the music in the style you choose. <strong class="garancia">Yours within 24 hours — or your money back.</strong></p>
+          </div>
+          <div class="hero-ctas">
             <a class="btn btn-ghost btn-lg hero-demo-link" href="#demo">Hear samples</a>
           </div>
           <a class="hero-proba" href="#demo" data-proba-src="../assets/audio/rocco-di-catania.mp3" data-start="70" data-len="15">
@@ -101,9 +119,9 @@ export function nachalo() {
             <span class="hero-proba-ikona" aria-hidden="true"></span>
           </a>
           <p class="hero-late"><a href="last-minute-gift.html">Need it fast? →</a></p>
-          <noscript>
-            <p class="voice-status">Ordering needs JavaScript. Email us your story at <a href="mailto:${EMAIL}" style="color:var(--orange);text-decoration:underline;">${EMAIL}</a>.</p>
-          </noscript>
+          <!-- id="fast-text" се пази — text-order.js се закача за него. Тих ред: бързата форма
+               остава за който иска да напише всичко наведнъж (и за фактура на фирма). -->
+          <p class="hero-late nachalo-vaucher"><button type="button" class="link-btn" id="fast-text">Prefer one simple form? Write it all at once</button></p>
 
           <div id="text-fields" hidden>
             <div class="field">

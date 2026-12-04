@@ -98,7 +98,10 @@
     "tatko": "Майка / Баща", "baba": "Баба / Дядо", "dyado": "Баба / Дядо",
     "saprug": "Половинка / Партньор", "sapruga": "Половинка / Партньор", "gadzhe": "Половинка / Партньор",
     "sestra": "Брат / Сестра", "brat": "Брат / Сестра", "priyatelka": "Приятел / Приятелка",
-    "shef": "Шеф", "krastnik": "Кръстник / Кръстница", "trenyor": "Треньор"
+    "shef": "Шеф", "krastnik": "Кръстник / Кръстница", "trenyor": "Треньор",
+    /* плочките „За кого е песента?“ на началната (04.12.2026) */
+    "polovinka": "Половинка / Партньор", "roditel": "Майка / Баща", "priyatel": "Приятел / Приятелка",
+    "dete": "Син / Дъщеря", "kolega": "Колега", "men": "Песента е за мен"
   };
 
   /* Промо кодове: код → процент отстъпка. Същият списък стои и в payments.js (promos) —
@@ -122,7 +125,14 @@
   /* poruchay.html: след изпращането човек отива право на касата, както при бързата
      форма на началната. В poruchka.html остава междинният екран „Остана плащането“. */
   var NAPRAVO_KASA = !!(document.getElementById("order-form") && document.getElementById("order-form").hasAttribute("data-napravo-kasa"));
-  function posledenNadpis() { return NAPRAVO_KASA ? "Продължи към плащане" : "Изпрати заявката"; }
+  /* Английската форма (en/order.html, 04.12.2026) ползва същия файл. На английски е само
+     това, което вижда клиентът; брифът и писмото до нас остават на български — стойностите
+     на плочките (data-value) са българските и там. */
+  var EN = document.documentElement.lang === "en";
+  function t2(bg, en) { return EN ? en : bg; }
+  var PLAN_EN = { pesen: "Custom song", pesenVideo: "Song + personalised video" };
+  function planNadpis() { return EN ? PLAN_EN[state.plan] : PLANS[state.plan].label; }
+  function posledenNadpis() { return NAPRAVO_KASA ? t2("Продължи към плащане", "Continue to payment") : "Изпрати заявката"; }
 
   /* Записано гласово съобщение (Blob) — прикача се към заявката */
   var voiceBlob = null;
@@ -147,7 +157,7 @@
   /* ============ Помощни ============ */
 
   function eur(n) {
-    return "€" + n.toFixed(2).replace(".", ",");
+    return "€" + (EN ? n.toFixed(2) : n.toFixed(2).replace(".", ","));
   }
   function val(id) {
     var el = document.getElementById(id);
@@ -299,12 +309,12 @@
     if (PROMOS[code]) {
       state.promoCode = code;
       state.promoPct = PROMOS[code];
-      promoMsg.textContent = "✔ Кодът е приложен: −" + state.promoPct + "% отстъпка";
+      promoMsg.textContent = t2("✔ Кодът е приложен: −" + state.promoPct + "% отстъпка", "✔ Code applied: −" + state.promoPct + "%");
       promoMsg.className = "promo-msg ok";
     } else {
       state.promoCode = null;
       state.promoPct = 0;
-      promoMsg.textContent = "✖ Невалиден промо код";
+      promoMsg.textContent = t2("✖ Невалиден промо код", "✖ We don't know this code");
       promoMsg.className = "promo-msg err";
     }
     renderSummary();
@@ -326,15 +336,15 @@
     var box = document.getElementById("order-summary");
     var t = calcTotal();
     var html = "";
-    html += '<div class="row"><span>' + PLANS[state.plan].label + "</span><span>" + eur(t.base) + "</span></div>";
+    html += '<div class="row"><span>' + planNadpis() + "</span><span>" + eur(t.base) + "</span></div>";
     if (t.discount > 0) {
-      html += '<div class="row discount"><span>Промо код ' + state.promoCode + " (−" + state.promoPct + "%)</span><span>−" + eur(t.discount) + "</span></div>";
+      html += '<div class="row discount"><span>' + t2("Промо код ", "Promo code ") + state.promoCode + " (−" + state.promoPct + "%)</span><span>−" + eur(t.discount) + "</span></div>";
     }
     if (state.promoPct && state.plan !== "pesen") {
-      html += '<div class="row" style="font-size:0.85rem;"><span>Код ' + state.promoCode + " важи само за песента без видео</span><span></span></div>";
+      html += '<div class="row" style="font-size:0.85rem;"><span>' + t2("Код " + state.promoCode + " важи само за песента без видео", "Code " + state.promoCode + " applies to the song without video only") + "</span><span></span></div>";
     }
-    html += '<div class="row total"><span>Общо</span><span>' + eur(t.total) + "</span></div>";
-    html += '<div class="row" style="font-size:0.85rem;"><span>Плаща се при поръчката — фактура веднага</span><span></span></div>';
+    html += '<div class="row total"><span>' + t2("Общо", "Total") + "</span><span>" + eur(t.total) + "</span></div>";
+    html += '<div class="row" style="font-size:0.85rem;"><span>' + t2("Плаща се при поръчката — фактура веднага", "Paid when you order — receipt by email right away") + "</span><span></span></div>";
     box.innerHTML = html;
   }
 
@@ -349,7 +359,7 @@
       seg.classList.toggle("active", Number(seg.getAttribute("data-seg")) <= step);
     });
     btnBack.style.visibility = step === 1 ? "hidden" : "visible";
-    btnNext.textContent = step === TOTAL_STEPS ? posledenNadpis() : "Напред →";
+    btnNext.textContent = step === TOTAL_STEPS ? posledenNadpis() : t2("Напред →", "Next →");
     clearError();
     if (step === TOTAL_STEPS) {
       renderSummary();
@@ -372,16 +382,16 @@
   function validateStep(step) {
     if (step === TOTAL_STEPS) {
       if (!val("cust-name")) {
-        return { msg: "Напиши името си — трябва ни за фактурата.", field: "cust-name" };
+        return { msg: t2("Напиши името си — трябва ни за фактурата.", "Add your name — we need it for the receipt."), field: "cust-name" };
       }
       var email = val("cust-email");
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
-        return { msg: "Въведи валиден имейл — там ще получиш песента.", field: "cust-email" };
+        return { msg: t2("Въведи валиден имейл — там ще получиш песента.", "Enter a valid email — that's where the song arrives."), field: "cust-email" };
       }
       /* poruchay.html няма отметка от 16.11.2026 (решение на Мирослав): там съгласието е с изпращането. */
       var otmetka = document.getElementById("consent");
       if (otmetka && !otmetka.checked) {
-        return { msg: "Моля, потвърди съгласието с Общите условия, за да изпратим заявката.", field: "consent" };
+        return { msg: t2("Моля, потвърди съгласието с Общите условия, за да изпратим заявката.", "Please tick the box to agree to the Terms — we can't start without it."), field: "consent" };
       }
     }
     return null;
@@ -499,12 +509,12 @@
     function stopEverything() {
       recording = false;
       recBtn.classList.remove("recording");
-      label.textContent = voiceBlob ? "Запиши наново" : "Разкажи с гласово";
+      label.textContent = voiceBlob ? t2("Запиши наново", "Record again") : t2("Разкажи с гласово", "Say it out loud");
       if (recognition) { try { recognition.stop(); } catch (e) {} }
       if (mediaRecorder && mediaRecorder.state !== "inactive") { try { mediaRecorder.stop(); } catch (e) {} }
       if (stream) { stream.getTracks().forEach(function (t) { t.stop(); }); stream = null; }
       if (recording === false && statusEl.classList.contains("rec")) {
-        setStatus("Готово. Прегледай текста горе — можеш да го дописваш свободно.", null);
+        setStatus(t2("Готово. Прегледай текста горе — можеш да го дописваш свободно.", "Done. Check the text above — you can keep editing it."), null);
       }
     }
 
@@ -526,7 +536,7 @@
             audioEl.src = URL.createObjectURL(voiceBlob);
             playWrap.hidden = false;
             var kb = Math.round(voiceBlob.size / 1024);
-            setStatus("Записът е готов (" + kb + " KB) и ще пристигне със заявката.", null);
+            setStatus(t2("Записът е готов (" + kb + " KB) и ще пристигне със заявката.", "The recording is ready (" + kb + " KB) and travels with your order."), null);
           };
           mediaRecorder.start();
         }
@@ -536,7 +546,7 @@
         finalText = "";
         if (SR) {
           recognition = new SR();
-          recognition.lang = "bg-BG";
+          recognition.lang = EN ? (navigator.language && /^en/i.test(navigator.language) ? navigator.language : "en-US") : "bg-BG";
           recognition.continuous = true;
           recognition.interimResults = true;
           recognition.onresult = function (ev) {
@@ -551,23 +561,23 @@
           };
           recognition.onerror = function (ev) {
             if (ev.error === "not-allowed" || ev.error === "service-not-allowed") {
-              setStatus("Диктовката не е разрешена, но записът се прави. Или пиши ръчно.", "err");
+              setStatus(t2("Диктовката не е разрешена, но записът се прави. Или пиши ръчно.", "Dictation isn't allowed, but we are recording. Or just type it."), "err");
             }
           };
           recognition.onend = function () {
             if (recording) { try { recognition.start(); } catch (e) {} }
           };
           try { recognition.start(); } catch (e) {}
-          setStatus("Слушам… говори спокойно на български. Натисни „Спри записа“, щом свършиш.", "rec");
+          setStatus(t2("Слушам… говори спокойно на български. Натисни „Спри записа“, щом свършиш.", "Listening… take your time. Tap “Stop recording” when you're done."), "rec");
         } else {
-          setStatus("Записвам гласа ти. За автоматичен текст използвай Chrome — или напиши историята ръчно.", "rec");
+          setStatus(t2("Записвам гласа ти. За автоматичен текст използвай Chrome — или напиши историята ръчно.", "Recording your voice. For automatic text use Chrome — or type the story."), "rec");
         }
 
         recording = true;
         recBtn.classList.add("recording");
-        label.textContent = "Спри записа";
+        label.textContent = t2("Спри записа", "Stop recording");
       }).catch(function () {
-        setStatus("Няма достъп до микрофона. Разреши го от браузъра или напиши историята ръчно.", "err");
+        setStatus(t2("Няма достъп до микрофона. Разреши го от браузъра или напиши историята ръчно.", "No access to the microphone. Allow it in your browser or type the story."), "err");
       });
     }
 
@@ -580,8 +590,8 @@
       voiceBlob = null;
       if (audioEl.src) { URL.revokeObjectURL(audioEl.src); audioEl.removeAttribute("src"); }
       playWrap.hidden = true;
-      label.textContent = "Разкажи с гласово";
-      setStatus("Записът е изтрит. Можеш да запишеш наново или да пишеш ръчно.", null);
+      label.textContent = t2("Разкажи с гласово", "Say it out loud");
+      setStatus(t2("Записът е изтрит. Можеш да запишеш наново или да пишеш ръчно.", "Recording deleted. Record again or type the story."), null);
     });
   })();
 
@@ -594,7 +604,8 @@
   function buildBrief(d, orderNo) {
     var t = calcTotal();
     return [
-      "# Бриф за песен — " + orderNo,
+      "# Бриф за песен — " + orderNo +
+        (EN ? "\n\n(!) КЛИЕНТЪТ Е ОТ АНГЛИЙСКИЯ САЙТ (en/order.html) — писмото и страницата на песента на английски." : ""),
       "",
       "## Повод и получател",
       "- Повод: " + (d.occasion || "не е посочен"),
@@ -688,17 +699,20 @@
     snimki.forEach(function (s, i) {
       kb += s.blob.size / 1024;
       var d = document.createElement("div"); d.className = "snimki-thumb";
-      var im = document.createElement("img"); im.src = s.url; im.alt = "Снимка " + (i + 1);
-      var x = document.createElement("button"); x.type = "button"; x.className = "snimki-x"; x.setAttribute("aria-label", "Махни снимка " + (i + 1)); x.textContent = "×";
+      var im = document.createElement("img"); im.src = s.url; im.alt = t2("Снимка ", "Photo ") + (i + 1);
+      var x = document.createElement("button"); x.type = "button"; x.className = "snimki-x"; x.setAttribute("aria-label", t2("Махни снимка ", "Remove photo ") + (i + 1)); x.textContent = "×";
       x.addEventListener("click", function () { URL.revokeObjectURL(s.url); snimki.splice(i, 1); renderSnimki(); });
       d.appendChild(im); d.appendChild(x); box.appendChild(d);
     });
     if (st) {
       st.classList.remove("err");
-      st.textContent = snimki.length ? snimki.length + (snimki.length === 1 ? " снимка" : " снимки") + ", " + Math.round(kb) + " KB — пътуват с поръчката." : "JPG или PNG от телефона — смаляваме ги сами.";
+      st.textContent = snimki.length
+        ? t2(snimki.length + (snimki.length === 1 ? " снимка" : " снимки") + ", " + Math.round(kb) + " KB — пътуват с поръчката.",
+             snimki.length + (snimki.length === 1 ? " photo" : " photos") + ", " + Math.round(kb) + " KB — they travel with your order.")
+        : t2("JPG или PNG от телефона — смаляваме ги сами.", "JPG or PNG from your phone — we resize them for you.");
     }
     var add = document.getElementById("snimki-add");
-    if (add) add.textContent = snimki.length ? "Добави още" : "Добави снимки";
+    if (add) add.textContent = snimki.length ? t2("Добави още", "Add more") : t2("Добави снимки", "Add photos");
     if (add) add.hidden = snimki.length >= SNIMKI_MAX;
   }
   (function () {
@@ -709,13 +723,13 @@
       var files = Array.prototype.slice.call(inp.files || []);
       inp.value = "";
       var mesta = SNIMKI_MAX - snimki.length, predupr = null;
-      if (files.length > mesta) { files = files.slice(0, mesta); predupr = "До " + SNIMKI_MAX + " снимки — взехме първите " + mesta + "."; }
+      if (files.length > mesta) { files = files.slice(0, mesta); predupr = t2("До " + SNIMKI_MAX + " снимки — взехме първите " + mesta + ".", "Up to " + SNIMKI_MAX + " photos — we took the first " + mesta + "."); }
       if (!files.length) return;
       add.disabled = true;
       Promise.all(files.map(function (f) {
         return smaliSnimka(f).then(function (b) {
           if (!b && f.size <= SNIMKI_MB * 1048576) b = f;
-          if (!b) { if (st) { st.textContent = "„" + f.name + "“ не се отваря или е над " + SNIMKI_MB + " MB — пробвай друга."; st.classList.add("err"); } return; }
+          if (!b) { if (st) { st.textContent = t2("„" + f.name + "“ не се отваря или е над " + SNIMKI_MB + " MB — пробвай друга.", "“" + f.name + "” won't open or is over " + SNIMKI_MB + " MB — try another one."); st.classList.add("err"); } return; }
           snimki.push({ blob: b, name: f.name, url: URL.createObjectURL(b) });
         });
       })).then(function () {
@@ -814,7 +828,7 @@
       if (navigator.sendBeacon) {
         navigator.sendBeacon(BRIEF_ENDPOINT, new Blob([JSON.stringify({
           order_no: orderNo,
-          vid: "пълна форма",
+          vid: EN ? "пълна форма (EN)" : "пълна форма",
           povod: d.occasion || "",
           event_date: d.event_date || "",
           stilove: d.styles.join(", "),
@@ -843,9 +857,10 @@
     } catch (e) { /* брифът към worker-а е допълнителен път; писмото през FormSubmit остава */ }
 
     var payload = {
-      _subject: "Нова заявка за песен — " + orderNo,
+      _subject: "Нова заявка за песен — " + orderNo + (EN ? " (EN)" : ""),
       _template: "box",
       "Номер на заявка": orderNo,
+      "Език на сайта": EN ? "английски — пиши на клиента на английски" : "български",
       "Клиент": d.name,
       "Имейл": d.email,
       "Телефон": d.phone || "—",
@@ -870,14 +885,18 @@
       "CLAUDE BRIEF": brief
     };
 
+    /* blagodarim.html е една за двата езика (там връща Stripe) — по този запис праща
+       английския клиент на en/thank-you.html. Същото прави text-order.js. */
+    try { localStorage.setItem("pesenta_lang", EN ? "en" : "bg"); } catch (e) { /* без запис */ }
+
     btnNext.disabled = true;
-    btnNext.textContent = snimki.length ? "Качваме снимките…" : "Изпращане…";
+    btnNext.textContent = snimki.length ? t2("Качваме снимките…", "Uploading photos…") : t2("Изпращане…", "Sending…");
 
     /* Снимките първо през нашия Worker (20.10.2026) — без Referer (вграденият браузър на
        ChatGPT) нативният POST към FormSubmit връща страница с грешка и губи ЦЯЛАТА заявка.
        Стигнат ли, без глас заявката тръгва по AJAX пътя, който не зависи от Referer. */
     snimkiKamWorker(orderNo).then(function (lipsvat) {
-      btnNext.textContent = "Изпращане…";
+      btnNext.textContent = t2("Изпращане…", "Sending…");
       var stignali = snimki.length - lipsvat.length;
       /* Нестигналите — до 3 по стария път (FormSubmit, прикачени към поръчката), със своите номера. */
       var ostanali = lipsvat.slice(0, 3).map(function (n) { return { blob: snimki[n - 1].blob, n: n }; });
@@ -911,7 +930,7 @@
     return grupi.reduce(function (p, gr, k) {
       return p.then(function () {
         if (podred >= 2) { gr.forEach(function (i) { lipsvat.push(i + 1); }); return; }
-        if (grupi.length > 1) btnNext.textContent = "Качваме снимките… " + (k + 1) + "/" + grupi.length;
+        if (grupi.length > 1) btnNext.textContent = t2("Качваме снимките… ", "Uploading photos… ") + (k + 1) + "/" + grupi.length;
         var fd = new FormData();
         fd.append("order_no", orderNo);
         fd.append("tip", "пълна");
@@ -951,7 +970,7 @@
          не стигаше до касата. Сега писмото с файловете тръгва във фон, а след
          него (или след 20 s) — onSuccess → Stripe, като при обикновената форма. */
       btnNext.disabled = true;
-      btnNext.textContent = voiceBlob ? "Качваме гласовото…" : "Качваме снимките…";
+      btnNext.textContent = voiceBlob ? t2("Качваме гласовото…", "Uploading your recording…") : t2("Качваме снимките…", "Uploading photos…");
       postWithAttachment(payload, files, function () { onSuccess(orderNo, t); });
       return;
     }
@@ -1000,14 +1019,14 @@
           "mailto:" + ORDER_EMAIL +
           "?subject=" + encodeURIComponent("Нова заявка за песен — " + orderNo) +
           "&body=" + encodeURIComponent(brief);
-        showError("Няма връзка със сървъра за заявки. Данните ти са запазени на това устройство — можеш да опиташ пак след минута.");
+        showError(t2("Няма връзка със сървъра за заявки. Данните ти са запазени на това устройство — можеш да опиташ пак след минута.", "We can't reach the order server. Your answers are saved on this device — try again in a minute."));
         errBox.innerHTML +=
-          ' <a href="' + mailto + '" style="color:#ffd36e;font-weight:700;">Или изпрати заявката през имейл приложението си →</a>';
+          ' <a href="' + mailto + '" style="color:#ffd36e;font-weight:700;">' + t2("Или изпрати заявката през имейл приложението си →", "Or send the order from your email app →") + "</a>";
         if (voiceBlob) {
           var vurl = URL.createObjectURL(voiceBlob);
           errBox.innerHTML +=
             '<br><a href="' + vurl + '" download="glasovo-' + orderNo +
-            '.webm" style="color:#ffd36e;font-weight:700;">Свали гласовото съобщение, за да го изпратиш ръчно →</a>';
+            '.webm" style="color:#ffd36e;font-weight:700;">' + t2("Свали гласовото съобщение, за да го изпратиш ръчно →", "Download your recording to send it yourself →") + "</a>";
         }
       });
   }
@@ -1025,9 +1044,9 @@
       orders.unshift({
         no: orderNo,
         date: new Date().toISOString().slice(0, 10),
-        plan: PLANS[state.plan].label,
+        plan: planNadpis(),
         total: eur(t.total),
-        status: "Приета"
+        status: t2("Приета", "Received")
       });
       localStorage.setItem("pesenta_orders", JSON.stringify(orders));
       localStorage.removeItem("pesenta_draft");
@@ -1038,13 +1057,16 @@
        Същият адрес като в text-order.js: номерът на поръчката свързва плащането
        с брифа, имейлът идва попълнен, касата е на български. */
     var kasaCfg = window.PESENTA_PAYMENTS;
+    /* Английската форма: линкът pesenEn (по него Worker-ът пише на клиента на английски) и
+       касата на езика на браузъра — както в text-order.js. С видео линкът е общият. */
     var kasaLink = NAPRAVO_KASA && !state.promoPct && kasaCfg && kasaCfg.enabled && kasaCfg.paymentLinks &&
-                   (state.plan === "pesenVideo" ? kasaCfg.paymentLinks.pesenVideo : kasaCfg.paymentLinks.pesen);
+                   (state.plan === "pesenVideo" ? kasaCfg.paymentLinks.pesenVideo
+                     : ((EN && kasaCfg.paymentLinks.pesenEn) || kasaCfg.paymentLinks.pesen));
     if (kasaLink) {
       var kasaEmail = val("cust-email");
       window.location.href = kasaLink + (kasaLink.indexOf("?") === -1 ? "?" : "&") +
         "client_reference_id=" + encodeURIComponent(orderNo) +
-        (kasaEmail ? "&prefilled_email=" + encodeURIComponent(kasaEmail) : "") + "&locale=bg";
+        (kasaEmail ? "&prefilled_email=" + encodeURIComponent(kasaEmail) : "") + "&locale=" + (EN ? "auto" : "bg");
       return;
     }
 
@@ -1167,8 +1189,15 @@
      екран преди първото поле. */
   var povodGroup = document.getElementById("occasion-chips");
   var oshteBtn = document.getElementById("occasion-oshte");
-  if (urlPovod && POVOD_MAP[urlPovod] && povodGroup) {
-    var povodChip = povodGroup.querySelector('.chip[data-value="' + POVOD_MAP[urlPovod] + '"]');
+  /* От 04.12.2026 поводът идва и със самата стойност на чипа (?povod=Имен ден) — така го
+     носят връзките към началната, а плочките там го предават насам. */
+  var povodStoinost = urlPovod ? (POVOD_MAP[urlPovod] || urlPovod) : "";
+  if (povodStoinost && povodGroup) {
+    var povodChip = null;
+    /* data-en: английското име на повода в en/order.html — така идва от en/ (?povod=Wedding). */
+    povodGroup.querySelectorAll(".chip").forEach(function (c) {
+      if (!povodChip && (c.getAttribute("data-value") === povodStoinost || c.getAttribute("data-en") === povodStoinost)) povodChip = c;
+    });
     if (povodChip) {
       povodGroup.querySelectorAll(".chip.selected").forEach(function (c) { c.classList.remove("selected"); });
       povodChip.classList.add("selected");
@@ -1198,9 +1227,11 @@
      „Напред" и кликът изглежда безрезултатен. */
   var urlStil = params.get("stil");
   if (urlStil) {
-    var stilChip = document.querySelector(
-      '#style-chips .chip[data-value="' + urlStil.replace(/"/g, '\\"') + '"]'
-    );
+    /* по стойност или по английското име (data-en в en/order.html: ?stil=Rock) */
+    var stilChip = null;
+    document.querySelectorAll("#style-chips .chip").forEach(function (c) {
+      if (!stilChip && (c.getAttribute("data-value") === urlStil || c.getAttribute("data-en") === urlStil)) stilChip = c;
+    });
     if (stilChip && !stilChip.classList.contains("selected")) {
       stilChip.classList.add("selected");
       updateStyleCount();

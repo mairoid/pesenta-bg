@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Английската форма за поръчка (04.12.2026) — превод на poruchay.html: девет екрана с плочки.
+     Писана е на ръка, НЕ я прави tools/en/build.mjs (той пише само страниците от списъка си и
+     не трие чужди файлове в en/). Промяна в poruchay.html се повтаря тук на ръка.
+     Скриптовете са общите: assets/js/order.js и assets/js/forma.js — те гледат lang="en" и
+     говорят английски. Стойностите на плочките (data-value) са БЪЛГАРСКИТЕ, както в
+     poruchay.html: те отиват в брифа и в писмото до нас. data-en е името за клиента и за
+     връзките от en/ (?povod=Wedding, ?stil=Rock).
+     Разлики от българската:
+     - има отметка за съгласие (#consent) — в en/ Terms и въпросите казват „You confirm this
+       with a checkbox“; текстът е дума по дума от бързата форма в en/index.html;
+     - няма видео (+5 €) — английският сайт не го предлага;
+     - няма промо код — кодовете са само за българския сайт; полето стои скрито, защото
+       order.js се закача за него;
+     - езикът на песента по начало е английски.
+     noindex: в търсачките стои en/ (началната). -->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
+  <!-- FormSubmit отхвърля гласовия запис и снимките без този ред — виж poruchka.html. -->
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#0b0a1a">
+  <meta name="application-name" content="Pesenta">
+  <meta name="apple-mobile-web-app-title" content="Pesenta">
+  <title>Order a song | Pesenta</title>
+  <meta name="description" content="A few short questions and your song is ordered: €19.90, ready within 24 hours or your money back.">
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://pesenta.bg/en/">
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+
+  <link rel="preload" href="../assets/fonts/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/fonts.css">
+  <link rel="stylesheet" href="../assets/css/forma.css">
+
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon='{"token": "902a1340b733442da0ef0ebfe90903dc"}'></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- Само на компютър (forma.css, от 900 px нагоре). -->
+<header class="glava">
+  <a href="./" aria-label="Pesenta — home"><img src="../assets/img/logo-en.svg" alt="Pesenta — custom songs" width="190" height="44"></a>
+  <a class="pr" href="./#demo">Hear samples</a>
+</header>
+
+<main id="main" class="app golyam" data-stapka="1">
+
+  <div class="top">
+    <a class="back" id="zatvori" href="./" aria-label="Back to the home page" data-i="x"></a>
+    <button type="button" class="back" id="btn-back" aria-label="Back" data-i="left"></button>
+    <div class="prog wizard-progress" role="progressbar" aria-label="Progress" aria-valuemin="1" aria-valuemax="9" aria-valuenow="1"><i id="prog"></i></div>
+    <span class="broi" id="stapka-broi" aria-live="polite">1 of 9</span>
+  </div>
+
+  <div class="hero" aria-hidden="true">
+    <div class="plocha" id="plocha"><div class="disk"></div><div class="kor" id="kor"></div></div>
+    <div class="nadpis"><b id="h-zag">Your song</b><span id="h-pod">It comes together as you answer</span></div>
+    <ul class="hero-dop">
+      <li>Ready within 24 hours — or your money back</li>
+      <li>One revision is free</li>
+      <li>A free photo collage with the song</li>
+    </ul>
+  </div>
+
+  <!-- data-napravo-kasa: след изпращането order.js води право на касата на Stripe. -->
+  <form id="order-form" novalidate data-napravo-kasa>
+    <div class="sreda" id="sreda">
+
+      <!-- 1: ЗА КОГО -->
+      <section class="wizard-step current" data-step="1">
+        <h1 class="step-title" tabindex="-1" id="relation-etiket">Who is the song for?</h1>
+        <p class="pod">Pick one and we'll go on.</p>
+        <div class="chips plochki" id="relation-chips" data-single data-auto aria-labelledby="relation-etiket">
+          <button type="button" class="chip tile" data-i="heart" data-value="Половинка / Партньор"><span class="lb">Partner</span></button>
+          <button type="button" class="chip tile" data-i="home" data-value="Майка / Баща"><span class="lb">Mom / Dad</span></button>
+          <button type="button" class="chip tile" data-i="friends" data-value="Приятел / Приятелка"><span class="lb">Friend</span></button>
+          <button type="button" class="chip tile" data-i="link" data-value="Брат / Сестра"><span class="lb">Sibling</span></button>
+          <button type="button" class="chip tile" data-i="glasses" data-value="Баба / Дядо"><span class="lb">Grandparent</span></button>
+          <button type="button" class="chip tile" data-i="balloon" data-value="Син / Дъщеря"><span class="lb">Son / Daughter</span></button>
+          <button type="button" class="chip tile" data-i="case" data-value="Колега"><span class="lb">Coworker</span></button>
+          <button type="button" class="chip tile" data-i="me" data-value="Песента е за мен"><span class="lb">For me</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Шеф"><span class="lb">Boss</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Кръстник / Кръстница"><span class="lb">Godparent</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Треньор"><span class="lb">Coach</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Друго"><span class="lb">Someone else</span></button>
+          <button type="button" class="tile oshte" data-i="dots" data-za="relation-chips" data-zag="Who is it for?" data-nadpis="Someone else"><span class="lb">Someone else</span></button>
+        </div>
+        <select id="relation" name="relation" hidden aria-hidden="true" tabindex="-1">
+          <option value="">Избери…</option>
+          <option>Приятел / Приятелка</option>
+          <option>Брат / Сестра</option>
+          <option>Половинка / Партньор</option>
+          <option>Майка / Баща</option>
+          <option>Син / Дъщеря</option>
+          <option>Баба / Дядо</option>
+          <option>Кръстник / Кръстница</option>
+          <option>Треньор</option>
+          <option>Колега</option>
+          <option>Шеф</option>
+          <option>Песента е за мен</option>
+          <option>Друго</option>
+        </select>
+      </section>
+
+      <!-- 2: ИМЕТО -->
+      <section class="wizard-step" data-step="2">
+        <h2 class="step-title" tabindex="-1" id="zagl-ime">What's their name?</h2>
+        <p class="pod">A name or a nickname — the way it should sound in the song.</p>
+        <input class="pole" type="text" id="recipient" name="recipient" autocomplete="off" enterkeyhint="next" placeholder="e.g. Sam, Grandma Rose" aria-labelledby="zagl-ime">
+      </section>
+
+      <!-- 3: ПОВОД — същите 27 стойности като в poruchay.html; data-en е името от en/ -->
+      <section class="wizard-step" data-step="3">
+        <h2 class="step-title" tabindex="-1" id="povod-etiket">What's the occasion?</h2>
+        <p class="pod">Pick one and we'll go on.</p>
+        <div class="chips plochki" id="occasion-chips" data-single data-auto aria-labelledby="povod-etiket">
+          <button type="button" class="chip tile" data-i="tree" data-value="Коледа" data-en="Christmas"><span class="lb">Christmas</span></button>
+          <button type="button" class="chip tile" data-i="cake" data-value="Рожден ден" data-en="Birthday"><span class="lb">Birthday</span></button>
+          <button type="button" class="chip tile" data-i="hearts" data-value="Годишнина" data-en="Anniversary"><span class="lb">Anniversary</span></button>
+          <button type="button" class="chip tile" data-i="ring" data-value="Сватба" data-en="Wedding"><span class="lb">Wedding</span></button>
+          <button type="button" class="chip tile" data-i="glass" data-value="Юбилей" data-en="Milestone birthday"><span class="lb">Milestone birthday</span></button>
+          <button type="button" class="chip tile" data-i="letter" data-value="Признание в любов" data-en="Declaration of love"><span class="lb">Love</span></button>
+          <button type="button" class="chip tile" data-i="gift" data-value="Бебе" data-en="New baby"><span class="lb">New baby</span></button>
+          <button type="button" class="chip tile" data-i="smile" data-value="Шега / Изненада" data-en="Just for fun / surprise"><span class="lb">Just for fun</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Нова година" data-en="New Year"><span class="lb">New Year</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Свети Валентин" data-en="Valentine's Day"><span class="lb">Valentine's Day</span></button>
+          <button type="button" class="chip tile ryadak" data-value="За мама" data-en="For mom"><span class="lb">For mom</span></button>
+          <button type="button" class="chip tile ryadak" data-value="За приятел" data-en="For a friend"><span class="lb">For a friend</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Ергенско" data-en="Bachelor party"><span class="lb">Bachelor party</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Моминско" data-en="Bachelorette party"><span class="lb">Bachelorette party</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Кръщене" data-en="Christening"><span class="lb">Christening</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Пенсиониране" data-en="Retirement"><span class="lb">Retirement</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Годеж" data-en="Engagement"><span class="lb">Engagement</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Абитуриентски бал" data-en="Prom / school graduation"><span class="lb">Prom / school graduation</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Пълнолетие" data-en="18th birthday"><span class="lb">18th birthday</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Фирмено събитие" data-en="Company event"><span class="lb">Company event</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Дипломиране" data-en="Graduation"><span class="lb">Graduation</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Нов дом" data-en="Housewarming"><span class="lb">Housewarming</span></button>
+          <button type="button" class="chip tile ryadak" data-value="За учител" data-en="For a teacher"><span class="lb">For a teacher</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Имен ден" data-en="Name day"><span class="lb">Name day</span></button>
+          <button type="button" class="chip tile ryadak" data-value="За кумовете" data-en="For the best man and maid of honour"><span class="lb">For the best man and maid of honour</span></button>
+          <button type="button" class="chip tile ryadak" data-value="За ловец" data-en="For a hunter"><span class="lb">For a hunter</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Друго" data-en="Something else"><span class="lb">Something else</span></button>
+          <button type="button" class="tile oshte" data-i="dots" data-za="occasion-chips" data-zag="More occasions" data-nadpis="More occasions"><span class="lb">More occasions</span></button>
+        </div>
+      </section>
+
+      <!-- 4: НАСТРОЕНИЕ -->
+      <section class="wizard-step" data-step="4">
+        <h2 class="step-title" tabindex="-1" id="nastr-etiket">What mood?</h2>
+        <p class="pod">How it should feel when they hear it.</p>
+        <div class="chips plochki" id="mood-chips" data-single data-auto aria-labelledby="nastr-etiket">
+          <button type="button" class="chip tile" data-i="sun" data-value="Весело и енергично" data-kratko="Upbeat" data-kg="linear-gradient(135deg,#ff4d8d,#ffa14d)"><span class="lb">Upbeat</span></button>
+          <button type="button" class="chip tile" data-i="drop" data-value="Трогателно" data-kratko="Touching" data-kg="linear-gradient(135deg,#9d7bff,#ff8fb8)"><span class="lb">Touching</span></button>
+          <button type="button" class="chip tile" data-i="rose" data-value="Романтично" data-kratko="Romantic" data-kg="linear-gradient(135deg,#ff5a6e,#ff9ec0)"><span class="lb">Romantic</span></button>
+          <button type="button" class="chip tile" data-i="wink" data-value="Шеговито" data-kratko="Funny" data-kg="linear-gradient(135deg,#ffd24d,#ff944d)"><span class="lb">Funny</span></button>
+          <button type="button" class="chip tile" data-i="peak" data-value="Епично" data-kratko="Epic" data-kg="linear-gradient(135deg,#6b7bff,#5fd4e6)"><span class="lb">Epic</span></button>
+          <button type="button" class="chip tile" data-i="tape" data-value="Носталгично" data-kratko="Nostalgic" data-kg="linear-gradient(135deg,#ffc46b,#d98a5a)"><span class="lb">Nostalgic</span></button>
+        </div>
+      </section>
+
+      <!-- 5: СТИЛ — същите 19 стойности; на първия ред са тези от en/index.html -->
+      <section class="wizard-step" data-step="5">
+        <h2 class="step-title" tabindex="-1" id="stil-etiket">What style of music?</h2>
+        <p class="pod">Up to two styles. Not sure? Leave it to us.</p>
+        <div class="chips plochki" id="style-chips" aria-labelledby="stil-etiket">
+          <button type="button" class="tile" id="stil-nie" data-i="wand"><span class="lb">You choose</span></button>
+          <button type="button" class="chip tile" data-i="mic" data-value="Поп" data-en="Pop"><span class="lb">Pop</span></button>
+          <button type="button" class="chip tile" data-i="piano" data-value="Балада" data-en="Ballad"><span class="lb">Ballad</span></button>
+          <button type="button" class="chip tile" data-i="pick" data-value="Рок" data-en="Rock"><span class="lb">Rock</span></button>
+          <button type="button" class="chip tile" data-i="phones" data-value="Рап / Хип-хоп" data-en="Rap / Hip-hop"><span class="lb">Rap</span></button>
+          <button type="button" class="chip tile" data-i="note" data-value="Акустична китара" data-en="Acoustic guitar"><span class="lb">Acoustic</span></button>
+          <button type="button" class="chip tile" data-i="disco" data-value="Диско / Ретро" data-en="Disco / Retro"><span class="lb">Disco</span></button>
+          <button type="button" class="chip tile" data-i="gem" data-value="R&amp;B / Соул" data-en="R&amp;B / Soul"><span class="lb">R&amp;B / Soul</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Кънтри" data-en="Country"><span class="lb">Country</span></button>
+          <button type="button" class="chip tile ryadak" data-value="EDM / Денс" data-en="EDM / Dance"><span class="lb">EDM / Dance</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Джаз / Суинг" data-en="Jazz / Swing"><span class="lb">Jazz / Swing</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Латино / Регетон" data-en="Latin / Reggaeton"><span class="lb">Latin / Reggaeton</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Поп-фолк / Чалга" data-en="Balkan pop-folk"><span class="lb">Balkan pop-folk</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Кючек" data-en="Kyuchek (Balkan dance)"><span class="lb">Kyuchek (Balkan dance)</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Народна музика" data-en="Bulgarian folk"><span class="lb">Bulgarian folk</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Ориенталски" data-en="Oriental"><span class="lb">Oriental</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Метъл" data-en="Metal"><span class="lb">Metal</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Детска песен" data-en="Children's song"><span class="lb">Children's song</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Естрада / Шансон" data-en="Crooner / Chanson"><span class="lb">Crooner / Chanson</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Кино / Епично" data-en="Cinematic / Epic"><span class="lb">Cinematic / Epic</span></button>
+          <button type="button" class="tile oshte" data-i="dots" data-za="style-chips" data-zag="More styles" data-nadpis="More styles"><span class="lb">More styles</span></button>
+        </div>
+      </section>
+
+      <!-- 6: ГЛАС И ЕЗИК — английският е първи: forma.js взима първото знаме за избор по начало -->
+      <section class="wizard-step" data-step="6">
+        <h2 class="step-title" tabindex="-1" id="glas-etiket">Who should sing?</h2>
+        <p class="pod">You can just go on — we'll choose.</p>
+        <div class="chips plochki dve" id="voice-chips" data-single aria-labelledby="glas-etiket">
+          <button type="button" class="chip tile" data-i="wand" data-value="Без значение"><span class="lb">You choose</span></button>
+          <button type="button" class="chip tile" data-i="male" data-value="Мъжки"><span class="lb">Male voice</span></button>
+          <button type="button" class="chip tile" data-i="female" data-value="Женски"><span class="lb">Female voice</span></button>
+          <button type="button" class="chip tile" data-i="note" data-value="Дует"><span class="lb">Duet</span></button>
+        </div>
+        <span class="etiket" id="language-etiket">Language <small id="language-izbor">· English</small></span>
+        <div class="chips znamena" id="language-chips" aria-labelledby="language-etiket">
+          <button type="button" class="chip zn selected" data-value="Английски" data-en="English" aria-label="English"><svg class="zname" viewBox="0 0 30 21" aria-hidden="true"><rect width="30" height="21" fill="#012169"/><path d="M0 0l30 21M30 0L0 21" stroke="#fff" stroke-width="4"/><path d="M0 0l30 21M30 0L0 21" stroke="#C8102E" stroke-width="1.5"/><path d="M15 0v21M0 10.5h30" stroke="#fff" stroke-width="7"/><path d="M15 0v21M0 10.5h30" stroke="#C8102E" stroke-width="4"/></svg></button>
+          <button type="button" class="chip zn" data-value="Български" data-en="Bulgarian" aria-label="Bulgarian"><svg class="zname" viewBox="0 0 30 21" aria-hidden="true"><rect width="30" height="7" fill="#fff"/><rect y="7" width="30" height="7" fill="#00966E"/><rect y="14" width="30" height="7" fill="#D62612"/></svg></button>
+          <button type="button" class="chip zn" data-value="Немски" data-en="German" aria-label="German"><svg class="zname" viewBox="0 0 30 21" aria-hidden="true"><rect width="30" height="7" fill="#000"/><rect y="7" width="30" height="7" fill="#DD0000"/><rect y="14" width="30" height="7" fill="#FFCE00"/></svg></button>
+          <button type="button" class="chip zn" data-value="Френски" data-en="French" aria-label="French"><svg class="zname" viewBox="0 0 30 21" aria-hidden="true"><rect width="10" height="21" fill="#0055A4"/><rect x="10" width="10" height="21" fill="#fff"/><rect x="20" width="10" height="21" fill="#EF4135"/></svg></button>
+          <button type="button" class="chip zn" data-value="Италиански" data-en="Italian" aria-label="Italian"><svg class="zname" viewBox="0 0 30 21" aria-hidden="true"><rect width="10" height="21" fill="#009246"/><rect x="10" width="10" height="21" fill="#fff"/><rect x="20" width="10" height="21" fill="#CE2B37"/></svg></button>
+          <button type="button" class="chip zn" data-value="Испански" data-en="Spanish" aria-label="Spanish"><svg class="zname" viewBox="0 0 30 21" aria-hidden="true"><rect width="30" height="21" fill="#AA151B"/><rect y="5.25" width="30" height="10.5" fill="#F1BF00"/></svg></button>
+          <button type="button" class="chip zn" data-value="Гръцки" data-en="Greek" aria-label="Greek"><svg class="zname" viewBox="0 0 30 21" aria-hidden="true"><rect width="30" height="21" fill="#0D5EAF"/><path d="M0 3.5h30M0 8.17h30M0 12.83h30M0 17.5h30" stroke="#fff" stroke-width="2.33"/><rect width="11.67" height="11.67" fill="#0D5EAF"/><path d="M5.83 0v11.67M0 5.83h11.67" stroke="#fff" stroke-width="2.33"/></svg></button>
+          <button type="button" class="chip zn" data-value="Турски" data-en="Turkish" aria-label="Turkish"><svg class="zname" viewBox="0 0 30 21" aria-hidden="true"><rect width="30" height="21" fill="#E30A17"/><circle cx="11" cy="10.5" r="5.2" fill="#fff"/><circle cx="12.4" cy="10.5" r="4.2" fill="#E30A17"/><path d="M19 10.5l-3.6 1.17 2.22-3.06v3.78l-2.22-3.06z" fill="#fff"/></svg></button>
+          <button type="button" class="chip zn" data-value="Друг" aria-label="Another language" data-i="globe"></button>
+        </div>
+        <div class="red" id="ezik-drug-red" hidden><input class="pole" id="ezik-drug" type="text" autocomplete="off" placeholder="Which language?" aria-label="Which language?"></div>
+        <input type="hidden" id="language" name="language" value="Английски">
+        <input type="checkbox" id="explicit" name="explicit" hidden tabindex="-1" aria-hidden="true">
+      </section>
+
+      <!-- 7: РАЗКАЗЪТ -->
+      <section class="wizard-step" data-step="7">
+        <h2 class="step-title" tabindex="-1" id="zagl-razkaz">Tell us about them</h2>
+        <p class="pod">Three or four sentences are enough. Write the way you talk.</p>
+        <div class="podskazki">
+          <button type="button" class="podskazka" data-nachalo="We met ">How you met</button>
+          <button type="button" class="podskazka" data-nachalo="More than anything they love ">What they love</button>
+          <button type="button" class="podskazka" data-nachalo="The funniest thing that happened to us was ">A funny moment</button>
+          <button type="button" class="podskazka" data-nachalo="Everyone knows them for ">Nickname or catchphrase</button>
+          <button type="button" class="podskazka" data-nachalo="I want to say thank you for ">What you're thankful for</button>
+          <button type="button" class="podskazka" data-nachalo="Be sure to mention ">Be sure to mention</button>
+          <button type="button" class="podskazka" data-nachalo="Please don't mention ">Don't mention</button>
+        </div>
+        <textarea class="pole" id="story" name="story" placeholder="Moments, in-jokes, memories…" aria-labelledby="zagl-razkaz"></textarea>
+
+        <div id="voice-box"><button type="button" class="kopche voice-btn" id="voice-rec"><span id="voice-btn-label">Say it out loud</span></button></div>
+        <span class="voice-status" id="voice-status" aria-live="polite">You talk — your words appear in the box above.</span>
+        <div class="voice-play" id="voice-play" hidden>
+          <audio controls id="voice-audio"></audio>
+          <button type="button" class="link-btn" id="voice-del">Delete the recording</button>
+        </div>
+
+        </section>
+
+      <!-- 8: СНИМКИТЕ -->
+      <section class="wizard-step" data-step="8">
+        <h2 class="step-title" tabindex="-1" id="zagl-snimki">Got any photos?</h2>
+        <p class="pod">Every song comes with a free photo collage. With your photos it becomes personal.</p>
+        <div class="snimki-karta" id="snimki-box">
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle class="a" cx="9" cy="10" r="1.8"/><path d="M4 17l4.5-4 3.5 3 3-2.5 5 4"/></svg>
+          <button type="button" class="kopche snimki-btn" id="snimki-add">Add photos</button>
+          <span class="dreben">Up to 30 photos from your phone — of the person or the group. Optional.</span>
+        </div>
+        <input type="file" id="snimki" name="snimki" accept="image/*" multiple hidden>
+        <span class="voice-status" id="snimki-status" aria-live="polite"></span>
+        <div class="snimki-preview" id="snimki-preview" aria-live="polite"></div>
+      </section>
+
+      <!-- 9: КЪДЕ ДА Я ИЗПРАТИМ -->
+      <section class="wizard-step" data-step="9">
+        <h2 class="step-title" tabindex="-1">Where should we send it?</h2>
+        <p class="pod">The song arrives in your inbox.</p>
+        <div class="garancia">
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          <p><strong>In your inbox within 24 hours — or your money back.</strong> Not quite right? One revision is free.</p>
+        </div>
+
+        <label class="sr" for="cust-email">Email</label>
+        <input class="pole" type="email" id="cust-email" name="email" autocomplete="email" inputmode="email" enterkeyhint="next" placeholder="Email">
+        <div class="red">
+          <label class="sr" for="cust-name">Full name — for the receipt</label>
+          <input class="pole" type="text" id="cust-name" name="name" autocomplete="name" enterkeyhint="done" placeholder="Full name (for the receipt)">
+        </div>
+        <!-- Отметката стои до имейла и името, над обобщението: трите задължителни неща са
+             заедно и грешката излиза до тях, а не под сгъвката. Текстът е дума по дума от
+             бързата форма в en/index.html (tools/en/nachalo.mjs) — правен е. -->
+        <label class="otmetka-red" for="consent">
+          <input type="checkbox" id="consent" name="consent">
+          <span>I have read the <a href="terms.html" target="_blank">Terms</a> and the <a href="privacy.html" target="_blank">Privacy Policy</a> and agree that my data is used to make the song. I expressly agree that work starts right after payment and confirm that I <strong>lose the 14-day right of withdrawal</strong> (Art. 16(m) of Directive 2011/83/EU; Art. 57 of the Bulgarian Consumer Protection Act) — the song is made personally for me, to my instructions, and I pay in advance so the work can begin.</span>
+        </label>
+        <div class="form-error" id="form-error" role="alert"></div>
+
+        <div class="obobshtenie">
+          <div id="moe-obobshtenie"></div>
+          <div class="order-summary" id="order-summary" aria-live="polite"><!-- попълва се от order.js --></div>
+        </div>
+
+        <!-- Промо кодове в en/ няма; полето е тук само защото order.js се закача за него. -->
+        <div hidden>
+          <input type="text" id="promo" name="promo" autocomplete="off" tabindex="-1" aria-hidden="true">
+          <button type="button" id="promo-apply" tabindex="-1" aria-hidden="true">Apply</button>
+          <div class="promo-msg" id="promo-msg"></div>
+        </div>
+        <div id="review-box" hidden></div>
+
+        <p class="dreben">We write the lyrics ourselves, from your story. The music and the voice are generated from them with music software.</p>
+        <p class="dreben">Pesenta.bg — BAUFIZIK EOOD („БАУФИЗИК“ ЕООД), company no. 207427793, Veliko Tarnovo, Bulgaria · <a href="mailto:sales@pesenta.bg">sales@pesenta.bg</a> · <a href="tel:+359899456326">+359 899 456 326</a> · <a href="/en/privacy.html#cookies">Cookies</a></p>
+      </section>
+
+    </div>
+
+    <div class="dolu">
+      <button type="button" class="napred" id="btn-next">Next</button>
+      <p class="cena" id="cena"><b>€19.90</b> · ready within 24 hours or your money back</p>
+    </div>
+  </form>
+
+  <!-- Вижда се само ако касата не може да се отвори направо (изключени плащания). -->
+  <div class="success-box" id="success-box" hidden>
+    <div class="check">
+      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#16091c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+    </div>
+    <h2>We've got your story</h2>
+    <div class="order-no" id="success-no">PSN-000000-0000</div>
+    <p>Your story reached us. Card payment isn't available right now — we'll email you a payment link shortly. The song is ready within 24 hours after payment.<span id="success-eta" hidden></span></p>
+    <p class="hint" style="margin-top:0.8rem;">Questions? Email <a href="mailto:sales@pesenta.bg">sales@pesenta.bg</a>.</p>
+    <p style="margin-top:1rem;"><a class="btn btn-ghost" href="./">← Back to the home page</a></p>
+  </div>
+
+  <section class="my-orders" id="my-orders" hidden>
+    <h2>My orders</h2>
+    <div id="orders-list"></div>
+  </section>
+
+  <div class="zavesa" id="zavesa">
+    <div class="list" role="dialog" aria-modal="true" aria-labelledby="list-zag">
+      <header><h2 id="list-zag"></h2><button type="button" class="back" id="list-x" aria-label="Close" data-i="x"></button></header>
+      <div class="telo" id="list-telo"></div>
+      <button type="button" class="napred gotovo" id="list-gotovo" hidden>Done</button>
+    </div>
+  </div>
+</main>
+
+<script src="../assets/js/main.js" defer></script>
+<script src="../assets/js/payments.js" defer></script>
+<script src="../assets/js/order.js" defer></script>
+<script src="../assets/js/forma.js" defer></script>
+</body>
+</html>

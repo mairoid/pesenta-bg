@@ -715,7 +715,35 @@
     });
   }
 
+  /* Плочките „За кого е песента?“ на началната (04.12.2026): поръчката тръгва от тях и
+     продължава в poruchay.html. Бързата форма тук остава за ваучерите. В en/ плочки няма —
+     там nachalo е null и всичко върви както преди. */
+  var nachalo = document.querySelector(".nachalo");
+  /* Стил, повод и промо код от адреса или от натисната връзка пътуват с плочките. */
+  function nachaloNosi(q) {
+    if (!nachalo || !q) return;
+    var links = nachalo.querySelectorAll("a.nachalo-plochka");
+    for (var i = 0; i < links.length; i++) {
+      var u = new URL(links[i].href);
+      ["stil", "povod", "promo"].forEach(function (k) { var v = q.get(k); if (v) u.searchParams.set(k, v); });
+      links[i].href = u.pathname + u.search;
+    }
+  }
+  function nachaloPokazhi() {
+    var head = document.querySelector(".site-header");
+    var top = head ? head.getBoundingClientRect().height : 0;
+    var r = nachalo.getBoundingClientRect();
+    if (r.top < top + 8 || r.bottom > window.innerHeight) {
+      var tiho = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: Math.max(0, window.scrollY + r.top - top - 16), behavior: tiho ? "auto" : "smooth" });
+    }
+    nachalo.classList.remove("svetni");
+    void nachalo.offsetWidth;
+    nachalo.classList.add("svetni");
+  }
+
   textBtn.addEventListener("click", function () {
+    if (nachalo) { nachalo.hidden = true; if (textBtn.parentNode) textBtn.parentNode.hidden = true; }
     /* ако гласовият запис тече, спираме го през собствения му бутон —
        той си знае как да прибере микрофона и таймера чисто */
     if (recBtn && recBtn.classList.contains("recording")) recBtn.click();
@@ -757,11 +785,17 @@
      отметката — иначе човекът стига до формата и изборът му го няма. */
   var videoCta = document.getElementById("s-video-cta");
   if (videoCta && videoIma) videoCta.addEventListener("click", function () {
+    /* С плочките видеото се избира в новата форма, на последния екран. */
+    if (nachalo && fieldsWrap.hidden) { nachaloPokazhi(); return; }
     if (!vaucher && !videoRed.hidden) {
       videoChk.checked = true;
       if (!sendBtn.disabled) sendBtn.textContent = sendEtiket();
     }
     if (fieldsWrap.hidden) textBtn.click();
+  });
+  /* „Имаш ваучер за песен?“ под плочките: формата се отваря направо с полето за код. */
+  if (nachalo) textBtn.addEventListener("click", function () {
+    if (kodBox && kodInp && !vaucher) { otvoriKod(); setTimeout(function () { kodInp.focus({ preventScroll: true }); }, 700); }
   });
 
   /* Обратната посока (само там, където има бутон за запис): кликне ли се
@@ -814,6 +848,22 @@
     if (!kodUrl && promoUrl && kodBox && kodInp && promoProcent(promoUrl)) {
       otvoriKod();
       proveriKod(promoUrl);
+    }
+    /* С плочките (04.12.2026) #order е самите плочки. Бързата форма се отваря сама само
+       за ваучер от връзка; стилът, поводът и промо кодът отиват в новата форма. */
+    if (nachalo) {
+      nachaloNosi(q);
+      if (kodUrl) textBtn.click();
+      document.addEventListener("click", function (e) {
+        var a = e.target.closest ? e.target.closest("a[href]") : null;
+        if (!a || a.hash !== "#order" || a.origin !== location.origin) return;
+        if (a.pathname.replace(/index\.html$/, "") !== location.pathname.replace(/index\.html$/, "")) return;
+        if (!fieldsWrap.hidden) return; /* ваучерът е отворен — оставяме връзката да скролне */
+        e.preventDefault();
+        nachaloNosi(new URLSearchParams(a.search));
+        nachaloPokazhi();
+      });
+      return;
     }
     if (location.hash === "#order") textBtn.click();
     /* Връзка към #order на същата страница не презарежда — само сменя котвата.
