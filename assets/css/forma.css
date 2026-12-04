@@ -52,7 +52,8 @@ body:has(.saglasie) .app { height: calc(100dvh - 72px); }
 
 /* ---------- обложката, която се сглобява от отговорите ---------- */
 .hero { flex: none; display: flex; align-items: center; gap: 22px; padding: 6px 20px 10px; }
-.plocha { position: relative; width: 64px; height: 64px; flex: none; }
+/* плочата излиза надясно с напредъка — полето расте с нея, за да не влиза под заглавието */
+.plocha { position: relative; width: 64px; height: 64px; flex: none; margin-right: calc(var(--p, 0) * 14px); }
 .plocha .disk {
   position: absolute; top: 4px; left: calc(14px + var(--p, 0) * 22px); width: 56px; height: 56px; border-radius: 50%;
   background: radial-gradient(circle, #ffa14d 0 9%, #16091c 10% 13%, #2e2b52 14% 38%, #17152c 39% 41%, #2e2b52 42% 64%, #17152c 65% 67%, #2e2b52 68%);
@@ -74,7 +75,11 @@ body:has(.saglasie) .app { height: calc(100dvh - 72px); }
   .app.golyam .plocha .kor svg { width: 56px; height: 56px; }
   .app.golyam .nadpis b { font-size: 1.0625rem; }
 }
-.app.kraj .hero, .app.kraj .broi, .app.kraj .back { visibility: hidden; }
+/* „Остана плащането“ (промо код): само потвърждението и „Моите заявки“, в едно превъртане.
+   order.js слага visibility на „Назад“ направо в елемента, затова тук се маха с display. */
+.app.kraj .hero, .app.kraj .broi, .app.kraj .back { display: none; }
+.app.kraj { overflow-y: auto; }
+.app.kraj .success-box, .app.kraj .my-orders { flex: none; overflow: visible; }
 
 /* ---------- екраните ---------- */
 form#order-form { flex: 1; min-height: 0; display: flex; flex-direction: column; }
