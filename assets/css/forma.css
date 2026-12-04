@@ -35,6 +35,11 @@ svg.i .f { fill: currentColor; stroke: none; }
    .h е отблясък върху плътното, .w — бяло върху плътното, .d/.df — тъмно върху плътното. */
 .ikona-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
 svg.i .g { fill: var(--acc); fill: url(#ikona-grad); stroke: none; }
+/* .gr — плътно със заоблен контур в същата преливка; .gs — само дебел контур с преливката;
+   .o — бяла линия ВЪРХУ плътното (върху обложката става светла, а .t — тъмна). */
+svg.i .gr { fill: var(--acc); fill: url(#ikona-grad); stroke: var(--acc); stroke: url(#ikona-grad); stroke-width: 1.3; }
+svg.i .gs { stroke: var(--acc); stroke: url(#ikona-grad); stroke-width: 2.3; }
+svg.i .o { stroke: #f4f2ff; }
 svg.i .t { stroke-opacity: .92; }
 svg.i .h { stroke: #fff; stroke-opacity: .75; stroke-width: 1.4; }
 svg.i .w { fill: #f4f2ff; stroke: none; }
@@ -72,6 +77,14 @@ body:has(.saglasie) .app { height: calc(100dvh - 72px); }
 .plocha .kor { position: absolute; inset: 0; border-radius: 14px; background: var(--kg, var(--grad)); display: grid; place-items: center; color: var(--ink); box-shadow: 0 6px 18px rgba(0, 0, 0, .28); }
 .plocha .kor svg { width: 32px; height: 32px; stroke-width: 1.9; }
 .plocha .kor svg .a { fill: rgba(22, 9, 28, .18); stroke: var(--ink); }
+/* Иконите от втория вид върху обложката: плътното става тъмно, детайлът върху него — светъл. */
+.plocha .kor svg .g { fill: var(--ink); }
+.plocha .kor svg .gr { fill: var(--ink); stroke: var(--ink); }
+.plocha .kor svg .gs { stroke: var(--ink); }
+.plocha .kor svg .t { stroke: var(--ink); stroke-opacity: 1; }
+.plocha .kor svg .o, .plocha .kor svg .d { stroke: rgba(255, 255, 255, .88); }
+.plocha .kor svg .h { stroke: rgba(255, 255, 255, .6); }
+.plocha .kor svg .w, .plocha .kor svg .df { fill: rgba(255, 255, 255, .9); }
 .nadpis { min-width: 0; }
 .nadpis b { display: block; font-family: var(--font-display); font-weight: 700; font-size: .9375rem; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .nadpis span { display: block; font-size: .8125rem; color: var(--muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
