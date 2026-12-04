@@ -52,11 +52,32 @@
   var videoCfg = window.PESENTA_PAYMENTS;
   var videoIma = !!(videoChk && videoRed && videoCfg && videoCfg.enabled && videoCfg.paymentLinks && videoCfg.paymentLinks.pesenVideo);
   function sasVideo() { return videoIma && !videoRed.hidden && videoChk.checked; }
-  function sendEtiket() { return sasVideo() ? SEND_TEXT.replace("19,90", "24,90") : SEND_TEXT; }
+  /* Промо код за отстъпка (04.12.2026): { kod, pct } или null. Началната раздава PESEN10
+     („Не си готов още?“), а формата нямаше къде да се въведе — в полето за ваучер излизаше
+     „Няма такъв код“. Сега същото поле приема и него: цената на бутона пада, а кодът
+     тръгва към Stripe попълнен (prefilled_promo_code). Самата отстъпка я прави Stripe;
+     списъкът е в payments.js (promos), копие на PROMOS в order.js. */
+  var promoKod = null;
+  function promoProcent(kod) {
+    var c = window.PESENTA_PAYMENTS;
+    return (!EN && c && c.promos && c.promos[kod]) || 0;
+  }
+  /* В стотинки, за да излезе същото число като в Stripe: 19,90 − 10% = 17,91. */
+  function cenaTekst() {
+    var st = sasVideo() ? 2490 : 1990;
+    if (promoKod) st -= Math.round(st * promoKod.pct / 100);
+    return (st / 100).toFixed(2).replace(".", ",");
+  }
+  function sendEtiket() { return SEND_TEXT.replace("19,90", cenaTekst()); }
+  function promoOsvezhi() {
+    if (!promoKod) return;
+    var m = document.getElementById("text-kod-msg");
+    if (m) { m.textContent = "Кодът е приложен: −" + promoKod.pct + "% — плащаш " + cenaTekst() + " €."; m.className = "promo-msg ok"; }
+  }
   if (videoIma) {
     videoRed.hidden = false;
     videoChk.checked = false;
-    videoChk.addEventListener("change", function () { if (!sendBtn.disabled) sendBtn.textContent = sendEtiket(); });
+    videoChk.addEventListener("change", function () { if (!sendBtn.disabled) sendBtn.textContent = sendEtiket(); promoOsvezhi(); });
   }
   /* Снимки за обложката: [{ blob, name, url }] — смалени копия. Собствено копие на
      функциите от order.js — файловете нарочно не си споделят код (виж главата). */
@@ -405,7 +426,8 @@
        поръчка“); докато я няма в payments.js — общата. */
     var link = cfg && cfg.enabled && cfg.paymentLinks &&
                ((sasVideo() && cfg.paymentLinks.pesenVideo) || (EN && cfg.paymentLinks.pesenEn) || cfg.paymentLinks.pesen);
-    if (!link) return "plati.html?order=" + encodeURIComponent(orderNo) + "&plan=pesen";
+    var kodZaKasa = promoKod ? promoKod.kod : "";
+    if (!link) return "plati.html?order=" + encodeURIComponent(orderNo) + "&plan=pesen" + (kodZaKasa ? "&promo=" + encodeURIComponent(kodZaKasa) : "");
     /* prefilled_email: имейлът от формата идва попълнен в касата (13.10.2026). */
     /* locale (13.10.2026): от българския сайт касата е винаги на български —
        иначе българин с английски браузър вижда „Subtotal“. От английския е
@@ -414,6 +436,7 @@
     return link + (link.indexOf("?") === -1 ? "?" : "&") +
            "client_reference_id=" + encodeURIComponent(orderNo) +
            (email ? "&prefilled_email=" + encodeURIComponent(email) : "") +
+           (kodZaKasa ? "&prefilled_promo_code=" + encodeURIComponent(kodZaKasa) : "") +
            "&locale=" + (EN ? "auto" : "bg");
   }
 
@@ -619,9 +642,23 @@
   function proveriKod(kod, otVrazka) {
     kod = String(kod || "").replace(/\s+/g, "").toUpperCase();
     if (kodInp) kodInp.value = kod;
-    var losh = !kod ? "Напиши кода от ваучера." :
+    var losh = !kod ? "Напиши кода." :
       (kod.length > 40 || !/^[A-Z0-9-]+$/.test(kod)) ? "Кодът е от латински букви, цифри и тирета — както е на ваучера." : "";
     if (losh) { kodSaobshtenie(losh, "err"); if (otVrazka) vaucherBanner(losh, true); return Promise.resolve(false); }
+    /* Промо код за отстъпка: познава се тук, без заявка към Worker-а (той знае само
+       ваучерите и би отговорил „няма такъв“). Плащането остава — само с по-ниска цена. */
+    var pct = promoProcent(kod);
+    if (pct) {
+      vaucherRezhim(null);
+      promoKod = { kod: kod, pct: pct };
+      if (kodInp) kodInp.readOnly = true;
+      if (kodBtn) kodBtn.hidden = true;
+      if (kodMahni) kodMahni.hidden = false;
+      if (!sendBtn.disabled) sendBtn.textContent = sendEtiket();
+      promoOsvezhi();
+      clearFail();
+      return Promise.resolve(true);
+    }
     kodSaobshtenie("Проверяваме кода…");
     if (kodBtn) kodBtn.disabled = true;
     return fetch(WORKER + "/vaucher/proverka?kod=" + encodeURIComponent(kod))
@@ -660,6 +697,7 @@
       if (e.key === "Enter") { e.preventDefault(); if (!vaucher) proveriKod(kodInp.value); }
     });
     if (kodMahni) kodMahni.addEventListener("click", function () {
+      promoKod = null; /* преди vaucherRezhim: той връща надписа на бутона по текущата цена */
       vaucherRezhim(null);
       kodInp.value = "";
       kodSaobshtenie("");
@@ -761,6 +799,12 @@
       otvoriKod();
       proveriKod(kodUrl, true);
     }
+    /* ?promo=PESEN10 — код за отстъпка от връзка (04.12.2026). Не носи име, остава в адреса. */
+    var promoUrl = (q.get("promo") || "").trim().toUpperCase();
+    if (!kodUrl && promoUrl && kodBox && kodInp && promoProcent(promoUrl)) {
+      otvoriKod();
+      proveriKod(promoUrl);
+    }
     if (location.hash === "#order") textBtn.click();
     /* Връзка към #order на същата страница не презарежда — само сменя котвата.
        Хващаме я тук, за да отвори формата, вместо да скролне до затворен бутон. */
@@ -834,6 +878,7 @@
       "Състояние": vch ? "ПЛАТЕНО С ВАУЧЕР " + vchOpis + ". Без Stripe — Worker-ът отбеляза кода като използван." : "ОЧАКВА ПЛАЩАНЕ — клиентът е пренасочен към Stripe",
       "Клиент": vch ? "— получател на ваучер; името е в разказа" : "— името идва от Stripe след плащането",
       "Персонализирано видео": sasVideo() ? "ДА — +5 € (общо 24,90 €)" : "не",
+      "Промо код": promoKod && !vch ? promoKod.kod + " (−" + promoKod.pct + "%) — подаден на Stripe, цена " + cenaTekst() + " €" : "—",
       "Имейл": email || "—",
       "Телефон": phone || "—",
       "_replyto": email,
