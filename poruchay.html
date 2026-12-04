@@ -38,6 +38,12 @@
 <body>
 <a class="skip-link" href="#main">Към съдържанието</a>
 
+<!-- Само на компютър (forma.css, от 900 px нагоре): на телефон екранът е целият за формата. -->
+<header class="glava">
+  <a href="index.html" aria-label="Песента — начало"><img src="assets/img/logo.svg" alt="Песента — песен по поръчка" width="190" height="44"></a>
+  <a class="pr" href="chuy.html">Чуй примери</a>
+</header>
+
 <main id="main" class="app golyam" data-stapka="1">
 
   <div class="top">
@@ -50,6 +56,13 @@
   <div class="hero" aria-hidden="true">
     <div class="plocha" id="plocha"><div class="disk"></div><div class="kor" id="kor"></div></div>
     <div class="nadpis"><b id="h-zag">Твоята песен</b><span id="h-pod">Сглобява се, докато отговаряш</span></div>
+    <!-- Само на компютър, в лявата колона до обложката. Същите обещания стоят и във формата
+         (цената под бутона, гаранцията на последния екран), затова тук може да е aria-hidden. -->
+    <ul class="hero-dop">
+      <li>Готова до 24 часа — или ти връщаме парите</li>
+      <li>Една корекция е безплатна</li>
+      <li>Безплатен колаж към песента</li>
+    </ul>
   </div>
 
   <!-- data-napravo-kasa: след изпращането order.js води право на касата на Stripe. -->

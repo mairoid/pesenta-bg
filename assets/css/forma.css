@@ -237,3 +237,60 @@ textarea.pole { min-height: 150px; resize: none; font-weight: 500; line-height: 
 .order-item .no { font-family: var(--font-display); font-weight: 700; }
 .order-item .meta { color: var(--muted); }
 .status-pill { padding: 2px 10px; border-radius: 12px; background: var(--sel); color: var(--acc-text); font-weight: 700; font-size: .75rem; }
+
+/* ---------- компютър (от 900 px) ----------
+   04.12.2026: дотук на широк екран формата беше „телефон“ в средата на празен фон, без
+   логото. Сега е карта с две колони: вляво обложката, която се сглобява, и трите
+   обещания; вдясно въпросът. Същата страница, същият код — само подредбата е друга. */
+.glava, .hero-dop { display: none; }
+@media (min-width: 900px) {
+  body { flex-direction: column; justify-content: flex-start; align-items: center; background: radial-gradient(1200px 600px at 50% -10%, #1b1840 0%, #05040d 60%) #05040d; }
+  .glava { display: flex; flex: none; width: min(980px, 100% - 48px); height: 64px; align-items: center; justify-content: space-between; }
+  .glava img { height: 36px; width: auto; display: block; }
+  .glava .pr { color: var(--muted); font-weight: 700; font-size: .9375rem; text-decoration: none; padding: 12px 0; }
+  .glava .pr:hover { color: var(--text); }
+
+  .app { width: min(980px, 100% - 48px); max-width: none; height: min(720px, 100dvh - 112px); margin: auto 0; border-radius: 28px; border: 1px solid var(--line); box-shadow: 0 30px 80px rgba(0, 0, 0, .45); display: grid; grid-template-columns: 340px minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+  /* лентата за бисквитките е долу в средата — картата се вдига над нея, вместо да се крие бутонът */
+  body:has(.saglasie) { padding-bottom: 72px !important; align-items: center; }
+  body:has(.saglasie) .app { height: min(720px, 100dvh - 184px); }
+
+  .app > .top { grid-column: 2; grid-row: 1; padding: 14px 28px 6px 12px; }
+  .app > form, .app > .success-box { grid-column: 2; grid-row: 2; min-height: 0; }
+  .app > .my-orders { grid-column: 2; }
+
+  /* лявата колона: обложката винаги голяма, независимо от екрана и от височината */
+  .app .hero, .app.golyam .hero { grid-column: 1; grid-row: 1 / span 2; flex-direction: column; justify-content: center; gap: 18px; padding: 32px 28px; text-align: center; background: var(--card); border-right: 1px solid var(--line); }
+  .app .plocha, .app.golyam .plocha { width: 168px; height: 168px; margin-right: calc(var(--p, 0) * 44px); }
+  .app .plocha .disk, .app.golyam .plocha .disk { top: 10px; left: calc(30px + var(--p, 0) * 62px); width: 148px; height: 148px; }
+  .app .plocha .kor, .app.golyam .plocha .kor { border-radius: 30px; }
+  .app .plocha .kor svg, .app.golyam .plocha .kor svg { width: 80px; height: 80px; stroke-width: 1.6; }
+  .app .nadpis b, .app.golyam .nadpis b { font-size: 1.25rem; white-space: normal; text-wrap: balance; }
+  .app .nadpis span { font-size: .9375rem; white-space: normal; text-wrap: balance; margin-top: 6px; }
+  .hero-dop { display: block; list-style: none; margin-top: 10px; padding-top: 18px; border-top: 1px solid var(--line); text-align: left; align-self: stretch; }
+  .hero-dop li { position: relative; padding-left: 26px; font-size: .875rem; color: var(--muted); line-height: 1.4; }
+  .hero-dop li + li { margin-top: 10px; }
+  .hero-dop li::before { content: ""; position: absolute; left: 4px; top: 4px; width: 10px; height: 5px; border-left: 2.4px solid var(--ok); border-bottom: 2.4px solid var(--ok); transform: rotate(-45deg); }
+
+  /* дясната колона: повече въздух и по-едри плочки за мишка */
+  .sreda { padding: 14px 36px 12px; }
+  .dolu { padding: 14px 36px 18px; }
+  .step-title { font-size: 1.625rem; }
+  .pod { font-size: 1rem; margin-bottom: 20px; }
+  .plochki { gap: 12px; }
+  /* 94 px: на лаптоп с 700 px височина деветте плочки се побират без превъртане */
+  .tile { min-height: 94px; cursor: pointer; }
+  .tile:hover, .zn:hover, .podskazka:hover, .kopche:hover { border-color: var(--acc); }
+  .tile .lb { font-size: .875rem; }
+  .podskazki { flex-wrap: wrap; overflow: visible; margin: 0 0 12px; padding: 0; }
+  .napred { max-width: 420px; display: block; margin: 0 auto; cursor: pointer; }
+
+  /* списъкът „Още“ е прозорец в средата, не лист от дъното */
+  .zavesa { align-items: center; justify-content: center; border-radius: 28px; }
+  .list { width: 440px; max-height: 80%; border-radius: 24px; border: 1px solid var(--line); }
+
+  /* „Остана плащането“: една колона, без обложката */
+  .app.kraj { grid-template-columns: minmax(0, 1fr); }
+  .app.kraj > .top, .app.kraj > .success-box, .app.kraj > .my-orders { grid-column: 1; grid-row: auto; }
+  .app.kraj > .success-box, .app.kraj > .my-orders { width: min(560px, 100%); margin: 0 auto; }
+}
