@@ -250,6 +250,19 @@
   var imeEl = $("recipient");
   if (imeEl) imeEl.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); btnNext.click(); } });
   var emailEl = $("cust-email"), custName = $("cust-name");
+  /* order.js чисти грешката чак при следващото натискане на бутона. Тук тя изчезва, щом
+     човек започне да поправя полето — иначе „Напиши името си“ стои над вече написано име
+     (видяно при пробата с мишка на 04.12.2026). */
+  [emailEl, custName].forEach(function (el) {
+    if (!el) return;
+    el.addEventListener("input", function () {
+      var kutia = $("form-error");
+      if (el.getAttribute("aria-invalid") !== "true" || !kutia) return;
+      el.removeAttribute("aria-invalid");
+      kutia.textContent = "";
+      kutia.classList.remove("show");
+    });
+  });
   if (emailEl && custName) {
     emailEl.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); custName.focus(); } });
     custName.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); custName.blur(); } });
