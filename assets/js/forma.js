@@ -79,6 +79,16 @@
   var explicit = $("explicit");
   if (explicit && explicit.checked) { explicit.checked = false; zapazi(explicit); }
 
+  /* ---------- „Отворена форма“ при първото докосване ----------
+     order.js брои „Order Form Open“ на focusin/change във формата, а saglasie.js го праща
+     на Meta като InitiateCheckout — рекламите се оптимизират по него. Плочките са бутони и
+     на iPhone докосването не им дава фокус, тоест събитието би закъсняло до първото поле
+     или изобщо би се изгубило. Затова първото натискане във формата пуска едно change. */
+  form.addEventListener("click", function prvo() {
+    form.removeEventListener("click", prvo, true);
+    form.dispatchEvent(new Event("change"));
+  }, true);
+
   /* ---------- „За кого“: плочки върху скритото меню ----------
      order.js чете #relation (select) — за брифа, за черновата и за ?za=. */
   var relSelect = $("relation"), relChips = $("relation-chips");
