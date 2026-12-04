@@ -316,7 +316,9 @@
   function calcTotal() {
     var base = PLANS[state.plan].price;
     var sub = base;
-    var discount = sub * (state.promoPct / 100);
+    /* Купоните в Stripe са вързани само за „Песен по поръчка“ (проверено на касата на
+       04.12.2026: с видеото не се прилагат) — затова с видео отстъпка не се смята. */
+    var discount = state.plan === "pesen" ? sub * (state.promoPct / 100) : 0;
     return { base: base, sub: sub, discount: discount, total: sub - discount };
   }
 
@@ -327,6 +329,9 @@
     html += '<div class="row"><span>' + PLANS[state.plan].label + "</span><span>" + eur(t.base) + "</span></div>";
     if (t.discount > 0) {
       html += '<div class="row discount"><span>Промо код ' + state.promoCode + " (−" + state.promoPct + "%)</span><span>−" + eur(t.discount) + "</span></div>";
+    }
+    if (state.promoPct && state.plan !== "pesen") {
+      html += '<div class="row" style="font-size:0.85rem;"><span>Код ' + state.promoCode + " важи само за песента без видео</span><span></span></div>";
     }
     html += '<div class="row total"><span>Общо</span><span>' + eur(t.total) + "</span></div>";
     html += '<div class="row" style="font-size:0.85rem;"><span>Плаща се при поръчката — фактура веднага</span><span></span></div>';

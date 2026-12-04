@@ -65,14 +65,24 @@
   /* В стотинки, за да излезе същото число като в Stripe: 19,90 − 10% = 17,91. */
   function cenaTekst() {
     var st = sasVideo() ? 2490 : 1990;
-    if (promoKod) st -= Math.round(st * promoKod.pct / 100);
+    if (promoVazhi()) st -= Math.round(st * promoKod.pct / 100);
     return (st / 100).toFixed(2).replace(".", ",");
   }
+  /* Купоните в Stripe са вързани само за продукта „Песен по поръчка“. Проверено на
+     касата на 04.12.2026: с видеото (24,90 €) и двата кода НЕ се прилагат. Затова с
+     отметката за видео отстъпка не се обещава и кодът не тръгва към касата. Добавят ли
+     се купоните и към продукта с видеото в Stripe — това условие отпада (и в order.js,
+     и в plati.html). */
+  function promoVazhi() { return !!promoKod && !sasVideo(); }
   function sendEtiket() { return SEND_TEXT.replace("19,90", cenaTekst()); }
   function promoOsvezhi() {
     if (!promoKod) return;
     var m = document.getElementById("text-kod-msg");
-    if (m) { m.textContent = "Кодът е приложен: −" + promoKod.pct + "% — плащаш " + cenaTekst() + " €."; m.className = "promo-msg ok"; }
+    if (!m) return;
+    m.textContent = promoVazhi()
+      ? "Кодът е приложен: −" + promoKod.pct + "% — плащаш " + cenaTekst() + " €."
+      : "Кодът важи само за песента без видео. С видеото цената е " + cenaTekst() + " €.";
+    m.className = "promo-msg " + (promoVazhi() ? "ok" : "err");
   }
   if (videoIma) {
     videoRed.hidden = false;
@@ -426,7 +436,7 @@
        поръчка“); докато я няма в payments.js — общата. */
     var link = cfg && cfg.enabled && cfg.paymentLinks &&
                ((sasVideo() && cfg.paymentLinks.pesenVideo) || (EN && cfg.paymentLinks.pesenEn) || cfg.paymentLinks.pesen);
-    var kodZaKasa = promoKod ? promoKod.kod : "";
+    var kodZaKasa = promoVazhi() ? promoKod.kod : "";
     if (!link) return "plati.html?order=" + encodeURIComponent(orderNo) + "&plan=pesen" + (kodZaKasa ? "&promo=" + encodeURIComponent(kodZaKasa) : "");
     /* prefilled_email: имейлът от формата идва попълнен в касата (13.10.2026). */
     /* locale (13.10.2026): от българския сайт касата е винаги на български —
@@ -878,7 +888,7 @@
       "Състояние": vch ? "ПЛАТЕНО С ВАУЧЕР " + vchOpis + ". Без Stripe — Worker-ът отбеляза кода като използван." : "ОЧАКВА ПЛАЩАНЕ — клиентът е пренасочен към Stripe",
       "Клиент": vch ? "— получател на ваучер; името е в разказа" : "— името идва от Stripe след плащането",
       "Персонализирано видео": sasVideo() ? "ДА — +5 € (общо 24,90 €)" : "не",
-      "Промо код": promoKod && !vch ? promoKod.kod + " (−" + promoKod.pct + "%) — подаден на Stripe, цена " + cenaTekst() + " €" : "—",
+      "Промо код": promoKod && !vch ? (promoVazhi() ? promoKod.kod + " (−" + promoKod.pct + "%) — подаден на Stripe, цена " + cenaTekst() + " €" : promoKod.kod + " — въведен, но НЕ важи с видеото; цена " + cenaTekst() + " €") : "—",
       "Имейл": email || "—",
       "Телефон": phone || "—",
       "_replyto": email,

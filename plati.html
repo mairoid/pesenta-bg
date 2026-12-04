@@ -220,6 +220,9 @@
      код се пренебрегва — цената остава пълна, както я вижда и Stripe. */
   var promo = (params.get("promo") || "").trim().toUpperCase();
   var promoPct = (cfg.promos && cfg.promos[promo]) || 0;
+  /* Купоните в Stripe важат само за „Песен по поръчка“ — с видеото касата не ги прилага
+     (проверено 04.12.2026), затова и тук не се показва отстъпка. */
+  if (planKey !== "pesen") promoPct = 0;
   if (!promoPct) promo = "";
   var discount = plan.price * promoPct / 100;
   var total = plan.price - discount;
