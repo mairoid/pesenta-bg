@@ -1,0 +1,226 @@
+/* forma.css — само за poruchay.html (04.12.2026).
+   Страницата НЕ зарежда style.css: екранът е цял „апликация“ (лента горе, въпрос,
+   бутон долу) и общите стилове на сайта (шапка, подвал, .chip като хапче) само пречат.
+   Цветовете и шрифтовете са същите като в style.css — сменят ли се там, сменят се и тук. */
+:root {
+  --bg: #0b0a1a; --card: #16142c; --tile: #1a1833; --line: #34315a;
+  --text: #f4f2ff; --muted: #a9a4c9;
+  --pink: #ff4d8d; --orange: #ffa14d; --ink: #16091c;
+  /* избран надпис: розовото от сайта е 4,9:1 върху избраната плочка, това е 6,6:1 */
+  --acc: #ff4d8d; --acc-text: #ff7aa8; --sel: #2a1a36; --acc-soft: rgba(255, 77, 141, .22);
+  --ok: #6ee7a8; --err: #ff8080;
+  --grad: linear-gradient(100deg, var(--pink), var(--orange));
+  --font-display: "Unbounded", sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  font-family: "Manrope", system-ui, sans-serif; font-size: 1.0625rem; line-height: 1.45;
+  color: var(--text); background: #05040d; -webkit-font-smoothing: antialiased;
+  display: flex; justify-content: center; align-items: center;
+}
+button, input, textarea, select { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: 0; -webkit-tap-highlight-color: transparent; }
+a { color: var(--acc-text); }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+.skip-link { position: absolute; left: 8px; top: -60px; z-index: 20; background: var(--card); color: var(--text); padding: 10px 14px; border-radius: 10px; }
+.skip-link:focus { top: 8px; }
+
+svg.i { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+svg.i .a { fill: var(--acc-soft); stroke: var(--acc); }
+svg.i .f { fill: currentColor; stroke: none; }
+
+/* ---------- рамката ---------- */
+.app { position: relative; width: 100%; max-width: 430px; height: 100dvh; background: var(--bg); display: flex; flex-direction: column; overflow: hidden; }
+@media (min-width: 700px) { .app { height: min(100dvh, 860px); border-radius: 36px; box-shadow: 0 30px 80px rgba(0, 0, 0, .45); } }
+/* Лентата за бисквитките (saglasie.js) стои на дъното и слага 72 px поле на body.
+   Тук екранът е точно един прозорец висок, затова се скъсява самият той — иначе
+   лентата закрива „Напред“ при първо идване от реклама. */
+body:has(.saglasie) { padding-bottom: 0 !important; align-items: flex-start; }
+body:has(.saglasie) .app { height: calc(100dvh - 72px); }
+
+.top { display: flex; align-items: center; gap: 8px; padding: 6px 16px 6px 4px; padding-top: max(6px, env(safe-area-inset-top)); flex: none; }
+.back { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; color: var(--text); flex: none; }
+.back svg { width: 24px; height: 24px; }
+/* order.js крие „Назад“ на първия екран с visibility; там на негово място е изходът към примерите */
+.app[data-stapka="1"] #btn-back { display: none; }
+.app:not([data-stapka="1"]) #zatvori { display: none; }
+.prog { flex: 1; height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
+.prog i { display: block; height: 100%; width: 12.5%; border-radius: 3px; background: var(--grad); transition: width .3s ease; }
+.broi { font-size: .8125rem; font-weight: 700; color: var(--muted); min-width: 46px; text-align: right; font-variant-numeric: tabular-nums; }
+
+/* ---------- обложката, която се сглобява от отговорите ---------- */
+.hero { flex: none; display: flex; align-items: center; gap: 22px; padding: 6px 20px 10px; }
+.plocha { position: relative; width: 64px; height: 64px; flex: none; }
+.plocha .disk {
+  position: absolute; top: 4px; left: calc(14px + var(--p, 0) * 22px); width: 56px; height: 56px; border-radius: 50%;
+  background: radial-gradient(circle, #ffa14d 0 9%, #16091c 10% 13%, #2e2b52 14% 38%, #17152c 39% 41%, #2e2b52 42% 64%, #17152c 65% 67%, #2e2b52 68%);
+  box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .14); transition: left .45s cubic-bezier(.2, .8, .2, 1);
+}
+.plocha .kor { position: absolute; inset: 0; border-radius: 14px; background: var(--kg, var(--grad)); display: grid; place-items: center; color: var(--ink); box-shadow: 0 6px 18px rgba(0, 0, 0, .28); }
+.plocha .kor svg { width: 32px; height: 32px; stroke-width: 1.9; }
+.plocha .kor svg .a { fill: rgba(22, 9, 28, .18); stroke: var(--ink); }
+.nadpis { min-width: 0; }
+.nadpis b { display: block; font-family: var(--font-display); font-weight: 700; font-size: .9375rem; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nadpis span { display: block; font-size: .8125rem; color: var(--muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* На висок телефон и при екран с плочки обложката е голяма и в средата. На нисък
+   (iPhone SE) остава малка, за да се побират деветте плочки без превъртане. */
+@media (min-height: 760px) {
+  .app.golyam .hero { flex-direction: column; gap: 12px; padding: 10px 20px 14px; text-align: center; }
+  .app.golyam .plocha { width: 112px; height: 112px; margin-right: calc(var(--p, 0) * 30px); }
+  .app.golyam .plocha .disk { top: 8px; left: calc(22px + var(--p, 0) * 40px); width: 96px; height: 96px; }
+  .app.golyam .plocha .kor { border-radius: 22px; }
+  .app.golyam .plocha .kor svg { width: 56px; height: 56px; }
+  .app.golyam .nadpis b { font-size: 1.0625rem; }
+}
+.app.kraj .hero, .app.kraj .broi, .app.kraj .back { visibility: hidden; }
+
+/* ---------- екраните ---------- */
+form#order-form { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.sreda { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 8px 20px 20px; }
+.wizard-step { display: none; }
+.wizard-step.current { display: block; animation: vliza .22s ease; }
+/* само плъзгане, без избледняване: спре ли анимацията (заспал раздел), екранът пак се чете */
+@keyframes vliza { from { transform: translateX(14px); } to { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .wizard-step.current { animation: none; } .plocha .disk, .prog i { transition: none; } }
+.step-title { font-family: var(--font-display); font-weight: 700; font-size: 1.375rem; line-height: 1.25; letter-spacing: -.01em; text-wrap: balance; outline: none; }
+.pod { color: var(--muted); font-size: .9375rem; margin: 6px 0 16px; }
+
+.plochki { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.plochki.dve { grid-template-columns: repeat(2, 1fr); }
+.tile {
+  position: relative; min-height: 92px; padding: 12px 4px 10px; border-radius: 18px; background: var(--tile); border: 2px solid var(--line);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px; color: var(--text);
+  transition: transform .12s, border-color .12s, background .12s;
+}
+.tile:active { transform: scale(.96); }
+.tile .lb { font-size: .8125rem; font-weight: 700; line-height: 1.2; text-align: center; text-wrap: balance; }
+/* отметката носи избора и без цвят */
+.tile .ck { position: absolute; top: 6px; right: 6px; width: 20px; height: 20px; border-radius: 50%; background: var(--grad); display: none; place-items: center; color: var(--ink); }
+.tile .ck svg { width: 12px; height: 12px; stroke-width: 3; }
+.tile.selected, .tile.on { border-color: var(--acc); background: var(--sel); }
+.tile.selected .lb, .tile.on .lb { color: var(--acc-text); }
+.tile.selected .ck, .tile.on .ck { display: grid; }
+/* редките отговори са в списъка зад „Още“; чиповете им остават в страницата, защото
+   order.js чете избора от тях (и ?povod= ги избира) */
+.tile.ryadak { display: none; }
+.plochki.dve .tile { min-height: 76px; flex-direction: row; gap: 10px; padding: 10px 12px; }
+.plochki.dve .tile .lb { font-size: .9375rem; }
+
+.etiket { display: block; font-weight: 700; font-size: .9375rem; margin: 22px 0 8px; }
+.etiket small { font-weight: 500; color: var(--muted); font-size: .8125rem; }
+.znamena { display: flex; flex-wrap: wrap; gap: 8px; }
+.zn { width: 56px; height: 48px; border-radius: 14px; border: 2px solid var(--line); background: var(--tile); display: grid; place-items: center; position: relative; }
+.zn svg.zname { width: 30px; height: 21px; border-radius: 4px; box-shadow: 0 0 0 1px rgba(128, 128, 128, .35); }
+.zn svg.i { width: 24px; height: 24px; }
+.zn.selected { border-color: var(--acc); background: var(--sel); }
+.zn.selected::after { content: ""; position: absolute; top: -6px; right: -6px; width: 18px; height: 18px; border-radius: 50%; background: var(--grad); }
+.zn.selected::before { content: ""; position: absolute; z-index: 1; top: -1px; right: -2px; width: 8px; height: 4px; border-left: 2.2px solid var(--ink); border-bottom: 2.2px solid var(--ink); transform: rotate(-45deg); }
+
+.pole { width: 100%; min-height: 56px; padding: 14px 16px; border-radius: 16px; border: 2px solid var(--line); background: var(--tile); font-size: 1.0625rem; font-weight: 600; }
+.pole::placeholder { color: var(--muted); font-weight: 500; opacity: 1; }
+.pole:focus { outline: none; border-color: var(--acc); }
+.pole[aria-invalid="true"] { border-color: var(--err); }
+textarea.pole { min-height: 150px; resize: none; font-weight: 500; line-height: 1.5; display: block; }
+.red { margin-top: 12px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.podskazki { display: flex; gap: 8px; overflow-x: auto; margin: 0 -20px 12px; padding: 2px 20px; scrollbar-width: none; }
+.podskazki::-webkit-scrollbar { display: none; }
+.podskazka { flex: none; min-height: 44px; padding: 8px 14px; border-radius: 22px; border: 1.5px solid var(--line); background: var(--tile); font-size: .875rem; font-weight: 700; white-space: nowrap; }
+.podskazka.polzvana { opacity: .55; }
+
+.dve-kopcheta { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+.kopche { min-height: 52px; border-radius: 16px; border: 2px solid var(--line); background: var(--tile); display: flex; align-items: center; justify-content: center; gap: 8px; font-size: .875rem; font-weight: 700; padding: 6px 8px; }
+/* иконите са в ::before, защото order.js сменя текста на двата бутона (textContent) и би ги изтрил */
+.kopche::before { content: ""; width: 22px; height: 22px; flex: none; background: currentColor; -webkit-mask: var(--ik) center/contain no-repeat; mask: var(--ik) center/contain no-repeat; }
+#voice-rec { --ik: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='9' y='3' width='6' height='11' rx='3'/%3E%3Cpath d='M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M9 21h6'/%3E%3C/svg%3E"); }
+#snimki-add { --ik: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 8h3l1.5-2.5h7L17 8h3v11H4z'/%3E%3Ccircle cx='12' cy='13' r='3.5'/%3E%3C/svg%3E"); }
+.kopche.recording { border-color: var(--err); color: var(--err); }
+.kopche.ima { border-color: var(--acc); background: var(--sel); color: var(--acc-text); }
+.voice-status { display: block; color: var(--muted); font-size: .8125rem; margin-top: 8px; }
+.voice-status.err, .voice-status.rec { color: var(--err); }
+.voice-play { display: flex; align-items: center; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
+.voice-play audio { height: 40px; max-width: 100%; flex: 1; min-width: 180px; }
+.link, .link-btn { display: inline-block; min-height: 44px; padding: 11px 0; color: var(--acc-text); font-weight: 700; font-size: .9375rem; text-decoration: underline; text-underline-offset: 3px; }
+.snimki-preview { display: flex; flex-wrap: wrap; gap: 10px; }
+.snimki-preview:not(:empty) { margin-top: 12px; }
+.snimki-thumb { position: relative; width: 72px; height: 72px; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); background: var(--card); }
+.snimki-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.snimki-x { position: absolute; top: 0; right: 0; width: 36px; height: 36px; border-radius: 0 0 0 12px; background: rgba(11, 10, 26, .85); color: var(--text); font: 700 18px/1 sans-serif; }
+
+.garancia { display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: 16px; background: var(--card); border: 1.5px solid var(--line); font-size: .875rem; margin-bottom: 14px; }
+.garancia svg { width: 22px; height: 22px; color: var(--ok); stroke-width: 2.6; margin-top: 1px; }
+.form-error { display: none; color: var(--err); font-size: .875rem; font-weight: 600; margin-top: 8px; }
+.form-error.show { display: block; }
+.form-error a { color: #ffd36e; }
+/* видеото: истинската отметка #s-video (order.js слуша change), нарисувана като ключ */
+.video { display: flex; gap: 12px; align-items: center; margin-top: 14px; padding: 12px 14px; border-radius: 18px; border: 2px solid var(--line); background: var(--tile); cursor: pointer; }
+.video svg { width: 26px; height: 26px; }
+.video .tx { flex: 1; font-size: .9375rem; font-weight: 700; line-height: 1.3; }
+.video .tx small { display: block; font-weight: 500; color: var(--muted); font-size: .8125rem; }
+.video input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.video .kl { flex: none; width: 46px; height: 28px; border-radius: 14px; background: var(--line); position: relative; transition: background .15s; }
+.video .kl::after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; transition: transform .15s; box-shadow: 0 1px 3px rgba(0, 0, 0, .3); }
+.video:has(input:checked) { border-color: var(--acc); background: var(--sel); }
+.video:has(input:checked) .kl { background: var(--acc); }
+.video:has(input:checked) .kl::after { transform: translateX(18px); }
+.video:has(input:focus-visible) { outline: 3px solid var(--orange); outline-offset: 2px; }
+
+.obobshtenie { margin-top: 14px; border-radius: 18px; background: var(--card); border: 1.5px solid var(--line); padding: 4px 14px; }
+.obobshtenie .row, .obobshtenie .r { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; font-size: .9375rem; border-top: 1px solid var(--line); }
+.obobshtenie > div:first-child > .r:first-child { border-top: 0; }
+.obobshtenie .r span, .obobshtenie .row span:first-child { color: var(--muted); }
+.obobshtenie .r b { font-weight: 700; text-align: right; }
+.obobshtenie .row.total span { color: var(--text); font-family: var(--font-display); font-weight: 700; font-size: 1.0625rem; }
+.obobshtenie .row.discount span { color: var(--ok); }
+.promo-row { display: flex; gap: 8px; }
+.promo-row .pole { flex: 1; min-width: 0; text-transform: uppercase; }
+.promo-row button { flex: none; min-height: 56px; padding: 0 16px; border-radius: 16px; border: 2px solid var(--line); font-weight: 700; }
+.promo-msg { font-size: .875rem; margin-top: 6px; }
+.promo-msg.ok { color: var(--ok); }
+.promo-msg.err { color: var(--err); }
+.dreben { font-size: .8125rem; color: var(--muted); margin-top: 8px; }
+
+/* ---------- долната лента ---------- */
+.dolu { flex: none; padding: 10px 20px; padding-bottom: max(12px, env(safe-area-inset-bottom)); background: var(--bg); border-top: 1px solid var(--line); }
+.napred { width: 100%; min-height: 54px; border-radius: 27px; background: var(--grad); color: var(--ink); font-weight: 800; font-size: 1.0625rem; transition: transform .12s; }
+.napred:active { transform: scale(.98); }
+/* без отговор бутонът е тих и пише „Пропусни“ — натиска се, но не кани */
+.napred.tih { background: var(--line); color: var(--text); font-weight: 700; }
+.napred:disabled { background: var(--line); color: var(--muted); }
+.cena { text-align: center; font-size: .8125rem; color: var(--muted); margin-top: 8px; }
+.cena b { color: var(--text); }
+
+/* ---------- листът „Още“ ---------- */
+.zavesa { position: absolute; inset: 0; background: rgba(5, 4, 13, .6); display: none; align-items: flex-end; z-index: 5; }
+.zavesa.otvoren { display: flex; }
+.list { width: 100%; max-height: 78%; background: var(--card); border-radius: 24px 24px 0 0; display: flex; flex-direction: column; animation: gore .22s ease; }
+@keyframes gore { from { transform: translateY(40px); } to { transform: none; } }
+.list header { display: flex; align-items: center; justify-content: space-between; padding: 14px 8px 6px 20px; }
+.list h2 { font-family: var(--font-display); font-size: 1.0625rem; font-weight: 700; }
+.list .telo { overflow-y: auto; padding: 0 12px max(16px, env(safe-area-inset-bottom)); }
+.list .telo button { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 52px; padding: 10px 12px; font-weight: 600; text-align: left; }
+.list .telo button + button { border-top: 1px solid var(--line); }
+.list .telo button.on { color: var(--acc-text); }
+.list .telo button svg { width: 20px; height: 20px; stroke-width: 2.6; visibility: hidden; }
+.list .telo button.on svg { visibility: visible; }
+.list .gotovo { margin: 8px 20px max(16px, env(safe-area-inset-bottom)); }
+
+/* ---------- „Остана плащането“ (само с промо код — тогава няма пряка каса) ---------- */
+.success-box, .my-orders { padding: 16px 20px; overflow-y: auto; }
+.success-box { text-align: center; flex: 1; }
+.success-box .check { width: 72px; height: 72px; border-radius: 50%; background: var(--grad); display: grid; place-items: center; margin: 8px auto 16px; }
+.success-box h2, .my-orders h2 { font-family: var(--font-display); font-size: 1.25rem; margin-bottom: 8px; }
+.success-box .order-no { font-family: var(--font-display); font-weight: 700; color: var(--acc-text); margin-bottom: 12px; }
+.success-box p { color: var(--muted); font-size: .9375rem; margin-top: 12px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 0 24px; border-radius: 27px; font-weight: 800; text-decoration: none; }
+.btn-primary { background: var(--grad); color: var(--ink); }
+.btn-ghost { border: 2px solid var(--line); color: var(--text); }
+.hint { color: var(--muted); font-size: .8125rem; }
+.app:not(.kraj) .my-orders { display: none; }
+.order-item { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; padding: 12px 0; border-top: 1px solid var(--line); font-size: .875rem; }
+.order-item .no { font-family: var(--font-display); font-weight: 700; }
+.order-item .meta { color: var(--muted); }
+.status-pill { padding: 2px 10px; border-radius: 12px; background: var(--sel); color: var(--acc-text); font-weight: 700; font-size: .75rem; }

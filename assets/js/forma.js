@@ -1,0 +1,397 @@
+/* poruchay.html — осем екрана с плочки (04.12.2026). Наследник на stapki.js.
+   Изпращането, черновата, брифът и плащането са в order.js и не се пипат оттук.
+   Този файл само води човека: икони в плочките, списъкът зад „Още“, обложката горе,
+   която се сглобява от отговорите, само преминаване напред след избор, броячът.
+   Зарежда се СЛЕД order.js — тогава черновата вече е възстановена, а неговите
+   слушатели на .chips са вече закачени и при натискане минават преди тукашните. */
+(function () {
+  "use strict";
+
+  var form = document.getElementById("order-form");
+  var btnNext = document.getElementById("btn-next");
+  var btnBack = document.getElementById("btn-back");
+  var app = document.getElementById("main");
+  if (!form || !btnNext || !app) return;
+  var OBSHTO = form.querySelectorAll(".wizard-step").length;
+  function $(id) { return document.getElementById(id); }
+
+  /* ---------- Икони: рисувани, 24×24, една линия; .a е розовият акцент ----------
+     Стоят тук, а не в HTML-а: една и съща икона влиза в плочката и в обложката горе. */
+  var I = {
+    heart: '<path class="a" d="M12 20s-7-4.4-7-9.5A4 4 0 0 1 12 8a4 4 0 0 1 7 2.5C19 15.6 12 20 12 20z"/>',
+    home: '<path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path class="a" d="M12 17s-3-1.9-3-4a1.7 1.7 0 0 1 3-1 1.7 1.7 0 0 1 3 1c0 2.1-3 4-3 4z"/>',
+    friends: '<circle cx="9" cy="9" r="3"/><circle class="a" cx="16.5" cy="10" r="2.5"/><path d="M3.5 19c.5-3 2.7-5 5.5-5s5 2 5.5 5"/><path d="M16.5 14.5c2 0 3.5 1.6 4 4.5"/>',
+    link: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3A4 4 0 0 0 13 5.3l-1 1"/><path class="a" d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+    glasses: '<circle class="a" cx="7" cy="14" r="3.5"/><circle class="a" cx="17" cy="14" r="3.5"/><path d="M10.5 14h3M3.5 13L5 7M20.5 13L19 7"/>',
+    balloon: '<path class="a" d="M12 3a5.5 5.5 0 0 1 5.5 5.5c0 3.5-3 6.5-5.5 6.5s-5.5-3-5.5-6.5A5.5 5.5 0 0 1 12 3z"/><path d="M12 15v1.5c-2 1.5 2 2.5 0 4.5"/>',
+    "case": '<rect x="3.5" y="8" width="17" height="11" rx="2"/><path d="M9 8V6a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 6v2"/><path class="a" d="M3.5 13h17"/>',
+    me: '<circle class="a" cx="12" cy="8" r="3.5"/><path d="M5 20c.6-3.6 3.4-6 7-6s6.4 2.4 7 6"/>',
+    spark: '<path class="a" d="M11 4l1.8 4.7 4.7 1.8-4.7 1.8L11 17l-1.8-4.7-4.7-1.8 4.7-1.8z"/><path d="M18.5 15.5v4M16.5 17.5h4"/>',
+    tree: '<path class="a" d="M12 3l4 5h-2l4 5h-2.5l3.5 5H5l3.5-5H6l4-5H8z"/><path d="M12 18v3"/>',
+    cake: '<path d="M5 20v-7a1.5 1.5 0 0 1 1.5-1.5h11A1.5 1.5 0 0 1 19 13v7M3.5 20h17M5 15.5c1.2 1 2.3 1 3.5 0s2.3-1 3.5 0 2.3 1 3.5 0 2.3-1 3.5 0M12 11.5V8.5"/><path class="a" d="M12 4.2c.9 1 1.2 1.6 1.2 2.2a1.2 1.2 0 0 1-2.4 0c0-.6.3-1.2 1.2-2.2z"/>',
+    gift: '<rect x="4" y="10" width="16" height="10" rx="1.5"/><path d="M3 7.5h18V10H3zM12 7.5V20"/><path class="a" d="M12 7.5C10.5 4 7 4.5 7.5 6.5S12 7.5 12 7.5zM12 7.5C13.5 4 17 4.5 16.5 6.5S12 7.5 12 7.5z"/>',
+    hearts: '<path d="M9.5 19S4 15.5 4 11.5a3.1 3.1 0 0 1 5.5-2 3.1 3.1 0 0 1 5.5 2C15 15.5 9.5 19 9.5 19z"/><path class="a" d="M17 11.5s-3-1.9-3-4.1a1.7 1.7 0 0 1 3-1.1 1.7 1.7 0 0 1 3 1.1c0 2.2-3 4.1-3 4.1z"/>',
+    glass: '<path class="a" d="M8 3h6l-.6 6.5a2.4 2.4 0 0 1-4.8 0z"/><path d="M11 12v8M8 20h6M18.5 4v4M16.5 6h4"/>',
+    ring: '<circle cx="12" cy="15" r="5.5"/><path class="a" d="M9.5 6.5l1-2.5h3l1 2.5-2.5 3z"/>',
+    letter: '<rect x="3.5" y="6" width="17" height="12" rx="2"/><path class="a" d="M3.5 8l8.500 6 8.500-6"/>',
+    smile: '<circle cx="12" cy="12" r="8.5"/><path class="a" d="M8 13.5c1 2 2.4 3 4 3s3-1 4-3z"/><path d="M9 9.5h.01M15 9.5h.01"/>',
+    dots: '<circle class="f" cx="6" cy="12" r="1.7"/><circle class="f" cx="12" cy="12" r="1.7"/><circle class="f" cx="18" cy="12" r="1.7"/>',
+    sun: '<circle class="a" cx="12" cy="12" r="4"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.600l1.800 1.800M16.600 16.600l1.800 1.800M5.600 18.400l1.800-1.800M16.600 7.400l1.800-1.800"/>',
+    drop: '<path class="a" d="M12 4c3 3.8 5 6.4 5 9.2a5 5 0 0 1-10 0C7 10.4 9 7.8 12 4z"/><path d="M9.8 13.5a2.3 2.3 0 0 0 1.7 2.2"/>',
+    rose: '<circle class="a" cx="12" cy="8.5" r="4"/><path d="M12 6.5a2 2 0 1 0 2 2M12 12.5V21M12 17.5c-2.5 0-4-1.2-4.5-3.2 2.5 0 4 1.2 4.5 3.2z"/>',
+    wink: '<circle cx="12" cy="12" r="8.5"/><path class="a" d="M8 13.5c1 2 2.4 3 4 3s3-1 4-3z"/><path d="M8.5 9.5h.01M14 9.8c.6-.6 1.4-.6 2 0"/>',
+    peak: '<path class="a" d="M3 19l6-10 3.5 5.5L15 11l6 8z"/><path d="M17.5 3.500v3.500M15.800 5.200h3.400"/>',
+    tape: '<rect x="3" y="6" width="18" height="12" rx="2"/><circle class="a" cx="8.5" cy="11.5" r="1.8"/><circle class="a" cx="15.5" cy="11.5" r="1.8"/><path d="M10.3 11.5h3.400M7 18l1.200-2.200h7.600L17 18"/>',
+    wand: '<path d="M5 19L15 9"/><path class="a" d="M13.5 7.5l3 3"/><path d="M18 3v3.5M16.2 4.800h3.600M8 4v2.500M6.800 5.200h2.400M19.500 12v2.500M18.200 13.200h2.600"/>',
+    mic: '<rect class="a" x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M9 21h6"/>',
+    piano: '<rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M9.2 12v7M14.8 12v7"/><path class="a" d="M7.5 5v7h3V5M13.5 5v7h3V5"/>',
+    pick: '<path d="M12 21c-3-3-7.5-8-7.5-12.5C4.5 5.5 8 3.5 12 3.5s7.5 2 7.5 5C19.5 13 15 18 12 21z"/><path class="a" d="M13 6.5l-3.5 5H12l-1 4 3.5-5H12z"/>',
+    gem: '<path class="a" d="M7 4h10l4 5-9 11L3 9z"/><path d="M3 9h18M9.5 9L12 20l2.5-11M7 4l2.5 5M17 4l-2.5 5"/>',
+    drum: '<ellipse class="a" cx="11" cy="9" rx="7" ry="3"/><path d="M4 9v7c0 1.7 3.1 3 7 3s7-1.3 7-3V9M7.5 11.600v6.800M14.500 11.600v6.800M16.500 5l4.500-2.500"/>',
+    phones: '<path d="M4.5 14v-2a7.5 7.5 0 0 1 15 0v2"/><rect class="a" x="3" y="13.5" width="4.5" height="6.5" rx="1.5"/><rect class="a" x="16.5" y="13.5" width="4.5" height="6.5" rx="1.5"/>',
+    disco: '<circle class="a" cx="12" cy="13" r="7"/><path d="M12 3v3M5 13h14M6.2 9.500h11.600M6.200 16.500h11.600M12 6c-2.500 2-2.500 12 0 14M12 6c2.500 2 2.500 12 0 14"/>',
+    male: '<circle class="a" cx="10" cy="14" r="5.5"/><path d="M14 10l6-6M15 4h5v5"/>',
+    female: '<circle class="a" cx="12" cy="9" r="5.5"/><path d="M12 14.5V21M9 18h6"/>',
+    note: '<path d="M9 18V5l10-2v13"/><circle class="a" cx="6.5" cy="18" r="2.5"/><circle class="a" cx="16.5" cy="16" r="2.5"/>',
+    globe: '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.500c-3 3-3 14 0 17M12 3.500c3 3 3 14 0 17"/>',
+    check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+    left: '<path d="M15 5l-7 7 7 7"/>',
+    x: '<path d="M6 6l12 12M18 6L6 18"/>'
+  };
+  function ic(n) { return '<svg class="i" viewBox="0 0 24 24" aria-hidden="true">' + (I[n] || I.spark) + "</svg>"; }
+  document.querySelectorAll("[data-i]").forEach(function (el) {
+    el.insertAdjacentHTML("afterbegin", ic(el.getAttribute("data-i")));
+    if (el.classList.contains("tile")) el.insertAdjacentHTML("beforeend", '<span class="ck">' + ic("check") + "</span>");
+  });
+
+  function tekushta() {
+    var s = form.querySelector(".wizard-step.current");
+    return s ? Number(s.getAttribute("data-step")) : 1;
+  }
+  function izbrani(id) {
+    return Array.prototype.slice.call(document.querySelectorAll("#" + id + " .chip.selected"));
+  }
+  /* черновата в order.js се пази на input на формата */
+  function zapazi(el) { (el || form).dispatchEvent(new Event("input", { bubbles: true })); }
+
+  /* Нецензурните изрази ги няма на екрана (04.12.2026). Стара чернова може да върне
+     отметката включена, без човек да я вижда — затова тук винаги се гаси. */
+  var explicit = $("explicit");
+  if (explicit && explicit.checked) { explicit.checked = false; zapazi(explicit); }
+
+  /* ---------- „За кого“: плочки върху скритото меню ----------
+     order.js чете #relation (select) — за брифа, за черновата и за ?za=. */
+  var relSelect = $("relation"), relChips = $("relation-chips");
+  if (relSelect && relChips) {
+    relChips.querySelectorAll(".chip").forEach(function (c) {
+      c.classList.toggle("selected", c.getAttribute("data-value") === relSelect.value);
+    });
+    relChips.addEventListener("click", function (e) {
+      if (!e.target.closest(".chip")) return;
+      var s = relChips.querySelector(".chip.selected");
+      relSelect.value = s ? s.getAttribute("data-value") : "";
+      zapazi(relSelect);
+    });
+  }
+
+  /* ---------- Напред сам след избор (data-auto) ----------
+     Кратко забавяне, за да се види коя плочка е избрана, преди екранът да се смени. */
+  form.querySelectorAll(".chips[data-auto]").forEach(function (group) {
+    group.addEventListener("click", function (e) {
+      var chip = e.target.closest(".chip");
+      if (!chip) return;
+      /* Върнал се човек натиска вече избраната плочка, за да продължи. order.js току-що
+         я е изключил (превключва при всяко натискане) — тук второто натискане значи
+         „да, тази“, не „махни я“. */
+      if (!chip.classList.contains("selected")) {
+        chip.classList.add("selected");
+        if (group === relChips && relSelect) relSelect.value = chip.getAttribute("data-value");
+        zapazi(group);
+      }
+      var ot = tekushta();
+      setTimeout(function () { if (tekushta() === ot) btnNext.click(); }, 260);
+    });
+  });
+
+  /* ---------- Стил: най-много два, „Изберете вие“ значи нито един ---------- */
+  var stilChips = $("style-chips"), stilNie = $("stil-nie");
+  var stilRed = izbrani("style-chips").map(function (c) { return c.getAttribute("data-value"); });
+  function stilPodredi() {
+    var sega = izbrani("style-chips").map(function (c) { return c.getAttribute("data-value"); });
+    stilRed = stilRed.filter(function (v) { return sega.indexOf(v) > -1; });
+    sega.forEach(function (v) { if (stilRed.indexOf(v) < 0) stilRed.push(v); });
+    var promeneno = false;
+    while (stilRed.length > 2) {
+      var mahni = stilRed.shift();
+      izbrani("style-chips").forEach(function (c) { if (c.getAttribute("data-value") === mahni) c.classList.remove("selected"); });
+      promeneno = true;
+    }
+    if (promeneno) zapazi(stilChips);
+  }
+  if (stilChips) {
+    stilPodredi();
+    stilChips.addEventListener("click", function (e) {
+      if (e.target.closest("#stil-nie")) {
+        izbrani("style-chips").forEach(function (c) { c.classList.remove("selected"); });
+        stilRed = [];
+        zapazi(stilChips);
+        return;
+      }
+      if (e.target.closest(".chip")) stilPodredi();
+    });
+  }
+
+  /* ---------- Глас: винаги има избран; по начало „Изберете вие“ ---------- */
+  var glasChips = $("voice-chips");
+  function glasPoNachalo() {
+    if (glasChips && !glasChips.querySelector(".chip.selected")) glasChips.querySelector(".chip").classList.add("selected");
+  }
+  if (glasChips) {
+    glasPoNachalo();
+    glasChips.addEventListener("click", function () { if (!glasChips.querySelector(".chip.selected")) { glasPoNachalo(); zapazi(glasChips); } });
+  }
+
+  /* ---------- Език: няколко наведнъж, само знаменца ----------
+     order.js чете #language като текст. Тук се пише „Български + Английски“; „Друг“
+     носи името от полето под знаменцата. Без нито един избран остава български. */
+  var ezikPole = $("language"), ezikChips = $("language-chips"), ezikRed = $("language-izbor");
+  var ezikDrug = $("ezik-drug"), ezikDrugRed = $("ezik-drug-red");
+  function ezikKamPole(tiho) {
+    var sel = izbrani("language-chips");
+    if (!sel.length) { ezikChips.querySelector(".chip").classList.add("selected"); sel = izbrani("language-chips"); }
+    var drug = false;
+    var imena = sel.map(function (c) {
+      var v = c.getAttribute("data-value");
+      if (v !== "Друг") return v;
+      drug = true;
+      var ime = ezikDrug ? ezikDrug.value.trim() : "";
+      return ime ? "Друг: " + ime : "Друг (не е уточнен)";
+    });
+    if (ezikDrugRed) ezikDrugRed.hidden = !drug;
+    ezikPole.value = imena.join(" + ");
+    if (ezikRed) ezikRed.textContent = "· " + imena.join(" + ").replace("Друг (не е уточнен)", "друг").replace("Друг: ", "");
+    if (!tiho) zapazi(ezikPole);
+  }
+  if (ezikPole && ezikChips) {
+    /* при връщане с чернова знаменцата се палят от записания текст */
+    var zapisani = (ezikPole.value || "Български").split(" + ");
+    ezikChips.querySelectorAll(".chip").forEach(function (c) {
+      var v = c.getAttribute("data-value"), on = zapisani.indexOf(v) > -1;
+      if (v === "Друг") zapisani.forEach(function (z) {
+        if (z.indexOf("Друг") === 0) { on = true; if (ezikDrug && z.indexOf("Друг: ") === 0) ezikDrug.value = z.slice(6); }
+      });
+      c.classList.toggle("selected", on);
+    });
+    ezikKamPole(true);
+    ezikChips.addEventListener("click", function (e) {
+      var c = e.target.closest(".chip");
+      if (!c) return;
+      ezikKamPole(false);
+      if (c.getAttribute("data-value") === "Друг" && c.classList.contains("selected") && ezikDrug) ezikDrug.focus();
+    });
+    /* спира се тук: ezikKamPole сам пуска input от #language и черновата се пази веднъж */
+    if (ezikDrug) ezikDrug.addEventListener("input", function (e) { e.stopPropagation(); ezikKamPole(false); });
+  }
+
+  /* ---------- Списъкът зад „Още“ ----------
+     Редовете са скритите .ryadak чипове на групата. Натискането на ред натиска самия
+     чип — така order.js и слушателите горе вършат работата си, сякаш е плочка. */
+  var zavesa = $("zavesa"), listTelo = $("list-telo"), listGotovo = $("list-gotovo");
+  var listGrupa = null, listOtvori = null;
+  function listNarisuvai() {
+    listTelo.innerHTML = "";
+    listGrupa.querySelectorAll(".chip.ryadak").forEach(function (c) {
+      var b = document.createElement("button");
+      b.type = "button";
+      if (c.classList.contains("selected")) b.className = "on";
+      b.setAttribute("aria-pressed", c.classList.contains("selected") ? "true" : "false");
+      b.textContent = c.textContent.trim();
+      b.insertAdjacentHTML("beforeend", ic("check"));
+      b.addEventListener("click", function () {
+        c.click();
+        if (listGrupa.hasAttribute("data-single")) zatvori(); else listNarisuvai();
+      });
+      listTelo.appendChild(b);
+    });
+  }
+  function zatvori() {
+    zavesa.classList.remove("otvoren");
+    if (listOtvori) listOtvori.focus({ preventScroll: true });
+    listGrupa = null;
+  }
+  form.querySelectorAll(".tile.oshte").forEach(function (t) {
+    t.addEventListener("click", function () {
+      listGrupa = $(t.getAttribute("data-za"));
+      listOtvori = t;
+      $("list-zag").textContent = t.getAttribute("data-zag");
+      /* при няколко избора (стиловете) листът не се затваря сам — трябва „Готово“ */
+      listGotovo.hidden = listGrupa.hasAttribute("data-single");
+      listNarisuvai();
+      zavesa.classList.add("otvoren");
+      $("list-x").focus({ preventScroll: true });
+    });
+  });
+  $("list-x").addEventListener("click", zatvori);
+  listGotovo.addEventListener("click", zatvori);
+  zavesa.addEventListener("click", function (e) { if (e.target === zavesa) zatvori(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && zavesa.classList.contains("otvoren")) zatvori(); });
+
+  /* ---------- Името: Enter значи „напред“, не изпращане ---------- */
+  var imeEl = $("recipient");
+  if (imeEl) imeEl.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); btnNext.click(); } });
+  var emailEl = $("cust-email"), custName = $("cust-name");
+  if (emailEl && custName) {
+    emailEl.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); custName.focus(); } });
+    custName.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); custName.blur(); } });
+  }
+
+  /* ---------- Подсказки за разказа ----------
+     Празното поле е най-трудният въпрос. Подсказката слага начало на ред — човек
+     довършва изречение, вместо да започва от нищо. „Задължително спомени“ и „Не
+     споменавай“ заместват двете отделни полета от стария вид. */
+  var story = $("story");
+  form.querySelectorAll(".podskazka").forEach(function (b) {
+    b.addEventListener("click", function () {
+      if (!story) return;
+      var v = story.value;
+      story.value = v + (v && !/\n$/.test(v) ? "\n" : "") + (b.getAttribute("data-nachalo") || "");
+      zapazi(story);
+      story.focus();
+      story.setSelectionRange(story.value.length, story.value.length);
+      b.classList.add("polzvana");
+    });
+  });
+
+  /* ---------- Промо код: свит, повечето хора нямат ---------- */
+  var promoOtvori = $("promo-otvori"), promoRed = $("promo-red");
+  function promoPokaji() { promoRed.hidden = false; promoOtvori.hidden = true; promoOtvori.setAttribute("aria-expanded", "true"); }
+  if (promoOtvori && promoRed) {
+    promoOtvori.addEventListener("click", function () { promoPokaji(); $("promo").focus(); });
+    /* дошъл с ?promo= или с код в черновата — полето трябва да се вижда */
+    if ($("promo") && $("promo").value) promoPokaji();
+  }
+
+  /* ---------- Всичко, което следва състоянието ----------
+     order.js сменя .current и .selected; тук само се чете и се рисува. */
+  var broyach = $("stapka-broi"), prog = $("prog"), progKutia = form.parentNode.querySelector(".prog");
+  var kor = $("kor"), plocha = $("plocha"), sreda = $("sreda");
+  var predishna = tekushta(), otIstoriya = false, risuvam = false;
+  var S_PLOCHKI = { 1: 1, 3: 1, 4: 1, 5: 1 };
+
+  function prazenEkran(n) {
+    if (n === 1) return !relChips.querySelector(".chip.selected");
+    if (n === 2) return !imeEl.value.trim();
+    if (n === 3) return !izbrani("occasion-chips").length;
+    if (n === 4) return !izbrani("mood-chips").length;
+    if (n === 7) return !story.value.trim() && !document.querySelector("#voice-play:not([hidden])");
+    return false;
+  }
+  function slozhi(el, tekst) { if (el && el.textContent !== tekst) el.textContent = tekst; }
+
+  function osvezhi() {
+    if (risuvam) return;
+    risuvam = true;
+    var n = tekushta();
+
+    /* избраното се казва и на екранния четец, не само с цвят */
+    form.querySelectorAll(".chip").forEach(function (c) {
+      var v = c.classList.contains("selected") ? "true" : "false";
+      if (c.getAttribute("aria-pressed") !== v) c.setAttribute("aria-pressed", v);
+    });
+    /* плочката „Още“ носи името на избрания рядък отговор */
+    form.querySelectorAll(".tile.oshte").forEach(function (t) {
+      var red = Array.prototype.map.call($(t.getAttribute("data-za")).querySelectorAll(".chip.ryadak.selected"), function (c) { return c.textContent.trim(); });
+      t.classList.toggle("on", red.length > 0);
+      slozhi(t.querySelector(".lb"), red.length ? red.join(", ") : t.getAttribute("data-nadpis"));
+    });
+    var stilove = izbrani("style-chips");
+    if (stilNie) stilNie.classList.toggle("on", !stilove.length);
+
+    /* обложката */
+    var povod = izbrani("occasion-chips")[0], nastr = izbrani("mood-chips")[0];
+    var ikona = povod ? (povod.getAttribute("data-i") || "spark") : "note";
+    if (kor.getAttribute("data-ik") !== ikona) { kor.setAttribute("data-ik", ikona); kor.innerHTML = ic(ikona); }
+    kor.style.setProperty("--kg", nastr ? nastr.getAttribute("data-kg") : "");
+    plocha.style.setProperty("--p", ((n - 1) / (OBSHTO - 1)).toFixed(2));
+    var ime = imeEl.value.trim();
+    slozhi($("h-zag"), ime ? "Песен за " + ime : (relSelect.value === "Песента е за мен" ? "Песен за теб" : "Твоята песен"));
+    var red = [];
+    if (povod) red.push(povod.getAttribute("data-value"));
+    if (nastr) red.push(nastr.getAttribute("data-kratko") || nastr.getAttribute("data-value"));
+    if (stilove.length) red.push(stilove.map(function (c) { return c.querySelector(".lb").textContent; }).join(" + "));
+    slozhi($("h-pod"), red.length ? red.join(" · ") : "Сглобява се, докато отговаряш");
+    slozhi($("zagl-ime"), relSelect.value === "Песента е за мен" ? "Как се казваш?" : "Как се казва?");
+    slozhi($("zagl-razkaz"), ime ? "Разкажи ни за " + ime : "Разкажи ни за човека");
+
+    /* лентата горе */
+    if (app.getAttribute("data-stapka") !== String(n)) app.setAttribute("data-stapka", n);
+    app.classList.toggle("golyam", !!S_PLOCHKI[n]);
+    app.classList.toggle("kraj", form.hidden);
+    prog.style.width = (n / OBSHTO * 100) + "%";
+    progKutia.setAttribute("aria-valuenow", n);
+    slozhi(broyach, n + " от " + OBSHTO);
+
+    /* обобщението на последния екран */
+    var moe = $("moe-obobshtenie");
+    if (moe && n === OBSHTO) {
+      var zvuk = [nastr ? (nastr.getAttribute("data-kratko") || nastr.getAttribute("data-value")) : "", stilove.length ? red[red.length - 1] : "стил по наш избор"].filter(Boolean).join(", ");
+      var h = "";
+      [["За", ime || "—"], ["Повод", povod ? povod.getAttribute("data-value") : "—"], ["Звучене", zvuk]].forEach(function (r) {
+        h += '<div class="r"><span>' + r[0] + "</span><b></b></div>";
+      });
+      if (moe.getAttribute("data-kl") !== ime + "|" + zvuk + "|" + (povod ? povod.getAttribute("data-value") : "")) {
+        moe.setAttribute("data-kl", ime + "|" + zvuk + "|" + (povod ? povod.getAttribute("data-value") : ""));
+        moe.innerHTML = h;
+        var b = moe.querySelectorAll("b");
+        b[0].textContent = ime || "—"; b[1].textContent = povod ? povod.getAttribute("data-value") : "—"; b[2].textContent = zvuk;
+      }
+    }
+
+    /* бутоните */
+    var snAdd = $("snimki-add");
+    if (snAdd) snAdd.classList.toggle("ima", !!document.querySelector("#snimki-preview .snimki-thumb"));
+    var rec = $("voice-rec");
+    if (rec) rec.classList.toggle("ima", !!document.querySelector("#voice-play:not([hidden])") && !rec.classList.contains("recording"));
+    /* докато върви изпращането, order.js пише друго на бутона — не го затриваме */
+    if (!btnNext.disabled) {
+      var nadpis = "Напред", tih = false;
+      if (n === OBSHTO) {
+        var suma = form.querySelector("#order-summary .row.total span:last-child");
+        /* order.js пише „€19,90“; навсякъде другаде в сайта е „19,90 €“ */
+        var st = suma ? suma.textContent.trim().replace(/^€\s*([\d.,]+)$/, "$1 €") : "";
+        nadpis = st ? "Плати " + st : "Продължи към плащане";
+      } else if (prazenEkran(n)) { nadpis = "Пропусни"; tih = true; }
+      slozhi(btnNext, nadpis);
+      btnNext.classList.toggle("tih", tih);
+    }
+    /* за плащането се говори чак на екрана с плащането; дотам под бутона стои цената */
+    var cena = $("cena"), vid = n === OBSHTO ? "kasa" : "cena";
+    if (cena && cena.getAttribute("data-vid") !== vid) {
+      cena.setAttribute("data-vid", vid);
+      cena.innerHTML = vid === "kasa" ? "Плащането е през Stripe. Не пазим данни за картата ти." : "<b>19,90 €</b> · готова до 24 часа или ти връщаме парите";
+    }
+
+    if (n !== predishna) {
+      sreda.scrollTop = 0;
+      /* Системният бутон „назад“ на телефона. Без запис в историята той изхвърля
+         човека от формата насред въпросите; с него връща един въпрос назад. */
+      if (n > predishna && !otIstoriya) { try { history.pushState({ stapka: n }, ""); } catch (e) { /* без история */ } }
+      predishna = n; otIstoriya = false;
+      /* Екранът с името има едно поле — курсорът отива в него (order.js фокусира заглавието).
+         На Android клавиатурата излиза сама; iOS я пуска чак при докосване. */
+      if (n === 2) setTimeout(function () { if (tekushta() === 2) imeEl.focus({ preventScroll: true }); }, 60);
+    }
+    risuvam = false;
+  }
+
+  new MutationObserver(osvezhi).observe(app, { subtree: true, attributes: true, attributeFilter: ["class", "hidden"] });
+  ["order-summary", "snimki-preview"].forEach(function (id) {
+    if ($(id)) new MutationObserver(osvezhi).observe($(id), { childList: true, subtree: true });
+  });
+  form.addEventListener("input", osvezhi);
+  window.addEventListener("popstate", function () {
+    if (zavesa.classList.contains("otvoren")) { zatvori(); try { history.pushState({ stapka: tekushta() }, ""); } catch (e) { /* без история */ } return; }
+    if (tekushta() > 1 && btnBack && !form.hidden) { otIstoriya = true; btnBack.click(); }
+  });
+  osvezhi();
+})();
