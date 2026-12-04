@@ -215,10 +215,18 @@
     return;
   }
 
-  var total = plan.price;
+  /* Промо код от връзката (04.12.2026). Дотук страницата показваше пълната цена, макар
+     формата да беше обещала отстъпката, и кодът се пишеше втори път в Stripe. Непознат
+     код се пренебрегва — цената остава пълна, както я вижда и Stripe. */
+  var promo = (params.get("promo") || "").trim().toUpperCase();
+  var promoPct = (cfg.promos && cfg.promos[promo]) || 0;
+  if (!promoPct) promo = "";
+  var discount = plan.price * promoPct / 100;
+  var total = plan.price - discount;
   var html = "";
   if (orderNo) html += '<div class="row"><span>Поръчка</span><span>' + esc(orderNo) + "</span></div>";
   html += '<div class="row"><span>Пакет „' + esc(plan.label) + '“</span><span>' + eur(plan.price) + "</span></div>";
+  if (promo) html += '<div class="row discount"><span>Промо код ' + esc(promo) + " (−" + promoPct + "%)</span><span>−" + eur(discount) + "</span></div>";
   html += '<div class="row total"><span>Общо</span><span>' + eur(total) + "</span></div>";
   box.innerHTML = html;
 
@@ -226,6 +234,11 @@
 
   if (cfg.enabled && link) {
     var url = link + (link.indexOf("?") === -1 ? "?" : "&") + "client_reference_id=" + encodeURIComponent(orderNo || "direct") + "&locale=bg";
+    if (promo) url += "&prefilled_promo_code=" + encodeURIComponent(promo);
+    /* имейлът идва от формата в същото посещение (order.js), не от адреса */
+    var kasaEmail = "";
+    try { kasaEmail = sessionStorage.getItem("psn_kasa_email") || ""; } catch (e) { /* без попълване */ }
+    if (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(kasaEmail)) url += "&prefilled_email=" + encodeURIComponent(kasaEmail);
     /* blagodarim.html препраща към en/thank-you.html, ако последната поръчка е от
        английския сайт — тук пишем, че тази е от българския. */
     try { localStorage.setItem("pesenta_lang", "bg"); } catch (e) {}

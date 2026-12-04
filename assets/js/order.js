@@ -101,7 +101,8 @@
     "shef": "Шеф", "krastnik": "Кръстник / Кръстница", "trenyor": "Треньор"
   };
 
-  /* Промо кодове: код → процент отстъпка */
+  /* Промо кодове: код → процент отстъпка. Същият списък стои и в payments.js (promos) —
+     plati.html смята цената по него. Сменят се на двете места и в Stripe. */
   var PROMOS = {
     "PESEN10": 10,
     "PRIYATELI20": 20
@@ -854,7 +855,9 @@
       "Гласово съобщение": voiceBlob ? "ДА — приложено като прикачен файл" : "не",
       "Снимки за обложката": snimki.length ? "ДА — " + snimki.length + " прикачени (snimka-" + orderNo + "-N.jpg)" : "не",
       "Съгласие чл. 57 ЗЗП (без право на отказ)": "потвърдено",
-      "Линк за плащане (изпрати веднага)": "https://pesenta.bg/plati.html?order=" + orderNo + "&plan=" + state.plan,
+      /* 04.12.2026: с промо код връзката носи и него — plati.html показва цената с отстъпката
+         и го подава на Stripe. Без това клиентът виждаше пълната цена и трябваше да го пише пак. */
+      "Линк за плащане (изпрати веднага)": "https://pesenta.bg/plati.html?order=" + orderNo + "&plan=" + state.plan + (state.promoCode ? "&promo=" + state.promoCode : ""),
       "Пакет": PLANS[state.plan].label,
       "Промо код": state.promoCode ? state.promoCode + " (−" + state.promoPct + "%)" : "—",
       "Обща цена": eur(t.total),
@@ -1050,7 +1053,11 @@
     var payBtn = document.getElementById("success-pay");
     if (payBtn) {
       payBtn.href = "plati.html?order=" + encodeURIComponent(orderNo) +
-                    "&plan=" + encodeURIComponent(state.plan);
+                    "&plan=" + encodeURIComponent(state.plan) +
+                    (state.promoCode ? "&promo=" + encodeURIComponent(state.promoCode) : "");
+      /* Имейлът не влиза в адреса на наша страница; plati.html го взима оттук и го
+         подава на Stripe попълнен, както при пряката каса. Само за това посещение. */
+      try { sessionStorage.setItem("psn_kasa_email", val("cust-email")); } catch (e) { /* без попълване */ }
     }
     form.hidden = true;
     document.querySelector(".wizard-progress").hidden = true;
