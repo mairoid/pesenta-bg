@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="bg">
-<!-- Форма за поръчка по един въпрос на екран. Втори вид от 04.12.2026: осем екрана с
+<!-- Форма за поръчка по един въпрос на екран. Втори вид от 04.12.2026: девет екрана с
      плочки вместо пет с чипове (решение на Мирослав — на телефон старата беше тежка:
      много секции и опции, малко графика). Старият вид е в историята на git (до e5ca013)
      заедно със stapki.js.
@@ -43,8 +43,8 @@
   <div class="top">
     <a class="back" id="zatvori" href="chuy.html" aria-label="Обратно към примерите" data-i="x"></a>
     <button type="button" class="back" id="btn-back" aria-label="Назад" data-i="left"></button>
-    <div class="prog wizard-progress" role="progressbar" aria-label="Напредък" aria-valuemin="1" aria-valuemax="8" aria-valuenow="1"><i id="prog"></i></div>
-    <span class="broi" id="stapka-broi" aria-live="polite">1 от 8</span>
+    <div class="prog wizard-progress" role="progressbar" aria-label="Напредък" aria-valuemin="1" aria-valuemax="9" aria-valuenow="1"><i id="prog"></i></div>
+    <span class="broi" id="stapka-broi" aria-live="polite">1 от 9</span>
   </div>
 
   <div class="hero" aria-hidden="true">
@@ -232,22 +232,35 @@
         </div>
         <textarea class="pole" id="story" name="story" placeholder="Случки, лафове, спомени…" aria-labelledby="zagl-razkaz"></textarea>
 
-        <div class="dve-kopcheta">
-          <div id="voice-box"><button type="button" class="kopche voice-btn" id="voice-rec" style="width:100%"><span id="voice-btn-label">Кажи го с глас</span></button></div>
-          <button type="button" class="kopche snimki-btn" id="snimki-add">Добави снимки</button>
-        </div>
-        <input type="file" id="snimki" name="snimki" accept="image/*" multiple hidden>
-        <span class="voice-status" id="voice-status" aria-live="polite">С глас: думите ти се изписват в полето горе. Снимките (до 30) са за обложката и видеото.</span>
+        <div id="voice-box"><button type="button" class="kopche voice-btn" id="voice-rec"><span id="voice-btn-label">Кажи го с глас</span></button></div>
+        <span class="voice-status" id="voice-status" aria-live="polite">Говориш — думите ти се изписват в полето горе.</span>
         <div class="voice-play" id="voice-play" hidden>
           <audio controls id="voice-audio"></audio>
           <button type="button" class="link-btn" id="voice-del">Изтрий записа</button>
         </div>
+
+        </section>
+
+      <!-- 8: СНИМКИТЕ — отделен екран (04.12.2026). Като малък бутон под разказа Мирослав
+           не ги видя, а на нисък телефон оставаха под ръба на екрана. Колажът е безплатен
+           към всяка песен (както на началната); със снимки става личен — това е причината
+           човек да ги добави. Надписът на бутона го сменя order.js („Добави още“), затова
+           обяснението е около него, не в него. -->
+      <section class="wizard-step" data-step="8">
+        <h2 class="step-title" tabindex="-1" id="zagl-snimki">Имаш ли снимки?</h2>
+        <p class="pod">Към всяка песен правим безплатен колаж. С твоите снимки става личен.</p>
+        <div class="snimki-karta" id="snimki-box">
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle class="a" cx="9" cy="10" r="1.8"/><path d="M4 17l4.5-4 3.5 3 3-2.500 5 4"/></svg>
+          <button type="button" class="kopche snimki-btn" id="snimki-add">Добави снимки</button>
+          <span class="dreben">До 30 снимки от телефона — на човека или на компанията. По желание.</span>
+        </div>
+        <input type="file" id="snimki" name="snimki" accept="image/*" multiple hidden>
         <span class="voice-status" id="snimki-status" aria-live="polite"></span>
         <div class="snimki-preview" id="snimki-preview" aria-live="polite"></div>
       </section>
 
-      <!-- 8: КЪДЕ ДА Я ИЗПРАТИМ -->
-      <section class="wizard-step" data-step="8">
+      <!-- 9: КЪДЕ ДА Я ИЗПРАТИМ -->
+      <section class="wizard-step" data-step="9">
         <h2 class="step-title" tabindex="-1">Къде да я изпратим?</h2>
         <p class="pod">Песента идва на имейла ти.</p>
         <!-- 24.11.2026: гаранцията е първото на екрана — от 31 стигнали до тук изпратиха 6. -->

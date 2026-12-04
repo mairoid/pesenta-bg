@@ -1,4 +1,4 @@
-/* poruchay.html — осем екрана с плочки (04.12.2026). Наследник на stapki.js.
+/* poruchay.html — девет екрана с плочки (04.12.2026). Наследник на stapki.js.
    Изпращането, черновата, брифът и плащането са в order.js и не се пипат оттук.
    Този файл само води човека: икони в плочките, списъкът зад „Още“, обложката горе,
    която се сглобява от отговорите, само преминаване напред след избор, броячът.
@@ -294,6 +294,7 @@
     if (n === 3) return !izbrani("occasion-chips").length;
     if (n === 4) return !izbrani("mood-chips").length;
     if (n === 7) return !story.value.trim() && !document.querySelector("#voice-play:not([hidden])");
+    if (n === 8) return !document.querySelector("#snimki-preview .snimki-thumb");
     return false;
   }
   function slozhi(el, tekst) { if (el && el.textContent !== tekst) el.textContent = tekst; }
