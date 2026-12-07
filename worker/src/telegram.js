@@ -31,7 +31,7 @@
    ретрайва едно и също натискане.
    ───────────────────────────────────────────────────────────────────── */
 
-const DATA_RE = /^(v1|v2|nanovo|otkaz|izprati|spri):(PSN-[0-9]{6}-[0-9]{4})$/;
+const DATA_RE = /^(v1|v2|nanovo|otkaz|izprati|spri|dprati|dspri):(PSN-[0-9]{6}-[0-9]{4})$/;
 
 const IMENA = {
   chaka_izbor: "чака избор на версия",
@@ -218,6 +218,150 @@ export async function pratiNaKlienta(env, orderNo, { signedToken }) {
     kratko: "Пратено",
     belezhka: "✓ " + orderNo + ": пратено до " + p.to + " (" + p.mp3.map(f => f.name).join(", ") + ", " + mb.toFixed(1) +
       " MB). Brevo: " + (messageId || "без номер") + ". Отбелязана като доставена."
+  };
+}
+
+/* ─────────────── Демо за НЕПЛАТЕНА поръчка (07.12.2026) ───────────────
+   Клиентът е попълнил историята и не е платил. Задачата на компютъра прави песента,
+   реже припева (до 30 s), качва в R2 (PESNI) demo/<токен>.mp3, demo/<токен>.json
+   (страницата с плейъра, demo.js) и demo/<токен>.pismo.json (писмото с кода за 10 %),
+   и праща в Telegram съобщение „НЕПЛАТЕНА ПОРЪЧКА“ с бутоните:
+     dprati:PSN-…   chaka_odobrenie → prashta → izprateno | platena | greshka
+     dspri:PSN-…    chaka_odobrenie → spryano
+   Състоянията са в таблица demota — отделно от odobrenia, за да не се пипа веригата
+   на платените. Преди пращането се гледа ПАК дали не е платено междувременно: тогава
+   писмо с отстъпка не тръгва. Получателят трябва да е имейлът от брифа на поръчката.
+   След пращане автоматичните напомняния за поръчката спират (редове с ok = 0).
+   demo/<токен>.pismo.json: { order_no, to, toName, subject, html, text?, fail, kod } */
+const DEMO_IMENA = {
+  generira: "прави се в момента",
+  chaka_odobrenie: "чака „Прати“",
+  prashta: "праща се в момента",
+  izprateno: "демото е пратено",
+  spryano: "спряно, не е пратено",
+  platena: "платена междувременно",
+  propusnato: "пропусната от автомата",
+  greshka: "грешка"
+};
+const TOKEN_RE = /^[0-9a-f]{16}$/;
+
+/* Платена ли е вече — по номер, с ваучер, или с друга поръчка от същия имейл след брифа.
+   Връща причината или "". */
+export async function demoPlatena(db, orderNo, email, otIso) {
+  if (await db.prepare("SELECT 1 FROM sales WHERE order_no=? LIMIT 1").bind(orderNo).first()) return "поръчката вече е платена";
+  try {
+    if (await db.prepare("SELECT 1 FROM vaucheri WHERE izpolzvan_order=? LIMIT 1").bind(orderNo).first()) return "поръчката е осребрена с ваучер";
+  } catch (e) { /* база без vaucheri */ }
+  if (email && otIso && await db.prepare("SELECT 1 FROM sales WHERE lower(customer_email)=? AND created_at>=? LIMIT 1")
+    .bind(email, otIso).first()) return "клиентът вече е платил с друга поръчка";
+  return "";
+}
+
+function demoVecheE(red) {
+  return red ? "Вече е: " + (DEMO_IMENA[red.status] || red.status) : "Няма такова демо";
+}
+
+export async function spriDemo(db, orderNo, nowIso) {
+  const r = await db.prepare("UPDATE demota SET status='spryano', updated_at=? WHERE order_no=? AND status='chaka_odobrenie'")
+    .bind(nowIso, orderNo).run();
+  if (r.meta && r.meta.changes > 0) {
+    return { ok: true, kratko: "Не е пратено", belezhka: "⏸ " + orderNo + ": демото НЕ е пратено. Автоматичното напомняне за неплатена поръчка си върви по разписание." };
+  }
+  return { ok: false, kratko: demoVecheE(await db.prepare("SELECT status FROM demota WHERE order_no=?").bind(orderNo).first()) };
+}
+
+export async function pratiDemo(env, orderNo) {
+  const sega = new Date().toISOString();
+  const lock = await env.DB.prepare(
+    "UPDATE demota SET status='prashta', updated_at=? WHERE order_no=? AND status='chaka_odobrenie'"
+  ).bind(sega, orderNo).run();
+  if (!(lock.meta && lock.meta.changes > 0)) {
+    return { ok: false, kratko: demoVecheE(await env.DB.prepare("SELECT status FROM demota WHERE order_no=?").bind(orderNo).first()) };
+  }
+  const kraj = async (status, prichina) => {
+    await env.DB.prepare("UPDATE demota SET status=?, greshka=?, updated_at=? WHERE order_no=?")
+      .bind(status, prichina.slice(0, 500), new Date().toISOString(), orderNo).run();
+    return { ok: false, kratko: "НЕ е пратено — " + prichina };
+  };
+  const provali = (prichina) => kraj("greshka", prichina);
+
+  if (!env.BREVO_API_KEY || !env.MAIL_SENDER || !env.PUBLIC_BASE || !env.PESNI) return provali("липсва BREVO_API_KEY, MAIL_SENDER, PUBLIC_BASE или хранилището");
+  const d = await env.DB.prepare("SELECT token FROM demota WHERE order_no=?").bind(orderNo).first();
+  if (!d || !TOKEN_RE.test(d.token || "")) return provali("няма токен на демото");
+
+  const brif = await env.DB.prepare("SELECT created_at, poleta FROM briefs WHERE order_no=? LIMIT 1").bind(orderNo).first();
+  let brifEmail = "";
+  if (brif) { try { brifEmail = String((JSON.parse(brif.poleta || "{}") || {}).email || "").trim().toLowerCase(); } catch (e) { brifEmail = ""; } }
+
+  /* Най-важната проверка: платено ли е междувременно. */
+  const platena = await demoPlatena(env.DB, orderNo, brifEmail, brif && brif.created_at);
+  if (platena) return kraj("platena", platena + ". Писмо с отстъпка не тръгва; поема я обичайният ход за платени поръчки");
+
+  const obj = await env.PESNI.get("demo/" + d.token + ".pismo.json");
+  if (!obj) return provali("няма писмо в R2");
+  let p;
+  try { p = JSON.parse(await obj.text()); } catch (e) { return provali("писмото не е валиден JSON"); }
+  if (!p || p.order_no !== orderNo) return provali("писмото е за друга поръчка");
+  if (typeof p.to !== "string" || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(p.to.trim())) return provali("липсва получател");
+  if (!p.subject || !p.html) return provali("липсва тема или html");
+  if (!FAIL_RE.test(p.fail || "")) return provali("лошо име на MP3 (" + p.fail + ")");
+  const glava = await env.PESNI.head("demo/" + d.token + ".mp3");
+  if (!glava) return provali("липсва демото в R2");
+
+  const to = p.to.trim().toLowerCase();
+  if (brif) {
+    if (!brifEmail) return provali("в брифа няма имейл");
+    if (brifEmail !== to) return provali("получателят в писмото не е имейлът от брифа");
+  } else if (!(PROBA_RE.test(orderNo) && notifySpisak(env).includes(to))) {
+    return provali("няма бриф с този номер");
+  }
+
+  const skrito = notifySpisak(env).filter(a => a !== to).map(email => ({ email }));
+  const telo = {
+    sender: { name: env.MAIL_SENDER_NAME || "Песента", email: env.MAIL_SENDER },
+    replyTo: { email: env.MAIL_SENDER },
+    to: [{ email: p.to.trim(), name: p.toName || undefined }],
+    subject: p.subject,
+    htmlContent: p.html,
+    attachment: [{ url: env.PUBLIC_BASE + "/demo/" + d.token + ".mp3", name: p.fail }],
+    tags: ["demo"]
+  };
+  if (p.text) telo.textContent = p.text;
+  if (skrito.length) telo.bcc = skrito;
+
+  let messageId = "";
+  try {
+    const res = await fetch("https://api.brevo.com/v3/smtp/email", {
+      method: "POST",
+      headers: { "api-key": env.BREVO_API_KEY, "content-type": "application/json", "accept": "application/json" },
+      body: JSON.stringify(telo)
+    });
+    const txt = await res.text();
+    if (!res.ok) return provali("Brevo HTTP " + res.status + " " + txt.slice(0, 200));
+    try { messageId = JSON.parse(txt).messageId || ""; } catch (e) { messageId = ""; }
+  } catch (e) {
+    return provali("Brevo: " + String(e && e.message || e));
+  }
+
+  const posle = new Date().toISOString();
+  await env.DB.prepare("UPDATE demota SET status='izprateno', brevo_id=?, izprateno_at=?, greshka=NULL, updated_at=? WHERE order_no=?")
+    .bind(messageId, posle, posle, orderNo).run();
+  /* Демото замества напомнянията: ред с ok = 0 в първата таблица спира и двете; ако
+     първото вече е тръгнало, редът във втората спира второто. */
+  if (brif) {
+    for (const t of ["napomnyania", "napomnyania2"]) {
+      try {
+        await env.DB.prepare("INSERT OR IGNORE INTO " + t + " (order_no, created_at, email, ok, error) VALUES (?,?,?,0,?)")
+          .bind(orderNo, posle, to, "демо пратено").run();
+      } catch (e) { /* база без таблицата */ }
+    }
+  }
+  return {
+    ok: true,
+    kratko: "Демото е пратено",
+    belezhka: "✓ " + orderNo + ": демото е пратено до " + p.to.trim() + " (" + p.fail + ", " + (glava.size / 1024).toFixed(0) +
+      " KB)" + (p.kod ? ", с код " + p.kod : "") + ". Brevo: " + (messageId || "без номер") +
+      ". Автоматичните напомняния за нея са спрени. Плати ли — поръчката идва по обичайния ред."
   };
 }
 
@@ -429,7 +573,12 @@ export async function handleTelegram(request, env, pom) {
       await tg(env, "answerCallbackQuery", { callback_query_id: cq.id, text: "Пращам…" });
       rez = await pratiNaKlienta(env, m[2], pom);
       rez.vecheOtgovoreno = true;
-    } else rez = await prilozhi(env.DB, m[1], m[2], new Date().toISOString());
+    } else if (m[1] === "dprati") {
+      await tg(env, "answerCallbackQuery", { callback_query_id: cq.id, text: "Проверявам плащането и пращам…" });
+      rez = await pratiDemo(env, m[2]);
+      rez.vecheOtgovoreno = true;
+    } else if (m[1] === "dspri") rez = await spriDemo(env.DB, m[2], new Date().toISOString());
+    else rez = await prilozhi(env.DB, m[1], m[2], new Date().toISOString());
 
     if (!rez.vecheOtgovoreno) await tg(env, "answerCallbackQuery", { callback_query_id: cq.id, text: rez.kratko });
     else if (!rez.ok && cq.message) {

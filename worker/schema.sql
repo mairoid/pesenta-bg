@@ -286,3 +286,30 @@ CREATE TABLE IF NOT EXISTS odobrenia (
 CREATE INDEX IF NOT EXISTS idx_odobrenia_status ON odobrenia(status);
 -- В D1 (еднократно): командата е в log.md на THIRD BRAIN от 28.11.2026.
 -- Връщане: DROP TABLE odobrenia; (празна е, докато веригата не тръгне)
+
+-- Демо за НЕПЛАТЕНА поръчка (07.12.2026): припевът (до 30 s) + писмо с код за 10 %,
+-- след одобрение в Telegram. Отделно от odobrenia, за да не пречи на веригата на платените.
+-- status: generira | chaka_odobrenie | prashta | izprateno | spryano | platena | propusnato | greshka
+-- Пише се от tools/odobrenie.mjs (demo-*) и от worker/src/telegram.js (бутоните dprati / dspri).
+-- Платена по-късно поръчка взима оттук двете версии в Suno, за да не се генерира втори път.
+CREATE TABLE IF NOT EXISTS demota (
+  order_no      TEXT PRIMARY KEY,
+  status        TEXT NOT NULL,
+  email         TEXT,                      -- имейлът от брифа (за „едно демо на адрес“)
+  token         TEXT,                      -- 16 hex: demo/<токен>.mp3 / .json / .pismo.json в R2
+  zaglavie      TEXT,
+  tekst         TEXT,                      -- текстът за клиента
+  suno_v1       TEXT,
+  suno_v2       TEXT,
+  izbrana       INTEGER,                   -- от коя версия е изрязан припевът (1 или 2)
+  kod           TEXT,                      -- PESEN10 / PESENVIDEO10
+  krediti_suno  INTEGER,
+  tg_msg        INTEGER,
+  brevo_id      TEXT,
+  greshka       TEXT,
+  created_at    TEXT NOT NULL,
+  updated_at    TEXT NOT NULL,
+  izprateno_at  TEXT
+);
+CREATE INDEX IF NOT EXISTS idx_demota_status ON demota(status);
+-- Връщане: DROP TABLE demota;

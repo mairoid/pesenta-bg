@@ -19,6 +19,7 @@
      POST /telegram            — бутоните за одобрение на песента (telegram.js; 28.11.2026)
      POST /odobrenie/gotova    — задачата на компютъра: писмото е готово → второто съобщение (иска ODOBRENIE_KEY)
      GET  /pesen-fail/PSN-…/<име>.mp3?t=… — MP3-то за Brevo; GET /pismo-pregled/PSN-…?t=… — прегледът
+     GET  /demo/<токен>[.mp3]  — демото: припевът с плейър и бутон за плащане (demo.js; 02.12.2026)
 
    Тайните се задават с `wrangler secret put`, никога в кода — виж README.md.
    ───────────────────────────────────────────────────────────────────── */
@@ -37,6 +38,7 @@ import { handleSnimki, handleSnimkiPregled } from "./snimki.js";
 import { handleOtkaz, otkazCron } from "./otkaz.js";
 import { handleMagnit } from "./magnit.js";
 import { handleTelegram, handleGotova, handlePesenFail, handlePismoPregled } from "./telegram.js";
+import { demoMatch, handleDemo } from "./demo.js";
 
 export default {
   async fetch(request, env, ctx) {
@@ -45,6 +47,9 @@ export default {
     if (url.pathname === "/health") {
       return json({ ok: true, shop: env.E_SHOP_N });
     }
+
+    const dm = demoMatch(url.pathname);
+    if (dm && (request.method === "GET" || request.method === "HEAD")) return handleDemo(request, env, dm);
 
     if (url.pathname === "/stripe-webhook" && request.method === "POST") {
       return handleWebhook(request, env, ctx);
@@ -203,6 +208,24 @@ export function koeNapomnyane(createdIso, sega, parvoIso, imaVtoro) {
   return 2;
 }
 
+/* Демо за неплатена поръчка (07.12.2026, таблица demota — виж telegram.js). Докато
+   автоматът прави демото или то чака „Прати“ в Telegram, напомнянето изчаква — но най-много
+   DEMO_CHAKANE_CH часа от последната промяна, за да не остане клиентът без нищо, ако никой
+   не натисне. Пратено демо спира напомнянията. Спряно или пропуснато демо не пречи. */
+const DEMO_CHAKANE_CH = 6;
+export async function demoZadarzha(db, orderNo, sega) {
+  try {
+    const d = await db.prepare("SELECT status, updated_at FROM demota WHERE order_no = ?").bind(orderNo).first();
+    if (!d || !d.status) return false;
+    if (d.status === "izprateno" || d.status === "prashta") return true;
+    if (d.status !== "generira" && d.status !== "chaka_odobrenie") return false;
+    const ch = (sega.getTime() - new Date(d.updated_at).getTime()) / 3600e3;
+    return ch >= 0 && ch < DEMO_CHAKANE_CH;
+  } catch (e) {
+    return false;   /* база без demota */
+  }
+}
+
 export async function napomniNeplateni(env, sega) {
   sega = sega || new Date();
   if (!env.BREVO_API_KEY || !env.MAIL_SENDER || !env.PAYMENT_LINK) return { pregledani: 0, prateni: 0, prichina: "липсва настройка" };
@@ -233,6 +256,7 @@ export async function napomniNeplateni(env, sega) {
     if (r.parvo && Number(r.parvo_ok) !== 1) continue;
     const koe = koeNapomnyane(r.created_at, sega, r.parvo ? r.parvo_at : null, !imaVtoraTablica || !!r.vtoro);
     if (!koe) continue;
+    if (await demoZadarzha(env.DB, r.order_no, sega)) continue;
     pregledani++;
     let p = {};
     try { p = JSON.parse(r.poleta || "{}") || {}; } catch (e) { p = {}; }

@@ -22,6 +22,13 @@
 //   node tools/odobrenie.mjs zaseknata PSN-… "<грешка>" спира автомата за поръчката + бележка
 //   node tools/odobrenie.mjs belezhka "<текст>"    свободно съобщение до Мирослав (nota)
 //
+// Демо за НЕПЛАТЕНА поръчка (07.12.2026; правилата са в tools/demo.mjs, таблица demota):
+//   node tools/odobrenie.mjs neplateni            попълнени, но неплатени поръчки (JSON)
+//   node tools/odobrenie.mjs demo-zapochni PSN-…  ключалка + проверка, че още не е платена
+//   node tools/odobrenie.mjs demo-rezh <вход.mp3> <от s> <до s> <изход.mp3>   реже припева (12–30 s)
+//   node tools/odobrenie.mjs demo-tg PSN-… <данни.json>   качва демото и писмото, праща „НЕПЛАТЕНА ПОРЪЧКА“ в Telegram
+//   node tools/odobrenie.mjs demo-otkaz PSN-… "<причина>" без демо за тази поръчка (напомнянето си върви)
+//
 // Тайните се четат от файлове в профила и НЕ се печатат:
 //   ~/.telegram-pesenta-bot   токенът на бота
 //   ~/.telegram-pesenta-chat  chat id на Мирослав (само той получава)
@@ -32,6 +39,8 @@ import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import crypto from "node:crypto";
+import { demoReshenie, demoPismo, demoNadpis, brifEmail, DEMO_MAX_CH, DEMO_DNI_NA_IMEIL, DEMO_MIN_SEK, DEMO_MAX_SEK, SLUG_RE } from "./demo.mjs";
 
 const WORKER_DIR = path.resolve(import.meta.dirname, "../worker");
 const BASE = "https://pesenta-nap.pesenta-nap.workers.dev";
@@ -146,6 +155,14 @@ async function novi() {
       AND NOT EXISTS (SELECT 1 FROM odobrenia o WHERE o.order_no = s.order_no)
     GROUP BY s.order_no
     ORDER BY MIN(s.created_at)`);
+  // Платена поръчка, за която вече е правено демо: песента я има в Suno, не се генерира втори път.
+  const demota = {};
+  if (redove.length) {
+    try {
+      for (const d of sql(`SELECT order_no, status, zaglavie, tekst, suno_v1, suno_v2, izbrana FROM demota
+          WHERE suno_v1 IS NOT NULL AND order_no IN (${redove.map((r) => lit(r.order_no)).join(",")})`)) demota[d.order_no] = d;
+    } catch { /* база без demota */ }
+  }
   const t = Date.now();
   const izhod = redove.map((r) => {
     const minuti = Math.round((t - Date.parse(r.created_at)) / 60000);
@@ -166,7 +183,8 @@ async function novi() {
       vid: r.vid, povod: r.povod, stilove: r.stilove, ezik: r.ezik, razkaz: r.razkaz,
       poleta, // целият бриф (получател, качества, шеги, задължително, да се избягва…)
       reshenie: chakay ? "chakay" : prichini.length ? "rachna" : "avtomat",
-      prichini
+      prichini,
+      ...(demota[r.order_no] ? { demo: demota[r.order_no] } : {})
     };
   });
   console.log(JSON.stringify(izhod, null, 1));
@@ -444,7 +462,220 @@ async function zaseknata(n, greshka) {
   console.log(JSON.stringify({ ok: true }));
 }
 
-const [cmd, a1, a2, a3] = process.argv.slice(2);
+/* ---------------- демо за неплатена поръчка ---------------- */
+
+const PROBA_RE = /^PSN-991231-[0-9]{4}$/;
+const brifOt = (r) => { let p = {}; try { p = r.poleta ? JSON.parse(r.poleta) || {} : {}; } catch { p = {}; } return { ...r, poleta: p }; };
+
+// Платена ли е вече: по номер, с ваучер или с друга поръчка от същия имейл след брифа.
+function platenaVeche(n, email, otIso) {
+  if (sql(`SELECT 1 AS x FROM sales WHERE order_no=${lit(n)} LIMIT 1`).length) return "поръчката вече е платена";
+  if (sql(`SELECT 1 AS x FROM vaucheri WHERE izpolzvan_order=${lit(n)} LIMIT 1`).length) return "поръчката е осребрена с ваучер";
+  if (email && otIso && sql(`SELECT 1 AS x FROM sales WHERE lower(customer_email)=${lit(email)} AND created_at>=${lit(otIso)} LIMIT 1`).length) return "клиентът вече е платил с друга поръчка";
+  return "";
+}
+
+// Какво още трябва да се знае от базата за един бриф (скъпите въпроси — само за кандидатите).
+function demoKontekst(r) {
+  const email = brifEmail(r.poleta);
+  const predi = new Date(Date.now() - DEMO_DNI_NA_IMEIL * 86400e3).toISOString();
+  const dnes = new Date().toISOString().slice(0, 10);
+  return {
+    platilDrug: !!(email && sql(`SELECT 1 AS x FROM sales WHERE lower(customer_email)=${lit(email)} AND created_at>=${lit(r.created_at)} LIMIT 1`).length),
+    demoNaImeil: !!(email && sql(`SELECT 1 AS x FROM demota WHERE email=${lit(email)} AND order_no<>${lit(r.order_no)} AND created_at>=${lit(predi)}
+        AND status NOT IN ('propusnato','platena') LIMIT 1`).length),
+    dnes: (sql(`SELECT COUNT(*) AS n FROM demota WHERE created_at>=${lit(dnes)} AND order_no<>${lit(r.order_no)} AND status<>'propusnato'`)[0] || {}).n || 0
+  };
+}
+
+function brifRed(n) {
+  const r = sql(`SELECT order_no, created_at, vid, povod, stilove, ezik, razkaz, poleta FROM briefs WHERE order_no=${lit(n)} LIMIT 1`)[0];
+  return r ? brifOt(r) : null;
+}
+
+async function neplateni() {
+  const ot = new Date(Date.now() - (DEMO_MAX_CH + 1) * 3600e3).toISOString();
+  let redove;
+  try {
+    redove = sql(`SELECT b.order_no, b.created_at, b.vid, b.povod, b.stilove, b.ezik, b.razkaz, b.poleta
+      FROM briefs b
+      WHERE b.created_at >= ${lit(ot)}
+        AND NOT EXISTS (SELECT 1 FROM sales s WHERE s.order_no = b.order_no)
+        AND NOT EXISTS (SELECT 1 FROM vaucheri v WHERE v.izpolzvan_order = b.order_no)
+        AND NOT EXISTS (SELECT 1 FROM demota d WHERE d.order_no = b.order_no)
+        AND NOT EXISTS (SELECT 1 FROM odobrenia o WHERE o.order_no = b.order_no)
+      ORDER BY b.created_at`);
+  } catch (e) {
+    // Таблицата demota още я няма в базата → демото не е включено. Тихо, за да не спира стража.
+    if (/no such table/i.test(String(e.stdout || "") + String(e.stderr || "") + e.message)) { console.log("[]"); return; }
+    throw e;
+  }
+  const t = Date.now();
+  const izhod = redove.map(brifOt).map((r) => {
+    let resh = demoReshenie(r, t, {});
+    if (resh.reshenie === "demo") resh = demoReshenie(r, t, demoKontekst(r));
+    return {
+      order_no: r.order_no, minuti: resh.minuti, vid: r.vid, povod: r.povod, stilove: r.stilove, ezik: r.ezik,
+      razkaz: r.razkaz, poleta: r.poleta, plan: r.poleta.plan || "pesen", reshenie: resh.reshenie, prichini: resh.prichini
+    };
+  });
+  console.log(JSON.stringify(izhod, null, 1));
+}
+
+// demo-zapochni PSN — ключалка в demota. Код 3 = не е за демо (платена, заета, не минава правилата).
+async function demoZapochni(n) {
+  proveriNomer(n);
+  const t = sega();
+  let email;
+  if (PROBA_RE.test(n) && process.env.PROBA_TO) {
+    email = process.env.PROBA_TO.trim().toLowerCase();
+  } else {
+    const r = brifRed(n);
+    if (!r) throw new Error("няма бриф с този номер");
+    const plat = platenaVeche(n, brifEmail(r.poleta), r.created_at);
+    if (plat) { console.log(JSON.stringify({ ok: false, prichina: plat })); process.exit(3); }
+    if (sql(`SELECT 1 AS x FROM odobrenia WHERE order_no=${lit(n)} LIMIT 1`).length) { console.log(JSON.stringify({ ok: false, prichina: "вече е във веригата на платените" })); process.exit(3); }
+    const resh = demoReshenie(r, Date.now(), demoKontekst(r));
+    if (resh.reshenie !== "demo") { console.log(JSON.stringify({ ok: false, reshenie: resh.reshenie, prichini: resh.prichini })); process.exit(3); }
+    email = resh.email;
+  }
+  sql(`INSERT OR IGNORE INTO demota (order_no, status, email, created_at, updated_at)
+       VALUES (${lit(n)}, 'generira', ${lit(email)}, ${lit(t)}, ${lit(t)})`);
+  const o = sql(`SELECT status, updated_at FROM demota WHERE order_no=${lit(n)}`)[0];
+  const moy = o && o.status === "generira" && o.updated_at === t;
+  console.log(JSON.stringify({ ok: moy, status: o && o.status }));
+  if (!moy) process.exit(3);
+}
+
+const ffDir = () => process.env.FFMPEG_DIR || "D:/Tools/ffmpeg/bin";
+function ff(ime, args) {
+  const exe = path.join(ffDir(), ime + (process.platform === "win32" ? ".exe" : ""));
+  return execFileSync(fs.existsSync(exe) ? exe : ime, args, { encoding: "utf8", maxBuffer: 16 << 20, stdio: ["ignore", "pipe", "pipe"] });
+}
+const sekundi = (f) => Number(ff("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f]).trim());
+
+// demo-rezh <вход.mp3> <от s> <до s> <изход.mp3> — припевът, с плавно начало и край, без метаданни.
+async function demoRezh(vhod, ot, doS, izhod) {
+  const a = Number(ot), b = Number(doS), dalzh = b - a;
+  if (!fs.existsSync(vhod || "")) throw new Error("няма файл " + vhod);
+  if (!(a >= 0) || !(dalzh >= DEMO_MIN_SEK && dalzh <= DEMO_MAX_SEK)) throw new Error("дължината е " + dalzh + " s — трябва да е между " + DEMO_MIN_SEK + " и " + DEMO_MAX_SEK);
+  if (!izhod || path.resolve(izhod) === path.resolve(vhod)) throw new Error("изходът трябва да е друг файл");
+  ff("ffmpeg", ["-y", "-v", "error", "-ss", String(a), "-t", String(dalzh), "-i", vhod,
+    "-af", "afade=t=in:st=0:d=0.3,afade=t=out:st=" + (dalzh - 1.2).toFixed(2) + ":d=1.2",
+    "-map_metadata", "-1", "-vn", "-c:a", "libmp3lame", "-b:a", "128k", izhod]);
+  console.log(JSON.stringify({ ok: true, fail: izhod, sek: Number(sekundi(izhod).toFixed(1)), bajta: fs.statSync(izhod).size }));
+}
+
+function kasi() {
+  const toml = fs.readFileSync(path.join(WORKER_DIR, "wrangler.toml"), "utf8");
+  const v = (ime) => (new RegExp("^" + ime + '\\s*=\\s*"([^"]+)"', "m").exec(toml) || [])[1] || "";
+  return { pesen: v("PAYMENT_LINK"), video: v("PAYMENT_LINK_VIDEO") };
+}
+
+function r2put(kliuch, fail, tip) {
+  wr(["r2", "object", "put", "pesenta-pesni/" + kliuch, "--file", fail, "--content-type", tip, "--remote", "--jurisdiction", "eu"]);
+}
+
+// данни.json за demo-tg:
+// { "zaglavie": "…", "slug": "ot-bryag-do-bryag", "ime": "Весела" (обръщението), "zaKogo": "Росен",
+//   "tekst": "текстът на песента", "suno": [{ "id", "url", "trae" }, {…}], "izbrana": 1|2 (от коя версия е припевът),
+//   "demo": "…/demo.mp3" (изрязаният припев), "krediti_suno": 21,
+//   "tema": по желание, "molba": по желание — едно изречение, ако в брифа липсва нещо важно,
+//   "belezhki": по желание — какво от брифа не е влязло }
+// Получателят НЕ се подава: взима се от брифа (Worker-ът проверява същото преди пращане).
+async function demoTg(n, fail) {
+  proveriNomer(n);
+  const d = JSON.parse(fs.readFileSync(fail, "utf8"));
+  const o = sql(`SELECT status, email FROM demota WHERE order_no=${lit(n)}`)[0];
+  if (!o || o.status !== "generira") throw new Error("демото не е заключено (status " + (o && o.status) + ") — първо demo-zapochni");
+  if (!Array.isArray(d.suno) || d.suno.length < 2) throw new Error("трябват две версии в suno[]");
+  for (const s of d.suno) if (!/^https:\/\/suno\.com\/song\/[\w-]+/.test(s.url || "")) throw new Error("лош song_url: " + s.url);
+  const izbrana = Number(d.izbrana);
+  if (izbrana !== 1 && izbrana !== 2) throw new Error("izbrana е 1 или 2");
+  if (!SLUG_RE.test(d.slug || "")) throw new Error("slug извън [a-z0-9-]: " + d.slug);
+  if (!d.tekst || !d.zaglavie) throw new Error("липсва заглавие или текст");
+  if (!fs.existsSync(d.demo || "")) throw new Error("няма файл с демото: " + d.demo);
+  const sek = sekundi(d.demo);
+  if (!(sek >= DEMO_MIN_SEK && sek <= DEMO_MAX_SEK + 0.5)) throw new Error("демото е " + sek.toFixed(1) + " s — трябва да е между " + DEMO_MIN_SEK + " и " + DEMO_MAX_SEK);
+  if (fs.statSync(d.demo).size > 1.5e6) throw new Error("демото е над 1,5 MB");
+
+  const proba = PROBA_RE.test(n);
+  const r = proba ? null : brifRed(n);
+  if (!proba && !r) throw new Error("няма бриф с този номер");
+  const email = proba ? String(process.env.PROBA_TO || o.email || "").trim().toLowerCase() : brifEmail(r.poleta);
+  if (!email) throw new Error("няма имейл");
+  const minuti = r ? Math.round((Date.now() - Date.parse(r.created_at)) / 60000) : 0;
+
+  // Платено ли е, докато се правеше демото? Тогава нищо не тръгва.
+  const plat = proba ? "" : platenaVeche(n, email, r.created_at);
+  if (plat) {
+    sql(`UPDATE demota SET status='platena', greshka=${lit(plat)}, zaglavie=${lit(d.zaglavie)}, tekst=${lit(d.tekst)},
+         suno_v1=${lit(d.suno[0].id)}, suno_v2=${lit(d.suno[1].id)}, izbrana=${izbrana}, updated_at=${lit(sega())}
+         WHERE order_no=${lit(n)} AND status='generira'`);
+    await pratiTekst("💚 " + n + " се плати, докато правех демото (" + plat + "). Демо и отстъпка не пращам. Поръчката идва по обичайния ред, със същите две версии.");
+    console.log(JSON.stringify({ ok: false, platena: plat }));
+    process.exit(6);
+  }
+
+  const token = crypto.randomBytes(8).toString("hex");
+  const p = await demoPismo({
+    orderNo: n, token, slug: d.slug, zaglavie: d.zaglavie, ime: d.ime, zaKogo: d.zaKogo, tema: d.tema, molba: d.molba,
+    sek, plan: r ? r.poleta.plan : d.plan, email, links: kasi(), base: BASE
+  });
+
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "demo-"));
+  try {
+    fs.writeFileSync(path.join(tmp, "meta.json"), JSON.stringify(p.meta));
+    fs.writeFileSync(path.join(tmp, "pismo.json"), JSON.stringify(p.pismo));
+    r2put("demo/" + token + ".mp3", d.demo, "audio/mpeg");
+    r2put("demo/" + token + ".json", path.join(tmp, "meta.json"), "application/json");
+    r2put("demo/" + token + ".pismo.json", path.join(tmp, "pismo.json"), "application/json");
+  } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
+
+  // Връзките в съобщението трябва да работят, преди Мирослав да ги види.
+  for (const [ime, adres] of [["страницата", p.stranica], ["прегледът на писмото", p.stranica + "/pismo"], ["припевът", p.stranica + ".mp3"]]) {
+    const h = await fetch(adres, { signal: AbortSignal.timeout(30000) });
+    if (!h.ok) throw new Error(ime + " не се отваря (" + h.status + "): " + adres);
+  }
+
+  const m0 = await pratiTekst("📝 НЕПЛАТЕНА " + n + " — „" + d.zaglavie + "“\n\n" + d.tekst.trim() + (d.belezhki ? "\n\n📌 " + d.belezhki.trim() : ""));
+  const fd = new FormData();
+  fd.append("chat_id", chat());
+  fd.append("caption", demoNadpis({
+    orderNo: n, proba, ime: d.ime, zaKogo: d.zaKogo, povod: r && r.povod, video: p.video, minuti,
+    provereno: new Date().toLocaleTimeString("bg-BG", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Sofia" }),
+    zaglavie: d.zaglavie, sek, izbrana, kod: p.kod, staraCena: p.staraCena, novaCena: p.novaCena, email, krediti: Number(d.krediti_suno) || 0
+  }));
+  fd.append("title", d.zaglavie + " — припевът");
+  fd.append("performer", "pesenta.bg · НЕПЛАТЕНА");
+  fd.append("reply_parameters", JSON.stringify({ message_id: m0.message_id, allow_sending_without_reply: true }));
+  fd.append("reply_markup", JSON.stringify({ inline_keyboard: [
+    [{ text: "▶ Цялата 1", url: d.suno[0].url }, { text: "▶ Цялата 2", url: d.suno[1].url }],
+    [{ text: "👁 Писмото", url: p.stranica + "/pismo" }, { text: "🎧 Страницата", url: p.stranica }],
+    [{ text: "✓ Прати демото + 10 %", callback_data: "dprati:" + n }, { text: "✕ Не пращай", callback_data: "dspri:" + n }]
+  ] }));
+  fd.append("audio", new Blob([fs.readFileSync(d.demo)], { type: "audio/mpeg" }), p.fail);
+  const m1 = await tg("sendAudio", fd);
+
+  sql(`UPDATE demota SET status='chaka_odobrenie', token=${lit(token)}, zaglavie=${lit(d.zaglavie)}, tekst=${lit(d.tekst)},
+       suno_v1=${lit(d.suno[0].id)}, suno_v2=${lit(d.suno[1].id)}, izbrana=${izbrana}, kod=${lit(p.kod)},
+       krediti_suno=${Number(d.krediti_suno) || 0}, tg_msg=${m1.message_id}, greshka=NULL, updated_at=${lit(sega())}
+       WHERE order_no=${lit(n)} AND status='generira'`);
+  console.log(JSON.stringify({ ok: true, token, stranica: p.stranica, tg_msg: m1.message_id, kod: p.kod }));
+}
+
+// demo-otkaz PSN "<причина>" — без демо. Редът в demota я скрива от neplateni; напомнянето си върви.
+async function demoOtkaz(n, prichina) {
+  proveriNomer(n);
+  const t = sega();
+  sql(`INSERT OR IGNORE INTO demota (order_no, status, greshka, created_at, updated_at)
+       VALUES (${lit(n)}, 'propusnato', ${lit(prichina)}, ${lit(t)}, ${lit(t)})`);
+  sql(`UPDATE demota SET status='propusnato', greshka=${lit(prichina)}, updated_at=${lit(t)} WHERE order_no=${lit(n)} AND status='generira'`);
+  await pratiTekst("🟡 НЕПЛАТЕНА " + n + ": без демо — " + prichina + "\nАвтоматичното напомняне си върви по разписание.");
+  console.log(JSON.stringify({ ok: true }));
+}
+
+const [cmd, a1, a2, a3, a4] = process.argv.slice(2);
 const komandi = {
   novi: () => novi(),
   chakashti: () => chakashti(),
@@ -458,7 +689,12 @@ const komandi = {
   kachi: () => kachi(a1, a2),
   rachna: () => rachna(a1, a2 || "без причина"),
   zaseknata: () => zaseknata(a1, a2 || "без описание"),
-  belezhka: () => pratiTekst(a1 || "").then(() => console.log('{"ok":true}'))
+  belezhka: () => pratiTekst(a1 || "").then(() => console.log('{"ok":true}')),
+  neplateni: () => neplateni(),
+  "demo-zapochni": () => demoZapochni(a1),
+  "demo-rezh": () => demoRezh(a1, a2, a3, a4),
+  "demo-tg": () => demoTg(a1, a2),
+  "demo-otkaz": () => demoOtkaz(a1, a2 || "без причина")
 };
 if (!komandi[cmd]) {
   console.error("команди: " + Object.keys(komandi).join(", "));
