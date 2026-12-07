@@ -1,0 +1,5 @@
+# pesenta.bg — RFC 9116
+Contact: mailto:sales@pesenta.bg
+Expires: 2027-12-07T00:00:00.000Z
+Preferred-Languages: bg
+Canonical: https://pesenta.bg/.well-known/security.txt
