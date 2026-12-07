@@ -9,7 +9,12 @@
 //   node tools/odobrenie.mjs novi                 нови платени поръчки (JSON)
 //   node tools/odobrenie.mjs chakashti            избрани / „наново“ / заседнали (JSON)
 //   node tools/odobrenie.mjs zapochni PSN-…       ключалка: ред в odobrenia, status generira
-//   node tools/odobrenie.mjs zapochni PSN-… --nanovo   същото за „Наново“ (opiti+1)
+//   node tools/odobrenie.mjs zapochni PSN-… --nanovo   същото за бутона „Наново“
+//   node tools/odobrenie.mjs zapochni PSN-… --belezhka има нови бележки от Telegram: заключва и ги печата
+//   node tools/odobrenie.mjs opit PSN-…           преди всяко ново генериране в Suno (брояч и таван)
+//   node tools/odobrenie.mjs zapazi PSN-… 1|2 "<заглавие>"   тази версия остава, ще има още песен
+//   node tools/odobrenie.mjs izberi PSN-… 0|1|2   изборът е дошъл с бележка (0 = само запазените)
+//   node tools/odobrenie.mjs varni PSN-…          отключва без промяна
 //   node tools/odobrenie.mjs snimki PSN-… <папка> снимките на клиента от R2 (до 30)
 //   node tools/odobrenie.mjs tg1 PSN-… <данни.json>   съобщение №1: текст, илюстрация, бутони
 //   node tools/odobrenie.mjs kachi PSN-… <данни.json> MP3 + писмо в R2, после /odobrenie/gotova
@@ -38,6 +43,8 @@ const MIN_VAZRAST = 15;
 // Колко минути след гласова/текстова бележка в Telegram да не тръгва новото генериране —
 // време Мирослав да поправи грешно чуто (ботът му връща какво е разбрал).
 const BELEZHKA_CHAKANE_MIN = 2;
+// Таван на генериранията в Suno за една поръчка (всяко е по 20 кредита). Беше 3 до 07.12.2026.
+const MAX_OPITI = 5;
 
 function tayna(ime) {
   const f = path.join(os.homedir(), ime);
@@ -165,35 +172,139 @@ async function novi() {
   console.log(JSON.stringify(izhod, null, 1));
 }
 
+// Бележките на Мирослав от Telegram: „[<време ISO>|опит N|<състояние>] текст“ на ред.
+// Нови са тези с време след belezhka_vidyana_at. Старите редове „[опит N] …“ (преди
+// 07.12.2026) нямат време и не се броят за нови.
+const RED_S_VREME = /^\[(\d{4}-\d\d-\d\dT[\d:.]+Z)\|опит (\d+)\|([a-z_]+)\] (.*)$/;
+function noviBelezhki(belezhka, vidyana) {
+  return String(belezhka || "").split("\n").map((l) => RED_S_VREME.exec(l)).filter(Boolean)
+    .filter((m) => m[1] > (vidyana || ""))
+    .map((m) => ({ koga: m[1], opit: Number(m[2]), pri_status: m[3], tekst: m[4] }));
+}
+const zapazeniOt = (r) => { try { return r && r.zapazeni ? JSON.parse(r.zapazeni) : []; } catch { return []; } };
+// При тези състояния автоматът не пипа поръчката, дори да има нова бележка.
+const NE_PIPAY = ["generira", "prashta", "izpratena", "rachna"];
+
 async function chakashti() {
-  const redove = sql(`SELECT order_no, status, izbrana, suno_v1, suno_v2, tekst, kie_task,
-      opiti, tg_msg1, tg_msg2, updated_at, greshka, belezhka, belezhka_at
+  const redove = sql(`SELECT order_no, status, predi_status, izbrana, zapazeni, suno_v1, suno_v2, tekst, kie_task,
+      opiti, tg_msg1, tg_msg2, page_url, updated_at, greshka, belezhka, belezhka_at, belezhka_vidyana_at
     FROM odobrenia
-    WHERE (status = 'izbrana'
-       -- Бележка от Мирослав по-нова от 2 минути още може да бъде поправена — изчакваме.
-       OR (status = 'nanovo' AND (belezhka_at IS NULL OR belezhka_at < ${lit(new Date(Date.now() - BELEZHKA_CHAKANE_MIN * 60e3).toISOString())})))
-       OR (status = 'generira' AND updated_at < ${lit(new Date(Date.now() - 2 * 3600e3).toISOString())})
+    WHERE status IN ('izbrana','nanovo','generira')
+       OR (belezhka_at IS NOT NULL AND belezhka_at > COALESCE(belezhka_vidyana_at, ''))
     ORDER BY updated_at`);
-  console.log(JSON.stringify(redove.map((r) => ({
-    ...r, deystvie: r.status === "izbrana" ? "podgotvi" : r.status === "nanovo" ? "nanovo" : "zasednala"
-  })), null, 1));
+  const t = Date.now();
+  const izhod = [];
+  for (const r of redove) {
+    const novi = noviBelezhki(r.belezhka, r.belezhka_vidyana_at);
+    // Бележка по-нова от 2 минути още може да бъде допълнена или поправена — изчакваме.
+    const pryasna = r.belezhka_at && t - Date.parse(r.belezhka_at) < BELEZHKA_CHAKANE_MIN * 60e3;
+    let deystvie = null;
+    if (r.status === "generira") {
+      if (t - Date.parse(r.updated_at) > 2 * 3600e3) deystvie = "zasednala";
+    } else if (NE_PIPAY.includes(r.status)) {
+      deystvie = null;
+    } else if (novi.length) {
+      deystvie = pryasna ? null : "belezhka";     // бележката е преди всичко друго
+    } else if (r.status === "izbrana") deystvie = "podgotvi";
+    else if (r.status === "nanovo") deystvie = pryasna ? null : "nanovo";
+    if (!deystvie) continue;
+    izhod.push({ ...r, zapazeni: zapazeniOt(r), belezhki_novi: novi, deystvie });
+  }
+  console.log(JSON.stringify(izhod, null, 1));
 }
 
-async function zapochni(n, nanovo) {
+// zapochni PSN              нова поръчка (ред в odobrenia)
+// zapochni PSN --nanovo     след бутона „Наново“
+// zapochni PSN --belezhka   има нови бележки: заключва от каквото и да е състояние, помни
+//                           предишното в predi_status и ПЕЧАТА бележките, които поема.
+// Броячът opiti вече не се пипа тук, а в „opit“ — точно преди ново генериране в Suno.
+async function zapochni(n, rezhim) {
   proveriNomer(n);
   const t = sega();
-  if (nanovo) {
-    sql(`UPDATE odobrenia SET status='generira', opiti=opiti+1, izbrana=NULL, greshka=NULL, updated_at=${lit(t)}
+  let poeti = [], predi = null;
+  if (rezhim === "--nanovo") {
+    sql(`UPDATE odobrenia SET status='generira', predi_status='nanovo', greshka=NULL, updated_at=${lit(t)}
          WHERE order_no=${lit(n)} AND status='nanovo'`);
+  } else if (rezhim === "--belezhka") {
+    const o = sql(`SELECT status, belezhka, belezhka_at, belezhka_vidyana_at FROM odobrenia WHERE order_no=${lit(n)}`)[0];
+    if (!o) throw new Error("няма ред в odobrenia");
+    poeti = noviBelezhki(o.belezhka, o.belezhka_vidyana_at);
+    if (!poeti.length) throw new Error("няма нови бележки");
+    predi = o.status;
+    // belezhka_at в условието: ако в този миг дойде още една бележка, тя остава нова за следващото пускане.
+    sql(`UPDATE odobrenia SET status='generira', predi_status=status, belezhka_vidyana_at=${lit(o.belezhka_at)},
+           greshka=NULL, updated_at=${lit(t)}
+         WHERE order_no=${lit(n)} AND status NOT IN (${NE_PIPAY.map(lit).join(",")}) AND belezhka_at=${lit(o.belezhka_at)}`);
   } else {
     // PRIMARY KEY е ключалката: втори опит за същата поръчка гърми тук.
     sql(`INSERT OR IGNORE INTO odobrenia (order_no, status, created_at, updated_at)
          VALUES (${lit(n)}, 'generira', ${lit(t)}, ${lit(t)})`);
   }
-  const r = sql(`SELECT status, updated_at FROM odobrenia WHERE order_no=${lit(n)}`)[0];
+  const r = sql(`SELECT status, updated_at, opiti, izbrana, zapazeni FROM odobrenia WHERE order_no=${lit(n)}`)[0];
   const moy = r && r.status === "generira" && r.updated_at === t;
-  console.log(JSON.stringify({ ok: moy, status: r && r.status }));
+  console.log(JSON.stringify({
+    ok: moy, status: r && r.status,
+    ...(rezhim === "--belezhka" && moy ? { predi_status: predi, opiti: r.opiti, izbrana: r.izbrana, zapazeni: zapazeniOt(r), belezhki: poeti } : {})
+  }, null, 1));
   if (!moy) process.exit(3);
+}
+
+function zakliuchena(n) {
+  const o = sql(`SELECT status, predi_status, opiti, izbrana, zapazeni, suno_v1, suno_v2 FROM odobrenia WHERE order_no=${lit(n)}`)[0];
+  if (!o || o.status !== "generira") throw new Error("поръчката не е заключена (status " + (o && o.status) + ") — първо zapochni");
+  return o;
+}
+
+// opit PSN — вика се точно преди ВСЯКО ново генериране в Suno след първото. Вдига брояча
+// и пази тавана. Код 5 = таванът е стигнат, не генерирай.
+async function opit(n) {
+  proveriNomer(n);
+  const o = zakliuchena(n);
+  if (o.opiti >= MAX_OPITI) {
+    console.log(JSON.stringify({ ok: false, opiti: o.opiti, tavan: MAX_OPITI }));
+    process.exit(5);
+  }
+  sql(`UPDATE odobrenia SET opiti=opiti+1 WHERE order_no=${lit(n)} AND status='generira'`);
+  console.log(JSON.stringify({ ok: true, opiti: o.opiti + 1, tavan: MAX_OPITI }));
+}
+
+// zapazi PSN 1|2 "<заглавие>" — Мирослав иска тази версия ДА ОСТАНЕ и да има още песен към
+// същата поръчка. Записва я в zapazeni; следващото tg1 сменя suno_v1/v2 с новите версии.
+async function zapazi(n, versia, zaglavie) {
+  proveriNomer(n);
+  const v = Number(versia);
+  if (v !== 1 && v !== 2) throw new Error("версията е 1 или 2");
+  const o = zakliuchena(n);
+  const id = v === 1 ? o.suno_v1 : o.suno_v2;
+  if (!id) throw new Error("няма suno_v" + v);
+  const sp = zapazeniOt(o);
+  if (!sp.some((z) => z.id === id)) sp.push({ id, url: "https://suno.com/song/" + id, opit: o.opiti, versia: v, zaglavie: zaglavie || "" });
+  sql(`UPDATE odobrenia SET zapazeni=${lit(JSON.stringify(sp))} WHERE order_no=${lit(n)} AND status='generira'`);
+  console.log(JSON.stringify({ ok: true, zapazeni: sp }, null, 1));
+}
+
+// izberi PSN 0|1|2 — само когато Мирослав го е казал с бележка („взимам версия 2“,
+// „прати само запазената“). 0 = нито една от текущите две, само запазените.
+async function izberi(n, versia) {
+  proveriNomer(n);
+  const v = Number(versia);
+  if (![0, 1, 2].includes(v)) throw new Error("версията е 0, 1 или 2");
+  const o = zakliuchena(n);
+  if (v === 0 && !zapazeniOt(o).length) throw new Error("няма запазени версии — 0 не може");
+  const t = sega();
+  sql(`UPDATE odobrenia SET status='izbrana', izbrana=${v}, izbrano_at=${lit(t)}, updated_at=${lit(t)}
+       WHERE order_no=${lit(n)} AND status='generira'`);
+  console.log(JSON.stringify({ ok: true, izbrana: v, zapazeni: zapazeniOt(o) }));
+}
+
+// varni PSN — отключва без промяна: връща състоянието отпреди zapochni --belezhka
+// (напр. бележката е била само отговор на въпрос и вече е записана във файловете).
+async function varni(n) {
+  proveriNomer(n);
+  const o = zakliuchena(n);
+  const kam = o.predi_status && !NE_PIPAY.includes(o.predi_status) ? o.predi_status : "zaseknata";
+  sql(`UPDATE odobrenia SET status=${lit(kam)}, updated_at=${lit(sega())} WHERE order_no=${lit(n)} AND status='generira'`);
+  console.log(JSON.stringify({ ok: true, status: kam }));
 }
 
 async function snimki(n, papka) {
@@ -226,7 +337,7 @@ async function tg1(n, fail) {
   if (!Array.isArray(d.suno) || d.suno.length < 2) throw new Error("трябват две версии в suno[]");
   for (const s of d.suno) if (!/^https:\/\/suno\.com\/song\/[\w-]+/.test(s.url || "")) throw new Error("лош song_url: " + s.url);
   if (!fs.existsSync(d.ilyustracia || "")) throw new Error("няма файл с илюстрацията: " + d.ilyustracia);
-  const o = sql(`SELECT status, opiti FROM odobrenia WHERE order_no=${lit(n)}`)[0];
+  const o = sql(`SELECT status, opiti, zapazeni FROM odobrenia WHERE order_no=${lit(n)}`)[0];
   if (!o || o.status !== "generira") throw new Error("поръчката не е в generira (status " + (o && o.status) + ")");
   const s = sql(`SELECT MAX(customer_name) AS ime, GROUP_CONCAT(art_name, ' + ') AS art, SUM(total_eur_c) AS c
                  FROM sales WHERE order_no=${lit(n)}`)[0] || {};
@@ -242,7 +353,9 @@ async function tg1(n, fail) {
     (s.ime || "") + " · " + ((s.c || 0) / 100).toFixed(2).replace(".", ",") + " €\n" +
     "„" + d.zaglavie + "“ — " + (d.opisanie || "") + "\n" +
     "Версия 1: " + (d.suno[0].trae || "?") + " · Версия 2: " + (d.suno[1].trae || "?") +
-    "\nSuno: " + d.krediti_suno + " кр. · сваляне след избора: 1 кр.").slice(0, 1020);
+    "\nSuno: " + d.krediti_suno + " кр. · сваляне след избора: 1 кр." +
+    (zapazeniOt(o).length ? "\nЗапазени от преди: " + zapazeniOt(o).map((z) => "„" + (z.zaglavie || "версия " + z.versia) + "“").join(", ") + " — тръгват заедно с избраната." : "") +
+    "\nБележка: отговори с текст или гласово, колкото пъти трябва.").slice(0, 1020);
   const bytes = fs.readFileSync(d.ilyustracia);
   const fd = new FormData();
   fd.append("chat_id", chat());
@@ -260,7 +373,7 @@ async function tg1(n, fail) {
 
   sql(`UPDATE odobrenia SET status='chaka_izbor', suno_v1=${lit(d.suno[0].id)}, suno_v2=${lit(d.suno[1].id)},
        tekst=${lit(d.tekst)}, kie_task=${lit(d.kie_task)}, kie_prompt=${lit(d.kie_prompt)},
-       tg_msg1=${m1.message_id}, krediti_suno=COALESCE(krediti_suno,0)+${Number(d.krediti_suno) || 0},
+       izbrana=NULL, tg_msg1=${m1.message_id}, krediti_suno=COALESCE(krediti_suno,0)+${Number(d.krediti_suno) || 0},
        krediti_kie=COALESCE(krediti_kie,0)+${Number(d.krediti_kie) || 0}, greshka=NULL, updated_at=${lit(sega())}
        WHERE order_no=${lit(n)} AND status='generira'`);
   console.log(JSON.stringify({ ok: true, tg_msg1: m1.message_id }));
@@ -274,7 +387,7 @@ async function kachi(n, fail) {
   proveriNomer(n);
   const d = JSON.parse(fs.readFileSync(fail, "utf8"));
   const o = sql(`SELECT status FROM odobrenia WHERE order_no=${lit(n)}`)[0];
-  if (!o || !["izbrana", "spryana", "greshka"].includes(o.status)) throw new Error("status " + (o && o.status) + " не е за качване");
+  if (!o || !["izbrana", "spryana", "greshka", "generira"].includes(o.status)) throw new Error("status " + (o && o.status) + " не е за качване");
   let s = sql(`SELECT customer_email FROM sales WHERE order_no=${lit(n)} AND customer_email IS NOT NULL LIMIT 1`)[0];
   // Пробните номера PSN-991231-* нямат продажба; Worker-ът ги пуска само до NOTIFY_EMAILS.
   if (!s && /^PSN-991231-/.test(n) && process.env.PROBA_TO) s = { customer_email: process.env.PROBA_TO };
@@ -327,15 +440,19 @@ async function rachna(n, prichina) {
 async function zaseknata(n, greshka) {
   proveriNomer(n);
   sql(`UPDATE odobrenia SET status='zaseknata', greshka=${lit(greshka)}, updated_at=${lit(sega())} WHERE order_no=${lit(n)}`);
-  await pratiTekst("⚠ " + n + " спря: " + greshka + "\nАвтоматът не я пипа повече, докато не кажеш.");
+  await pratiTekst("⚠ " + n + " спря: " + greshka + "\nОтговори на това съобщение с текст или гласово и продължавам.");
   console.log(JSON.stringify({ ok: true }));
 }
 
-const [cmd, a1, a2] = process.argv.slice(2);
+const [cmd, a1, a2, a3] = process.argv.slice(2);
 const komandi = {
   novi: () => novi(),
   chakashti: () => chakashti(),
-  zapochni: () => zapochni(a1, a2 === "--nanovo"),
+  zapochni: () => zapochni(a1, a2 || ""),
+  opit: () => opit(a1),
+  zapazi: () => zapazi(a1, a2, a3),
+  izberi: () => izberi(a1, a2),
+  varni: () => varni(a1),
   snimki: () => snimki(a1, a2),
   tg1: () => tg1(a1, a2),
   kachi: () => kachi(a1, a2),

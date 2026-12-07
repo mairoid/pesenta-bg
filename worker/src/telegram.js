@@ -230,7 +230,8 @@ export async function handleGotova(request, env, { timingSafeEqual, signedToken 
 
   const red = await env.DB.prepare("SELECT status FROM odobrenia WHERE order_no=?").bind(orderNo).first();
   if (!red) return Response.json({ error: "няма ред в odobrenia" }, { status: 404 });
-  if (red.status !== "izbrana" && red.status !== "spryana" && red.status !== "greshka") {
+  /* generira: автоматът е заключил поръчката, за да преправи писмото по бележка. */
+  if (!["izbrana", "spryana", "greshka", "generira"].includes(red.status)) {
     return Response.json({ error: "състоянието е " + red.status }, { status: 409 });
   }
   const { p, greshka } = await chetiPismo(env, orderNo);
@@ -244,7 +245,8 @@ export async function handleGotova(request, env, { timingSafeEqual, signedToken 
     "До: " + (p.toName ? p.toName + " <" + p.to + ">" : p.to) + "\n" +
     "Тема: " + p.subject + "\n" +
     "Прикачено: " + p.mp3.map(f => f.name).join(", ") + " (" + mb.toFixed(1) + " MB)\n\n" +
-    "Отвори прегледа и страницата. Писмото тръгва чак след „Изпрати“.";
+    "Отвори прегледа и страницата. Писмото тръгва чак след „Изпрати“.\n" +
+    "Искаш промяна в писмото? Отговори тук с текст или гласово — ще ти пратя нов преглед.";
   const bt = [[{ text: "👁 Преглед на писмото", url: pregled }]];
   if (p.page_url) bt.push([{ text: "🎵 Страницата на песента", url: p.page_url }]);
   bt.push([{ text: "✓ Изпрати на клиента", callback_data: "izprati:" + orderNo }, { text: "⏸ Спри", callback_data: "spri:" + orderNo }]);
@@ -293,32 +295,61 @@ export async function handlePismoPregled(request, env, orderNo, { signedToken, t
 }
 
 /* ---------------- Бележка от Мирослав: отговор на съобщението на поръчката ----------------
-   (28.11.2026) Текст или гласово като Reply на съобщение, в което стои номерът PSN-….
-   Бележката се записва в odobrenia.belezhka и поръчката минава в „nanovo“; задачата на
-   компютъра я чете при следващото генериране. Редовете са по опити: „[опит N] …“ —
-   втора бележка за същия опит заменя първата (поправка на грешно чуто). */
+   (28.11.2026; преправено 07.12.2026) Текст или гласово в чата на бота.
+   Бележките се трупат в odobrenia.belezhka, по една на ред:
+     [<време ISO>|опит N|<състоянието в момента>] текст
+   (старите редове от преди 07.12 са „[опит N] текст“). Бележка се приема при ВСЯКО
+   състояние освен пратена / праща се / ръчна — и колкото пъти трябва: за песента,
+   за втора песен, за писмото. Състоянието НЕ се пипа тук; задачата на компютъра
+   вижда, че belezhka_at е по-ново от belezhka_vidyana_at, заключва поръчката и чете
+   всички нови бележки заедно. */
 const PSN_V_TEKST = /PSN-[0-9]{6}-[0-9]{4}/;
 const BELEZHKA_MAX = 1500;
+const BELEZHKI_OBSHTO_MAX = 30000;
 const GLAS_MAX_SEK = 180;
 const GLAS_MODEL = "@cf/openai/whisper-large-v3-turbo";
+const BEZ_BELEZHKA = ["prashta", "izpratena", "rachna"];
+const RED_S_VREME = /^\[(\d{4}-\d\d-\d\dT[\d:.]+Z)\|/;
 
 export async function prilozhiBelezhka(db, orderNo, tekst, nowIso) {
   const chist = String(tekst || "").replace(/\s+/g, " ").trim().slice(0, BELEZHKA_MAX);
   if (!chist) return { ok: false, otgovor: "Празна бележка — нищо не записах." };
-  const red = await db.prepare("SELECT status, opiti, belezhka FROM odobrenia WHERE order_no=?").bind(orderNo).first();
+  const red = await db.prepare(
+    "SELECT status, opiti, belezhka, belezhka_vidyana_at FROM odobrenia WHERE order_no=?"
+  ).bind(orderNo).first();
   if (!red) return { ok: false, otgovor: "Няма поръчка " + orderNo + " в одобренията." };
-  if (red.status !== "chaka_izbor" && red.status !== "nanovo") {
-    return { ok: false, otgovor: orderNo + " е „" + (IMENA[red.status] || red.status) + "“. Бележка приемам само докато чака избор на версия." };
+  if (BEZ_BELEZHKA.includes(red.status)) {
+    return { ok: false, otgovor: orderNo + " е „" + (IMENA[red.status] || red.status) + "“ — тук бележка вече не помага." };
   }
-  const etiket = "[опит " + red.opiti + "] ";
-  const redove = red.belezhka ? String(red.belezhka).split("\n") : [];
-  if (redove.length && redove[redove.length - 1].startsWith(etiket)) redove.pop();
-  redove.push(etiket + chist);
+  const staro = red.belezhka ? String(red.belezhka) : "";
+  if (staro.length + chist.length > BELEZHKI_OBSHTO_MAX) {
+    return { ok: false, otgovor: orderNo + ": събраха се твърде много бележки. Довърши я в сесия на компютъра." };
+  }
+  const vsichko = (staro ? staro + "\n" : "") + "[" + nowIso + "|опит " + red.opiti + "|" + red.status + "] " + chist;
+  /* updated_at не се пипа: по него се мери заседнало генериране и ключалката на zapochni. */
   const r = await db.prepare(
-    "UPDATE odobrenia SET status='nanovo', belezhka=?, belezhka_at=?, updated_at=? WHERE order_no=? AND status IN ('chaka_izbor','nanovo')"
-  ).bind(redove.join("\n"), nowIso, nowIso, orderNo).run();
-  if (!(r.meta && r.meta.changes > 0)) return { ok: false, otgovor: orderNo + ": състоянието се смени междувременно, не записах." };
-  return { ok: true, tekst: chist, opit: red.opiti };
+    "UPDATE odobrenia SET belezhka=?, belezhka_at=? WHERE order_no=? AND status NOT IN ('prashta','izpratena','rachna') AND COALESCE(belezhka,'')=?"
+  ).bind(vsichko, nowIso, orderNo, staro).run();
+  if (!(r.meta && r.meta.changes > 0)) return { ok: false, otgovor: orderNo + ": нещо се смени в същия миг, не записах. Прати я пак." };
+  const vidyana = red.belezhka_vidyana_at || "";
+  const chakat = vsichko.split("\n").filter(l => { const m = RED_S_VREME.exec(l); return m && m[1] > vidyana; }).length;
+  return { ok: true, tekst: chist, opit: red.opiti, status: red.status, chakat };
+}
+
+/* За коя поръчка е съобщението: 1) Reply на съобщение с номер; 2) номер в самия текст;
+   3) ако има точно една отворена поръчка — за нея (гласово от телефона без Reply). */
+async function koyaPorachka(db, m) {
+  const otg = m.reply_to_message;
+  const a = otg && PSN_V_TEKST.exec(String(otg.text || otg.caption || ""));
+  if (a) return { nomer: a[0] };
+  const b = PSN_V_TEKST.exec(String(m.text || m.caption || ""));
+  if (b) return { nomer: b[0] };
+  const r = await db.prepare(
+    "SELECT order_no FROM odobrenia WHERE status NOT IN ('prashta','izpratena','rachna','otkaz') ORDER BY updated_at DESC LIMIT 2"
+  ).all();
+  const redove = (r && r.results) || [];
+  if (redove.length === 1) return { nomer: redove[0].order_no, edinstvena: true };
+  return { nomer: null, broy: redove.length };
 }
 
 async function glasVTekst(env, glas) {
@@ -336,12 +367,16 @@ async function glasVTekst(env, glas) {
 async function handleSaobshtenie(env, m) {
   const chat = m.chat.id;
   const kazhi = (text) => tg(env, "sendMessage", { chat_id: chat, text, reply_parameters: { message_id: m.message_id, allow_sending_without_reply: true } });
-  const otg = m.reply_to_message;
-  const nomer = otg && PSN_V_TEKST.exec(String(otg.text || otg.caption || ""));
   const glas = m.voice || m.audio;
-  if (!nomer || (!m.text && !glas)) {
-    return kazhi("За бележка към песен: отговори (Reply) на съобщението на поръчката — с текст или с гласово. Иначе не знам за коя поръчка е.");
+  if (!m.text && !glas) return kazhi("Приемам текст или гласово.");
+  if (m.text && m.text.startsWith("/")) return kazhi("Пиши ми бележка към поръчка — с текст или гласово. Команди няма.");
+  const koya = await koyaPorachka(env.DB, m);
+  if (!koya.nomer) {
+    return kazhi(koya.broy
+      ? "Има няколко отворени поръчки. Отговори (Reply) на съобщението на тази, за която е бележката."
+      : "В момента няма отворена поръчка, за която да запиша бележка.");
   }
+  const nomer = [koya.nomer];
   let tekst = m.text || "";
   if (glas) {
     try { tekst = await glasVTekst(env, glas); }
@@ -350,8 +385,12 @@ async function handleSaobshtenie(env, m) {
   }
   const rez = await prilozhiBelezhka(env.DB, nomer[0], tekst, new Date().toISOString());
   if (!rez.ok) return kazhi("⚠ " + rez.otgovor);
-  return kazhi((glas ? "🎙 Чух: " : "📝 Записах: ") + "„" + rez.tekst + "“\n\n↻ " + nomer[0] +
-    ": нови версии с тази бележка, тръгват след 2 минути (нови кредити в Suno). Ако съм разбрал грешно, отговори пак — важи последното.");
+  const sled = rez.status === "generira"
+    ? "Автоматът работи по нея в момента — ще я прочете, щом свърши."
+    : "Автоматът я поема до няколко минути.";
+  return kazhi((glas ? "🎙 Чух: " : "📝 Записах: ") + "„" + rez.tekst + "“\n\n" + nomer[0] +
+    (rez.chakat > 1 ? " · " + rez.chakat + " бележки чакат" : "") + "\n" + sled +
+    " Можеш да пратиш още — събирам всички. Ако съм чул грешно, поправи ме със следваща бележка.");
 }
 
 export async function handleTelegram(request, env, pom) {

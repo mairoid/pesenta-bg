@@ -274,7 +274,14 @@ CREATE TABLE IF NOT EXISTS odobrenia (
   -- Бележки от Мирослав за следващото генериране (отговор в Telegram, текст или глас).
   -- По един ред на опит: „[опит N] …“. На живо: ALTER TABLE odobrenia ADD COLUMN … (28.11.2026).
   belezhka        TEXT,
-  belezhka_at     TEXT
+  belezhka_at     TEXT,
+  -- 07.12.2026: бележките се трупат („[време|опит N|състояние] текст“) и се приемат на всеки
+  -- етап. Нови са тези след belezhka_vidyana_at. zapazeni: JSON списък с версии, които остават,
+  -- когато към поръчката се прави още песен. predi_status: състоянието преди заключването.
+  -- На живо: три пъти ALTER TABLE odobrenia ADD COLUMN …; връщане: DROP COLUMN.
+  belezhka_vidyana_at TEXT,
+  zapazeni        TEXT,
+  predi_status    TEXT
 );
 CREATE INDEX IF NOT EXISTS idx_odobrenia_status ON odobrenia(status);
 -- В D1 (еднократно): командата е в log.md на THIRD BRAIN от 28.11.2026.
