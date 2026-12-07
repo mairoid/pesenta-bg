@@ -323,7 +323,14 @@ export function pismoPodpis(lang) {
 
 export function napomnyanePismo(env, r, p, email, sega, koe) {
   const en = /\(EN\)/.test(String(r.vid || ""));
-  const link = (en && env.PAYMENT_LINK_EN) || env.PAYMENT_LINK;
+  /* Песен с видео (plan = pesenVideo) има своя каса и цена — 24,90 € (07.12.2026).
+     Преди напомнянето винаги даваше 19,90 € и касата само за песен. Английска
+     каса за видео няма, затова там остава песента. */
+  const video = !en && String((p && p.plan) || "") === "pesenVideo" && !!env.PAYMENT_LINK_VIDEO;
+  const link = video ? env.PAYMENT_LINK_VIDEO : ((en && env.PAYMENT_LINK_EN) || env.PAYMENT_LINK);
+  const cena = video ? "24,90 €" : "19,90 €";
+  const gotova = video ? "Песента и видеото са при теб до 24 часа след плащането"
+    : "Песента е при теб до 24 часа след плащането";
   const url = link + (link.indexOf("?") === -1 ? "?" : "&") +
     "client_reference_id=" + encodeURIComponent(r.order_no) +
     "&prefilled_email=" + encodeURIComponent(email) + "&locale=" + (en ? "auto" : "bg");
@@ -371,7 +378,7 @@ export function napomnyanePismo(env, r, p, email, sega, koe) {
       A("Пишем ти за последно за поръчка <strong>" + nomer + "</strong>: историята ти" + (zaKogo ? " за " + xmlEscape(zaKogo) : "") +
         " още стои при нас и чака само плащането."),
       pismoButon(url, "Плащам и започвате"),
-      A("19,90 €. Песента е при теб до 24 часа след плащането — или ти връщаме парите."),
+      A(cena + ". " + gotova + " — или ти връщаме парите."),
       A("Ако нещо те спря на плащането, отговори на това писмо или ни звънни по всяко време на " + tel + "."),
       A("Ако си се отказал, не е нужно да правиш нищо — повече няма да ти пишем за тази поръчка.", "font-size:13px;color:#A9A4C9;")
     ]) };
@@ -383,10 +390,10 @@ export function napomnyanePismo(env, r, p, email, sega, koe) {
     A("Поръчката <strong>" + nomer + "</strong> още не е платена, затова не сме започнали."),
     A("Имаше ли проблем на плащането? Ако картата не мина, страницата не се отвори или нещо не беше ясно, " +
       "отговори на това писмо с един ред и ще го оправим. При технически проблем можеш и да ни звъннеш по всяко време на " + tel + "."),
-    A("Ако всичко е наред, плащането е тук — 19,90 €:"),
+    A("Ако всичко е наред, плащането е тук — " + cena + (video ? " за песента и видеото" : "") + ":"),
     pismoButon(url, "Плащам и започвате"),
     (predi ? A("Поводът е на " + d[3] + "." + d[2] + "." + d[1] + " — платиш ли днес, песента е при теб навреме.") : ""),
-    A("Песента е при теб до 24 часа след плащането — или ти връщаме парите.")
+    A(gotova + " — или ти връщаме парите.")
   ]) };
 }
 

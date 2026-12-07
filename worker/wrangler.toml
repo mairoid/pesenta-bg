@@ -93,6 +93,9 @@ MAIL_SENDER_NAME = "Песента"
 # PAYMENT_LINK_EN се добавя, щом английската Payment Link бъде създадена.
 PAYMENT_LINK = "https://buy.stripe.com/8x25kEf5e92r9h81Rh9IQ00"
 PAYMENT_LINK_EN = "https://buy.stripe.com/3cI8wQcX6guT64W9jJ9IQ02"
+# Песен с видео, 24,90 € — същата като paymentLinks.pesenVideo в assets/js/payments.js.
+# Напомнянето я дава, когато брифът е с plan = pesenVideo (07.12.2026).
+PAYMENT_LINK_VIDEO = "https://buy.stripe.com/fZuaEYbT26Ujbpg67x9IQ06"
 # Ваучер за песен (15.10.2026). Името на артикула в бележката и в одиторския файл.
 VAUCHER_ART_NAME = "Ваучер за песен по поръчка"
 # Идентификаторът на Stripe Payment Link „Ваучер за песен“ — plink_… (така идва в

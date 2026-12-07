@@ -48,9 +48,13 @@ brif("PSN-14", 30, { poleta: { email: "nepishi@example.com" } });               
 db.prepare("INSERT INTO napomnyania VALUES (?,?,?,?,?)").run("PSN-14", predi(20), null, 0, "ръчно: не се пише");
 brif("PSN-15", 30, { poleta: { email: "vaucher@example.com" } });                                     // платена с ваучер
 db.prepare("INSERT INTO vaucheri VALUES (?,?)").run("PSN-V1", "PSN-15");
+brif("PSN-16", 30, { poleta: { email: "video@example.com", plan: "pesenVideo" } });                   // песен с видео → 24,90 € и касата за видео
+brif("PSN-17", 30, { poleta: { email: "video2@example.com", plan: "pesenVideo" } });                  // песен с видео, второ писмо
+db.prepare("INSERT INTO napomnyania VALUES (?,?,?,?,?)").run("PSN-17", predi(20), "video2@example.com", 1, null);
 
 const env = { DB, BREVO_API_KEY: "proba", MAIL_SENDER: "sales@pesenta.bg", MAIL_SENDER_NAME: "Песента",
-  PAYMENT_LINK: "https://buy.stripe.com/proba" };
+  PAYMENT_LINK: "https://buy.stripe.com/proba",
+  PAYMENT_LINK_VIDEO: "https://buy.stripe.com/proba-video" };
 const pisma = [];
 const star = globalThis.fetch;
 globalThis.fetch = async (url, o) => { pisma.push({ url, telo: JSON.parse(o.body) }); return { ok: true }; };
@@ -60,9 +64,9 @@ try { r1 = await napomniNeplateni(env, SEGA); r2 = await napomniNeplateni(env, S
 const za = (e) => pisma.find((p) => p.telo.to[0].email === e);
 const red = (no) => db.prepare("SELECT * FROM napomnyania WHERE order_no = ?").get(no);
 console.log("  първо пускане:", JSON.stringify(r1), " второ:", JSON.stringify(r2));
-proveri(r1.prateni === 5, "трябваше 5 писма (PSN-1, 9, 11, 12 първо и PSN-13 второ), а са " + r1.prateni);
+proveri(r1.prateni === 7, "трябваше 7 писма (PSN-1, 9, 11, 12, 16 първо и PSN-13, 17 второ), а са " + r1.prateni);
 proveri(r2.prateni === 0 && r2.pregledani === 0, "второто пускане пак праща");
-proveri(pisma.length === 5, "Brevo е викан " + pisma.length + " пъти");
+proveri(pisma.length === 7, "Brevo е викан " + pisma.length + " пъти");
 
 const b = za("klient@example.com");
 proveri(b && b.telo.subject === "Песента ти още чака 🎶", "тема на българското");
@@ -85,6 +89,12 @@ proveri(nosht.prateni === 0 && nosht.pregledani === 0, "нощем (23:30 в С�
 const bp = za("bezpovod@example.com");
 proveri(bp && !bp.telo.htmlContent.includes("не е избран"), "„не е избран“ влиза в писмото");
 
+/* Песен с видео: своята каса и 24,90 €; песен без видео остава на 19,90 € */
+const vd = za("video@example.com"), vd2 = za("video2@example.com");
+proveri(vd && vd.telo.htmlContent.includes("buy.stripe.com/proba-video?client_reference_id=PSN-16") && vd.telo.htmlContent.includes("24,90 € за песента и видеото") && vd.telo.htmlContent.includes("Песента и видеото са при теб") && !vd.telo.htmlContent.includes("19,90"), "песен с видео: първото писмо е с грешна цена или каса");
+proveri(vd2 && vd2.telo.htmlContent.includes("buy.stripe.com/proba-video?client_reference_id=PSN-17") && vd2.telo.htmlContent.includes("24,90 €. Песента и видеото са при теб") && !vd2.telo.htmlContent.includes("19,90"), "песен с видео: второто писмо е с грешна цена или каса");
+proveri(b && b.telo.htmlContent.includes("buy.stripe.com/proba?client_reference_id=PSN-1") && b.telo.htmlContent.includes("19,90 €") && !b.telo.htmlContent.includes("24,90"), "песен без видео вече не е 19,90 €");
+proveri(e && !e.telo.htmlContent.includes("proba-video"), "английското писмо е с касата за видео");
 for (const [no, prichina] of [["PSN-4", "вътрешен адрес"], ["PSN-5", "без имейл"], ["PSN-6", "платил с друга поръчка"], ["PSN-7", "поводът мина"]])
   proveri(red(no) && red(no).ok === 0 && red(no).error === prichina, no + " трябваше „" + prichina + "“, а е " + JSON.stringify(red(no)));
 for (const no of ["PSN-2", "PSN-3", "PSN-10", "PSN-15"]) proveri(!red(no), no + " не бива да е пипан");
