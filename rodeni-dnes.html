@@ -53,10 +53,26 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Кой има рожден ден днес",
+    "description": "Кой е роден днес — известните рожденици по дата, обновени всяка сутрин по българско време. И идея за подарък.",
+    "url": "https://pesenta.bg/rodeni-dnes.html",
+    "inLanguage": "bg",
+    "isPartOf": {
+      "@type": "WebSite",
+      "url": "https://pesenta.bg/",
+      "name": "Песента",
+      "alternateName": "Pesenta.bg"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     "itemListElement": [
       { "@type": "ListItem", "position": 1, "name": "Начало", "item": "https://pesenta.bg/" },
-      { "@type": "ListItem", "position": 2, "name": "Родени на този ден" }
+      { "@type": "ListItem", "position": 2, "name": "Кой има рожден ден днес" }
     ]
   }
   </script>
@@ -74,7 +90,7 @@
     <a class="logo" href="index.html" aria-label="Песента — начало">
       <img src="assets/img/logo.svg" alt="Песента — песен по поръчка" width="190" height="44">
     </a>
-    <a class="btn btn-primary nav-cta" href="./#order" aria-label="Поръчай песен">Поръчай</a>
+    <a class="btn btn-primary nav-cta" href="./?povod=%D0%A0%D0%BE%D0%B6%D0%B4%D0%B5%D0%BD%20%D0%B4%D0%B5%D0%BD#order" aria-label="Поръчай песен">Поръчай</a>
     <button class="nav-toggle" aria-label="Меню" aria-expanded="false">☰</button>
     <nav class="main-nav" aria-label="Основна навигация" style="display:flex;position:static;padding:0;background:none;border:none;box-shadow:none;">
       <a href="index.html#demo">Демо песни</a>
@@ -83,7 +99,7 @@
       <a href="novini/">Новини</a>
       <a class="nav-vaucher" href="vaucher.html">Ваучер<span class="novo-znak">НОВО</span></a>
       <a class="lang-switch" href="en/" hreflang="en" lang="en" aria-label="English version">EN</a>
-      <a class="btn btn-primary" href="./#order" aria-label="Поръчай песен"><span>Поръчай<span class="btn-dop"> песен</span></span></a>
+      <a class="btn btn-primary" href="./?povod=%D0%A0%D0%BE%D0%B6%D0%B4%D0%B5%D0%BD%20%D0%B4%D0%B5%D0%BD#order" aria-label="Поръчай песен"><span>Поръчай<span class="btn-dop"> песен</span></span></a>
     </nav>
   </div>
 </header>
@@ -98,8 +114,8 @@
   <section class="section">
     <div class="container">
       <div class="section-head reveal">
-        <h1>Родени на този ден</h1>
-        <p>Всеки ден е рожден ден на някого, когото познаваш — певец, актьор, спортист, писател. Тук са родените на днешната дата, по българско време, и се сменят всяка полунощ. Ако сред тях е и твой приятел, най-хубавият подарък е песен, написана за него.</p>
+        <h1>Кой има рожден ден <span class="grad-text">днес</span></h1>
+        <p>Всеки ден е рожден ден на някого, когото познаваш — певец, актьор, спортист, писател. Тук са известните рожденици днес: родените на тази дата, по българско време, и се сменят всяка полунощ. Ако днес рожден ден има и твой приятел, най-хубавият подарък е песен, написана за него.</p>
       </div>
     </div>
   </section>
@@ -141,10 +157,58 @@
         <p>А днес рожден ден има и твой приятел? 🎁</p>
         <!-- Води към пълната поръчка, не към котва в началната: човек, дошъл
              тук от търсачка, няма защо да минава през героя. -->
-        <a class="btn btn-primary" href="./#order">Поръчай му персонална песен за 24 часа — 19,90 €</a>
+        <a class="btn btn-primary" href="./?povod=%D0%A0%D0%BE%D0%B6%D0%B4%D0%B5%D0%BD%20%D0%B4%D0%B5%D0%BD#order">Поръчай му персонална песен за 24 часа — 19,90 €</a>
       </div>
     </div>
   </section>
+
+  <!-- Въпросите са от заявките в Search Console (08.09–05.12.2026): „кой има
+       рожден ден днес“, „родени на тази дата“, „кой от приятелите ми има
+       рожден ден днес“. Текстът е в разметката, не в JS — за да го има и
+       когато списъкът горе не се зареди. -->
+  <section class="section" id="vaprosi">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">Питай смело</span>
+        <h2>Често задавани въпроси</h2>
+      </div>
+      <div class="faq-list reveal">
+        <details class="faq-item">
+          <summary>Кой има рожден ден днес?</summary>
+          <div class="faq-body">Списъкът горе показва известните хора, родени на днешната дата — певци, актьори, спортисти, писатели, първо българските. До всяко име е възрастта тази година. Денят се сменя в полунощ по българско време.</div>
+        </details>
+        <details class="faq-item">
+          <summary>Как да видя кой от приятелите ми има рожден ден днес?</summary>
+          <div class="faq-body">Тази страница показва само известни хора. Рождените дни на приятелите ти са там, където са записани — в календара или в контактите на телефона, или в социалната мрежа, в която сте приятели.</div>
+        </details>
+        <details class="faq-item">
+          <summary>Рожденият ден е днес или утре — ще стигне ли песента?</summary>
+          <div class="faq-body">Срокът е до 24 часа, тоест поръчка днес е готова утре. Ако е за самия ден, пиши ни на sales@pesenta.bg или се обади на +359 899 456 326, преди да поръчаш — при възможност става още същия ден. Подробно на <a href="podarak-pesen-za-rojden-den.html">подарък за рожден ден</a>.</div>
+        </details>
+        <details class="faq-item">
+          <summary>Какво значи звездичката до някои имена?</summary>
+          <div class="faq-body">Че човекът вече не е сред нас. Остава в списъка, защото е роден на тази дата, а възрастта до името е колко би навършил тази година.</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- svarzani -->
+  <section class="section svarzani" id="svarzani">
+    <div class="container">
+      <div class="section-head">
+        <h2>Още за деня</h2>
+      </div>
+      <ul class="svarzani-list">
+        <li><a href="imen-den-dnes.html">Кой има имен ден днес</a> <span>— имената по дата и календарът по месеци</span></li>
+        <li><a href="podarak-pesen-za-rojden-den.html">Подарък за рожден ден</a> <span>— песен с неговото име и вашите истории</span></li>
+        <li><a href="podarak-pesen-za-jubilej.html">Подарък за юбилей</a> <span>— за кръглите години, когато трябва цялата история</span></li>
+        <li><a href="podarak-v-poslednia-moment.html">Подарък в последния момент</a> <span>— когато рожденият ден е утре</span></li>
+        <li><a href="novini/kakvo-da-razkazhesh-lichna-pesen.html">Какво да разкажеш, за да стане песента лична</a> <span>— 12 идеи, преди да поръчаш</span></li>
+      </ul>
+    </div>
+  </section>
+  <!-- /svarzani -->
 
 </main>
 
