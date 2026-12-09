@@ -309,7 +309,20 @@ CREATE TABLE IF NOT EXISTS demota (
   greshka       TEXT,
   created_at    TEXT NOT NULL,
   updated_at    TEXT NOT NULL,
-  izprateno_at  TEXT
+  izprateno_at  TEXT,
+  -- 09.12.2026: бележки от Telegram и към неплатените (като в odobrenia), „Пробвай пак“.
+  -- Нови състояния: iskano (Мирослав иска демо), padna (готово, не е стигнало до Telegram),
+  -- povtori (натиснат е „Пробвай пак“).
+  belezhka             TEXT,               -- редове „[<време ISO>|опит 1|<състояние>] текст“
+  belezhka_at          TEXT,
+  belezhka_vidyana_at  TEXT,               -- докъде автоматът е чел
+  predi_status         TEXT                -- състоянието преди ключалката generira
 );
 CREATE INDEX IF NOT EXISTS idx_demota_status ON demota(status);
 -- Връщане: DROP TABLE demota;
+-- На жива база от преди 09.12.2026:
+--   ALTER TABLE demota ADD COLUMN belezhka TEXT;
+--   ALTER TABLE demota ADD COLUMN belezhka_at TEXT;
+--   ALTER TABLE demota ADD COLUMN belezhka_vidyana_at TEXT;
+--   ALTER TABLE demota ADD COLUMN predi_status TEXT;
+-- Назад: ALTER TABLE demota DROP COLUMN <име>;

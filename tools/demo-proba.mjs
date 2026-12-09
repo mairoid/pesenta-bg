@@ -5,7 +5,7 @@
 import fs from "node:fs";
 import { DatabaseSync } from "node:sqlite";
 import worker, { demoZadarzha, napomniNeplateni } from "../worker/src/index.js";
-import { pratiDemo, spriDemo, demoPlatena } from "../worker/src/telegram.js";
+import { pratiDemo, spriDemo, demoPlatena, statusTekst } from "../worker/src/telegram.js";
 import { demoMatch, handleDemo } from "../worker/src/demo.js";
 import { demoReshenie, demoCena, demoPismo, demoNadpis, DEMO_NA_DEN } from "./demo.mjs";
 
@@ -272,6 +272,118 @@ glava("страницата /demo");
   const s2 = await worker.fetch(new Request("https://w/demo/dddddddddddddddd/pismo"), env, { waitUntil() {} });
   proveri(s2.status === 404, "непознат токен → 404");
   void p;
+}
+
+/* ---------- 7. От телефона: бележки към неплатени, „Пробвай пак“, /status (09.12.2026) ---------- */
+glava("бележки към неплатени, „Пробвай пак“, /status");
+{
+  db.exec("DELETE FROM briefs; DELETE FROM demota; DELETE FROM sales; DELETE FROM odobrenia;");
+  const pishi = (text, reply, ot) => worker.fetch(new Request("https://w/telegram", {
+    method: "POST", headers: { "X-Telegram-Bot-Api-Secret-Token": "tayna", "content-type": "application/json" },
+    body: JSON.stringify({ message: { message_id: 9, chat: { id: ot || 42 }, text, ...(reply ? { reply_to_message: { text: reply } } : {}) } })
+  }), env, { waitUntil() {} });
+  const natisni = (data) => worker.fetch(new Request("https://w/telegram", {
+    method: "POST", headers: { "X-Telegram-Bot-Api-Secret-Token": "tayna", "content-type": "application/json" },
+    body: JSON.stringify({ callback_query: { id: "1", from: { id: 42 }, data, message: { message_id: 5, chat: { id: 42 }, reply_markup: { inline_keyboard: [[{ text: "↻", callback_data: data }]] } } } })
+  }), env, { waitUntil() {} });
+  const otg = () => (tgz.filter((t) => t.metod === "sendMessage").pop() || { telo: {} }).telo.text || "";
+  const dm = (n) => red("SELECT status, belezhka, belezhka_at, updated_at, email FROM demota WHERE order_no=?", n) || {};
+  const sloz = (n, status, min, greshka) => db.prepare("INSERT OR REPLACE INTO demota (order_no, status, greshka, created_at, updated_at) VALUES (?,?,?,?,?)")
+    .run(n, status, greshka || null, predi(min), predi(min));
+
+  /* точно случаят от 09.12: „Направи демо и 10%“ без Reply, нищо отворено */
+  brif("PSN-261209-6001", 120, { email: "toni@example.test" });
+  sloz("PSN-261209-6001", "propusnato", 60, "брифът е без история");
+  tgz.length = 0;
+  await pishi("Направи демо и 10%");
+  proveri(/Не знам за коя поръчка/.test(otg()) && /\/status/.test(otg()) && dm("PSN-261209-6001").status === "propusnato", "без Reply и без номер: казва как, нищо не пипа", otg());
+
+  /* Reply под „без демо“ → iskano, текстът е запазен, напомнянето изчаква */
+  await pishi("Направи демо и 10%", "🟡 НЕПЛАТЕНА PSN-261209-6001: без демо — брифът е без история");
+  const d1 = dm("PSN-261209-6001");
+  proveri(d1.status === "iskano" && /\|опит 1\|propusnato\] Направи демо и 10%$/.test(d1.belezhka || ""), "Reply под „без демо“ → iskano с бележката", d1);
+  proveri(/Записах/.test(otg()) && /НЕПЛАТЕНА/.test(otg()) && /без твоя бутон/.test(otg()), "отговорът казва какво следва", otg());
+  proveri(await demoZadarzha(DB, "PSN-261209-6001", new Date()) === true, "поискано демо → напомнянето изчаква");
+  await pishi("сестра му е, за рождения ден", "🟡 НЕПЛАТЕНА PSN-261209-6001: без демо");
+  proveri((dm("PSN-261209-6001").belezhka || "").split("\n").length === 2 && /\|iskano\] сестра му/.test(dm("PSN-261209-6001").belezhka), "втора бележка се трупа, не заменя");
+
+  /* номер в текста, поръчка без ред в demota (отсята по правилата, автоматът не е писал) */
+  brif("PSN-261209-6002", 200, { email: "kalin@example.test", razkaz: "кратко" });
+  await pishi("PSN-261209-6002 направи демо, за брат му е");
+  proveri(dm("PSN-261209-6002").status === "iskano" && dm("PSN-261209-6002").email === "kalin@example.test", "номер в текста, без ред → нов ред iskano с имейла от брифа", dm("PSN-261209-6002"));
+  await pishi("PSN-261209-6999 направи демо");
+  proveri(/Няма поръчка PSN-261209-6999/.test(otg()) && !dm("PSN-261209-6999").status, "без бриф → отказ, без ред", otg());
+  brif("PSN-261209-6003", 200, { email: "platil@example.test" });
+  prodazhba("PSN-261209-6003", "platil@example.test", predi(30));
+  await pishi("PSN-261209-6003 направи демо");
+  proveri(/платена/.test(otg()) && !dm("PSN-261209-6003").status, "платена → демо не се иска", otg());
+
+  /* бележка под демо, което чака „Прати“: състоянието и часът остават */
+  brif("PSN-261209-6004", 90, { email: "albena@example.test" });
+  await gotovoDemo("PSN-261209-6004", "eeeeeeeeeeeeeee1", "albena@example.test");
+  const predi4 = dm("PSN-261209-6004").updated_at;
+  await pishi("вземи другата версия", "🟡 НЕПЛАТЕНА ПОРЪЧКА · PSN-261209-6004\nДемо за одобрение.");
+  const d4 = dm("PSN-261209-6004");
+  proveri(d4.status === "chaka_odobrenie" && d4.updated_at === predi4 && /\|chaka_odobrenie\] вземи другата версия/.test(d4.belezhka || ""), "бележка под чакащо демо: трупа се, състоянието не се пипа", d4);
+  proveri(/преправи демото/.test(otg()), "отговорът казва, че ще дойде ново демо", otg());
+  db.exec("DELETE FROM demota WHERE order_no='PSN-261209-6001' OR order_no='PSN-261209-6002'");
+  await pishi("по-късо да е");
+  proveri(/по-късо да е/.test(dm("PSN-261209-6004").belezhka || ""), "без Reply, едно-единствено чакащо демо → бележката е за него");
+
+  /* пратено демо: бележка вече не помага */
+  sloz("PSN-261209-6005", "izprateno", 30);
+  await pishi("смени припева", "PSN-261209-6005");
+  proveri(/бележка вече не помага/.test(otg()) && !dm("PSN-261209-6005").belezhka, "пратено демо не приема бележка", otg());
+
+  /* чужд човек */
+  sloz("PSN-261209-6006", "propusnato", 30);
+  await pishi("направи демо", "PSN-261209-6006", 999);
+  proveri(dm("PSN-261209-6006").status === "propusnato", "съобщение от друг чат не прави нищо");
+
+  /* платените продължават по стария път */
+  db.prepare("INSERT INTO odobrenia (order_no, status, opiti, created_at, updated_at) VALUES (?,?,?,?,?)").run("PSN-261209-7001", "chaka_izbor", 1, predi(20), predi(20));
+  await pishi("по-бавно темпо", "🎵 PSN-261209-7001");
+  proveri(/\|опит 1\|chaka_izbor\] по-бавно темпо/.test((red("SELECT belezhka FROM odobrenia WHERE order_no=?", "PSN-261209-7001") || {}).belezhka || "") && !dm("PSN-261209-7001").status, "бележка към платена отива в odobrenia, не в demota");
+
+  /* „Пробвай пак“ */
+  sloz("PSN-261209-6007", "padna", 10, "The operation was aborted due to timeout");
+  tgz.length = 0;
+  await natisni("dpak:PSN-261209-6007");
+  proveri(dm("PSN-261209-6007").status === "povtori" && /праща демото пак/.test(otg()), "„Пробвай пак“: padna → povtori", otg());
+  proveri(await demoZadarzha(DB, "PSN-261209-6007", new Date()) === true, "чака ново пращане → напомнянето изчаква");
+  await natisni("dpak:PSN-261209-6007");
+  proveri(dm("PSN-261209-6007").status === "povtori" && tgz.some((t) => t.metod === "answerCallbackQuery" && /Вече е/.test(t.telo.text)), "второ натискане не прави нищо");
+  sloz("PSN-261209-6008", "padna", 10, "timeout");
+  await natisni("dspri:PSN-261209-6008");
+  proveri(dm("PSN-261209-6008").status === "spryano", "„Без демо“ под паднало пращане → spryano");
+  await pishi("пробвай пак", "⚠ НЕПЛАТЕНА PSN-261209-6008: демото е готово");
+  proveri(dm("PSN-261209-6008").status === "iskano", "Reply под спряно → iskano (автоматът го праща наново)");
+
+  /* /status — брои от истинския час, затова редовете за него са „отпреди малко“ */
+  db.prepare("UPDATE demota SET zaglavie='Песен' WHERE order_no='PSN-261209-6004'").run();
+  db.prepare("UPDATE demota SET updated_at=? WHERE order_no='PSN-261209-6006'").run(new Date(Date.now() - 3600e3).toISOString());
+  tgz.length = 0;
+  await pishi("/status");
+  const s = otg();
+  proveri(/Състояние/.test(s) && /PSN-261209-7001 — чака избор на версия/.test(s), "/status: отворените платени", s);
+  proveri(/PSN-261209-6004 „Песен“ — чака „Прати“/.test(s) && /PSN-261209-6007 — чака ново пращане/.test(s) && /PSN-261209-6008 — поискано от теб/.test(s), "/status: демата и какво чакат", s);
+  proveri(/БЕЗ ДЕМО/.test(s) && /PSN-261209-6006 — пропусната от автомата/.test(s), "/status: пропуснатите за деня", s);
+  proveri(!/example\.test/.test(s), "/status не показва имейли");
+  const st2 = await statusTekst({ prepare() { throw new Error("no such table"); } }, new Date());
+  proveri(/няма отворени/.test(st2) && /нищо не чака/.test(st2), "/status върху празна база не гърми");
+  await pishi("/drugo");
+  proveri(/Знам само \/status/.test(otg()), "непозната команда → казва какво знае");
+
+  /* правилата, когато Мирослав сам го иска */
+  const r = (min, p, d) => ({ order_no: "PSN-261209-0001", created_at: predi(min), vid: "пълна форма", ezik: "Български", razkaz: RAZKAZ, poleta: { email: "petya@example.test", razkaz: RAZKAZ, ...p }, ...d });
+  const I = { poIskane: true };
+  proveri(demoReshenie(r(5), SEGA, I).reshenie === "demo", "поискано: не чака 15-те минути");
+  proveri(demoReshenie(r(30, { razkaz: "две думи" }, { razkaz: "две думи" }), SEGA, I).reshenie === "demo", "поискано: къс разказ не спира");
+  proveri(demoReshenie(r(30 * 60), SEGA, I).reshenie === "demo" && demoReshenie(r(80 * 60), SEGA, I).reshenie === "propusni", "поискано: до 72 часа, после не");
+  proveri(demoReshenie(r(30), SEGA, { ...I, demoNaImeil: true, dnes: DEMO_NA_DEN }).reshenie === "demo", "поискано: таванът за деня и „едно на адрес“ не спират");
+  proveri(demoReshenie(r(30), SEGA, { ...I, platilDrug: true }).reshenie === "propusni", "поискано, но вече платил → не");
+  proveri(demoReshenie(r(30, { email: "" }), SEGA, I).reshenie === "propusni", "поискано, но без имейл → не");
+  proveri(demoReshenie(r(30, {}, { ezik: "English" }), SEGA, I).reshenie === "propusni", "поискано, но на друг език → не");
 }
 
 console.log(gr ? "FAIL: " + gr + " паднаха, " + ok + " минаха" : "OK: " + ok + " проверки");

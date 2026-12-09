@@ -31,7 +31,7 @@
    ретрайва едно и също натискане.
    ───────────────────────────────────────────────────────────────────── */
 
-const DATA_RE = /^(v1|v2|nanovo|otkaz|izprati|spri|dprati|dspri):(PSN-[0-9]{6}-[0-9]{4})$/;
+const DATA_RE = /^(v1|v2|nanovo|otkaz|izprati|spri|dprati|dspri|dpak):(PSN-[0-9]{6}-[0-9]{4})$/;
 
 const IMENA = {
   chaka_izbor: "чака избор на версия",
@@ -232,8 +232,20 @@ export async function pratiNaKlienta(env, orderNo, { signedToken }) {
    на платените. Преди пращането се гледа ПАК дали не е платено междувременно: тогава
    писмо с отстъпка не тръгва. Получателят трябва да е имейлът от брифа на поръчката.
    След пращане автоматичните напомняния за поръчката спират (редове с ok = 0).
-   demo/<токен>.pismo.json: { order_no, to, toName, subject, html, text?, fail, kod } */
+   demo/<токен>.pismo.json: { order_no, to, toName, subject, html, text?, fail, kod }
+
+   От телефона (09.12.2026):
+     • Отговор (Reply) с текст или гласово под съобщение за неплатена поръчка, или номерът
+       ѝ в текста → demoBelezhka. Пропусната / спряна / с грешка → iskano („направи демо
+       въпреки това“, текстът е указание за автомата). Демо, което чака „Прати“ → бележката
+       се трупа, състоянието не се пипа; автоматът преправя демото и праща ново.
+     • dpak:PSN-…   padna → povtori. Демото е било готово, но не е стигнало до Telegram
+       (мрежата). Стражът на компютъра го праща пак със същите файлове, без Claude и без кредити.
+     • /status — какво чака в двете вериги, направо от базата. */
 const DEMO_IMENA = {
+  iskano: "поискано от теб, чака автомата",
+  padna: "готово, но не стигна до Telegram",
+  povtori: "чака ново пращане от компютъра",
   generira: "прави се в момента",
   chaka_odobrenie: "чака „Прати“",
   prashta: "праща се в момента",
@@ -262,12 +274,129 @@ function demoVecheE(red) {
 }
 
 export async function spriDemo(db, orderNo, nowIso) {
-  const r = await db.prepare("UPDATE demota SET status='spryano', updated_at=? WHERE order_no=? AND status='chaka_odobrenie'")
+  /* padna: „Без демо“ под съобщението за паднало пращане (09.12.2026). */
+  const r = await db.prepare("UPDATE demota SET status='spryano', updated_at=? WHERE order_no=? AND status IN ('chaka_odobrenie','padna')")
     .bind(nowIso, orderNo).run();
   if (r.meta && r.meta.changes > 0) {
     return { ok: true, kratko: "Не е пратено", belezhka: "⏸ " + orderNo + ": демото НЕ е пратено. Автоматичното напомняне за неплатена поръчка си върви по разписание." };
   }
   return { ok: false, kratko: demoVecheE(await db.prepare("SELECT status FROM demota WHERE order_no=?").bind(orderNo).first()) };
+}
+
+/* „Пробвай пак“: демото е готово на компютъра, но пращането към Telegram е паднало. */
+export async function povtoriDemo(db, orderNo, nowIso) {
+  const r = await db.prepare("UPDATE demota SET status='povtori', updated_at=? WHERE order_no=? AND status='padna'")
+    .bind(nowIso, orderNo).run();
+  if (r.meta && r.meta.changes > 0) {
+    return { ok: true, kratko: "Ще го пратя пак", belezhka: "↻ " + orderNo + ": компютърът праща демото пак до няколко минути (ако е включен, 08:00–22:30). Нови кредити не се харчат." };
+  }
+  return { ok: false, kratko: demoVecheE(await db.prepare("SELECT status FROM demota WHERE order_no=?").bind(orderNo).first()) };
+}
+
+/* Бележка от Мирослав към неплатена поръчка. Редовете са като в odobrenia.belezhka:
+     [<време ISO>|опит 1|<състоянието в момента>] текст
+   Пропусната, спряна, с грешка или паднала → iskano: автоматът прави (или преправя) демото,
+   текстът е указание. Чака „Прати“ или се прави в момента → състоянието остава.
+   Поръчка без ред в demota (автоматът не я е стигнал или я е отсял по правилата): нов ред
+   iskano, ако има бриф и не е платена. Пращането до клиента остава бутонът. */
+const DEMO_BEZ_BELEZHKA = ["prashta", "izprateno", "platena"];
+const DEMO_ISKANE_OT = ["propusnato", "spryano", "greshka", "padna", "povtori"];
+
+export async function demoBelezhka(db, orderNo, tekst, nowIso) {
+  const chist = String(tekst || "").replace(/\s+/g, " ").trim().slice(0, BELEZHKA_MAX);
+  if (!chist) return { ok: false, otgovor: "Празна бележка — нищо не записах." };
+  let red = await db.prepare("SELECT status, belezhka FROM demota WHERE order_no=?").bind(orderNo).first();
+  if (!red) {
+    if (await demoPlatena(db, orderNo, "", "")) {
+      return { ok: false, otgovor: orderNo + " е платена, но автоматът още не я е поел. Бележка приемам, щом ти прати песента." };
+    }
+    const brif = await db.prepare("SELECT created_at, poleta FROM briefs WHERE order_no=? LIMIT 1").bind(orderNo).first();
+    if (!brif) return { ok: false, otgovor: "Няма поръчка " + orderNo + " — нито платена, нито с попълнен бриф." };
+    let email = "";
+    try { email = String((JSON.parse(brif.poleta || "{}") || {}).email || "").trim().toLowerCase(); } catch (e) { email = ""; }
+    const plat = await demoPlatena(db, orderNo, email, brif.created_at);
+    if (plat) return { ok: false, otgovor: orderNo + ": " + plat + ". Демо не се прави." };
+    await db.prepare("INSERT OR IGNORE INTO demota (order_no, status, email, created_at, updated_at) VALUES (?, 'iskano', ?, ?, ?)")
+      .bind(orderNo, email || null, nowIso, nowIso).run();
+    red = await db.prepare("SELECT status, belezhka FROM demota WHERE order_no=?").bind(orderNo).first();
+    if (!red) return { ok: false, otgovor: orderNo + ": не успях да запиша. Прати я пак." };
+  }
+  if (DEMO_BEZ_BELEZHKA.includes(red.status)) {
+    return { ok: false, otgovor: orderNo + " е „" + (DEMO_IMENA[red.status] || red.status) + "“ — тук бележка вече не помага." };
+  }
+  const staro = red.belezhka ? String(red.belezhka) : "";
+  if (staro.length + chist.length > BELEZHKI_OBSHTO_MAX) {
+    return { ok: false, otgovor: orderNo + ": събраха се твърде много бележки. Довърши я в сесия на компютъра." };
+  }
+  const iskano = DEMO_ISKANE_OT.includes(red.status);
+  const nov = iskano ? "iskano" : red.status;
+  const vsichko = (staro ? staro + "\n" : "") + "[" + nowIso + "|опит 1|" + red.status + "] " + chist;
+  /* updated_at се мести само при iskano: от него напомнянето брои колко да изчака демото. */
+  const r = await db.prepare(
+    "UPDATE demota SET belezhka=?, belezhka_at=?, status=?, updated_at=CASE WHEN ?=1 THEN ? ELSE updated_at END " +
+    "WHERE order_no=? AND status=? AND COALESCE(belezhka,'')=?"
+  ).bind(vsichko, nowIso, nov, iskano ? 1 : 0, nowIso, orderNo, red.status, staro).run();
+  if (!(r.meta && r.meta.changes > 0)) return { ok: false, otgovor: orderNo + ": нещо се смени в същия миг, не записах. Прати я пак." };
+  return { ok: true, tekst: chist, predi: red.status, status: nov, iskano };
+}
+
+/* /status — какво чака в момента. Чете направо от базата; компютърът не трябва да е включен. */
+const STATUS_RE = /^\/(status|start|help)\b|^(статус|състояние)\s*$/i;
+
+function predi(iso, sega) {
+  const min = Math.max(0, Math.round((sega.getTime() - Date.parse(iso)) / 60000));
+  if (!(min >= 0)) return "";
+  if (min < 60) return "от " + min + " мин";
+  if (min < 48 * 60) return "от " + Math.round(min / 60) + " ч";
+  return "от " + Math.round(min / 1440) + " дни";
+}
+
+export async function statusTekst(db, sega) {
+  const vsichki = async (sql, ...a) => {
+    try { return ((await db.prepare(sql).bind(...a).all()) || {}).results || []; } catch (e) { return []; }
+  };
+  const broy = async (sql, ...a) => { const r = await vsichki(sql, ...a); return (r[0] && r[0].n) || 0; };
+  const den = new Date(sega.getTime() - 24 * 3600e3).toISOString();
+
+  const plateni = await vsichki(
+    "SELECT order_no, status, updated_at FROM odobrenia WHERE status NOT IN ('izpratena','otkaz') ORDER BY updated_at DESC LIMIT 15");
+  const nepoeti = await broy(
+    "SELECT COUNT(DISTINCT s.order_no) AS n FROM sales s WHERE s.delivered_at IS NULL " +
+    "AND NOT EXISTS (SELECT 1 FROM refunds r WHERE r.order_no = s.order_no) " +
+    "AND NOT EXISTS (SELECT 1 FROM odobrenia o WHERE o.order_no = s.order_no)");
+  const demota = await vsichki(
+    "SELECT order_no, status, zaglavie, greshka, updated_at FROM demota " +
+    "WHERE status IN ('generira','chaka_odobrenie','iskano','padna','povtori','prashta') ORDER BY updated_at DESC LIMIT 15");
+  const propusnati = await vsichki(
+    "SELECT order_no, status, greshka, updated_at FROM demota " +
+    "WHERE status IN ('propusnato','greshka','spryano') AND updated_at >= ? ORDER BY updated_at DESC LIMIT 10", den);
+  const prateni = await broy("SELECT COUNT(*) AS n FROM demota WHERE status='izprateno' AND updated_at >= ?", den);
+  const nepipnati = await broy(
+    "SELECT COUNT(*) AS n FROM briefs b WHERE b.created_at >= ? " +
+    "AND NOT EXISTS (SELECT 1 FROM sales s WHERE s.order_no = b.order_no) " +
+    "AND NOT EXISTS (SELECT 1 FROM demota d WHERE d.order_no = b.order_no) " +
+    "AND NOT EXISTS (SELECT 1 FROM odobrenia o WHERE o.order_no = b.order_no)", den);
+
+  const chas = sega.toLocaleTimeString("bg-BG", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Sofia" });
+  const red = ["📋 Състояние · " + chas, ""];
+  red.push("ПЛАТЕНИ" + (plateni.length ? "" : ": няма отворени"));
+  for (const p of plateni) red.push("• " + p.order_no + " — " + (IMENA[p.status] || p.status) + " (" + predi(p.updated_at, sega) + ")");
+  if (nepoeti) red.push("• още " + nepoeti + " платени, които автоматът не е поел");
+  red.push("", "НЕПЛАТЕНИ С ДЕМО" + (demota.length ? "" : ": нищо не чака"));
+  for (const d of demota) {
+    red.push("• " + d.order_no + (d.zaglavie ? " „" + d.zaglavie + "“" : "") + " — " + (DEMO_IMENA[d.status] || d.status) + " (" + predi(d.updated_at, sega) + ")");
+  }
+  if (propusnati.length) {
+    red.push("", "БЕЗ ДЕМО, последните 24 часа");
+    for (const d of propusnati) {
+      const zashto = String(d.greshka || "").replace(/\s+/g, " ").trim();
+      red.push("• " + d.order_no + " — " + (DEMO_IMENA[d.status] || d.status) + (zashto ? ": " + (zashto.length > 90 ? zashto.slice(0, 90) + "…" : zashto) : ""));
+    }
+  }
+  red.push("", "Пратени демота за 24 часа: " + prateni + " · неплатени, които още не са гледани: " + nepipnati);
+  red.push("", "Бележка: отговори (Reply) на съобщението на поръчката с текст или гласово, или напиши номера ѝ. " +
+    "Под „без демо“ това значи „направи демо въпреки това“.");
+  return red.join("\n").slice(0, 4000);
 }
 
 export async function pratiDemo(env, orderNo) {
@@ -491,7 +620,13 @@ async function koyaPorachka(db, m) {
   const r = await db.prepare(
     "SELECT order_no FROM odobrenia WHERE status NOT IN ('prashta','izpratena','rachna','otkaz') ORDER BY updated_at DESC LIMIT 2"
   ).all();
-  const redove = (r && r.results) || [];
+  const redove = ((r && r.results) || []).slice();
+  /* И демата, които чакат Мирослав (09.12.2026). Пропуснатите не се броят за отворени:
+     за тях трябва Reply или номер, за да не тръгне демо по случайно съобщение. */
+  try {
+    const d = await db.prepare("SELECT order_no FROM demota WHERE status IN ('chaka_odobrenie','padna') ORDER BY updated_at DESC LIMIT 2").all();
+    for (const x of (d && d.results) || []) if (!redove.some(y => y.order_no === x.order_no)) redove.push(x);
+  } catch (e) { /* база без demota */ }
   if (redove.length === 1) return { nomer: redove[0].order_no, edinstvena: true };
   return { nomer: null, broy: redove.length };
 }
@@ -513,12 +648,13 @@ async function handleSaobshtenie(env, m) {
   const kazhi = (text) => tg(env, "sendMessage", { chat_id: chat, text, reply_parameters: { message_id: m.message_id, allow_sending_without_reply: true } });
   const glas = m.voice || m.audio;
   if (!m.text && !glas) return kazhi("Приемам текст или гласово.");
-  if (m.text && m.text.startsWith("/")) return kazhi("Пиши ми бележка към поръчка — с текст или гласово. Команди няма.");
+  if (m.text && STATUS_RE.test(m.text.trim())) return kazhi(await statusTekst(env.DB, new Date()));
+  if (m.text && m.text.startsWith("/")) return kazhi("Знам само /status. Всичко друго е бележка към поръчка — с текст или гласово.");
   const koya = await koyaPorachka(env.DB, m);
   if (!koya.nomer) {
     return kazhi(koya.broy
       ? "Има няколко отворени поръчки. Отговори (Reply) на съобщението на тази, за която е бележката."
-      : "В момента няма отворена поръчка, за която да запиша бележка.");
+      : "Не знам за коя поръчка е. Отговори (Reply) на съобщението ѝ или напиши номера (PSN-…). /status показва какво чака.");
   }
   const nomer = [koya.nomer];
   let tekst = m.text || "";
@@ -526,6 +662,19 @@ async function handleSaobshtenie(env, m) {
     try { tekst = await glasVTekst(env, glas); }
     catch (e) { return kazhi("⚠ Гласовото не стана: " + String(e && e.message || e) + ". Напиши го с текст."); }
     if (!tekst) return kazhi("⚠ Не разбрах нищо от гласовото. Опитай пак или го напиши.");
+  }
+  /* Платените са в odobrenia. Всичко друго с този номер е неплатена поръчка (demota). */
+  const platena = await env.DB.prepare("SELECT 1 AS x FROM odobrenia WHERE order_no=?").bind(nomer[0]).first();
+  if (!platena) {
+    const d = await demoBelezhka(env.DB, nomer[0], tekst, new Date().toISOString());
+    if (!d.ok) return kazhi("⚠ " + d.otgovor);
+    const sled = d.iskano
+      ? "НЕПЛАТЕНА. Автоматът ще направи демо при следващото си пускане (компютърът работи 08:00–22:30) и ще ти го прати тук за одобрение."
+      : d.status === "generira"
+        ? "НЕПЛАТЕНА. Автоматът работи по нея в момента — ще прочете бележката, щом свърши."
+        : "НЕПЛАТЕНА. Автоматът ще преправи демото по бележката и ще ти прати ново; бутоните под старото спират да важат, щом започне.";
+    return kazhi((glas ? "🎙 Чух: " : "📝 Записах: ") + "„" + d.tekst + "“\n\n" + nomer[0] + " · " + sled +
+      " До клиента не тръгва нищо без твоя бутон.");
   }
   const rez = await prilozhiBelezhka(env.DB, nomer[0], tekst, new Date().toISOString());
   if (!rez.ok) return kazhi("⚠ " + rez.otgovor);
@@ -578,6 +727,7 @@ export async function handleTelegram(request, env, pom) {
       rez = await pratiDemo(env, m[2]);
       rez.vecheOtgovoreno = true;
     } else if (m[1] === "dspri") rez = await spriDemo(env.DB, m[2], new Date().toISOString());
+    else if (m[1] === "dpak") rez = await povtoriDemo(env.DB, m[2], new Date().toISOString());
     else rez = await prilozhi(env.DB, m[1], m[2], new Date().toISOString());
 
     if (!rez.vecheOtgovoreno) await tg(env, "answerCallbackQuery", { callback_query_id: cq.id, text: rez.kratko });

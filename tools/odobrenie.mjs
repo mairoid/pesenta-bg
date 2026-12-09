@@ -28,6 +28,12 @@
 //   node tools/odobrenie.mjs demo-rezh <вход.mp3> <от s> <до s> <изход.mp3>   реже припева (12–30 s)
 //   node tools/odobrenie.mjs demo-tg PSN-… <данни.json>   качва демото и писмото, праща „НЕПЛАТЕНА ПОРЪЧКА“ в Telegram
 //   node tools/odobrenie.mjs demo-otkaz PSN-… "<причина>" без демо за тази поръчка (напомнянето си върви)
+// От Telegram (09.12.2026): neplateni връща и поръчките, за които Мирослав е писал (iskano / belezhka);
+// demo-zapochni ги заключва и печата бележките.
+//   node tools/odobrenie.mjs demo-varni PSN-…     отключва без промяна
+//   node tools/odobrenie.mjs demo-padna PSN-… "<грешка>"  демото е готово, но demo-tg падна → бутон „Пробвай пак“
+//   node tools/odobrenie.mjs demo-povtori-spisak  натиснатите „Пробвай пак“ (за стража)
+//   node tools/odobrenie.mjs demo-povtori PSN-… <данни.json>   праща готовото демо наново (стражът, без Claude)
 //
 // Тайните се четат от файлове в профила и НЕ се печатат:
 //   ~/.telegram-pesenta-bot   токенът на бота
@@ -100,12 +106,28 @@ function proveriNomer(n) {
 
 /* ---------------- Telegram ---------------- */
 
+/* Повторни опити при изпусната връзка (09.12.2026): Wi-Fi-то понякога не се свързва за 10 s
+   и едно такова прекъсване хвърляше цялото демо. „fetch failed“ (TypeError) значи, че връзката
+   не е станала — заявката не е стигнала, повторението е безопасно. Изтекло време (TimeoutError)
+   се повтаря само при iTimeout=true, тоест при четене: изпратено съобщение може вече да е прието. */
+async function sOpiti(fn, { opiti = 3, iTimeout = false } = {}) {
+  for (let i = 1; ; i++) {
+    try { return await fn(); }
+    catch (e) {
+      const mrezhova = (e instanceof TypeError && /fetch failed/i.test(e.message)) || (iTimeout && e && e.name === "TimeoutError");
+      if (!mrezhova || i >= opiti) throw e;
+      console.error("мрежата засече (" + ((e.cause && e.cause.code) || e.name) + "), опит " + (i + 1) + " от " + opiti);
+      await new Promise((r) => setTimeout(r, 3000 * i));
+    }
+  }
+}
+
 async function tg(metod, telo) {
   const url = "https://api.telegram.org/bot" + tayna(".telegram-pesenta-bot") + "/" + metod;
   const opc = telo instanceof FormData
     ? { method: "POST", body: telo }
     : { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(telo) };
-  const r = await fetch(url, { ...opc, signal: AbortSignal.timeout(60000) });
+  const r = await sOpiti(() => fetch(url, { ...opc, signal: AbortSignal.timeout(60000) }));
   const j = await r.json().catch(() => ({}));
   if (!j.ok) throw new Error("Telegram " + metod + ": " + (j.description || r.status));
   return j.result;
@@ -519,13 +541,89 @@ async function neplateni() {
       razkaz: r.razkaz, poleta: r.poleta, plan: r.poleta.plan || "pesen", reshenie: resh.reshenie, prichini: resh.prichini
     };
   });
+
+  // Поръчки, за които Мирослав е писал в Telegram (09.12.2026):
+  //   iskano → reshenie "demo" с iskano: true (правилата се гледат в demo-zapochni, който му
+  //            казва, ако не става); демо, което чака „Прати“, с нова бележка → "belezhka".
+  // Бележка по-нова от 2 минути още може да бъде поправена → "chakay".
+  let pisani = [];
+  try {
+    pisani = sql(`SELECT d.order_no, d.status, d.belezhka, d.belezhka_at, d.belezhka_vidyana_at,
+        d.zaglavie, d.tekst, d.suno_v1, d.suno_v2, d.izbrana, d.krediti_suno,
+        b.created_at, b.vid, b.povod, b.stilove, b.ezik, b.razkaz, b.poleta
+      FROM demota d LEFT JOIN briefs b ON b.order_no = d.order_no
+      WHERE d.status = 'iskano'
+         OR (d.status = 'chaka_odobrenie' AND d.belezhka_at IS NOT NULL AND d.belezhka_at > COALESCE(d.belezhka_vidyana_at, ''))
+      ORDER BY d.belezhka_at`);
+  } catch (e) {
+    // Колоните за бележки още ги няма в базата → тази част не е включена.
+    if (!/no such column/i.test(String(e.stdout || "") + String(e.stderr || "") + e.message)) throw e;
+  }
+  for (const d of pisani) {
+    const r = brifOt(d);
+    const novi = noviBelezhki(d.belezhka, d.belezhka_vidyana_at);
+    const pryasna = d.belezhka_at && t - Date.parse(d.belezhka_at) < BELEZHKA_CHAKANE_MIN * 60e3;
+    izhod.push({
+      order_no: d.order_no, minuti: d.created_at ? Math.round((t - Date.parse(d.created_at)) / 60000) : null,
+      vid: d.vid, povod: d.povod, stilove: d.stilove, ezik: d.ezik, razkaz: d.razkaz, poleta: r.poleta, plan: r.poleta.plan || "pesen",
+      reshenie: pryasna ? "chakay" : d.status === "iskano" ? "demo" : "belezhka",
+      prichini: [], iskano: d.status === "iskano", belezhki_novi: novi,
+      ...(d.suno_v1 ? { pesen: { zaglavie: d.zaglavie, tekst: d.tekst, suno_v1: d.suno_v1, suno_v2: d.suno_v2, izbrana: d.izbrana, krediti_suno: d.krediti_suno } } : {})
+    });
+  }
   console.log(JSON.stringify(izhod, null, 1));
 }
 
 // demo-zapochni PSN — ключалка в demota. Код 3 = не е за демо (платена, заета, не минава правилата).
+// За поръчка, за която Мирослав е писал в Telegram (ред iskano, или чакащо демо с нова бележка):
+// заключва от това състояние, помни го в predi_status и ПЕЧАТА бележките, които поема, и
+// песента, ако вече има такава (тогава не се генерира втори път без изрично искане).
 async function demoZapochni(n) {
   proveriNomer(n);
   const t = sega();
+  let post = null;
+  try {
+    post = sql(`SELECT status, belezhka, belezhka_at, belezhka_vidyana_at, zaglavie, tekst, suno_v1, suno_v2, izbrana, krediti_suno
+                FROM demota WHERE order_no=${lit(n)}`)[0] || null;
+  } catch (e) {
+    if (!/no such column/i.test(String(e.stdout || "") + String(e.stderr || "") + e.message)) throw e;
+  }
+  const noviB = post ? noviBelezhki(post.belezhka, post.belezhka_vidyana_at) : [];
+  if (post && (post.status === "iskano" || (post.status === "chaka_odobrenie" && noviB.length))) {
+    const proba = PROBA_RE.test(n);
+    const r = proba ? null : brifRed(n);
+    if (!proba && !r) throw new Error("няма бриф с този номер");
+    let email0 = proba ? String(process.env.PROBA_TO || "").trim().toLowerCase() : brifEmail(r.poleta);
+    const plat = proba ? "" : platenaVeche(n, email0, r.created_at);
+    if (plat) {
+      sql(`UPDATE demota SET status='platena', greshka=${lit(plat)}, belezhka_vidyana_at=belezhka_at, updated_at=${lit(t)}
+           WHERE order_no=${lit(n)} AND status=${lit(post.status)}`);
+      await pratiTekst("💚 " + n + ": " + plat + ". Демо не правя — поръчката идва по реда на платените.");
+      console.log(JSON.stringify({ ok: false, prichina: plat })); process.exit(3);
+    }
+    if (post.status === "iskano" && !proba) {
+      const resh = demoReshenie(r, Date.now(), { ...demoKontekst(r), poIskane: true });
+      if (resh.reshenie !== "demo") {
+        const zashto = resh.prichini.join("; ");
+        sql(`UPDATE demota SET status='propusnato', greshka=${lit("поискано, но не става: " + zashto)}, belezhka_vidyana_at=belezhka_at, updated_at=${lit(t)}
+             WHERE order_no=${lit(n)} AND status='iskano'`);
+        await pratiTekst("🟡 НЕПЛАТЕНА " + n + ": поиска демо, но не става — " + zashto + ".");
+        console.log(JSON.stringify({ ok: false, reshenie: resh.reshenie, prichini: resh.prichini })); process.exit(3);
+      }
+      email0 = resh.email;
+    }
+    sql(`UPDATE demota SET status='generira', predi_status=${lit(post.status)}, email=COALESCE(${lit(email0 || null)}, email),
+         belezhka_vidyana_at=belezhka_at, greshka=NULL, updated_at=${lit(t)}
+         WHERE order_no=${lit(n)} AND status=${lit(post.status)}`);
+    const o = sql(`SELECT status, updated_at FROM demota WHERE order_no=${lit(n)}`)[0];
+    const moy = o && o.status === "generira" && o.updated_at === t;
+    console.log(JSON.stringify({
+      ok: moy, status: o && o.status, predi: post.status, belezhki: noviB,
+      pesen: post.suno_v1 ? { zaglavie: post.zaglavie, tekst: post.tekst, suno_v1: post.suno_v1, suno_v2: post.suno_v2, izbrana: post.izbrana, krediti_suno: post.krediti_suno } : null
+    }, null, 1));
+    if (!moy) process.exit(3);
+    return;
+  }
   let email;
   if (PROBA_RE.test(n) && process.env.PROBA_TO) {
     email = process.env.PROBA_TO.trim().toLowerCase();
@@ -634,7 +732,7 @@ async function demoTg(n, fail) {
 
   // Връзките в съобщението трябва да работят, преди Мирослав да ги види.
   for (const [ime, adres] of [["страницата", p.stranica], ["прегледът на писмото", p.stranica + "/pismo"], ["припевът", p.stranica + ".mp3"]]) {
-    const h = await fetch(adres, { signal: AbortSignal.timeout(30000) });
+    const h = await sOpiti(() => fetch(adres, { signal: AbortSignal.timeout(30000) }), { iTimeout: true });
     if (!h.ok) throw new Error(ime + " не се отваря (" + h.status + "): " + adres);
   }
 
@@ -671,8 +769,66 @@ async function demoOtkaz(n, prichina) {
   sql(`INSERT OR IGNORE INTO demota (order_no, status, greshka, created_at, updated_at)
        VALUES (${lit(n)}, 'propusnato', ${lit(prichina)}, ${lit(t)}, ${lit(t)})`);
   sql(`UPDATE demota SET status='propusnato', greshka=${lit(prichina)}, updated_at=${lit(t)} WHERE order_no=${lit(n)} AND status='generira'`);
-  await pratiTekst("🟡 НЕПЛАТЕНА " + n + ": без демо — " + prichina + "\nАвтоматичното напомняне си върви по разписание.");
+  await pratiTekst("🟡 НЕПЛАТЕНА " + n + ": без демо — " + prichina + "\nАвтоматичното напомняне си върви по разписание." +
+    "\nИскаш демо въпреки това? Отговори (Reply) на това съобщение и напиши какво да знам.");
   console.log(JSON.stringify({ ok: true }));
+}
+
+// demo-varni PSN — отключва без промяна (бележката не е искала работа). Чакащо демо се връща
+// на „чака Прати“; поискано, по което нищо не е направено — на „пропусната“, за да не се върти.
+async function demoVarni(n) {
+  proveriNomer(n);
+  sql(`UPDATE demota SET status=CASE predi_status WHEN 'chaka_odobrenie' THEN 'chaka_odobrenie' ELSE 'propusnato' END,
+       updated_at=${lit(sega())} WHERE order_no=${lit(n)} AND status='generira'`);
+  const o = sql(`SELECT status FROM demota WHERE order_no=${lit(n)}`)[0];
+  console.log(JSON.stringify({ ok: !!o, status: o && o.status }));
+}
+
+async function padnaSaobshtenie(n, greshka) {
+  await tg("sendMessage", {
+    chat_id: chat(), link_preview_options: { is_disabled: true },
+    text: ("⚠ НЕПЛАТЕНА " + n + ": демото е готово, но не стигна до теб — " + greshka +
+      "\n„Пробвай пак“ го праща със същите файлове, без нови кредити. До клиента не е тръгнало нищо.").slice(0, 3900),
+    reply_markup: { inline_keyboard: [[{ text: "↻ Пробвай пак", callback_data: "dpak:" + n }, { text: "✕ Без демо", callback_data: "dspri:" + n }]] }
+  });
+}
+
+// demo-padna PSN "<грешка>" — демото и demo.json са готови в работната папка, но demo-tg е паднал
+// (мрежа, Telegram, R2). Вместо demo-otkaz: Мирослав получава бутон „Пробвай пак“.
+async function demoPadna(n, greshka) {
+  proveriNomer(n);
+  sql(`UPDATE demota SET status='padna', greshka=${lit(greshka)}, updated_at=${lit(sega())} WHERE order_no=${lit(n)} AND status='generira'`);
+  const o = sql(`SELECT status FROM demota WHERE order_no=${lit(n)}`)[0];
+  if (!o || o.status !== "padna") throw new Error("демото не беше заключено (status " + (o && o.status) + ")");
+  await padnaSaobshtenie(n, greshka);
+  console.log(JSON.stringify({ ok: true }));
+}
+
+// demo-povtori-spisak — поръчките, за които е натиснат „Пробвай пак“. Пита го стражът, без Claude.
+async function demoPovtoriSpisak() {
+  let r = [];
+  try { r = sql(`SELECT order_no FROM demota WHERE status='povtori' ORDER BY updated_at`); }
+  catch (e) { if (!/no such (table|column)/i.test(String(e.stdout || "") + String(e.stderr || "") + e.message)) throw e; }
+  console.log(JSON.stringify(r.map((x) => x.order_no)));
+}
+
+// demo-povtori PSN <данни.json> — праща наново готовото демо. Пуска го стражът, без Claude и без кредити.
+// Пада ли пак: състоянието се връща на padna и идва ново съобщение с бутона.
+async function demoPovtori(n, fail) {
+  proveriNomer(n);
+  const t = sega();
+  sql(`UPDATE demota SET status='generira', predi_status='povtori', updated_at=${lit(t)} WHERE order_no=${lit(n)} AND status='povtori'`);
+  const o = sql(`SELECT status, updated_at FROM demota WHERE order_no=${lit(n)}`)[0];
+  if (!o || o.status !== "generira" || o.updated_at !== t) { console.log(JSON.stringify({ ok: false, status: o && o.status })); process.exit(3); }
+  try {
+    if (!fs.existsSync(fail || "")) throw new Error("няма файл " + fail);
+    await demoTg(n, fail);
+  } catch (e) {
+    const greshka = String(e && e.message || e).slice(0, 300);
+    sql(`UPDATE demota SET status='padna', greshka=${lit(greshka)}, updated_at=${lit(sega())} WHERE order_no=${lit(n)} AND status='generira'`);
+    try { await padnaSaobshtenie(n, greshka); } catch { /* мрежата пак я няма; /status го показва */ }
+    throw e;
+  }
 }
 
 const [cmd, a1, a2, a3, a4] = process.argv.slice(2);
@@ -694,7 +850,11 @@ const komandi = {
   "demo-zapochni": () => demoZapochni(a1),
   "demo-rezh": () => demoRezh(a1, a2, a3, a4),
   "demo-tg": () => demoTg(a1, a2),
-  "demo-otkaz": () => demoOtkaz(a1, a2 || "без причина")
+  "demo-otkaz": () => demoOtkaz(a1, a2 || "без причина"),
+  "demo-varni": () => demoVarni(a1),
+  "demo-padna": () => demoPadna(a1, a2 || "без описание"),
+  "demo-povtori-spisak": () => demoPovtoriSpisak(),
+  "demo-povtori": () => demoPovtori(a1, a2)
 };
 if (!komandi[cmd]) {
   console.error("команди: " + Object.keys(komandi).join(", "));

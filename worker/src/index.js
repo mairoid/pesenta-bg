@@ -218,7 +218,8 @@ export async function demoZadarzha(db, orderNo, sega) {
     const d = await db.prepare("SELECT status, updated_at FROM demota WHERE order_no = ?").bind(orderNo).first();
     if (!d || !d.status) return false;
     if (d.status === "izprateno" || d.status === "prashta") return true;
-    if (d.status !== "generira" && d.status !== "chaka_odobrenie") return false;
+    /* iskano: Мирослав е поискал демо с бележка; povtori: натиснал е „Пробвай пак“ (09.12.2026). */
+    if (!["generira", "chaka_odobrenie", "iskano", "povtori"].includes(d.status)) return false;
     const ch = (sega.getTime() - new Date(d.updated_at).getTime()) / 3600e3;
     return ch >= 0 && ch < DEMO_CHAKANE_CH;
   } catch (e) {
