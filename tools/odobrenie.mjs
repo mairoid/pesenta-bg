@@ -22,6 +22,13 @@
 //   node tools/odobrenie.mjs zaseknata PSN-… "<грешка>" спира автомата за поръчката + бележка
 //   node tools/odobrenie.mjs belezhka "<текст>"    свободно съобщение до Мирослав (nota)
 //
+// Видео към песента, план „песен + видео“ (10.12.2026; монтажът е в tools/video.mjs):
+//   node tools/odobrenie.mjs video-plan PSN-… <video.json>   проверява плана и таваните → video_render
+//   node tools/odobrenie.mjs video-spisak                    чакащите рендер (за стража)
+//   node tools/odobrenie.mjs video-napravi PSN-… [video.json]  листове + рендер + в Telegram (стражът, без Claude)
+//   node tools/odobrenie.mjs video-prati PSN-… <video.json>  праща вече готовото видео (ако Telegram е паднал)
+//   node tools/odobrenie.mjs zapochni PSN-… --video-ok       видеото е одобрено: заключва за страницата и писмото
+//
 // Демо за НЕПЛАТЕНА поръчка (07.12.2026; правилата са в tools/demo.mjs, таблица demota):
 //   node tools/odobrenie.mjs neplateni            попълнени, но неплатени поръчки (JSON)
 //   node tools/odobrenie.mjs demo-zapochni PSN-…  ключалка + проверка, че още не е платена
@@ -46,6 +53,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import crypto from "node:crypto";
+import { prochetiSpec, napraviVideo, KREDITI_LIST } from "./video.mjs";
 import { demoReshenie, demoPismo, demoNadpis, brifEmail, DEMO_MAX_CH, DEMO_DNI_NA_IMEIL, DEMO_MIN_SEK, DEMO_MAX_SEK, SLUG_RE } from "./demo.mjs";
 
 const WORKER_DIR = path.resolve(import.meta.dirname, "../worker");
@@ -60,6 +68,13 @@ const MIN_VAZRAST = 15;
 const BELEZHKA_CHAKANE_MIN = 2;
 // Таван на генериранията в Suno за една поръчка (всяко е по 20 кредита). Беше 3 до 07.12.2026.
 const MAX_OPITI = 5;
+// Тавани за видеото: версии, пратени за преглед (рендерът е безплатен, но е ~10 мин),
+// и платени листове в KIE за една поръчка (по 24 кредита; първите две са обичайните).
+const MAX_VIDEO_VERSII = 5;
+const MAX_VIDEO_LISTOVE = 4;
+// Артикулът на плана „песен + видео“ (VIDEO_ART_NAME в wrangler.toml). Добавката след
+// песента („Персонализирано видео към песен…“) остава ръчна.
+const PLAN_S_VIDEO = /с персонализирано видео/i;
 
 function tayna(ime) {
   const f = path.join(os.homedir(), ime);
@@ -193,7 +208,8 @@ async function novi() {
     // Кое не е за автомата в първата версия (решение 28.11.2026).
     const prichini = [];
     if (!ORDER_RE.test(r.order_no)) prichini.push("не е поръчка за песен (" + r.order_no + ")");
-    if (/видео/i.test(r.artikuli || "")) prichini.push("с видео добавка");
+    const sVideo = PLAN_S_VIDEO.test(r.artikuli || "");
+    if (/видео/i.test(r.artikuli || "") && !sVideo) prichini.push("с видео добавка");
     if (/ваучер/i.test(r.artikuli || "")) prichini.push("ваучер");
     if (r.ezik && r.ezik !== "Български") prichini.push("език: " + r.ezik);
     if (/\(EN\)/.test(r.vid || "")) prichini.push("поръчка от английския сайт");
@@ -206,6 +222,7 @@ async function novi() {
       poleta, // целият бриф (получател, качества, шеги, задължително, да се избягва…)
       reshenie: chakay ? "chakay" : prichini.length ? "rachna" : "avtomat",
       prichini,
+      ...(sVideo ? { video: true } : {}),
       ...(demota[r.order_no] ? { demo: demota[r.order_no] } : {})
     };
   });
@@ -224,12 +241,13 @@ function noviBelezhki(belezhka, vidyana) {
 const zapazeniOt = (r) => { try { return r && r.zapazeni ? JSON.parse(r.zapazeni) : []; } catch { return []; } };
 // При тези състояния автоматът не пипа поръчката, дори да има нова бележка.
 const NE_PIPAY = ["generira", "prashta", "izpratena", "rachna"];
+const eSVideo = (n) => sql(`SELECT art_name FROM sales WHERE order_no=${lit(n)}`).some((x) => PLAN_S_VIDEO.test(x.art_name || ""));
 
 async function chakashti() {
   const redove = sql(`SELECT order_no, status, predi_status, izbrana, zapazeni, suno_v1, suno_v2, tekst, kie_task,
       opiti, tg_msg1, tg_msg2, page_url, updated_at, greshka, belezhka, belezhka_at, belezhka_vidyana_at
     FROM odobrenia
-    WHERE status IN ('izbrana','nanovo','generira')
+    WHERE status IN ('izbrana','nanovo','generira','video_ok')
        OR (belezhka_at IS NOT NULL AND belezhka_at > COALESCE(belezhka_vidyana_at, ''))
     ORDER BY updated_at`);
   const t = Date.now();
@@ -247,8 +265,10 @@ async function chakashti() {
       deystvie = pryasna ? null : "belezhka";     // бележката е преди всичко друго
     } else if (r.status === "izbrana") deystvie = "podgotvi";
     else if (r.status === "nanovo") deystvie = pryasna ? null : "nanovo";
+    // video_render не е тук нарочно: него го изпълнява стражът без Claude (video-spisak).
+    else if (r.status === "video_ok") deystvie = "dovarshi_video";
     if (!deystvie) continue;
-    izhod.push({ ...r, zapazeni: zapazeniOt(r), belezhki_novi: novi, deystvie });
+    izhod.push({ ...r, zapazeni: zapazeniOt(r), belezhki_novi: novi, deystvie, ...(eSVideo(r.order_no) ? { video: true } : {}) });
   }
   console.log(JSON.stringify(izhod, null, 1));
 }
@@ -262,7 +282,10 @@ async function zapochni(n, rezhim) {
   proveriNomer(n);
   const t = sega();
   let poeti = [], predi = null;
-  if (rezhim === "--nanovo") {
+  if (rezhim === "--video-ok") {
+    sql(`UPDATE odobrenia SET status='generira', predi_status='video_ok', greshka=NULL, updated_at=${lit(t)}
+         WHERE order_no=${lit(n)} AND status='video_ok'`);
+  } else if (rezhim === "--nanovo") {
     sql(`UPDATE odobrenia SET status='generira', predi_status='nanovo', greshka=NULL, updated_at=${lit(t)}
          WHERE order_no=${lit(n)} AND status='nanovo'`);
   } else if (rezhim === "--belezhka") {
@@ -831,6 +854,138 @@ async function demoPovtori(n, fail) {
   }
 }
 
+/* ---------------- видеото към песента ---------------- */
+
+const videoPoPodrazbirane = (n) => path.resolve(import.meta.dirname, process.env.BRAIN_FLAGS || "../../THIRD BRAIN/pesenta-flags", n.toLowerCase(), "video/video.json");
+
+function videoRed(n) {
+  const o = sql(`SELECT status, opiti, video_versia, video_listove FROM odobrenia WHERE order_no=${lit(n)}`)[0];
+  if (!o) throw new Error("няма ред в odobrenia");
+  return { ...o, video_versia: o.video_versia || 0, video_listove: o.video_listove || 0 };
+}
+
+function proveriTavan(o, novi) {
+  if (o.video_versia >= MAX_VIDEO_VERSII) return "таван: " + o.video_versia + " версии на видеото от " + MAX_VIDEO_VERSII;
+  if (o.video_listove + novi > MAX_VIDEO_LISTOVE) return "таван: " + o.video_listove + " листа са платени, поискани са още " + novi + ", най-много " + MAX_VIDEO_LISTOVE;
+  return "";
+}
+
+// video-plan PSN <video.json> — вика го Claude, след като е написал плана. Нищо не харчи.
+// Файлът трябва да е на обичайното място, защото стражът го търси там. Код 5 = таван.
+async function videoPlan(n, fail) {
+  proveriNomer(n);
+  const o = videoRed(n);
+  if (!["generira", "izbrana"].includes(o.status)) throw new Error("status " + o.status + " не е за план на видео");
+  const mqsto = videoPoPodrazbirane(n);
+  if (path.resolve(fail || "") !== mqsto) throw new Error("планът трябва да е " + mqsto);
+  const v = prochetiSpec(fail);
+  const tavan = proveriTavan(o, v.novi);
+  if (tavan) { console.log(JSON.stringify({ ok: false, prichina: tavan })); process.exit(5); }
+  sql(`UPDATE odobrenia SET status='video_render', greshka=NULL, updated_at=${lit(sega())}
+       WHERE order_no=${lit(n)} AND status=${lit(o.status)}`);
+  console.log(JSON.stringify({ ok: true, versia: o.video_versia + 1, snimki: v.snimki.length, noviListove: v.novi, krediti: v.novi * KREDITI_LIST }));
+}
+
+// video-spisak — поръчките, чието видео чака рендер. Бележка след плана ги спира:
+// тогава първо Claude поправя плана.
+async function videoSpisak() {
+  let r = [];
+  try {
+    r = sql(`SELECT order_no FROM odobrenia WHERE status='video_render'
+             AND NOT (belezhka_at IS NOT NULL AND belezhka_at > COALESCE(belezhka_vidyana_at, '')) ORDER BY updated_at`);
+  } catch (e) { if (!/no such (table|column)/i.test(String(e.stdout || "") + String(e.stderr || "") + e.message)) throw e; }
+  console.log(JSON.stringify(r.map((x) => x.order_no)));
+}
+
+function videoNadpis(n, versia, rez) {
+  return ("🎬 " + (PROBA_RE.test(n) ? "🧪 ПРОБА · " : "") + n + " — видеото, версия " + versia + " от " + MAX_VIDEO_VERSII + "\n" +
+    Math.floor(rez.trae / 60) + ":" + String(rez.trae % 60).padStart(2, "0") + " · " + rez.snimki + " снимки · " + rez.sceni + " рисувани сцени" +
+    (rez.kreditiKie ? " · KIE " + rez.kreditiKie + " кр." : " · без нови кредити") +
+    (rez.snimkiIzvanVideoto && rez.snimkiIzvanVideoto.length ? "\nНе са се побрали снимки: " + rez.snimkiIzvanVideoto.join(", ") : "") +
+    (rez.nadpisiBezMyasto && rez.nadpisiBezMyasto.length ? "\nБез надпис: „" + rez.nadpisiBezMyasto.join("“, „") + "“" : "") +
+    (rez.belezhka ? "\n📌 " + rez.belezhka : "") +
+    "\n\nЗа поправка отговори тук с текст или гласово: „смени сцена 3“, „махни снимка 2“, „друг надпис“.").slice(0, 1020);
+}
+
+async function prati(n, rez) {
+  const o = videoRed(n);
+  const versia = o.video_versia + 1;
+  // Номерата на картините — за да може бележката да каже „сцена 3“.
+  const kadri = path.join(path.dirname(rez.film720), "pregled-kadri.jpg");
+  if (fs.existsSync(kadri)) {
+    const f = new FormData();
+    f.append("chat_id", chat());
+    f.append("caption", "🖼 " + n + " — картините във видеото и номерата им");
+    f.append("photo", new Blob([fs.readFileSync(kadri)]), "kadri.jpg");
+    await tg("sendPhoto", f);
+  }
+  const bytes = fs.readFileSync(rez.film720);
+  if (bytes.length > 49.5e6) throw new Error("видеото е " + (bytes.length / 1e6).toFixed(0) + " MB, ботът приема до 50");
+  const fd = new FormData();
+  fd.append("chat_id", chat());
+  fd.append("caption", videoNadpis(n, versia, rez));
+  fd.append("supports_streaming", "true");
+  fd.append("width", "1280");
+  fd.append("height", "720");
+  fd.append("duration", String(rez.trae));
+  fd.append("reply_markup", JSON.stringify({ inline_keyboard: [[
+    { text: "✓ Одобри видеото", callback_data: "vok:" + n + ":" + versia },
+    { text: "✎ Доработка", callback_data: "vdr:" + n + ":" + versia }
+  ]] }));
+  fd.append("video", new Blob([bytes], { type: "video/mp4" }), n + "-v" + versia + ".mp4");
+  const m = await tg("sendVideo", fd);
+  sql(`UPDATE odobrenia SET status='chaka_video', video_versia=${versia}, greshka=NULL, updated_at=${lit(sega())}
+       WHERE order_no=${lit(n)} AND status='generira'`);
+  console.log(JSON.stringify({ ok: true, versia, tg_msg: m.message_id }));
+}
+
+async function videoSpri(n, greshka) {
+  sql(`UPDATE odobrenia SET status='zaseknata', greshka=${lit(greshka)}, updated_at=${lit(sega())} WHERE order_no=${lit(n)} AND status='generira'`);
+  await pratiTekst("⚠ " + n + " — видеото спря: " + greshka + "\nОтговори на това съобщение с текст или гласово и продължавам.");
+}
+
+// video-napravi PSN [video.json] — тежката работа, без Claude. Пуска я стражът.
+async function videoNapravi(n, fail) {
+  proveriNomer(n);
+  const spec = fail || videoPoPodrazbirane(n);
+  const t = sega();
+  sql(`UPDATE odobrenia SET status='generira', predi_status='video_render', updated_at=${lit(t)} WHERE order_no=${lit(n)} AND status='video_render'`);
+  const o = videoRed(n);
+  const z = sql(`SELECT updated_at FROM odobrenia WHERE order_no=${lit(n)}`)[0];
+  if (o.status !== "generira" || z.updated_at !== t) { console.log(JSON.stringify({ ok: false, status: o.status })); process.exit(3); }
+  const platenite = () => { try { return JSON.parse(fs.readFileSync(spec, "utf8")).listove.filter((l) => l.task).length; } catch { return 0; } };
+  const predi = platenite();
+  const otbelezhiKredite = () => {
+    const novi = Math.max(platenite() - predi, 0);
+    if (novi) sql(`UPDATE odobrenia SET video_listove=COALESCE(video_listove,0)+${novi},
+                    krediti_kie=COALESCE(krediti_kie,0)+${novi * KREDITI_LIST} WHERE order_no=${lit(n)}`);
+  };
+  try {
+    const tavan = proveriTavan(o, prochetiSpec(spec).novi);
+    if (tavan) throw new Error(tavan);
+    let rez;
+    try { rez = await napraviVideo(spec, { log: (x) => console.error(x) }); }
+    finally { otbelezhiKredite(); }   // платеният лист се брои, дори рендерът да падне после
+    await prati(n, rez);
+  } catch (e) {
+    const greshka = (String(e && e.message || e) + " " + String(e && e.stderr || "").trim().slice(-200)).trim().slice(0, 600);
+    await videoSpri(n, greshka);
+    throw e;
+  }
+}
+
+// video-prati PSN <video.json> — видеото е готово, праща се (пак) без нов рендер.
+async function videoPrati(n, fail) {
+  proveriNomer(n);
+  const f = path.join(path.dirname(fail || videoPoPodrazbirane(n)), "rezultat.json");
+  const rez = JSON.parse(fs.readFileSync(f, "utf8"));
+  const o = videoRed(n);
+  if (!["generira", "video_render", "zaseknata"].includes(o.status)) throw new Error("status " + o.status);
+  if (o.video_versia >= MAX_VIDEO_VERSII) throw new Error("таванът на версиите е стигнат");
+  sql(`UPDATE odobrenia SET status='generira', updated_at=${lit(sega())} WHERE order_no=${lit(n)}`);
+  await prati(n, rez);
+}
+
 const [cmd, a1, a2, a3, a4] = process.argv.slice(2);
 const komandi = {
   novi: () => novi(),
@@ -844,6 +999,10 @@ const komandi = {
   tg1: () => tg1(a1, a2),
   kachi: () => kachi(a1, a2),
   rachna: () => rachna(a1, a2 || "без причина"),
+  "video-plan": () => videoPlan(a1, a2),
+  "video-spisak": () => videoSpisak(),
+  "video-napravi": () => videoNapravi(a1, a2),
+  "video-prati": () => videoPrati(a1, a2),
   zaseknata: () => zaseknata(a1, a2 || "без описание"),
   belezhka: () => pratiTekst(a1 || "").then(() => console.log('{"ok":true}')),
   neplateni: () => neplateni(),

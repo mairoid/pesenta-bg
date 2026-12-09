@@ -10,6 +10,8 @@
      otkaz:PSN-…           — ръчна обработка       chaka_izbor | chaka_izprashtane → otkaz
      izprati:PSN-…         — прати писмото         chaka_izprashtane → prashta → izpratena | greshka
      spri:PSN-…            — не пращай засега      chaka_izprashtane → spryana
+     vok:PSN-…:N           — одобрявам видео N     chaka_video → video_ok (10.12.2026)
+     vdr:PSN-…:N           — видеото иска поправка  пита какво; отговорът е обикновена бележка
 
    Връчването (етап 3):
      1. Задачата на компютъра сваля избраната версия, прави страницата и писмото
@@ -32,6 +34,7 @@
    ───────────────────────────────────────────────────────────────────── */
 
 const DATA_RE = /^(v1|v2|nanovo|otkaz|izprati|spri|dprati|dspri|dpak):(PSN-[0-9]{6}-[0-9]{4})$/;
+const VIDEO_RE = /^(vok|vdr):(PSN-[0-9]{6}-[0-9]{4}):([0-9]{1,2})$/;
 
 const IMENA = {
   chaka_izbor: "чака избор на версия",
@@ -45,7 +48,10 @@ const IMENA = {
   rachna: "за ръчна обработка",
   greshka: "грешка",
   generira: "генерира се в момента",
-  zaseknata: "спряна от автомата"
+  zaseknata: "спряна от автомата",
+  video_render: "видеото чака рендер на лаптопа",
+  chaka_video: "чака преглед на видеото",
+  video_ok: "видеото е одобрено, чака страницата и писмото"
 };
 
 /* Преходите — чиста логика върху D1, без Telegram. Връща
@@ -87,6 +93,37 @@ export async function prilozhi(db, deystvie, orderNo, nowIso) {
   const red = await db.prepare("SELECT status FROM odobrenia WHERE order_no=?").bind(orderNo).first();
   if (!red) return { ok: false, kratko: "Няма такава поръчка в одобренията" };
   return { ok: false, kratko: "Вече е: " + (IMENA[red.status] || red.status) };
+}
+
+/* Бутоните под видеото. Номерът на версията пази от натискане под старо видео. */
+export async function odobriVideo(db, orderNo, versia, nowIso) {
+  const r = await db.prepare(
+    "UPDATE odobrenia SET status='video_ok', updated_at=? WHERE order_no=? AND status='chaka_video' AND video_versia=? " +
+    "AND NOT (belezhka_at IS NOT NULL AND belezhka_at > COALESCE(belezhka_vidyana_at, ''))"
+  ).bind(nowIso, orderNo, versia).run();
+  if (r.meta && r.meta.changes > 0) {
+    return { ok: true, kratko: "Видеото е одобрено", belezhka: "✓ " + orderNo + ": видеото е одобрено. Слагам го в страницата и правя писмото; после идва бутонът „Изпрати“." };
+  }
+  const red = await db.prepare("SELECT status, video_versia, belezhka_at, belezhka_vidyana_at FROM odobrenia WHERE order_no=?").bind(orderNo).first();
+  if (!red) return { ok: false, kratko: "Няма такава поръчка в одобренията" };
+  if (red.status !== "chaka_video") return { ok: false, kratko: "Вече е: " + (IMENA[red.status] || red.status) };
+  if (red.video_versia !== versia) return { ok: false, kratko: "Това е старо видео — има по-ново" };
+  return { ok: false, kratko: "Има бележка, която още не е изпълнена — идва ново видео" };
+}
+
+async function poiskayDorabotka(env, orderNo, versia, chatId, msgId) {
+  const red = await env.DB.prepare("SELECT status, video_versia FROM odobrenia WHERE order_no=?").bind(orderNo).first();
+  if (!red) return "Няма такава поръчка в одобренията";
+  if (red.status !== "chaka_video") return "Вече е: " + (IMENA[red.status] || red.status);
+  if (red.video_versia !== versia) return "Това е старо видео — има по-ново";
+  await tg(env, "sendMessage", {
+    chat_id: chatId,
+    text: "✎ " + orderNo + ": какво да сменя във видеото? Отговори с текст или гласово.\n" +
+      "Например: „смени сцена 3“, „махни снимка 2“, „надписът в края да е …“, „нови рисунки за припева“.",
+    reply_parameters: { message_id: msgId, allow_sending_without_reply: true },
+    reply_markup: { force_reply: true }
+  });
+  return "Напиши или кажи какво да сменя";
 }
 
 async function tg(env, metod, telo) {
@@ -714,9 +751,18 @@ export async function handleTelegram(request, env, pom) {
       return new Response("ok");
     }
 
-    const m = DATA_RE.exec(cq.data || "");
+    const video = VIDEO_RE.exec(cq.data || "");
+    if (video && video[1] === "vdr") {
+      /* Бутоните остават: може да размисли и да одобри. */
+      const kratko = await poiskayDorabotka(env, video[2], Number(video[3]), cq.message && cq.message.chat.id, cq.message && cq.message.message_id);
+      await tg(env, "answerCallbackQuery", { callback_query_id: cq.id, text: kratko });
+      return new Response("ok");
+    }
+
+    const m = video || DATA_RE.exec(cq.data || "");
     let rez;
     if (!m) rez = { ok: false, kratko: "Непознат бутон" };
+    else if (m[1] === "vok") rez = await odobriVideo(env.DB, m[2], Number(m[3]), new Date().toISOString());
     else if (m[1] === "izprati") {
       /* Отговорът на бутона идва веднага — пращането може да отнеме секунди. */
       await tg(env, "answerCallbackQuery", { callback_query_id: cq.id, text: "Пращам…" });

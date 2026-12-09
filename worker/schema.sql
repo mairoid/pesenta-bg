@@ -281,7 +281,14 @@ CREATE TABLE IF NOT EXISTS odobrenia (
   -- На живо: три пъти ALTER TABLE odobrenia ADD COLUMN …; връщане: DROP COLUMN.
   belezhka_vidyana_at TEXT,
   zapazeni        TEXT,
-  predi_status    TEXT
+  predi_status    TEXT,
+  -- 10.12.2026: видеото към песента. Състояния: video_render (чака стража), chaka_video,
+  -- video_ok. video_versia: колко видеа са пратени за преглед; video_listove: платени листове в KIE.
+  -- На жива база (преди wrangler deploy):
+  --   ALTER TABLE odobrenia ADD COLUMN video_versia INTEGER;
+  --   ALTER TABLE odobrenia ADD COLUMN video_listove INTEGER;
+  video_versia    INTEGER,
+  video_listove   INTEGER
 );
 CREATE INDEX IF NOT EXISTS idx_odobrenia_status ON odobrenia(status);
 -- В D1 (еднократно): командата е в log.md на THIRD BRAIN от 28.11.2026.
