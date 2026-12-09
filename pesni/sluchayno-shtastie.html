@@ -8,12 +8,13 @@
   <meta name="application-name" content="Песента">
   <meta name="apple-mobile-web-app-title" content="Песента">
   <title>За Ани — Случайно щастие | Песента</title>
-  <meta name="description" content="Песен за рождения ден на Ани. Послушай я, прочети текста и я свали.">
+  <meta name="description" content="Песен за рождения ден на Ани. Гледай клипа, послушай я, прочети текста и я свали.">
 
   <!-- ЧАСТНА страница. PSN-261209-3118 — Георги за Ани, рожден ден, 09.12.2026.
        Втората от двете песни в поръчката; първата е „Всеки миг до теб“.
        Виждат я те. Затова noindex, nofollow, няма я в sitemap.xml и НИЩО на сайта не сочи към нея.
-       Илюстрацията е по техни снимки (акварел, KIE nano-banana-pro), обща за двете песни. -->
+       Илюстрацията е по техни снимки (акварел, KIE nano-banana-pro), обща за двете песни.
+       Клипът (план „песен + видео“) е <video> в .podarak-klip, НЕ .podarak-kadar — както в lelya-svetla.html. -->
   <meta name="robots" content="noindex, nofollow">
   <link rel="canonical" href="https://pesenta.bg/pesni/sluchayno-shtastie.html">
   <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg?v=f65c17d0">
@@ -57,6 +58,13 @@
        сайтът пак няма нужда от банер за съгласие. -->
   <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js"
           data-cf-beacon='{"token": "902a1340b733442da0ef0ebfe90903dc"}'></script>
+  <!-- Само за страниците с клип — затова тук, а не в style.css. Рамката повтаря .podarak-kadar. -->
+  <style>
+    .podarak-klip { margin: 0; border-radius: 14px; overflow: hidden; line-height: 0; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55); background: #000; }
+    .podarak-klip video { width: 100%; height: auto; aspect-ratio: 16 / 9; display: block; }
+    .podarak-svalyane { flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: var(--sp-2); }
+    .podarak-svalyane .podarak-svali { margin-left: 0; }
+  </style>
 </head>
 <body class="podarak">
 
@@ -70,13 +78,13 @@
     <p class="podarak-ot">от Георги</p>
   </div>
 
-  <!-- БЕЗ клас .reveal, както в останалите страници-подарък. -->
-  <figure class="podarak-kadar">
-    <img src="../assets/img/pesen-sluchayno-shtastie-hero.jpg?v=34e09af9"
-         srcset="../assets/img/pesen-sluchayno-shtastie-hero-600.jpg?v=5651fff4 600w, ../assets/img/pesen-sluchayno-shtastie-hero.jpg?v=34e09af9 1200w"
-         sizes="(max-width: 768px) 100vw, 720px" fetchpriority="high"
-         alt="Акварелен колаж: Ани и Георги пред тухлена стена с две ветрила от суха пампаска трева като криле; около тях двамата вървят ръка за ръка по вечерна улица, той ѝ шепне и тя се смее, две хванати ръце, торта със запалени свещи и връв с малки снимки на щипки. Илюстрация."
-         width="1200" height="670">
+  <!-- preload="none": клипът не се тегли, преди някой да го пусне; постерът стои дотогава. -->
+  <figure class="podarak-klip">
+    <video controls playsinline preload="none" width="1280" height="720"
+           poster="../assets/img/pesen-sluchayno-shtastie-klip-poster.jpg?v=ed689f8f"
+           aria-label="Клип към „Случайно щастие“: снимките на Ани и Георги и рисувани сцени — срещата на вечерната улица, пейката по залез, разходката за ръка, тортата със свещите, танцът под лампичките, двамата под звездите.">
+      <source src="../assets/video/sluchayno-shtastie.mp4?v=ceaca0c9" type="video/mp4">
+    </video>
   </figure>
 
   <div class="podarak-red">
@@ -91,8 +99,12 @@
         <span class="time">3:22</span>
       </div>
     </div>
-    <a class="podarak-svali" href="../assets/audio/sluchayno-shtastie.mp3?v=d946d619"
-       download="Случайно щастие — Песента.mp3">Свали</a>
+    <div class="podarak-svalyane">
+      <a class="podarak-svali" href="../assets/audio/sluchayno-shtastie.mp3?v=d946d619"
+         download="Случайно щастие — Песента.mp3">Свали песента</a>
+      <a class="podarak-svali" href="../assets/video/sluchayno-shtastie.mp4?v=ceaca0c9"
+         download="Случайно щастие — клип.mp4">Свали клипа</a>
+    </div>
   </div>
 
   <!-- Без маркерите и без изписването за генератора — те не са правопис.
@@ -168,5 +180,19 @@
 </main>
 
 <script src="../assets/js/main.js" defer></script>
+<!-- Клипът и плейърът са с един и същ звук: пусне ли се едното, другото спира. -->
+<script>
+  (function () {
+    var v = document.querySelector(".podarak-klip video");
+    var p = document.querySelector(".podarak-player");
+    if (!v || !p) return;
+    /* sam: кликът е от нас, не от човек — иначе слушателят долу би спрял и самото видео. */
+    var sam = false;
+    v.addEventListener("play", function () {
+      if (p.classList.contains("playing")) { sam = true; p.click(); sam = false; }
+    });
+    p.addEventListener("click", function () { if (!sam && !v.paused) v.pause(); }, true);
+  })();
+</script>
 </body>
 </html>
