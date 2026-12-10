@@ -381,7 +381,12 @@
      да маркира и фокусира. */
   function validateStep(step) {
     if (step === TOTAL_STEPS) {
-      if (!val("cust-name")) {
+      /* 10.12.2026: името е по желание. Документът за продажбата взима името от касата
+         (Stripe, customer_details.name), не оттук — а празното поле спря бутона 12 пъти
+         за пет дни (sabitiya, „спира: cust-name“). Важи само за poruchay.html (там полето
+         казва „по желание“ и стои редът #ranno-red); английската форма и старият съветник
+         още го искат, както пише на тях. */
+      if (!document.getElementById("ranno-red") && !val("cust-name")) {
         return { msg: t2("Напиши името си — трябва ни за фактурата.", "Add your name — we need it for the receipt."), field: "cust-name" };
       }
       var email = val("cust-email");
@@ -821,14 +826,33 @@
 
     var d = collectData();
     var t = calcTotal();
-    var orderNo = genOrderNo();
+    /* Същият номер като на започнатата поръчка (ако има) — записът в базата се презаписва,
+       а не се трупа втори. */
+    var orderNo = rannoNo || genOrderNo();
     var brief = buildBrief(d, orderNo);
 
+    pratiBrifa(d, orderNo, EN ? "пълна форма (EN)" : "пълна форма");
+    /* Следващата поръчка от същия раздел е нова — не бива да презапише тази. Контактът се
+       помни, за да не тръгне „започната“ поръчка за човек, който току-що е изпратил тази. */
+    if (rannoChasovnik) { clearTimeout(rannoChasovnik); rannoChasovnik = null; }
+    rannoNo = null; rannoPrateno = kontaktOtpechatak(d);
+    try {
+      sessionStorage.removeItem("psn_ranno_no");
+      sessionStorage.setItem("psn_ranno_prateno", rannoPrateno);
+    } catch (e) { /* без запис */ }
+
+    var payload = podgotviPismo(d, orderNo, t, brief);
+    izpratiSled(orderNo, t, d, brief, payload);
+  }
+
+  /* Брифът към нашата база (Worker /brief). Вика се два пъти: при започната поръчка
+     (ranoZapishi) и при изпращането — със същия номер, второто презаписва първото. */
+  function pratiBrifa(d, orderNo, vid) {
     try {
       if (navigator.sendBeacon) {
         navigator.sendBeacon(BRIEF_ENDPOINT, new Blob([JSON.stringify({
           order_no: orderNo,
-          vid: EN ? "пълна форма (EN)" : "пълна форма",
+          vid: vid,
           povod: d.occasion || "",
           event_date: d.event_date || "",
           stilove: d.styles.join(", "),
@@ -855,8 +879,61 @@
         })], { type: "text/plain;charset=UTF-8" }));
       }
     } catch (e) { /* брифът към worker-а е допълнителен път; писмото през FormSubmit остава */ }
+  }
 
-    var payload = {
+  /* ---------- Започната поръчка (10.12.2026) ----------
+     От 72 стигнали до последния екран 62 си тръгваха, без да натиснат бутона — и от тях
+     не оставаше нищо. Щом човек напише валиден имейл и излезе от полето, брифът с
+     избраното дотук отива в базата с вид „… · започната“. Оттам нататък важи същото
+     като за неплатена поръчка (известие до нас, напомняне, демо). Работи само където
+     под полето стои редът #ranno-red, който казва това на човека — без него не записваме
+     (английската форма и старият съветник са със съгласие с отметка и нямат такъв ред). */
+  var rannoNo = null, rannoPrateno = "", rannoChasovnik = null;
+  function kontaktOtpechatak(d) { return d.email + "|" + d.phone + "|" + d.name; }
+  function ranoZapishi() {
+    if (rannoChasovnik) { clearTimeout(rannoChasovnik); rannoChasovnik = null; }
+    if (!document.getElementById("ranno-red")) return;
+    /* Само на последния екран: имейл, върнат от черновата на по-ранен екран, не е „написан сега“. */
+    if (state.step !== TOTAL_STEPS) return;
+    var d = collectData();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email)) return;
+    var otpechatak = kontaktOtpechatak(d);
+    if (otpechatak === rannoPrateno) return;
+    rannoPrateno = otpechatak;
+    /* След изпратена поръчка сменен контакт открива НОВА започната поръчка (нов номер).
+       Нарочно не обновяваме изпратената: тя може вече да е платена, а формата да се пълни
+       за втора песен — разказът на платена поръчка не бива да се презапише. */
+    if (!rannoNo) rannoNo = genOrderNo();
+    /* Номерът се пази за раздела: презареди ли страницата и напише ли пак имейла, остава
+       същата поръчка — иначе всяко презареждане е нов ред в базата, а с него второ известие,
+       втори чифт напомняния и второ демо за същия човек. Трие се при изпращането (submitOrder). */
+    try { sessionStorage.setItem("psn_ranno_no", rannoNo); } catch (e) { /* без запис */ }
+    pratiBrifa(d, rannoNo, "пълна форма · започната");
+  }
+  try {
+    var zapazenNo = sessionStorage.getItem("psn_ranno_no");
+    if (/^PSN-\d{6}-\d{4}$/.test(zapazenNo || "")) rannoNo = zapazenNo;
+    /* Контактът на вече изпратена поръчка: върне ли се от касата и мине ли пак през полето,
+       без да го смени, втора (започната) поръчка за същия човек не се записва. */
+    rannoPrateno = sessionStorage.getItem("psn_ranno_prateno") || "";
+  } catch (e) { /* без запис */ }
+  /* При излизане от полето — с половин секунда изчакване: който пише имейла и веднага
+     натиска бутона, праща само пълната поръчка (submitOrder спира часовника), а не две
+     заявки на 100 ms една от друга. При скриване на страницата (затворен раздел, друго
+     приложение на телефона — там blur често не идва) записът тръгва веднага. */
+  ["cust-email", "cust-phone", "cust-name"].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) el.addEventListener("blur", function () {
+      if (rannoChasovnik) clearTimeout(rannoChasovnik);
+      rannoChasovnik = setTimeout(ranoZapishi, 500);
+    });
+  });
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "hidden") ranoZapishi();
+  });
+
+  function podgotviPismo(d, orderNo, t, brief) {
+    return {
       _subject: "Нова заявка за песен — " + orderNo + (EN ? " (EN)" : ""),
       _template: "box",
       "Номер на заявка": orderNo,
@@ -884,7 +961,9 @@
       "Бележки": d.notes || "—",
       "CLAUDE BRIEF": brief
     };
+  }
 
+  function izpratiSled(orderNo, t, d, brief, payload) {
     /* blagodarim.html е една за двата езика (там връща Stripe) — по този запис праща
        английския клиент на en/thank-you.html. Същото прави text-order.js. */
     try { localStorage.setItem("pesenta_lang", EN ? "en" : "bg"); } catch (e) { /* без запис */ }
@@ -1001,7 +1080,15 @@
       onSuccess(orderNo, t);
     }
     fetchOpts.keepalive = true;
-    if (kasaIma) setTimeout(function () { kamKasata("form-timeout"); }, 6000);
+    /* 10.12.2026: касата не чака FormSubmit изобщо. Услугата отговаря за 9–18 s (мерено
+       на 10.12) и от 07.12 девет от десет клиенти висяха до 6 s на изключен бутон точно
+       преди плащането. Писмото тръгва във фон (keepalive го довършва след смяната на
+       страницата); брифът вече е в базата. */
+    if (kasaIma) {
+      try { fetch(FORM_ENDPOINT, fetchOpts).catch(function () { /* писмото е удобство */ }); } catch (e) { /* без писмо */ }
+      kamKasata("vednaga");
+      return;
+    }
 
     fetch(FORM_ENDPOINT, fetchOpts)
       .then(function (res) {

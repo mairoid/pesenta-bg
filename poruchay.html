@@ -284,9 +284,15 @@
 
         <label class="sr" for="cust-email">Имейл</label>
         <input class="pole" type="email" id="cust-email" name="email" autocomplete="email" inputmode="email" enterkeyhint="next" placeholder="Имейл">
+        <!-- 10.12.2026: order.js (ranoZapishi) записва започнатата поръчка само ако този ред е тук. -->
+        <p class="dreben" id="ranno-red">Ако не довършиш поръчката, ще ти напомним на този имейл.</p>
         <div class="red">
-          <label class="sr" for="cust-name">Име и фамилия — за документа за продажбата</label>
-          <input class="pole" type="text" id="cust-name" name="name" autocomplete="name" enterkeyhint="done" placeholder="Име и фамилия (за документа)">
+          <label class="sr" for="cust-name">Име и фамилия — по желание</label>
+          <input class="pole" type="text" id="cust-name" name="name" autocomplete="name" enterkeyhint="next" placeholder="Име и фамилия (по желание)">
+        </div>
+        <div class="red">
+          <label class="sr" for="cust-phone">Телефон — по желание, ако има въпрос по поръчката</label>
+          <input class="pole" type="tel" id="cust-phone" name="phone" autocomplete="tel" inputmode="tel" enterkeyhint="done" placeholder="Телефон (по желание, за въпрос по поръчката)">
         </div>
         <div class="form-error" id="form-error" role="alert"></div>
 

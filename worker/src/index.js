@@ -803,18 +803,28 @@ async function handleBrief(request, env, ctx) {
   if (!/^PSN-[0-9]{6}-[0-9]{4}$/.test(orderNo)) return json({ error: "невалиден номер" }, 400);
 
   /* Известието до нас тръгва само при първото записване на поръчката. */
-  const nov = !(await env.DB.prepare("SELECT 1 FROM briefs WHERE order_no = ?").bind(orderNo).first());
+  /* 10.12.2026: формата записва поръчката още при написан имейл, с вид „… · започната“,
+     и после — при натиснат бутон — я презаписва със същия номер. Затова известията са две:
+     „Започната поръчка“ при първия запис и „Тръгна към касата“, когато започнатата бъде
+     изпратена. Третото (платена) идва от Stripe, както досега. */
+  const star = await env.DB.prepare("SELECT vid FROM briefs WHERE order_no = ?").bind(orderNo).first();
+  const nov = !star;
+  const zapochnata = /започната/.test(String((telo && telo.vid) || ""));
+  const dovarshena = !!star && /започната/.test(String(star.vid || "")) && !zapochnata;
 
   /* ON CONFLICT, защото клиентът може да прати два пъти — при повторен
      опит или при два отворени раздела. По-новото печели. */
   await env.DB.prepare(
     `INSERT INTO briefs (order_no, created_at, vid, povod, stilove, ezik, razkaz, poleta)
      VALUES (?,?,?,?,?,?,?,?)
-     ON CONFLICT(order_no) DO UPDATE SET ` + BRIEF_UPSERT
+     ON CONFLICT(order_no) DO UPDATE SET ` + BRIEF_UPSERT + `
+     WHERE NOT (excluded.vid LIKE '%започната%' AND briefs.vid NOT LIKE '%започната%')`
+  /* WHERE: закъсняла „започната“ заявка не презаписва вече изпратена поръчка със същия номер. */
   ).bind(orderNo, new Date().toISOString(), ...briefPoleta(telo)).run();
 
-  if (nov) {
-    const izv = pratiVatreshno(env, "Разказ за песен — " + orderNo + (String(telo.razkaz || "").trim() ? "" : " [БЕЗ РАЗКАЗ]"), brifIzvestieHtml(telo))
+  if (nov || dovarshena) {
+    const zaglavie = dovarshena ? "Тръгна към касата — " : (zapochnata ? "Започната поръчка, не е натиснал бутона — " : "Разказ за песен — ");
+    const izv = pratiVatreshno(env, zaglavie + orderNo + (String(telo.razkaz || "").trim() ? "" : " [БЕЗ РАЗКАЗ]"), brifIzvestieHtml(telo))
       .then(function (r) { if (!r || !r.ok) console.log("brif-izvestie не тръгна", orderNo, r && r.error); return r; })
       .catch(function (e) { console.log("brif-izvestie грешка", orderNo, String(e && e.message || e)); return null; });
     if (ctx && ctx.waitUntil) ctx.waitUntil(izv); else await izv;
