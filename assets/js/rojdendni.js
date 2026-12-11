@@ -17,8 +17,7 @@
 
   var grid   = document.getElementById("rojdendni-grid");
   var title  = document.getElementById("rojdendni-title");
-  var toggle = document.getElementById("rojdendni-toggle");
-  var all    = document.getElementById("rojdendni-all");
+  var dnesEl = document.getElementById("rd-dnes");
 
   /* „Днес" значи днес В БЪЛГАРИЯ, не при посетителя. Иначе българин в Чикаго
      вижда вчерашните рожденици, защото там още не е настъпил денят.
@@ -167,6 +166,37 @@
     el.innerHTML = ima ? ZVEZDA + "<span>вече не е сред нас</span>" : "";
   }
 
+  /* Ред в списъка: възраст, име, професия с иконка, знаме. Не е връзка —
+     списъкът е за четене; поръчката е в бутоните около него. */
+  function red(p, godina) {
+    var vazrast = godina - Number(p.godina);
+    var kod = p.tip === "българска" ? "BG" : String(p.strana || "");
+    var pochinal = Number(p.pochinal) || 0;
+    return '<li class="rd-red">' +
+             '<span class="rd-vazrast' + (pochinal ? " pochinal" : "") + '">' + vazrast +
+               '<small>г.</small>' + (pochinal ? ZVEZDA : "") + "</span>" +
+             '<span class="rd-ime">' + esc(ime(p)) + "</span>" +
+             '<span class="rd-pole"><span aria-hidden="true">' + ikona(p.pole) + "</span> " + esc(p.pole) + "</span>" +
+             '<span class="rd-znak" title="' + esc(window.znameIme(kod)) + '">' + window.zname(kod) + "</span>" +
+           "</li>";
+  }
+
+  function grupa(id, hora, godina) {
+    var box = document.getElementById("rd-grupa-" + id);
+    var ol = document.getElementById("rd-list-" + id);
+    var broi = document.getElementById("rd-broi-" + id);
+    if (!box || !ol) return;
+    if (!hora.length) { box.hidden = true; return; }
+    ol.innerHTML = hora.map(function (p) { return red(p, godina); }).join("");
+    if (broi) broi.textContent = "(" + hora.length + ")";
+    box.hidden = false;
+  }
+
+  function spisak(podredeni, godina) {
+    grupa("bg", podredeni.filter(function (p) { return p.tip === "българска"; }), godina);
+    grupa("sv", podredeni.filter(function (p) { return p.tip !== "българска"; }), godina);
+  }
+
   function bgParvo(a, b) {
     var A = a.tip === "българска" ? 0 : 1;
     var B = b.tip === "българска" ? 0 : 1;
@@ -190,21 +220,15 @@
        да влезе на мястото на годината. */
     var risuvai = function (p) { return karta(p, dnes.godina); };
     grid.innerHTML = top.map(risuvai).join("");
-    legenda(top);
+    legenda(podredeni);
 
-    /* Разгъването показва ЦЕЛИЯ ден, включително седемте отгоре — така
-       броят в надписа съвпада с това, което човекът вижда, като разгъне. */
-    toggle.textContent = "Виж всички от този ден (" + podredeni.length + ") →";
-    all.innerHTML = podredeni.map(risuvai).join("");
-
-    toggle.addEventListener("click", function () {
-      var otvoreno = all.hidden;
-      all.hidden = !otvoreno;
-      toggle.setAttribute("aria-expanded", String(otvoreno));
-      toggle.textContent = otvoreno
-        ? "Скрий ↑"
-        : "Виж всички от този ден (" + podredeni.length + ") →";
-    });
+    /* Целият ден като видим списък (11.12.2026), на две групи: българи и от
+       света. Вкл. седемте от лентата — така броят съвпада с видяното. */
+    spisak(podredeni, dnes.godina);
+    if (dnesEl) {
+      dnesEl.textContent = dnes.den + " " + MESECI[dnes.mesec - 1] + " · " +
+        podredeni.length + " известни рожденици днес";
+    }
 
     window.znameDefs(sec);
     sec.hidden = false;
