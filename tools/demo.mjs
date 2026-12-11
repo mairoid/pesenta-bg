@@ -46,12 +46,14 @@ export function demoReshenie(r, segaMs, k) {
   if (/ваучер/i.test(String(r.vid || ""))) prichini.push("ваучер");
   const obem = ["razkaz", "qualities", "jokes", "must_have"].map((f) => String(p[f] || "")).join(" ").trim().length +
     (p.razkaz ? 0 : String(r.razkaz || "").trim().length);
-  if (!isk && obem < DEMO_MIN_RAZKAZ) prichini.push("разказът е твърде кратък за песен (" + obem + " знака)");
+  /* 11.12.2026, Мирослав: „правим демо за всички, които имат емейл“. Късият разказ и
+     таванът за деня вече не спират демото; беден бриф → обща песен без измислени случки
+     (ZADACHA, стъпка Д.4). DEMO_MIN_RAZKAZ и DEMO_NA_DEN остават само за справка. */
+  void obem;
   const dnes = new Date(segaMs).toISOString().slice(0, 10);
   if (/^\d{4}-\d{2}-\d{2}$/.test(String(p.event_date || "")) && p.event_date < dnes) prichini.push("поводът мина");
   if (k.platilDrug) prichini.push("платил с друга поръчка");
   if (!isk && k.demoNaImeil) prichini.push("този адрес вече получи демо в последните " + DEMO_DNI_NA_IMEIL + " дни");
-  if (!isk && (k.dnes || 0) >= DEMO_NA_DEN) prichini.push("таванът от " + DEMO_NA_DEN + " демота на ден е стигнат");
   const reshenie = prichini.length ? "propusni" : !isk && minuti < DEMO_MIN_MIN ? "chakay" : "demo";
   return { reshenie, prichini, minuti, email };
 }

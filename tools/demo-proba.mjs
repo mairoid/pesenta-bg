@@ -82,12 +82,12 @@ glava("правилата");
   proveri(demoReshenie(r(30, { email: "proba@pesenta.bg" }), SEGA).reshenie === "propusni", "вътрешен адрес — не");
   proveri(demoReshenie(r(30, {}, { vid: "пълна форма (EN)" }), SEGA).reshenie === "propusni", "английският сайт — не");
   proveri(demoReshenie(r(30, {}, { ezik: "English" }), SEGA).reshenie === "propusni", "друг език — не");
-  proveri(demoReshenie(r(30, { razkaz: "Запознахме се" }, { razkaz: "Запознахме се" }), SEGA).reshenie === "propusni", "разказ от две думи — не");
+  proveri(demoReshenie(r(30, { razkaz: "Запознахме се" }, { razkaz: "Запознахме се" }), SEGA).reshenie === "demo", "разказ от две думи — да (от 11.12 демо за всеки с имейл)");
   proveri(demoReshenie(r(30, { event_date: "2026-12-01" }), SEGA).reshenie === "propusni", "поводът мина — не");
   proveri(demoReshenie(r(30, { event_date: "2026-12-24" }), SEGA).reshenie === "demo", "поводът предстои — да");
   proveri(demoReshenie(r(30), SEGA, { platilDrug: true }).reshenie === "propusni", "платил с друга поръчка — не");
   proveri(demoReshenie(r(30), SEGA, { demoNaImeil: true }).reshenie === "propusni", "вече е получил демо — не");
-  proveri(demoReshenie(r(30), SEGA, { dnes: DEMO_NA_DEN }).reshenie === "propusni", "таванът за деня — не");
+  proveri(demoReshenie(r(30), SEGA, { dnes: DEMO_NA_DEN + 20 }).reshenie === "demo", "таван за деня няма (от 11.12)");
   proveri(demoReshenie(r(30), SEGA, { dnes: DEMO_NA_DEN - 1 }).reshenie === "demo", "под тавана — да");
 }
 

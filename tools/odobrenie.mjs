@@ -21,6 +21,8 @@
 //   node tools/odobrenie.mjs rachna PSN-… "<причина>"   за ръчна обработка + бележка в Telegram
 //   node tools/odobrenie.mjs zaseknata PSN-… "<грешка>" спира автомата за поръчката + бележка
 //   node tools/odobrenie.mjs belezhka "<текст>"    свободно съобщение до Мирослав (nota)
+//   node tools/odobrenie.mjs napomni [файл.json]   напомня за платени, но непратени поръчки (стражът; 10.12.2026)
+//   node tools/odobrenie.mjs vrati-avtomat PSN-… [от ISO]  връща поръчка след прекъснато пускане на Claude (стражът)
 //
 // Видео към песента, план „песен + видео“ (10.12.2026; монтажът е в tools/video.mjs):
 //   node tools/odobrenie.mjs video-plan PSN-… <video.json>   проверява плана и таваните → video_render
@@ -331,6 +333,12 @@ async function opit(n) {
   console.log(JSON.stringify({ ok: true, opiti: o.opiti + 1, tavan: MAX_OPITI }));
 }
 
+// Песен от Suno (suno.com/song/<id>) или от KIE (id "kie:<audio_id>", файлът е в tempfile.aiquickdraw.com,
+// живее 14 дни) — демата се правят в KIE от 11.12.2026, при липса на кредити там — в Suno.
+const pesenUrlOk = (u) => /^https:\/\/suno\.com\/song\/[\w-]+/.test(u || "") ||
+  /^https:\/\/(tempfile\.aiquickdraw\.com\/r|audiostream\.kie\.ai\/stream)\/[\w-]+\.mp3$/.test(u || "");
+const pesenUrlOtId = (id) => /^kie:/.test(id) ? "https://tempfile.aiquickdraw.com/r/" + id.slice(4) + ".mp3" : "https://suno.com/song/" + id;
+
 // zapazi PSN 1|2 "<заглавие>" — Мирослав иска тази версия ДА ОСТАНЕ и да има още песен към
 // същата поръчка. Записва я в zapazeni; следващото tg1 сменя suno_v1/v2 с новите версии.
 async function zapazi(n, versia, zaglavie) {
@@ -341,7 +349,7 @@ async function zapazi(n, versia, zaglavie) {
   const id = v === 1 ? o.suno_v1 : o.suno_v2;
   if (!id) throw new Error("няма suno_v" + v);
   const sp = zapazeniOt(o);
-  if (!sp.some((z) => z.id === id)) sp.push({ id, url: "https://suno.com/song/" + id, opit: o.opiti, versia: v, zaglavie: zaglavie || "" });
+  if (!sp.some((z) => z.id === id)) sp.push({ id, url: pesenUrlOtId(id), opit: o.opiti, versia: v, zaglavie: zaglavie || "" });
   sql(`UPDATE odobrenia SET zapazeni=${lit(JSON.stringify(sp))} WHERE order_no=${lit(n)} AND status='generira'`);
   console.log(JSON.stringify({ ok: true, zapazeni: sp }, null, 1));
 }
@@ -398,7 +406,7 @@ async function tg1(n, fail) {
   proveriNomer(n);
   const d = JSON.parse(fs.readFileSync(fail, "utf8"));
   if (!Array.isArray(d.suno) || d.suno.length < 2) throw new Error("трябват две версии в suno[]");
-  for (const s of d.suno) if (!/^https:\/\/suno\.com\/song\/[\w-]+/.test(s.url || "")) throw new Error("лош song_url: " + s.url);
+  for (const s of d.suno) if (!pesenUrlOk(s.url)) throw new Error("лош song_url: " + s.url);
   if (!fs.existsSync(d.ilyustracia || "")) throw new Error("няма файл с илюстрацията: " + d.ilyustracia);
   const o = sql(`SELECT status, opiti, zapazeni FROM odobrenia WHERE order_no=${lit(n)}`)[0];
   if (!o || o.status !== "generira") throw new Error("поръчката не е в generira (status " + (o && o.status) + ")");
@@ -710,7 +718,7 @@ async function demoTg(n, fail) {
   const o = sql(`SELECT status, email FROM demota WHERE order_no=${lit(n)}`)[0];
   if (!o || o.status !== "generira") throw new Error("демото не е заключено (status " + (o && o.status) + ") — първо demo-zapochni");
   if (!Array.isArray(d.suno) || d.suno.length < 2) throw new Error("трябват две версии в suno[]");
-  for (const s of d.suno) if (!/^https:\/\/suno\.com\/song\/[\w-]+/.test(s.url || "")) throw new Error("лош song_url: " + s.url);
+  for (const s of d.suno) if (!pesenUrlOk(s.url)) throw new Error("лош song_url: " + s.url);
   const izbrana = Number(d.izbrana);
   if (izbrana !== 1 && izbrana !== 2) throw new Error("izbrana е 1 или 2");
   if (!SLUG_RE.test(d.slug || "")) throw new Error("slug извън [a-z0-9-]: " + d.slug);
@@ -986,6 +994,127 @@ async function videoPrati(n, fail) {
   await prati(n, rez);
 }
 
+/* ---------------- Напомняне: платена, но непратена поръчка (10.12.2026) ----------------
+   Искане на Мирослав след PSN-261209-3118: съобщение №2 се изгуби между другите и песента
+   стоя цяла нощ неизпратена. Стражът вика това на всяка проверка. За всяка платена поръчка
+   без delivered_at (без връщане на парите), по-стара от NAPOMNI_SLED_MIN, идва напомняне
+   в Telegram — най-много веднъж на NAPOMNI_PRESKOK_MIN за поръчка. Когато чака „Изпрати“,
+   напомнянето е отговор на съобщение №2 и има същия бутон (пращането пак е само негово).
+   Кога е напомнено последно се пази в JSON файл на компютъра (не в D1). Демата не са тук. */
+const NAPOMNI_SLED_MIN = 120;    // толкова след плащането
+const NAPOMNI_PRESKOK_MIN = 180; // и после на всеки толкова
+const ZASEDNALA_MIN = 90;        // generira по-дълго от това = пускането е спряло
+const SROK_CH = 24;              // обещанието на сайта
+// Нощем тихо (решение на Мирослав 10.12.2026): от 22:00 до 08:00 напомняне идва само ако
+// срокът ще изтече преди 09:00 — тоест няма да има време да се поправи сутринта.
+const TIHO_OT = 22, TIHO_DO = 8, SUTRIN_ZAPAS_MIN = 60;
+export function minutiDoSutrinta(t) {
+  const d = new Date(t);
+  if (d.getHours() >= TIHO_DO && d.getHours() < TIHO_OT) return 0;   // денем
+  const s = new Date(t); s.setHours(TIHO_DO, 0, 0, 0);
+  if (s.getTime() <= t) s.setDate(s.getDate() + 1);
+  return (s.getTime() - t) / 60000;
+}
+const SASTOYANIA = {
+  chaka_izbor: "чака да избереш версия", izbrana: "избрана версия, чака подготовка", nanovo: "чака ново генериране",
+  chaka_izprashtane: "ЧАКА ТВОЕТО „Изпрати“", prashta: "праща се в момента", spryana: "спряна от теб преди пращане",
+  otkaz: "за ръчна обработка", rachna: "за ръчна обработка", greshka: "грешка при пращането", generira: "генерира се",
+  zaseknata: "спряна от автомата", video_render: "видеото чака рендер", chaka_video: "чака преглед на видеото",
+  video_ok: "видеото е одобрено, чака страницата и писмото"
+};
+
+export function zaNapomnyane(redove, posledno, t) {
+  const izhod = [];
+  for (const r of redove) {
+    if (!ORDER_RE.test(r.order_no) || r.status === "izpratena") continue;
+    const min = (t - Date.parse(r.created_at)) / 60000;
+    if (!(min >= NAPOMNI_SLED_MIN)) continue;
+    const pred = posledno[r.order_no] ? Date.parse(posledno[r.order_no]) : 0;
+    if (pred && (t - pred) / 60000 < NAPOMNI_PRESKOK_MIN) continue;
+    const ch = Math.floor(min / 60);
+    const ostava = SROK_CH * 60 - min;
+    const doSutrin = minutiDoSutrinta(t);
+    const noshtSpeshno = doSutrin > 0 && ostava < doSutrin + SUTRIN_ZAPAS_MIN;
+    if (doSutrin > 0 && !noshtSpeshno) continue;   // нощ и има време до сутринта
+    let sast = r.status ? (SASTOYANIA[r.status] || r.status) : "автоматът още не я е започнал";
+    if (r.status === "generira" && r.updated_at && (t - Date.parse(r.updated_at)) / 60000 > ZASEDNALA_MIN) {
+      sast = "заседнала в „генерира се“ от " + Math.round((t - Date.parse(r.updated_at)) / 60000) + " мин — пускането е спряло";
+    }
+    let text = (noshtSpeshno ? "🌙 НОЩНО — СРОКЪТ ИЗТИЧА ПРЕДИ СУТРИНТА\n" : "") + "⏰ НЕИЗПРАТЕНА ПЛАТЕНА ПОРЪЧКА " + r.order_no + "\n\n" +
+      (r.ime ? "Клиент: " + r.ime + "\n" : "") +
+      "Платена преди " + ch + " ч " + Math.floor(min % 60) + " мин. " +
+      (ostava > 0 ? "До срока от " + SROK_CH + " ч остават " + Math.floor(ostava / 60) + " ч " + Math.floor(ostava % 60) + " мин." : "СРОКЪТ ОТ " + SROK_CH + " Ч Е МИНАЛ.") + "\n" +
+      "Състояние: " + sast + (r.greshka ? "\nГрешка: " + String(r.greshka).slice(0, 300) : "");
+    const s = { order_no: r.order_no, text, reply: null, butoni: null };
+    if (r.status === "chaka_izprashtane") {
+      s.reply = r.tg_msg2 || null;
+      s.text += "\n\nПисмото е готово" + (r.tg_msg2 ? " (прегледът е в съобщението, на което отговарям)" : "") + ". Тръгва само с бутона.";
+      s.butoni = [[{ text: "✓ Изпрати на клиента", callback_data: "izprati:" + r.order_no }, { text: "⏸ Спри", callback_data: "spri:" + r.order_no }]];
+    } else {
+      s.reply = r.tg_msg2 || r.tg_msg1 || null;
+    }
+    izhod.push(s);
+  }
+  return izhod;
+}
+
+async function napomni(failSastoyanie) {
+  const fail = failSastoyanie || path.join(os.homedir(), ".pesenta-napomnyania.json");
+  let posledno = {};
+  try { posledno = JSON.parse(fs.readFileSync(fail, "utf8")); } catch { posledno = {}; }
+  const redove = sql(`
+    SELECT s.order_no, MIN(s.created_at) AS created_at, MAX(s.customer_name) AS ime,
+           o.status, o.tg_msg1, o.tg_msg2, o.updated_at, o.greshka
+    FROM sales s LEFT JOIN odobrenia o ON o.order_no = s.order_no
+    WHERE s.delivered_at IS NULL
+      AND NOT EXISTS (SELECT 1 FROM refunds r WHERE r.order_no = s.order_no)
+    GROUP BY s.order_no ORDER BY MIN(s.created_at)`);
+  const t = Date.now();
+  const spisak = zaNapomnyane(redove, posledno, t);
+  const prateni = [];
+  for (const s of spisak) {
+    await tg("sendMessage", {
+      chat_id: chat(), text: s.text, link_preview_options: { is_disabled: true },
+      ...(s.reply ? { reply_parameters: { message_id: s.reply, allow_sending_without_reply: true } } : {}),
+      ...(s.butoni ? { reply_markup: { inline_keyboard: s.butoni } } : {})
+    });
+    posledno[s.order_no] = new Date(t).toISOString();
+    prateni.push(s.order_no);
+  }
+  // Доставените и връщаните отпадат от файла.
+  const otvoreni = new Set(redove.map((r) => r.order_no));
+  for (const k of Object.keys(posledno)) if (!otvoreni.has(k)) delete posledno[k];
+  fs.writeFileSync(fail, JSON.stringify(posledno, null, 1));
+  console.log(JSON.stringify({ ok: true, otvoreni: redove.length, napomneni: prateni }));
+}
+
+/* Връщане след прекъснато пускане на Claude (10.12.2026, PSN-261210-2399): Claude удари
+   5-часовия лимит по средата и поръчката остана „generira“ без никой да я движи.
+   Стражът вика това за всяка поръчка от пускането, ако Claude е излязъл с грешка или лимит.
+   Пипа само ред, заключен след началото на пускането (otIso):
+     • имало е предишно състояние → връща го (като varni);
+     • нищо не е генерирано (няма Suno, няма №1) → трие реда: поръчката пак е „нова“ и
+       следващото пускане я започва отначало, без похарчени кредити;
+     • иначе (Suno вече е пускан) → zaseknata, за да не се плаща втори път на сляпо. */
+export function vrashtane(o, otIso) {
+  if (!o || o.status !== "generira") return { deystvie: "nishto", prichina: "не е generira" };
+  if (otIso && String(o.updated_at) < otIso) return { deystvie: "nishto", prichina: "заключена преди пускането" };
+  if (o.predi_status && !NE_PIPAY.includes(o.predi_status)) return { deystvie: "predishno", status: o.predi_status };
+  if (!o.predi_status && !o.suno_v1 && !o.suno_v2 && !o.tg_msg1) return { deystvie: "iztrii" };
+  return { deystvie: "zaseknata" };
+}
+
+async function vratiAvtomat(n, otIso) {
+  proveriNomer(n);
+  const o = sql(`SELECT status, predi_status, suno_v1, suno_v2, tg_msg1, updated_at FROM odobrenia WHERE order_no=${lit(n)}`)[0];
+  const r = vrashtane(o, otIso || "");
+  const t = lit(sega());
+  if (r.deystvie === "predishno") sql(`UPDATE odobrenia SET status=${lit(r.status)}, updated_at=${t} WHERE order_no=${lit(n)} AND status='generira'`);
+  else if (r.deystvie === "iztrii") sql(`DELETE FROM odobrenia WHERE order_no=${lit(n)} AND status='generira' AND suno_v1 IS NULL AND tg_msg1 IS NULL`);
+  else if (r.deystvie === "zaseknata") sql(`UPDATE odobrenia SET status='zaseknata', greshka='пускането на Claude прекъсна след генериране в Suno', updated_at=${t} WHERE order_no=${lit(n)} AND status='generira'`);
+  console.log(JSON.stringify({ ok: true, order_no: n, ...r }));
+}
+
 const [cmd, a1, a2, a3, a4] = process.argv.slice(2);
 const komandi = {
   novi: () => novi(),
@@ -1013,7 +1142,9 @@ const komandi = {
   "demo-varni": () => demoVarni(a1),
   "demo-padna": () => demoPadna(a1, a2 || "без описание"),
   "demo-povtori-spisak": () => demoPovtoriSpisak(),
-  "demo-povtori": () => demoPovtori(a1, a2)
+  "demo-povtori": () => demoPovtori(a1, a2),
+  napomni: () => napomni(a1),
+  "vrati-avtomat": () => vratiAvtomat(a1, a2)
 };
 if (!komandi[cmd]) {
   console.error("команди: " + Object.keys(komandi).join(", "));
