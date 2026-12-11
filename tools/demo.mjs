@@ -69,11 +69,14 @@ export function demoCena(plan, links) {
 
 const mss = (sek) => Math.floor(sek / 60) + ":" + String(Math.floor(sek % 60)).padStart(2, "0");
 
-/* Писмото с демото: тъмният шаблон (brandPismo), карта-плейър към страницата /demo/<токен>,
-   хапчето „♫ Хайде да я запеем!“ със задраскана стара и едра нова цена (вид, одобрен на 30.11),
-   кодът вече е в линка. Връща и данните за страницата с плейъра (без имейл в тях). */
+/* Писмото с демото — нов вид от 11.12.2026. Мирослав: „изглежда много архаично, прекалено
+   много розово“, после „малко златисто, розово-оранжево като цветовете на сайта, луксозно“.
+   Собствена обвивка, не brandPismo: тъмен фон на сайта, тънка златна рамка и надпис,
+   заглавие с Georgia, розово-оранжевата преливка на сайта (#FF4D8D → #FFA14D) само в бутона
+   за пускане, изсвирените ленти и бутона за плащане. Текстът „Хайде да я запеем!“ и
+   задрасканата цена остават (одобрени на 30.11). Логото logo-mail-v1-podpis.png е с
+   печен фон #12101F, затова картата е в същия цвят. */
 export async function demoPismo(d) {
-  const { brandPismo, pismoAbzac } = await import("../worker/src/index.js");
   if (!/^PSN-[0-9]{6}-[0-9]{4}$/.test(d.orderNo || "")) throw new Error("лош номер");
   if (!/^[0-9a-f]{16}$/.test(d.token || "")) throw new Error("лош токен");
   if (!SLUG_RE.test(d.slug || "")) throw new Error("slug извън [a-z0-9-]: " + d.slug);
@@ -84,46 +87,94 @@ export async function demoPismo(d) {
   const c = demoCena(d.plan, d.links);
   if (!/^https:\/\/buy\.stripe\.com\//.test(c.link || "")) throw new Error("няма каса за плащане");
 
-  const F = "font-family:'Segoe UI','Helvetica Neue',Arial,sans-serif;";
+  const F = "font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Helvetica Neue',Arial,sans-serif;";
+  const SERIF = "font-family:Georgia,'Times New Roman',serif;";
+  const ZLATO = "#E8C27A", ZLATO_TAMNO = "#4A3F2A";
+  const PREL = "background-image:linear-gradient(90deg,#FF4D8D,#FFA14D);";
   const bezImeil = c.link + "?client_reference_id=" + encodeURIComponent(d.orderNo) + "&locale=bg&prefilled_promo_code=" + c.kod;
   const url = bezImeil + "&prefilled_email=" + encodeURIComponent(String(d.email).trim());
   const str = d.base + "/demo/" + d.token;
   const zaKogo = String(d.zaKogo || "").trim();
   const ime = String(d.ime || "").trim();
+  const TBL = 'role="presentation" cellpadding="0" cellspacing="0" border="0"';
+  const p = (t, st) => '<p style="margin:0 0 16px 0;' + F + "font-size:16px;line-height:1.65;color:#C9C5E2;" + (st || "") + '">' + t + "</p>";
 
-  const karta = '<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="margin:4px 0 18px 0;"><tr>' +
-    '<td bgcolor="#1C1930" style="background-color:#1C1930;border-radius:16px;padding:14px 16px;">' +
+  // Вълната: тънки ленти; изсвирените минават от розово към оранжево като логото, останалите са сиви.
+  const VIS = [6, 10, 16, 22, 14, 8, 12, 20, 26, 18, 10, 6, 12, 18, 24, 16, 9, 14, 22, 26, 20, 12, 8, 14, 20, 16, 10, 6];
+  const IZSV = 9;
+  const smes = (i) => {
+    const t = i / (IZSV - 1), a = [0xFF, 0x4D, 0x8D], b = [0xFF, 0xA1, 0x4D];
+    return "#" + a.map((v, k) => Math.round(v + (b[k] - v) * t).toString(16).padStart(2, "0")).join("").toUpperCase();
+  };
+  const lenti = '<table ' + TBL + ' style="margin-top:12px;"><tr>' + VIS.map((h, i) =>
+    '<td valign="bottom" style="padding-right:' + (i === VIS.length - 1 ? 0 : 3) + 'px;height:26px;">' +
+    '<div style="width:3px;height:' + h + 'px;background-color:' + (i < IZSV ? smes(i) : "#3E3B5E") + ';border-radius:2px;font-size:0;line-height:0;">&nbsp;</div></td>').join("") +
+    "</tr></table>";
+
+  const karta = '<table ' + TBL + ' width="100%" style="margin:10px 0 30px 0;"><tr>' +
+    '<td bgcolor="#1A1830" style="background-color:#1A1830;border:1px solid ' + ZLATO_TAMNO + ';border-radius:20px;padding:20px;">' +
     '<a href="' + esc(str) + '" style="text-decoration:none;display:block;">' +
-    '<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%"><tr>' +
-    '<td width="56" valign="middle" style="width:56px;"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>' +
-    '<td width="52" height="52" align="center" valign="middle" bgcolor="#FF4D8D" style="width:52px;height:52px;background-color:#FF4D8D;' +
-    'background-image:linear-gradient(135deg,#D2577F,#B4498F);border-radius:26px;' + F + 'font-size:20px;line-height:52px;color:#FFFFFF;">&#9654;</td></tr></table></td>' +
-    '<td valign="middle" style="padding-left:14px;">' +
-    '<p style="margin:0;' + F + 'font-size:16px;line-height:1.3;font-weight:bold;color:#F4F2FF;">' + esc(d.zaglavie) + "</p>" +
-    '<p style="margin:2px 0 4px 0;' + F + 'font-size:12px;line-height:1.3;color:#A9A4C9;">' + (zaKogo ? "за " + esc(zaKogo) + " · " : "") + "припевът</p>" +
-    '<p style="margin:0;' + F + 'font-size:13px;line-height:1;letter-spacing:1px;color:#FF4D8D;">▂▃▅▇▆▄▂▃▅▇▅▃▂▄▆▇▅▃▂▃▅</p></td>' +
-    '<td width="44" align="right" valign="middle" style="width:44px;' + F + 'font-size:13px;color:#A9A4C9;">' + mss(sek) + "</td>" +
-    "</tr></table></a></td></tr></table>";
+    '<table ' + TBL + ' width="100%"><tr>' +
+    '<td width="60" valign="middle" style="width:60px;"><table ' + TBL + '><tr>' +
+    '<td width="56" height="56" align="center" valign="middle" bgcolor="#FF6F6E" style="width:56px;height:56px;background-color:#FF6F6E;' +
+    'background-image:linear-gradient(135deg,#FF4D8D,#FFA14D);border-radius:28px;' + F + 'font-size:20px;line-height:56px;color:#FFFFFF;">&#9654;</td></tr></table></td>' +
+    '<td valign="middle" style="padding-left:16px;">' +
+    '<p style="margin:0;' + SERIF + 'font-size:19px;line-height:1.25;color:#F4F2FF;">' + esc(d.zaglavie) + "</p>" +
+    '<p style="margin:4px 0 0 0;' + F + 'font-size:11px;line-height:1.3;letter-spacing:0.16em;text-transform:uppercase;color:' + ZLATO + ';">Припев · ' + mss(sek) + "</p>" +
+    lenti + "</td></tr></table></a></td></tr></table>";
 
-  const hapche = '<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:6px 0 10px 0;"><tr>' +
-    '<td bgcolor="#C8508A" style="background-color:#C8508A;background-image:linear-gradient(90deg,#D2577F,#B4498F);border-radius:999px;">' +
-    '<a href="' + esc(url) + '" style="display:inline-block;padding:14px 28px;' + F + 'font-size:16px;font-weight:bold;color:#FFFFFF;text-decoration:none;border-radius:999px;">' +
-    '♫ Хайде да я запеем! &nbsp;·&nbsp; <s style="font-size:13px;font-weight:normal;color:#FFC9DA;">' + c.stara + "</s>&nbsp; " +
-    '<span style="font-size:17px;color:#FFFFFF;">' + c.nova + "</span></a></td></tr></table>";
+  const cena = '<table ' + TBL + ' style="margin:2px 0 16px 0;"><tr>' +
+    '<td valign="middle" style="' + SERIF + 'font-size:32px;line-height:1;color:#F4F2FF;padding-right:12px;">' + c.nova + "</td>" +
+    '<td valign="middle" style="' + F + 'font-size:15px;line-height:1;color:#6E6A90;padding-right:12px;"><s style="color:#6E6A90;">' + c.stara + "</s></td>" +
+    '<td valign="middle" style="border:1px solid ' + ZLATO + ';border-radius:999px;padding:5px 11px;' + F + 'font-size:11px;line-height:1;font-weight:600;letter-spacing:0.08em;color:' + ZLATO + ';white-space:nowrap;">−10 % · ' + c.kod + "</td>" +
+    "</tr></table>";
+
+  const buton = '<table ' + TBL + ' width="100%" style="margin:0 0 16px 0;"><tr>' +
+    '<td align="center" bgcolor="#FF6F6E" style="background-color:#FF6F6E;' + PREL + 'border-radius:14px;">' +
+    '<a href="' + esc(url) + '" style="display:block;padding:18px 24px;' + F + 'font-size:17px;font-weight:700;letter-spacing:0.01em;color:#FFFFFF;text-decoration:none;border-radius:14px;">' +
+    "Хайде да я запеем!</a></td></tr></table>";
+
+  const zlatnaLiniya = (w) => '<table ' + TBL + ' width="' + w + '"><tr><td height="1" bgcolor="' + ZLATO_TAMNO + '" style="height:1px;background-color:' + ZLATO_TAMNO + ';font-size:0;line-height:0;">&nbsp;</td></tr></table>';
 
   const subject = String(d.tema || "").trim() || ("Чуй припева на песента" + (zaKogo ? " за " + zaKogo : "") + " ♪");
-  const redove = [
-    pismoAbzac("Започнахме песента" + (zaKogo ? " за " + esc(zaKogo) : " ти") + ". Ето припева:"),
-    karta,
-    d.molba ? pismoAbzac(esc(String(d.molba).trim())) : "",
-    pismoAbzac(c.video
+  const zaglavieGore = zaKogo ? "Песента за " + esc(zaKogo) + " вече звучи" : "Песента ти вече звучи";
+  const sadarzhanie =
+    '<p style="margin:0 0 14px 0;' + F + 'font-size:11px;line-height:1.4;letter-spacing:0.22em;text-transform:uppercase;color:' + ZLATO + ';">Песен по поръчка · първо слушане</p>' +
+    '<h1 style="margin:0 0 18px 0;' + SERIF + 'font-size:32px;line-height:1.2;font-weight:normal;color:#F4F2FF;">' + zaglavieGore + "</h1>" +
+    p("Здравей" + (ime ? ", " + esc(ime) : "") + ". Започнахме я. Ето припева — пусни го:") +
+    karta +
+    (d.molba ? p(esc(String(d.molba).trim())) : "") +
+    p(c.video
       ? "Цялата песен и видеото са при теб до 24 часа след плащането."
-      : "Цялата песен, с куплетите от твоята история, е при теб до 24 часа след плащането."),
-    hapche,
-    pismoAbzac("С код <strong>" + c.kod + "</strong> — вече е вътре. Останалото е музика ♪", "font-size:13px;color:#A9A4C9;"),
-    pismoAbzac("Припевът е и прикачен към писмото. Ако вече не ти трябва, не е нужно да правиш нищо.", "font-size:13px;color:#8F8AB0;")
-  ];
-  const html = brandPismo(subject, "Здравей" + (ime ? ", " + esc(ime) : "") + ",", redove);
+      : "Цялата песен, с куплетите от твоята история, е при теб до 24 часа след плащането.") +
+    cena + buton +
+    p("Кодът е вече в линка, не е нужно да го пишеш.", "font-size:13px;color:#8F8AB0;margin:0 0 6px 0;") +
+    p("Припевът е прикачен и към писмото. Ако вече не ти трябва, не е нужно да правиш нищо.", "font-size:13px;color:#8F8AB0;");
+
+  const podpis =
+    '<tr><td style="padding:0 36px;">' + zlatnaLiniya("100%") + "</td></tr>" +
+    '<tr><td style="padding:24px 36px 34px 36px;">' +
+    '<p style="margin:0 0 2px 0;' + F + 'font-size:15px;line-height:1.5;color:#C9C5E2;">Поздрави,</p>' +
+    '<p style="margin:0 0 10px 0;' + SERIF + 'font-size:20px;line-height:1.3;color:' + ZLATO + ';">Миро</p>' +
+    '<p style="margin:0;' + F + 'font-size:13px;line-height:1.7;color:#8F8AB0;">' +
+    '<a href="tel:+359899456326" style="color:#C9C5E2;text-decoration:none;">+359 899 456 326</a>&nbsp;&middot;&nbsp;' +
+    '<a href="mailto:sales@pesenta.bg" style="color:#8F8AB0;text-decoration:none;">sales@pesenta.bg</a>&nbsp;&middot;&nbsp;' +
+    '<a href="https://pesenta.bg" style="color:#8F8AB0;text-decoration:none;">pesenta.bg</a></p>' +
+    "</td></tr>";
+
+  const html = '<!DOCTYPE html><html lang="bg"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">' +
+    '<meta name="color-scheme" content="dark"><meta name="supported-color-schemes" content="dark"><title>' + esc(subject) + "</title></head>" +
+    '<body style="margin:0;padding:0;background-color:#0B0A1A;" bgcolor="#0B0A1A">' +
+    '<table ' + TBL + ' width="100%" bgcolor="#0B0A1A" style="background-color:#0B0A1A;"><tr><td align="center" style="padding:32px 12px;">' +
+    '<table ' + TBL + ' width="100%" bgcolor="#12101F" style="max-width:560px;background-color:#12101F;border:1px solid ' + ZLATO_TAMNO + ';border-radius:24px;">' +
+    '<tr><td style="padding:28px 36px 6px 36px;"><a href="https://pesenta.bg" style="text-decoration:none;">' +
+    '<img src="https://pesenta.bg/assets/img/logo-mail-v1-podpis.png" width="157" height="30" alt="pesenta.bg" style="display:block;width:157px;height:30px;border:0;' + F + 'font-size:15px;font-weight:bold;color:#F4F2FF;"></a></td></tr>' +
+    '<tr><td style="padding:26px 36px 12px 36px;">' + sadarzhanie + "</td></tr>" +
+    podpis +
+    "</table>" +
+    '<p style="margin:18px 0 0 0;' + F + 'font-size:11px;line-height:1.5;letter-spacing:0.18em;text-transform:uppercase;color:#4E4A6E;">pesenta.bg · песни с история</p>' +
+    "</td></tr></table></body></html>";
+
   const fail = d.slug + "-pripev.mp3";
   return {
     subject, html, url, fail, kod: c.kod, staraCena: c.stara, novaCena: c.nova, video: c.video, stranica: str,
