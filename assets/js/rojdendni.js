@@ -215,11 +215,13 @@
     /* НЕ „празнуват" — данните нямат година на смъртта, значи не можем да
        твърдим, че някой е жив. „Родени на този ден" е вярно и в двата
        случая, а възрастта до името си остава разбираема. */
-    title.textContent = "Родени на " + dnes.den + " " + MESECI[dnes.mesec - 1] + ":";
+    /* Лентата и заглавието ѝ отпаднаха на 11.12.2026 (списъкът е най-горе);
+       пазят се само ако някога се върнат в разметката. */
+    if (title) title.textContent = "Родени на " + dnes.den + " " + MESECI[dnes.mesec - 1] + ":";
     /* НЕ map(karta) — map подава индекса като втори аргумент и той щеше
        да влезе на мястото на годината. */
     var risuvai = function (p) { return karta(p, dnes.godina); };
-    grid.innerHTML = top.map(risuvai).join("");
+    if (grid) grid.innerHTML = top.map(risuvai).join("");
     legenda(podredeni);
 
     /* Целият ден като видим списък (11.12.2026), на две групи: българи и от
@@ -244,7 +246,7 @@
      картите вече са в разметката. */
   function pusni() {
     var rail = document.getElementById("rojdendni-rail");
-    if (rail && window.lenta) window.lenta(rail, grid, { skorost: 38 });
+    if (rail && grid && window.lenta) window.lenta(rail, grid, { skorost: 38 });
   }
 
   function zaredi() {
@@ -269,11 +271,10 @@
       });
   }
 
-  /* Файлът е ~53 KB по мрежата и не му е мястото в надпреварата с hero-то,
-     затова чака страницата да се зареди.
-     НЕ се ползва IntersectionObserver върху самата секция: тя е hidden, тоест
-     display:none, няма кутия и наблюдателят не би се задействал никога —
-     секцията щеше да остане скрита завинаги. */
-  if (document.readyState === "complete") zaredi();
-  else window.addEventListener("load", zaredi, { once: true });
+  /* От 11.12.2026 имената са главното на страницата — тръгват веднага щом
+     скриптът е готов (defer = след разбора на HTML), а не след „load“, който
+     чака и снимките. Човекът е дошъл от Google точно за тях.
+     НЕ се ползва IntersectionObserver върху скрити групи: hidden = display:none,
+     наблюдателят не би се задействал никога. */
+  zaredi();
 })();

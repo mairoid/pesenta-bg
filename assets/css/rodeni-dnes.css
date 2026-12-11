@@ -1,52 +1,11 @@
-/* Само за rodeni-dnes.html (11.12.2026): герой с изображение и видим списък
-   с рождениците. Цветовете и размерите са променливите от style.css. */
+/* Само за rodeni-dnes.html (11.12.2026): имената най-горе, призивът със
+   снимката между българите и чуждите. Променливите са от style.css. */
 
-/* ===== Герой ===== */
-.rd-hero {
-  position: relative;
-  isolation: isolate;
-  min-height: clamp(460px, 62vh, 640px);
-  display: flex;
-  align-items: center;
-  overflow: hidden;
-  background: radial-gradient(120% 90% at 85% 40%, #3a1a3f 0%, #1a1030 45%, var(--bg) 100%);
-}
-/* Снимката заема десните 64% и избледнява наляво в тъмния фон — така
-   текстът стои върху чист фон, без шев. */
-.rd-hero-img {
-  position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  width: 64%;
-  z-index: -2;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 30%);
-  mask-image: linear-gradient(90deg, transparent 0%, #000 30%);
-}
-.rd-hero-img img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 40% 40%;
-}
-
-/* Мека тъмнина отдолу — към следващата секция. */
-.rd-hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background: linear-gradient(0deg, var(--bg) 0%, transparent 22%);
-}
-
-.rd-hero-inner { padding-block: var(--sp-16, 4rem); }
-.rd-hero-inner > * { max-width: 34rem; }
-
+/* ===== Горе: дата, заглавие, едно изречение ===== */
+.rd-top { padding: var(--sp-10) 0 var(--sp-6); }
 .rd-dnes {
   display: inline-block;
-  margin: 0 0 var(--sp-4);
+  margin: 0 0 var(--sp-3);
   padding: 0.35em 0.9em;
   border-radius: 999px;
   border: 1px solid rgba(255, 77, 141, 0.45);
@@ -55,38 +14,12 @@
   font-size: var(--fs-sm, 0.875rem);
   font-weight: 600;
 }
-.rd-hero h1 { margin: 0 0 var(--sp-4); }
-.rd-kuka {
-  margin: 0 0 var(--sp-3);
-  font-family: var(--font-display);
-  font-size: var(--fs-xl);
-  line-height: 1.25;
-  color: var(--text);
-}
-.rd-kuka strong { color: var(--pink); }
-.rd-text {
-  margin: 0 0 var(--sp-6);
-  font-size: var(--fs-lg);
-  color: rgba(255, 255, 255, 0.86);
-}
-.rd-hero-btns {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--sp-4) var(--sp-6);
-}
-.rd-link { color: var(--text); font-weight: 600; text-underline-offset: 4px; }
-.rd-link:hover { color: var(--pink); }
-
-.rd-uvod { padding-block: var(--sp-8) 0; }
-.rd-uvod-text { max-width: 46rem; margin: 0; color: var(--muted); font-size: var(--fs-lg); }
+.rd-top h1 { margin: 0 0 var(--sp-3); }
+.rd-lead { margin: 0; max-width: 40rem; color: var(--muted); font-size: var(--fs-lg); }
 
 /* ===== Списъкът ===== */
-.rd-spisak {
-  display: grid;
-  gap: var(--sp-8);
-  margin-top: var(--sp-10);
-}
+.rd-spisak-sec { padding: 0 0 var(--sp-16); }
+.rd-spisak-sec > .container { display: grid; gap: var(--sp-8); }
 .rd-grupa[hidden] { display: none; }
 .rd-grupa-h {
   font-family: var(--font-display);
@@ -135,33 +68,46 @@
 .rd-ime { grid-area: ime; font-weight: 700; font-size: var(--fs-lg); line-height: 1.25; }
 .rd-pole { grid-area: pole; color: var(--muted); font-size: var(--fs-md); }
 .rd-znak { grid-area: znak; }
-.rd-znak .rojden-znak, .rd-znak svg { width: 26px; height: 18px; display: block; }
+.rd-znak svg { width: 26px; height: 18px; display: block; }
 
-.rd-mezhdinno {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--sp-4);
-  padding: var(--sp-6);
+/* ===== Призивът със снимката ===== */
+.rd-kuka-karta {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: stretch;
+  overflow: hidden;
   border-radius: var(--radius);
-  border: 1px solid rgba(255, 77, 141, 0.4);
-  background: linear-gradient(120deg, rgba(255, 77, 141, 0.18), rgba(255, 161, 77, 0.14));
+  border: 1px solid rgba(255, 77, 141, 0.35);
+  background: linear-gradient(120deg, rgba(255, 77, 141, 0.14), rgba(255, 161, 77, 0.08)), var(--bg-soft);
 }
-.rd-mezhdinno p { margin: 0; max-width: 36rem; font-size: var(--fs-lg); }
+.rd-kuka-img { display: block; min-height: 280px; }
+.rd-kuka-img img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 40% 40%; }
+.rd-kuka-tekst {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: var(--sp-4);
+  padding: var(--sp-8);
+}
+.rd-kuka {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--fs-2xl);
+  line-height: 1.2;
+  color: var(--text);
+}
+.rd-kuka strong { color: var(--pink); }
+.rd-text { margin: 0; font-size: var(--fs-lg); color: rgba(255, 255, 255, 0.86); }
+
+.rd-spisak-sec .rojdendni-cta { margin-top: 0; }
+.rd-uvod-text { max-width: 46rem; margin: 0; color: var(--muted); font-size: var(--fs-lg); }
 
 @media (max-width: 760px) {
-  /* На телефон снимката е горе в цяла ширина, текстът — под нея. */
-  .rd-hero { min-height: 0; display: block; }
-  .rd-hero-img {
-    position: relative;
-    width: 100%;
-    height: 72vw;
-    -webkit-mask-image: linear-gradient(0deg, transparent 0%, #000 30%);
-    mask-image: linear-gradient(0deg, transparent 0%, #000 30%);
-  }
-  .rd-hero-img img { object-position: 45% 35%; }
-  .rd-hero::before { display: none; }
-  .rd-hero-inner { margin-top: -10vw; padding-top: 0; padding-bottom: var(--sp-8); position: relative; }
+  .rd-top { padding: var(--sp-6) 0 var(--sp-4); }
   .rd-list { grid-template-columns: 1fr; }
+  .rd-kuka-karta { grid-template-columns: 1fr; }
+  .rd-kuka-img { min-height: 0; aspect-ratio: 4 / 3; }
+  .rd-kuka-tekst { padding: var(--sp-6); }
+  .rd-kuka { font-size: var(--fs-xl); }
 }

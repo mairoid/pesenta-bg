@@ -50,9 +50,8 @@
 
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/rodeni-dnes.css">
-  <link rel="preload" href="assets/img/rodeni-dnes-hero-1100.webp" as="image" type="image/webp"
-        imagesrcset="assets/img/rodeni-dnes-hero-700.webp 700w, assets/img/rodeni-dnes-hero-1100.webp 1100w, assets/img/rodeni-dnes-hero-1600.webp 1600w"
-        imagesizes="(max-width: 760px) 100vw, 64vw">
+  <!-- Имената са отговорът, за който човек идва: данните тръгват още с HTML-а. -->
+  <link rel="preload" href="assets/data/rojdendni.json" as="fetch" type="application/json" crossorigin>
 
   <script type="application/ld+json">
   {
@@ -110,95 +109,59 @@
 
 <main id="main">
 
-  <!-- Страницата е трафик машина, не аргумент за продажба — затова излезе от
-       началната (идея 03, 05.09.2026). В началната остава само линк в подвала.
-       Секцията долу е същата като в index.html до 05.09.2026, една към една,
-       без промяна в hidden логиката. Единствената разлика: номерът „04“ пред
-       кикера е махнат — тук няма поредица от секции, в която да е четвърта. -->
-  <!-- ГЕРОЙ С ИЗОБРАЖЕНИЕ (11.12.2026). Снимката е генерирана (KIE, nano-banana-3);
-       промптът е в marketing/rodeni-dnes-hero-prompt.txt. Лявата третина на кадъра
-       е нарочно тъмна — там стои текстът. Без снимка (мрежа, стар браузър) остава
-       тъмният градиент от .rd-hero и текстът пак се чете. -->
-  <section class="rd-hero" aria-labelledby="rd-h1">
-    <picture class="rd-hero-img">
-      <source type="image/webp"
-              srcset="assets/img/rodeni-dnes-hero-700.webp 700w, assets/img/rodeni-dnes-hero-1100.webp 1100w, assets/img/rodeni-dnes-hero-1600.webp 1600w"
-              sizes="(max-width: 760px) 100vw, 64vw">
-      <img src="assets/img/rodeni-dnes-hero-1100.jpg" width="1600" height="1360"
-           alt="Жена на маса с торта и запалени свещи слуша песен от телефона на приятелка и е трогната до сълзи"
-           fetchpriority="high" decoding="async">
-    </picture>
-    <div class="container rd-hero-inner">
+  <!-- ИМЕНАТА ПЪРВИ (11.12.2026, по думите на Мирослав): човек идва от Google,
+       защото вече е питал „кой има рожден ден днес“ — отговорът е най-горе, без
+       клик и без превъртане. Снимката с призива за песен стои МЕЖДУ българите
+       и чуждите, където окото вече е спряло. Списъкът се пише от rojdendni.js;
+       ако данните не дойдат, групите остават скрити, а призивът — видим. -->
+  <section class="rd-top">
+    <div class="container">
       <p class="rd-dnes" id="rd-dnes">Рождениците днес</p>
       <h1 id="rd-h1">Кой има рожден ден <span class="grad-text">днес</span></h1>
-      <p class="rd-kuka">А кой от <strong>твоите</strong> хора има рожден ден днес?</p>
-      <p class="rd-text">Направи го звезда за един ден: песен с неговото име и вашите истории, готова до 24 часа. 19,90 €.</p>
-      <div class="rd-hero-btns">
-        <a class="btn btn-primary" href="./?povod=%D0%A0%D0%BE%D0%B6%D0%B4%D0%B5%D0%BD%20%D0%B4%D0%B5%D0%BD#order">Поръчай песен за рожден ден</a>
-        <a class="rd-link" href="#rojdendni">Виж кой е роден днес ↓</a>
-      </div>
+      <p class="rd-lead">Известните хора, родени на днешната дата — първо българите. Сменят се всяка полунощ по българско време.</p>
     </div>
   </section>
 
-  <section class="section rd-uvod">
+  <section class="rd-spisak-sec" id="rojdendni">
     <div class="container">
+      <div class="rd-grupa" id="rd-grupa-bg" hidden>
+        <h2 class="rd-grupa-h">Българи, родени днес <span class="rd-broi" id="rd-broi-bg"></span></h2>
+        <ol class="rd-list" id="rd-list-bg"></ol>
+      </div>
+
+      <!-- Призивът със снимката (KIE, nano-banana-3; промптът е в
+           marketing/rodeni-dnes-hero-prompt.txt и в D:\KIE\2026-12-11_09-45-25_nano-banana-3.md). -->
+      <aside class="rd-kuka-karta" aria-label="Песен за рожден ден">
+        <picture class="rd-kuka-img">
+          <source type="image/webp"
+                  srcset="assets/img/rodeni-dnes-hero-700.webp 700w, assets/img/rodeni-dnes-hero-1100.webp 1100w, assets/img/rodeni-dnes-hero-1600.webp 1600w"
+                  sizes="(max-width: 760px) 100vw, 55vw">
+          <img src="assets/img/rodeni-dnes-hero-1100.jpg" width="1600" height="1360" loading="lazy" decoding="async"
+               alt="Жена на маса с торта и запалени свещи слуша песен от телефона на приятелка и е трогната до сълзи">
+        </picture>
+        <div class="rd-kuka-tekst">
+          <p class="rd-kuka">А кой от <strong>твоите</strong> хора има рожден ден днес?</p>
+          <p class="rd-text">Направи го звезда за един ден: песен с неговото име и вашите истории, готова до 24 часа. 19,90 €.</p>
+          <a class="btn btn-primary" href="./?povod=%D0%A0%D0%BE%D0%B6%D0%B4%D0%B5%D0%BD%20%D0%B4%D0%B5%D0%BD#order">Поръчай песен за рожден ден</a>
+        </div>
+      </aside>
+
+      <div class="rd-grupa" id="rd-grupa-sv" hidden>
+        <h2 class="rd-grupa-h">От света <span class="rd-broi" id="rd-broi-sv"></span></h2>
+        <ol class="rd-list" id="rd-list-sv"></ol>
+      </div>
+
+      <p class="rojden-legenda" id="rojdendni-legenda" hidden></p>
+
+      <div class="rojdendni-cta reveal">
+        <p>А днес рожден ден има и твой приятел? 🎁</p>
+        <a class="btn btn-primary" href="./?povod=%D0%A0%D0%BE%D0%B6%D0%B4%D0%B5%D0%BD%20%D0%B4%D0%B5%D0%BD#order">Поръчай му персонална песен за 24 часа — 19,90 €</a>
+      </div>
+
       <p class="rd-uvod-text">Всеки ден е рожден ден на някого, когото познаваш — певец, актьор, спортист, писател. Тук са известните рожденици днес: родените на тази дата, по българско време, и се сменят всяка полунощ. Ако днес рожден ден има и твой приятел, най-хубавият подарък е песен, написана за него.</p>
     </div>
   </section>
 
-  <!-- РОДЕНИ НА ТОЗИ ДЕН -->
-  <!-- Секцията е СКРИТА по подразбиране (hidden) и се показва само след като
-       rojdendni.js успее да зареди и да намери днешната дата. Ако fetch-ът
-       падне, посетителят не вижда празна рамка — вижда, че секцията изобщо
-       я няма. Затова разметката тук е само обвивка; съдържанието го пише JS.
-       „Днес“ е днес в България — вж. sofiaDnes() в rojdendni.js. SRC е
-       относителен (assets/data/rojdendni.json) и работи от корена. -->
-  <section class="section" id="rojdendni" hidden>
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="section-eyebrow">
-          <span class="kicker">Всеки ден е нечий</span>
-        </span>
-        <h2 id="rojdendni-title">Родени на този ден:</h2>
-      </div>
-
-      <!-- Лента, не решетка: седем имена се движат наляво, както отзивите.
-           Пълненето и клонирането стават в rojdendni.js, защото картите ги
-           няма в разметката — идват от JSON след зареждането. -->
-      <div class="lenta-rail rojdendni-rail" id="rojdendni-rail">
-        <div class="rojdendni-track" id="rojdendni-grid"></div>
-      </div>
-
-      <!-- Обяснението за звездичката се показва само когато в лентата има
-           покоен — иначе е излишен ред. rojdendni.js го отпушва. -->
-      <p class="rojden-legenda" id="rojdendni-legenda" hidden></p>
-
-      <!-- ЦЕЛИЯТ СПИСЪК (11.12.2026): вече е видим, не скрит зад бутон. Лентата
-           горе остава като акцент; тук са всички от деня, първо българите, после
-           от света. rojdendni.js пише редовете и броя в заглавията. -->
-      <div class="rd-spisak" id="rojdendni-all">
-        <div class="rd-grupa" id="rd-grupa-bg" hidden>
-          <h3 class="rd-grupa-h">Българи, родени днес <span class="rd-broi" id="rd-broi-bg"></span></h3>
-          <ol class="rd-list" id="rd-list-bg"></ol>
-        </div>
-        <aside class="rd-mezhdinno">
-          <p><strong>Твоят човек не е в списъка?</strong> Сложи го в песен — с името му, вашите истории и любимия му стил.</p>
-          <a class="btn btn-primary" href="./?povod=%D0%A0%D0%BE%D0%B6%D0%B4%D0%B5%D0%BD%20%D0%B4%D0%B5%D0%BD#order">Поръчай за 19,90 €</a>
-        </aside>
-        <div class="rd-grupa" id="rd-grupa-sv" hidden>
-          <h3 class="rd-grupa-h">От света <span class="rd-broi" id="rd-broi-sv"></span></h3>
-          <ol class="rd-list" id="rd-list-sv"></ol>
-        </div>
-      </div>
-
-      <div class="rojdendni-cta reveal">
-        <p>А днес рожден ден има и твой приятел? 🎁</p>
-        <!-- Води към пълната поръчка, не към котва в началната: човек, дошъл
-             тук от търсачка, няма защо да минава през героя. -->
-        <a class="btn btn-primary" href="./?povod=%D0%A0%D0%BE%D0%B6%D0%B4%D0%B5%D0%BD%20%D0%B4%D0%B5%D0%BD#order">Поръчай му персонална песен за 24 часа — 19,90 €</a>
-      </div>
-    </div>
-  </section>
 
   <!-- Въпросите са от заявките в Search Console (08.09–05.12.2026): „кой има
        рожден ден днес“, „родени на тази дата“, „кой от приятелите ми има
