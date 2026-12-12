@@ -109,7 +109,7 @@ const TOKEN = "0123456789abcdef";
   proveri(p.html.includes("Синеморец &lt;3") && !p.html.includes("Синеморец <3"), "заглавието е обезопасено");
   proveri(p.html.includes(env.PUBLIC_BASE + "/demo/" + TOKEN), "картата води към страницата с плейъра");
   proveri(p.html.includes("Хайде да я запеем!") && p.html.includes("<s ") && p.html.includes("19,90&nbsp;€") && p.html.includes("17,91&nbsp;€"), "стара и нова цена, неразделими");
-  proveri(p.html.includes("−10&nbsp;%&nbsp;·&nbsp;PESEN10") && p.html.includes("min-width:56px") && !p.html.includes("36px"), "на телефон: кодът неразделим, бутонът с твърд размер, тесни полета");
+  proveri(p.html.includes("−10&nbsp;%&nbsp;·&nbsp;PESEN10") && p.html.includes("min-width:56px") && p.html.includes("mail-play.png") && !p.html.includes("&#9654;</div>") && !p.html.includes("36px"), "на телефон: кодът неразделим, бутонът с твърд размер, тесни полета");
   proveri(demoCena("pesen", LINKS, 20).kod === "PRIYATELI20" && demoCena("pesen", LINKS, 20).nova === "15,92 €" && demoCena("pesenVideo", LINKS, 20) === null, "20 %: песен → PRIYATELI20, 15,92 €; видео → няма");
   const p20 = await demoPismo({ orderNo: "PSN-261208-0001", token: TOKEN, slug: "sinemorets", zaglavie: "С", ime: "Петя", zaKogo: "Иван", sek: 24, plan: "pesen", email: "petya@example.test", links: LINKS, base: env.PUBLIC_BASE, pct: 20 });
   proveri(p20.url.includes("prefilled_promo_code=PRIYATELI20") && p20.html.includes("15,92&nbsp;€") && p20.html.includes("−20&nbsp;%&nbsp;·&nbsp;PRIYATELI20") && p20.pismo.kod === "PRIYATELI20" && p20.meta.pct === 20, "писмото с 20 %: код, цена, хапче");

@@ -128,8 +128,9 @@ export async function demoPismo(d) {
     '<a href="' + esc(str) + '" style="text-decoration:none;display:block;">' +
     '<table ' + TBL + ' width="100%"><tr>' +
     '<td width="56" valign="top" style="width:56px;min-width:56px;max-width:56px;">' +
-    '<div style="display:block;width:56px;min-width:56px;height:56px;border-radius:28px;background-color:#FF6F6E;' +
-    'background-image:linear-gradient(135deg,#FF4D8D,#FFA14D);text-align:center;' + F + 'font-size:20px;line-height:56px;color:#FFFFFF;">&#9654;</div></td>' +
+    // Картинка, не знак ▶: Gmail рисува знака със свой шрифт и го слага встрани от центъра (12.12.2026).
+    '<img src="https://pesenta.bg/assets/img/mail-play.png" width="56" height="56" alt="&#9654; Пусни" ' +
+    'style="display:block;width:56px;min-width:56px;height:56px;border:0;border-radius:28px;background-color:#FF6F6E;' + F + 'font-size:14px;line-height:56px;color:#FFFFFF;text-align:center;"></td>' +
     '<td valign="middle" style="padding-left:14px;">' +
     '<p style="margin:0;' + SERIF + 'font-size:18px;line-height:1.25;color:#F4F2FF;">' + esc(d.zaglavie) + "</p>" +
     '<p style="margin:4px 0 0 0;' + F + 'font-size:11px;line-height:1.3;letter-spacing:0.16em;text-transform:uppercase;color:' + ZLATO + ';">Припев&nbsp;·&nbsp;' + mss(sek) + "</p>" +
