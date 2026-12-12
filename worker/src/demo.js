@@ -6,11 +6,11 @@
    GET /demo/<токен>/pismo — прегледът на писмото с демото, преди Мирослав да натисне „Прати“
    (07.12.2026). Писмото е в demo/<токен>.pismo.json; адресът на клиента не се показва. */
 
-const TOKEN_RE = /^\/demo\/([0-9a-f]{16})(\.mp3|\/pismo)?$/;
+const TOKEN_RE = /^\/demo\/([0-9a-f]{16})(\.mp3|\/pismo|\/pismo20)?$/;
 
 export function demoMatch(pathname) {
   const m = pathname.match(TOKEN_RE);
-  return m ? { token: m[1], mp3: m[2] === ".mp3", pismo: m[2] === "/pismo" } : null;
+  return m ? { token: m[1], mp3: m[2] === ".mp3", pismo: m[2] === "/pismo" || m[2] === "/pismo20", s20: m[2] === "/pismo20" } : null;
 }
 
 const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -50,13 +50,13 @@ export async function handleDemo(request, env, m) {
 
   if (m.pismo) {
     const nyama = () => new Response("Няма го", { status: 404, headers: { "Content-Type": "text/plain; charset=utf-8" } });
-    const po = await env.PESNI.get("demo/" + m.token + ".pismo.json");
+    const po = await env.PESNI.get("demo/" + m.token + (m.s20 ? ".pismo20.json" : ".pismo.json"));
     if (!po) return nyama();
     let p;
     try { p = JSON.parse(await po.text()); } catch (e) { p = null; }
     if (!p || !p.html) return nyama();
     const lenta = '<div style="font:14px/1.5 system-ui,sans-serif;background:#fff3cd;color:#222;padding:12px 16px;border-bottom:2px solid #d2577f">' +
-      "<b>ПРЕГЛЕД · НЕПЛАТЕНА поръчка " + esc(p.order_no) + " — още не е пратено.</b><br>Тема: " + esc(p.subject) +
+      "<b>ПРЕГЛЕД · НЕПЛАТЕНА поръчка " + esc(p.order_no) + (m.s20 ? " · писмото с 20 %" : " · писмото с 10 %") + " — още не е пратено.</b><br>Тема: " + esc(p.subject) +
       "<br>Прикачено: " + esc(p.fail) + "</div>";
     return new Response(lenta + p.html, {
       headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "private, no-store", "X-Robots-Tag": "noindex, nofollow" }

@@ -56,7 +56,7 @@ import os from "node:os";
 import path from "node:path";
 import crypto from "node:crypto";
 import { prochetiSpec, napraviVideo, KREDITI_LIST } from "./video.mjs";
-import { demoReshenie, demoPismo, demoNadpis, brifEmail, DEMO_MAX_CH, DEMO_DNI_NA_IMEIL, DEMO_MIN_SEK, DEMO_MAX_SEK, SLUG_RE } from "./demo.mjs";
+import { demoReshenie, demoPismo, demoCena, demoNadpis, brifEmail, DEMO_MAX_CH, DEMO_DNI_NA_IMEIL, DEMO_MIN_SEK, DEMO_MAX_SEK, SLUG_RE } from "./demo.mjs";
 
 const WORKER_DIR = path.resolve(import.meta.dirname, "../worker");
 const BASE = "https://pesenta-nap.pesenta-nap.workers.dev";
@@ -751,18 +751,34 @@ async function demoTg(n, fail) {
     orderNo: n, token, slug: d.slug, zaglavie: d.zaglavie, ime: d.ime, zaKogo: d.zaKogo, tema: d.tema, molba: d.molba,
     sek, plan: r ? r.poleta.plan : d.plan, email, links: kasi(), base: BASE
   });
+  // Второ писмо с 20 % (12.12.2026) — само където има код за 20 % (песен без видео).
+  const plan = r ? r.poleta.plan : d.plan;
+  const p20 = demoCena(plan, kasi(), 20) ? await demoPismo({
+    orderNo: n, token, slug: d.slug, zaglavie: d.zaglavie, ime: d.ime, zaKogo: d.zaKogo, tema: d.tema, molba: d.molba,
+    sek, plan, email, links: kasi(), base: BASE, pct: 20
+  }) : null;
 
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "demo-"));
   try {
     fs.writeFileSync(path.join(tmp, "meta.json"), JSON.stringify(p.meta));
     fs.writeFileSync(path.join(tmp, "pismo.json"), JSON.stringify(p.pismo));
+    if (p20) {
+      fs.writeFileSync(path.join(tmp, "meta20.json"), JSON.stringify(p20.meta));
+      fs.writeFileSync(path.join(tmp, "pismo20.json"), JSON.stringify(p20.pismo));
+    }
     r2put("demo/" + token + ".mp3", d.demo, "audio/mpeg");
     r2put("demo/" + token + ".json", path.join(tmp, "meta.json"), "application/json");
     r2put("demo/" + token + ".pismo.json", path.join(tmp, "pismo.json"), "application/json");
+    if (p20) {
+      r2put("demo/" + token + ".meta20.json", path.join(tmp, "meta20.json"), "application/json");
+      r2put("demo/" + token + ".pismo20.json", path.join(tmp, "pismo20.json"), "application/json");
+    }
   } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
 
   // Връзките в съобщението трябва да работят, преди Мирослав да ги види.
-  for (const [ime, adres] of [["страницата", p.stranica], ["прегледът на писмото", p.stranica + "/pismo"], ["припевът", p.stranica + ".mp3"]]) {
+  const proverki = [["страницата", p.stranica], ["прегледът на писмото", p.stranica + "/pismo"], ["припевът", p.stranica + ".mp3"]];
+  if (p20) proverki.push(["прегледът на писмото с 20 %", p.stranica + "/pismo20"]);
+  for (const [ime, adres] of proverki) {
     const h = await sOpiti(() => fetch(adres, { signal: AbortSignal.timeout(30000) }), { iTimeout: true });
     if (!h.ok) throw new Error(ime + " не се отваря (" + h.status + "): " + adres);
   }
@@ -773,15 +789,18 @@ async function demoTg(n, fail) {
   fd.append("caption", demoNadpis({
     orderNo: n, proba, ime: d.ime, zaKogo: d.zaKogo, povod: r && r.povod, video: p.video, minuti,
     provereno: new Date().toLocaleTimeString("bg-BG", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Sofia" }),
-    zaglavie: d.zaglavie, sek, izbrana, kod: p.kod, staraCena: p.staraCena, novaCena: p.novaCena, email, krediti: Number(d.krediti_suno) || 0
+    zaglavie: d.zaglavie, sek, izbrana, kod: p.kod, staraCena: p.staraCena, novaCena: p.novaCena, email, krediti: Number(d.krediti_suno) || 0,
+    kod20: p20 && p20.kod, novaCena20: p20 && p20.novaCena
   }));
   fd.append("title", d.zaglavie + " — припевът");
   fd.append("performer", "pesenta.bg · НЕПЛАТЕНА");
   fd.append("reply_parameters", JSON.stringify({ message_id: m0.message_id, allow_sending_without_reply: true }));
   fd.append("reply_markup", JSON.stringify({ inline_keyboard: [
     [{ text: "▶ Цялата 1", url: d.suno[0].url }, { text: "▶ Цялата 2", url: d.suno[1].url }],
-    [{ text: "👁 Писмото", url: p.stranica + "/pismo" }, { text: "🎧 Страницата", url: p.stranica }],
-    [{ text: "✓ Прати демото + 10 %", callback_data: "dprati:" + n }, { text: "✕ Не пращай", callback_data: "dspri:" + n }]
+    [{ text: "👁 Писмото 10 %", url: p.stranica + "/pismo" }].concat(p20 ? [{ text: "👁 Писмото 20 %", url: p.stranica + "/pismo20" }] : [])
+      .concat([{ text: "🎧 Страницата", url: p.stranica }]),
+    [{ text: "✓ Прати + 10 %", callback_data: "dprati:" + n }].concat(p20 ? [{ text: "✓ Прати + 20 %", callback_data: "dprati20:" + n }] : []),
+    [{ text: "✕ Не пращай", callback_data: "dspri:" + n }]
   ] }));
   fd.append("audio", new Blob([fs.readFileSync(d.demo)], { type: "audio/mpeg" }), p.fail);
   const m1 = await tg("sendAudio", fd);
