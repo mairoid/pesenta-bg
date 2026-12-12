@@ -269,6 +269,12 @@
       var kutia = $("form-error");
       if (el.getAttribute("aria-invalid") !== "true" || !kutia) return;
       el.removeAttribute("aria-invalid");
+      /* 12.12.2026: и връзката към текста на грешката (order.js я слага с aria-describedby) */
+      var ids = (el.getAttribute("aria-describedby") || "").split(/\s+/).filter(function (id) {
+        return id && id !== "form-error";
+      });
+      if (ids.length) el.setAttribute("aria-describedby", ids.join(" "));
+      else el.removeAttribute("aria-describedby");
       kutia.textContent = "";
       kutia.classList.remove("show");
     });

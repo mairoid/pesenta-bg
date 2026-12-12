@@ -152,7 +152,9 @@ form#order-form { flex: 1; min-height: 0; display: flex; flex-direction: column;
 
 .pole { width: 100%; min-height: 56px; padding: 14px 16px; border-radius: 16px; border: 2px solid var(--line); background: var(--tile); font-size: 1.0625rem; font-weight: 600; }
 .pole::placeholder { color: var(--muted); font-weight: 500; opacity: 1; }
-.pole:focus { outline: none; border-color: var(--acc); }
+/* 12.12.2026 (modern-web-guidance): освен розовата рамка — и контур навън, за да се вижда
+   и при слабо зрение на светъл екран; розово върху --bg е над 5:1. */
+.pole:focus { outline: 2px solid var(--acc); outline-offset: 2px; border-color: var(--acc); }
 .pole[aria-invalid="true"] { border-color: var(--err); }
 textarea.pole { min-height: 150px; resize: none; font-weight: 500; line-height: 1.5; display: block; }
 .red { margin-top: 12px; }

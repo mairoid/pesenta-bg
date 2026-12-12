@@ -181,13 +181,26 @@
     var el = document.getElementById(fieldId);
     if (!el) return;
     el.setAttribute("aria-invalid", "true");
+    /* 12.12.2026 (modern-web-guidance, accessible-error-announcement): текстът на грешката
+       е описание на полето, докато се вижда — фокусът на полето го прочита пак. */
+    vrazhiGreshka(el, true);
     el.focus();
+  }
+  function vrazhiGreshka(el, da) {
+    if (!errBox.id) return;
+    var ids = (el.getAttribute("aria-describedby") || "").split(/\s+/).filter(function (id) {
+      return id && id !== errBox.id;
+    });
+    if (da) ids.push(errBox.id);
+    if (ids.length) el.setAttribute("aria-describedby", ids.join(" "));
+    else el.removeAttribute("aria-describedby");
   }
   function clearError() {
     errBox.textContent = "";
     errBox.classList.remove("show");
     document.querySelectorAll("[aria-invalid]").forEach(function (el) {
       el.removeAttribute("aria-invalid");
+      vrazhiGreshka(el, false);
     });
   }
 
