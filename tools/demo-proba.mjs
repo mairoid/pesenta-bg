@@ -113,6 +113,11 @@ const TOKEN = "0123456789abcdef";
   proveri(demoCena("pesen", LINKS, 20).kod === "PRIYATELI20" && demoCena("pesen", LINKS, 20).nova === "15,92 €" && demoCena("pesenVideo", LINKS, 20) === null, "20 %: песен → PRIYATELI20, 15,92 €; видео → няма");
   const p20 = await demoPismo({ orderNo: "PSN-261208-0001", token: TOKEN, slug: "sinemorets", zaglavie: "С", ime: "Петя", zaKogo: "Иван", sek: 24, plan: "pesen", email: "petya@example.test", links: LINKS, base: env.PUBLIC_BASE, pct: 20 });
   proveri(p20.url.includes("prefilled_promo_code=PRIYATELI20") && p20.html.includes("15,92&nbsp;€") && p20.html.includes("−20&nbsp;%&nbsp;·&nbsp;PRIYATELI20") && p20.pismo.kod === "PRIYATELI20" && p20.meta.pct === 20, "писмото с 20 %: код, цена, хапче");
+  const p0 = await demoPismo({ orderNo: "PSN-261208-0001", token: TOKEN, slug: "sinemorets", zaglavie: "С", ime: "Петя", zaKogo: "Иван", sek: 24, plan: "pesen", email: "petya@example.test", links: LINKS, base: env.PUBLIC_BASE, pct: 0 });
+  proveri(!p0.url.includes("prefilled_promo_code") && p0.html.includes("19,90&nbsp;€") && !p0.html.includes("<s ") && !/PESEN10|PRIYATELI20|Кодът е вече/.test(p0.html) && p0.pismo.kod === "" && p0.meta.pct === 0 && p0.meta.staraCena === p0.meta.novaCena, "писмото без отстъпка: пълна цена, без код, без задраскване");
+  const v0 = demoCena("pesenVideo", LINKS, 0);
+  proveri(v0.nova === "24,90 €" && v0.kod === "" && v0.link === LINKS.video, "без отстъпка и за видео: 24,90 €");
+  proveri(demoCena("pesen", LINKS).pct === 10 && demoCena("pesen", LINKS, null).pct === 10, "без pct → 10 % както досега");
   let h20 = ""; try { await demoPismo({ orderNo: "PSN-261208-0002", token: TOKEN, slug: "a", zaglavie: "А", sek: 20, plan: "pesenVideo", email: "a@example.test", links: LINKS, base: "x", pct: 20 }); } catch (e) { h20 = e.message; }
   proveri(/20 %/.test(h20), "видео с 20 % → отказ, не грешен код", h20);
   proveri((p.html.match(/Хайде да я запеем!/g) || []).length === 1 && (p.html.match(/href="https:\/\/buy\.stripe/g) || []).length === 1 && !/Плащам/.test(p.html), "един бутон за плащане");

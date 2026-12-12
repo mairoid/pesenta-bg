@@ -751,17 +751,22 @@ async function demoTg(n, fail) {
     orderNo: n, token, slug: d.slug, zaglavie: d.zaglavie, ime: d.ime, zaKogo: d.zaKogo, tema: d.tema, molba: d.molba,
     sek, plan: r ? r.poleta.plan : d.plan, email, links: kasi(), base: BASE
   });
-  // Второ писмо с 20 % (12.12.2026) — само където има код за 20 % (песен без видео).
+  // Второ писмо с 20 % (12.12.2026) — само където има код за 20 % (песен без видео) —
+  // и трето без отстъпка (12.12.2026), за всеки пакет.
   const plan = r ? r.poleta.plan : d.plan;
-  const p20 = demoCena(plan, kasi(), 20) ? await demoPismo({
+  const vid = (pct) => demoPismo({
     orderNo: n, token, slug: d.slug, zaglavie: d.zaglavie, ime: d.ime, zaKogo: d.zaKogo, tema: d.tema, molba: d.molba,
-    sek, plan, email, links: kasi(), base: BASE, pct: 20
-  }) : null;
+    sek, plan, email, links: kasi(), base: BASE, pct
+  });
+  const p20 = demoCena(plan, kasi(), 20) ? await vid(20) : null;
+  const p0 = await vid(0);
 
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "demo-"));
   try {
     fs.writeFileSync(path.join(tmp, "meta.json"), JSON.stringify(p.meta));
     fs.writeFileSync(path.join(tmp, "pismo.json"), JSON.stringify(p.pismo));
+    fs.writeFileSync(path.join(tmp, "meta0.json"), JSON.stringify(p0.meta));
+    fs.writeFileSync(path.join(tmp, "pismo0.json"), JSON.stringify(p0.pismo));
     if (p20) {
       fs.writeFileSync(path.join(tmp, "meta20.json"), JSON.stringify(p20.meta));
       fs.writeFileSync(path.join(tmp, "pismo20.json"), JSON.stringify(p20.pismo));
@@ -769,6 +774,8 @@ async function demoTg(n, fail) {
     r2put("demo/" + token + ".mp3", d.demo, "audio/mpeg");
     r2put("demo/" + token + ".json", path.join(tmp, "meta.json"), "application/json");
     r2put("demo/" + token + ".pismo.json", path.join(tmp, "pismo.json"), "application/json");
+    r2put("demo/" + token + ".meta0.json", path.join(tmp, "meta0.json"), "application/json");
+    r2put("demo/" + token + ".pismo0.json", path.join(tmp, "pismo0.json"), "application/json");
     if (p20) {
       r2put("demo/" + token + ".meta20.json", path.join(tmp, "meta20.json"), "application/json");
       r2put("demo/" + token + ".pismo20.json", path.join(tmp, "pismo20.json"), "application/json");
@@ -778,6 +785,7 @@ async function demoTg(n, fail) {
   // Връзките в съобщението трябва да работят, преди Мирослав да ги види.
   const proverki = [["страницата", p.stranica], ["прегледът на писмото", p.stranica + "/pismo"], ["припевът", p.stranica + ".mp3"]];
   if (p20) proverki.push(["прегледът на писмото с 20 %", p.stranica + "/pismo20"]);
+  proverki.push(["прегледът на писмото без отстъпка", p.stranica + "/pismo0"]);
   for (const [ime, adres] of proverki) {
     const h = await sOpiti(() => fetch(adres, { signal: AbortSignal.timeout(30000) }), { iTimeout: true });
     if (!h.ok) throw new Error(ime + " не се отваря (" + h.status + "): " + adres);
@@ -796,9 +804,10 @@ async function demoTg(n, fail) {
   fd.append("performer", "pesenta.bg · НЕПЛАТЕНА");
   fd.append("reply_parameters", JSON.stringify({ message_id: m0.message_id, allow_sending_without_reply: true }));
   fd.append("reply_markup", JSON.stringify({ inline_keyboard: [
-    [{ text: "▶ Цялата 1", url: d.suno[0].url }, { text: "▶ Цялата 2", url: d.suno[1].url }],
-    [{ text: "👁 Писмото 10 %", url: p.stranica + "/pismo" }].concat(p20 ? [{ text: "👁 Писмото 20 %", url: p.stranica + "/pismo20" }] : [])
-      .concat([{ text: "🎧 Страницата", url: p.stranica }]),
+    [{ text: "▶ Цялата песен", url: d.suno[izbrana - 1].url }, { text: "🎧 Страницата", url: p.stranica }],
+    [{ text: "👁 Без отстъпка", url: p.stranica + "/pismo0" }, { text: "👁 10 %", url: p.stranica + "/pismo" }]
+      .concat(p20 ? [{ text: "👁 20 %", url: p.stranica + "/pismo20" }] : []),
+    [{ text: "✓ Прати без отстъпка", callback_data: "dprati0:" + n }],
     [{ text: "✓ Прати + 10 %", callback_data: "dprati:" + n }].concat(p20 ? [{ text: "✓ Прати + 20 %", callback_data: "dprati20:" + n }] : []),
     [{ text: "✕ Не пращай", callback_data: "dspri:" + n }]
   ] }));

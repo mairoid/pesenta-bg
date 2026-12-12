@@ -33,7 +33,7 @@
    ретрайва едно и също натискане.
    ───────────────────────────────────────────────────────────────────── */
 
-const DATA_RE = /^(v1|v2|nanovo|otkaz|izprati|spri|dprati|dprati20|dspri|dpak):(PSN-[0-9]{6}-[0-9]{4})$/;
+const DATA_RE = /^(v1|v2|nanovo|otkaz|izprati|spri|dprati|dprati20|dprati0|dspri|dpak):(PSN-[0-9]{6}-[0-9]{4})$/;
 const VIDEO_RE = /^(vok|vdr):(PSN-[0-9]{6}-[0-9]{4}):([0-9]{1,2})$/;
 
 const IMENA = {
@@ -440,6 +440,8 @@ export async function statusTekst(db, sega) {
    meta20.json на мястото на страницата, за да показва и тя 20 %. */
 export async function pratiDemo(env, orderNo, pct) {
   const s20 = Number(pct) === 20;
+  const s0 = Number(pct) === 0;  // без отстъпка (12.12.2026): pismo0.json + meta0.json
+  const nastavka = s20 ? "20" : s0 ? "0" : "";
   const sega = new Date().toISOString();
   const lock = await env.DB.prepare(
     "UPDATE demota SET status='prashta', updated_at=? WHERE order_no=? AND status='chaka_odobrenie'"
@@ -466,8 +468,8 @@ export async function pratiDemo(env, orderNo, pct) {
   const platena = await demoPlatena(env.DB, orderNo, brifEmail, brif && brif.created_at);
   if (platena) return kraj("platena", platena + ". Писмо с отстъпка не тръгва; поема я обичайният ход за платени поръчки");
 
-  const obj = await env.PESNI.get("demo/" + d.token + (s20 ? ".pismo20.json" : ".pismo.json"));
-  if (!obj) return provali(s20 ? "няма писмо с 20 % в R2 (за този пакет 20 % няма)" : "няма писмо в R2");
+  const obj = await env.PESNI.get("demo/" + d.token + ".pismo" + nastavka + ".json");
+  if (!obj) return provali(s20 ? "няма писмо с 20 % в R2 (за този пакет 20 % няма)" : s0 ? "няма писмо без отстъпка в R2 (демото е отпреди тази опция)" : "няма писмо в R2");
   let p;
   try { p = JSON.parse(await obj.text()); } catch (e) { return provali("писмото не е валиден JSON"); }
   if (!p || p.order_no !== orderNo) return provali("писмото е за друга поръчка");
@@ -515,11 +517,11 @@ export async function pratiDemo(env, orderNo, pct) {
   const posle = new Date().toISOString();
   await env.DB.prepare("UPDATE demota SET status='izprateno', brevo_id=?, izprateno_at=?, greshka=NULL, updated_at=? WHERE order_no=?")
     .bind(messageId, posle, posle, orderNo).run();
-  if (s20) {
+  if (nastavka) {
     try {
-      const m20 = await env.PESNI.get("demo/" + d.token + ".meta20.json");
-      if (m20) await env.PESNI.put("demo/" + d.token + ".json", await m20.text(), { httpMetadata: { contentType: "application/json" } });
-      if (p.kod) await env.DB.prepare("UPDATE demota SET kod=? WHERE order_no=?").bind(p.kod, orderNo).run();
+      const mv = await env.PESNI.get("demo/" + d.token + ".meta" + nastavka + ".json");
+      if (mv) await env.PESNI.put("demo/" + d.token + ".json", await mv.text(), { httpMetadata: { contentType: "application/json" } });
+      await env.DB.prepare("UPDATE demota SET kod=? WHERE order_no=?").bind(p.kod || null, orderNo).run();
     } catch (e) { /* писмото е тръгнало; страницата остава с 10 % */ }
   }
   /* Демото замества напомнянията: ред с ok = 0 в първата таблица спира и двете; ако
@@ -778,9 +780,10 @@ export async function handleTelegram(request, env, pom) {
       await tg(env, "answerCallbackQuery", { callback_query_id: cq.id, text: "Пращам…" });
       rez = await pratiNaKlienta(env, m[2], pom);
       rez.vecheOtgovoreno = true;
-    } else if (m[1] === "dprati" || m[1] === "dprati20") {
-      await tg(env, "answerCallbackQuery", { callback_query_id: cq.id, text: "Проверявам плащането и пращам" + (m[1] === "dprati20" ? " с 20 %" : "") + "…" });
-      rez = await pratiDemo(env, m[2], m[1] === "dprati20" ? 20 : 10);
+    } else if (m[1] === "dprati" || m[1] === "dprati20" || m[1] === "dprati0") {
+      const pct = m[1] === "dprati20" ? 20 : m[1] === "dprati0" ? 0 : 10;
+      await tg(env, "answerCallbackQuery", { callback_query_id: cq.id, text: "Проверявам плащането и пращам" + (pct === 20 ? " с 20 %" : pct === 0 ? " без отстъпка" : "") + "…" });
+      rez = await pratiDemo(env, m[2], pct);
       rez.vecheOtgovoreno = true;
     } else if (m[1] === "dspri") rez = await spriDemo(env.DB, m[2], new Date().toISOString());
     else if (m[1] === "dpak") rez = await povtoriDemo(env.DB, m[2], new Date().toISOString());

@@ -66,6 +66,12 @@ export function demoCena(plan, links, pct) {
      в Telegram. PRIYATELI20 е проверен на касата на песента (19,90 → 15,92). За песен с видео
      код за 20 % в Stripe няма (PESENVIDEO20 е „невалиден“, PRIYATELI20 не важи за видеото),
      затова там 20 % не се предлага (null), докато не се направи такъв код. */
+  // Без отстъпка (12.12.2026: „бота да има опция за писмо без отстъпка“): пълна цена, без код.
+  if (pct !== undefined && pct !== null && Number(pct) === 0) {
+    return video
+      ? { video: true, pct: 0, kod: "", stara: "24,90 €", nova: "24,90 €", link: links.video }
+      : { video: false, pct: 0, kod: "", stara: "19,90 €", nova: "19,90 €", link: links.pesen };
+  }
   if (Number(pct) === 20) {
     return video ? null : { video: false, pct: 20, kod: "PRIYATELI20", stara: "19,90 €", nova: "15,92 €", link: links.pesen };
   }
@@ -99,7 +105,7 @@ export async function demoPismo(d) {
   const SERIF = "font-family:Georgia,'Times New Roman',serif;";
   const ZLATO = "#E8C27A", ZLATO_TAMNO = "#4A3F2A";
   const PREL = "background-image:linear-gradient(90deg,#FF4D8D,#FFA14D);";
-  const bezImeil = c.link + "?client_reference_id=" + encodeURIComponent(d.orderNo) + "&locale=bg&prefilled_promo_code=" + c.kod;
+  const bezImeil = c.link + "?client_reference_id=" + encodeURIComponent(d.orderNo) + "&locale=bg" + (c.kod ? "&prefilled_promo_code=" + c.kod : "");
   const url = bezImeil + "&prefilled_email=" + encodeURIComponent(String(d.email).trim());
   const str = d.base + "/demo/" + d.token;
   const zaKogo = String(d.zaKogo || "").trim();
@@ -136,7 +142,9 @@ export async function demoPismo(d) {
     '<p style="margin:4px 0 0 0;' + F + 'font-size:11px;line-height:1.3;letter-spacing:0.16em;text-transform:uppercase;color:' + ZLATO + ';">Припев&nbsp;·&nbsp;' + mss(sek) + "</p>" +
     lenti + "</td></tr></table></a></td></tr></table>";
 
-  const cena = '<p style="margin:2px 0 10px 0;white-space:nowrap;">' +
+  const cena = !c.kod
+    ? '<p style="margin:2px 0 18px 0;white-space:nowrap;"><span style="' + SERIF + 'font-size:30px;line-height:1.1;color:#F4F2FF;">' + nb(c.nova) + "</span></p>"
+    : '<p style="margin:2px 0 10px 0;white-space:nowrap;">' +
     '<span style="' + SERIF + 'font-size:30px;line-height:1.1;color:#F4F2FF;">' + nb(c.nova) + "</span>&nbsp;&nbsp;" +
     '<s style="' + F + 'font-size:15px;line-height:1;color:#6E6A90;">' + nb(c.stara) + "</s></p>" +
     '<table ' + TBL + ' style="margin:0 0 18px 0;"><tr>' +
@@ -162,7 +170,7 @@ export async function demoPismo(d) {
       ? "Цялата песен и видеото са при теб до 24 часа след плащането."
       : "Цялата песен, с куплетите от твоята история, е при теб до 24 часа след плащането.") +
     cena + buton +
-    p("Кодът е вече в линка, не е нужно да го пишеш.", "font-size:13px;color:#8F8AB0;margin:0 0 6px 0;") +
+    (c.kod ? p("Кодът е вече в линка, не е нужно да го пишеш.", "font-size:13px;color:#8F8AB0;margin:0 0 6px 0;") : "") +
     p("Припевът е прикачен и към писмото. Ако вече не ти трябва, не е нужно да правиш нищо.", "font-size:13px;color:#8F8AB0;");
 
   const podpis =
@@ -206,7 +214,7 @@ export function demoNadpis(d) {
     (d.ime || "клиент") + (d.zaKogo ? " → за " + d.zaKogo : "") + (d.povod ? " · " + d.povod : "") + " · " + (d.video ? "песен с видео" : "песен"),
     "Бриф: преди " + (d.minuti >= 120 ? Math.round(d.minuti / 60) + " ч" : d.minuti + " мин") + " · плащане няма (проверено " + d.provereno + ")",
     "„" + d.zaglavie + "“ — припевът, " + mss(d.sek) + ", от версия " + d.izbrana,
-    "Писмото: код " + d.kod + ", " + d.staraCena + " → " + d.novaCena + (d.kod20 ? " · или " + d.kod20 + " → " + d.novaCena20 : " · 20 % няма за този пакет"),
+    "Писма: без отстъпка " + d.staraCena + " · " + d.kod + " → " + d.novaCena + (d.kod20 ? " · " + d.kod20 + " → " + d.novaCena20 : " · 20 % няма за този пакет"),
     "До: " + d.email,
     "Suno: " + d.krediti + " кр.",
     "",
