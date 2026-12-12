@@ -1,4 +1,4 @@
-/* Демото на песента (02.12.2026): страница с плейър за припева, ~20 s, и бутон за плащане.
+/* Демото на песента (02.12.2026; видът като писмото с демото — 12.12.2026): страница с плейър за припева, ~20 s, и бутон за плащане.
    GET /demo/<токен>      — страницата
    GET /demo/<токен>.mp3  — самият припев (с Range, за да върви на iPhone)
    В R2 (PESNI): demo/<токен>.mp3 и demo/<токен>.json = { ime, zaglavie, porachka, plashtane, staraCena, novaCena }.
@@ -67,47 +67,81 @@ export async function handleDemo(request, env, m) {
   if (!metaObj) return new Response("Тази страница вече я няма.", { status: 404, headers: { "Content-Type": "text/plain; charset=utf-8" } });
   const d = JSON.parse(await metaObj.text());
   const plashtane = /^https:\/\/buy\.stripe\.com\//.test(d.plashtane || "") ? d.plashtane : "https://pesenta.bg";
-  const cena = d.staraCena && d.novaCena && d.staraCena !== d.novaCena
-    ? '<s style="opacity:.6">' + esc(d.staraCena) + "</s> " + esc(d.novaCena)
-    : esc(d.novaCena || d.staraCena || "19,90 €");
+  // 12.12.2026: страницата е в същия вид като писмото с демото (тъмно, злато, розово-оранжева преливка).
+  let kod = "";
+  try { kod = new URL(plashtane).searchParams.get("prefilled_promo_code") || ""; } catch (e) { kod = ""; }
+  kod = /^[A-Z0-9-]{2,20}$/.test(kod) ? kod : "";
+  const nova = d.novaCena || d.staraCena || "19,90 €";
+  const stara = d.staraCena && d.novaCena && d.staraCena !== d.novaCena ? d.staraCena : "";
+  const sek = Math.round(Number(d.sek));
+  const dalzh = sek > 0 ? Math.floor(sek / 60) + ":" + String(sek % 60).padStart(2, "0") : "";
+  const zaglavieGore = d.ime ? "Песента за " + esc(d.ime) + " вече звучи" : "Песента ти вече звучи";
+  const VIS = [6, 10, 16, 22, 14, 8, 12, 20, 26, 18, 10, 6, 12, 18, 24, 16, 9, 14, 22, 26, 20, 12, 8, 14, 20, 16, 10, 6, 11, 17, 23, 15, 9, 13, 19, 24];
+  const lenti = VIS.map((h) => '<i style="height:' + h + 'px"></i>').join("");
   const html = `<!doctype html><html lang="bg"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><title>${esc(d.zaglavie)} · припевът</title>
 <style>
 :root{color-scheme:dark}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:#0B0A1A;color:#F4F2FF;font-family:'Segoe UI','Helvetica Neue',Arial,sans-serif;display:flex;align-items:center;justify-content:center;padding:24px 16px}
-.k{width:100%;max-width:440px;background:#12101F;border-radius:22px;padding:28px 24px 26px;box-shadow:0 20px 60px rgba(0,0,0,.5);text-align:center}
-.logo{display:block;margin:0 auto 18px;width:170px;height:auto}
-.mal{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#8F8AB0;margin:0 0 6px}
-h1{font-size:24px;line-height:1.25;margin:0 0 4px}
-.za{color:#A9A4C9;font-size:15px;margin:0 0 22px}
-.pl{display:flex;align-items:center;gap:14px;background:#1C1930;border-radius:16px;padding:14px 16px;margin:0 0 10px}
-.bt{flex:none;width:58px;height:58px;border-radius:50%;border:0;background:linear-gradient(135deg,#D2577F,#B4498F);color:#fff;font-size:22px;cursor:pointer}
-.ln{flex:1;height:6px;background:#2A2640;border-radius:3px;overflow:hidden}
-.ln i{display:block;height:100%;width:0;background:#FF4D8D}
-.vr{flex:none;font-size:13px;color:#A9A4C9;min-width:38px;text-align:right}
-.bel{font-size:13px;color:#8F8AB0;margin:0 0 22px}
-.cta{display:inline-block;background:linear-gradient(90deg,#D2577F,#B4498F);color:#fff;text-decoration:none;font-weight:bold;font-size:17px;padding:15px 28px;border-radius:999px}
-.cn{margin:12px 0 0;font-size:15px;color:#D9D5EE}
-.dl{margin:18px 0 0;font-size:13px;color:#8F8AB0}
+body{margin:0;min-height:100vh;background:#0B0A1A;color:#F4F2FF;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Helvetica Neue',Arial,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 12px}
+.k{width:100%;max-width:560px;background:#12101F;border:1px solid #4A3F2A;border-radius:24px;padding:28px 36px 0}
+.logo{display:block;width:157px;height:30px}
+.vh{margin:26px 0 14px;font-size:11px;line-height:1.4;letter-spacing:.22em;text-transform:uppercase;color:#E8C27A}
+h1{margin:0 0 18px;font-family:Georgia,'Times New Roman',serif;font-size:32px;line-height:1.2;font-weight:normal}
+.t{margin:0 0 16px;font-size:16px;line-height:1.65;color:#C9C5E2}
+.pl{display:flex;align-items:center;gap:16px;background:#1A1830;border:1px solid #4A3F2A;border-radius:20px;padding:20px;margin:10px 0 30px;cursor:pointer}
+.bt{flex:none;width:56px;height:56px;border-radius:50%;border:0;background:#FF6F6E linear-gradient(135deg,#FF4D8D,#FFA14D);color:#fff;font-size:20px;line-height:56px;padding:0;cursor:pointer}
+.bt:focus-visible{outline:2px solid #E8C27A;outline-offset:3px}
+.in{flex:1;min-width:0}
+.ime{margin:0;font-family:Georgia,'Times New Roman',serif;font-size:19px;line-height:1.25}
+.pr{margin:4px 0 0;font-size:11px;line-height:1.3;letter-spacing:.16em;text-transform:uppercase;color:#E8C27A}
+.vl{display:flex;align-items:flex-end;gap:3px;height:26px;margin-top:12px;overflow:hidden}
+.vl i{flex:none;width:3px;border-radius:2px;background:#3E3B5E;transition:background-color .15s}
+.vl i.on{background:var(--c)}
+.cn{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:2px 0 16px}
+.nv{font-family:Georgia,'Times New Roman',serif;font-size:32px;line-height:1}
+.st{font-size:15px;color:#6E6A90}
+.kd{border:1px solid #E8C27A;border-radius:999px;padding:5px 11px;font-size:11px;line-height:1;font-weight:600;letter-spacing:.08em;color:#E8C27A;white-space:nowrap}
+.cta{display:block;text-align:center;background:#FF6F6E linear-gradient(90deg,#FF4D8D,#FFA14D);color:#fff;text-decoration:none;font-weight:700;font-size:17px;letter-spacing:.01em;padding:18px 24px;border-radius:14px;margin:0 0 16px}
+.cta:focus-visible{outline:2px solid #E8C27A;outline-offset:3px}
+.ms{margin:0 0 6px;font-size:13px;line-height:1.65;color:#8F8AB0}
+.ln{height:1px;background:#4A3F2A;margin:24px 0 0}
+.pd{padding:24px 0 34px;font-size:13px;line-height:1.7;color:#8F8AB0}
+.pd b{display:block;margin:0 0 6px;font-family:Georgia,'Times New Roman',serif;font-size:20px;font-weight:normal;color:#E8C27A}
+.pd a{color:#8F8AB0;text-decoration:none}
+.dn{margin:18px 0 0;font-size:11px;line-height:1.5;letter-spacing:.18em;text-transform:uppercase;color:#4E4A6E}
+@media (max-width:480px){.k{padding:24px 22px 0}h1{font-size:28px}.pl{padding:16px;gap:14px}}
 </style></head><body><main class="k">
-<img class="logo" src="https://pesenta.bg/assets/img/logo-mail-v1.png" alt="pesenta.bg">
-<p class="mal">Припевът · около 20 секунди</p>
-<h1>${esc(d.zaglavie)}</h1>
-<p class="za">за ${esc(d.ime)}</p>
-<div class="pl"><button class="bt" id="b" aria-label="Пусни">▶</button><div class="ln"><i id="l"></i></div><span class="vr" id="v">0:00</span></div>
+<a href="https://pesenta.bg"><img class="logo" src="https://pesenta.bg/assets/img/logo-mail-v1-podpis.png" width="157" height="30" alt="pesenta.bg"></a>
+<p class="vh">Песен по поръчка · първо слушане</p>
+<h1>${zaglavieGore}</h1>
+<p class="t">Ето припева — пусни го:</p>
+<div class="pl" id="pl"><button class="bt" id="b" aria-label="Пусни припева">&#9654;</button><div class="in">
+<p class="ime">${esc(d.zaglavie)}</p>
+<p class="pr">Припев<span id="v">${dalzh ? " · " + dalzh : ""}</span></p>
+<div class="vl" id="w" aria-hidden="true">${lenti}</div></div></div>
 <audio id="a" src="/demo/${m.token}.mp3" preload="metadata"></audio>
-<p class="bel">Това е само припевът. Цялата песен е с куплетите.</p>
-<a class="cta" href="${esc(plashtane)}">♫ Искам цялата песен</a>
-<p class="cn">${cena} · до 24 часа след плащането</p>
-<p class="dl">Поръчка ${esc(d.porachka)} · pesenta.bg</p>
-</main><script>
-const a=document.getElementById('a'),b=document.getElementById('b'),l=document.getElementById('l'),v=document.getElementById('v');
+<p class="t">Това е само припевът. Цялата песен, с куплетите от твоята история, е при теб до 24 часа след плащането.</p>
+<div class="cn"><span class="nv">${esc(nova)}</span>${stara ? '<s class="st">' + esc(stara) + "</s>" : ""}${kod ? '<span class="kd">−10 % · ' + esc(kod) + "</span>" : ""}</div>
+<a class="cta" href="${esc(plashtane)}">Хайде да я запеем!</a>
+${kod ? '<p class="ms">Кодът е вече в линка, не е нужно да го пишеш.</p>' : ""}
+<div class="ln"></div>
+<div class="pd"><b>Миро</b><a href="tel:+359899456326" style="color:#C9C5E2">+359 899 456 326</a> · <a href="mailto:sales@pesenta.bg">sales@pesenta.bg</a> · Поръчка ${esc(d.porachka)}</div>
+</main><p class="dn">pesenta.bg · песни с история</p>
+<script>
+const a=document.getElementById('a'),b=document.getElementById('b'),v=document.getElementById('v'),L=[...document.querySelectorAll('#w i')];
 const f=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
-b.onclick=()=>{a.paused?a.play():a.pause()};
-a.onplay=()=>{b.textContent='❚❚'};a.onpause=a.onended=()=>{b.textContent='▶'};
-a.ontimeupdate=()=>{if(a.duration){l.style.width=(a.currentTime/a.duration*100)+'%';v.textContent=f(a.currentTime)}};
-a.onloadedmetadata=()=>{v.textContent=f(a.duration)};
+const mix=t=>{const x=[255,77,141],y=[255,161,77];return 'rgb('+x.map((c,k)=>Math.round(c+(y[k]-c)*t)).join(',')+')'};
+L.forEach((e,i)=>e.style.setProperty('--c',mix(i/(L.length-1))));
+const pokaji=p=>{const n=Math.round(p*L.length);L.forEach((e,i)=>e.classList.toggle('on',i<n))};
+pokaji(.25);
+const t=()=>{a.paused?a.play():a.pause()};
+document.getElementById('pl').onclick=e=>{if(!b.contains(e.target))t()};b.onclick=t;
+a.onplay=()=>{b.innerHTML='&#10074;&#10074;';b.setAttribute('aria-label','Спри')};
+a.onpause=()=>{b.innerHTML='&#9654;';b.setAttribute('aria-label','Пусни припева')};
+a.onended=()=>{a.onpause();pokaji(1)};
+a.ontimeupdate=()=>{if(a.duration){pokaji(a.currentTime/a.duration);v.textContent=' · '+f(a.currentTime)+' / '+f(a.duration)}};
+a.onloadedmetadata=()=>{if(!a.played.length)v.textContent=' · '+f(a.duration)};
 </script></body></html>`;
   return new Response(html, { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "private, no-store", "X-Robots-Tag": "noindex" } });
 }
