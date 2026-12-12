@@ -76,7 +76,7 @@ window.PESENTA_PAYMENTS = {
   /* Промо кодове: код → процент. Копие на PROMOS в order.js — plati.html показва по него
      цената с отстъпката и подава кода на Stripe (prefilled_promo_code). Самата отстъпка я
      прави Stripe: кодът трябва да съществува и там, със същия процент. */
-  promos: { "PESEN10": 10, "PRIYATELI20": 20 },
+  promos: { "PESEN10": 10, "PRIYATELI20": 20, "KOLEDA50": 50 },
 
   /* Показни данни за страницата за плащане */
   plans: {
