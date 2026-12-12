@@ -1134,7 +1134,7 @@
 
   function imaDirektnaKasa() {
     var c = window.PESENTA_PAYMENTS;
-    return !!(NAPRAVO_KASA && !state.promoPct && c && c.enabled && c.paymentLinks &&
+    return !!(NAPRAVO_KASA && (!state.promoPct || EN) && c && c.enabled && c.paymentLinks &&
               (state.plan === "pesenVideo" ? c.paymentLinks.pesenVideo : c.paymentLinks.pesen));
   }
 
@@ -1159,15 +1159,21 @@
        с брифа, имейлът идва попълнен, касата е на български. */
     var kasaCfg = window.PESENTA_PAYMENTS;
     /* Английската форма: линкът pesenEn (по него Worker-ът пише на клиента на английски) и
-       касата на езика на браузъра — както в text-order.js. С видео линкът е общият. */
-    var kasaLink = NAPRAVO_KASA && !state.promoPct && kasaCfg && kasaCfg.enabled && kasaCfg.paymentLinks &&
+       касата на езика на браузъра — както в text-order.js. С видео линкът е общият.
+       12.12.2026: английският сайт няма plati.html и в en/order.html няма бутон за плащане,
+       затова с промо код клиентът оставаше без каса („we'll email you a payment link“).
+       На английски и с код — пак право на касата, кодът тръгва като prefilled_promo_code
+       (както в text-order.js); отстъпката я прави Stripe. Българският път не е пипан. */
+    var kasaKod = EN && state.promoCode ? state.promoCode : "";
+    var kasaLink = NAPRAVO_KASA && (!state.promoPct || EN) && kasaCfg && kasaCfg.enabled && kasaCfg.paymentLinks &&
                    (state.plan === "pesenVideo" ? kasaCfg.paymentLinks.pesenVideo
                      : ((EN && kasaCfg.paymentLinks.pesenEn) || kasaCfg.paymentLinks.pesen));
     if (kasaLink) {
       var kasaEmail = val("cust-email");
       window.location.href = kasaLink + (kasaLink.indexOf("?") === -1 ? "?" : "&") +
         "client_reference_id=" + encodeURIComponent(orderNo) +
-        (kasaEmail ? "&prefilled_email=" + encodeURIComponent(kasaEmail) : "") + "&locale=" + (EN ? "auto" : "bg");
+        (kasaEmail ? "&prefilled_email=" + encodeURIComponent(kasaEmail) : "") +
+        (kasaKod ? "&prefilled_promo_code=" + encodeURIComponent(kasaKod) : "") + "&locale=" + (EN ? "auto" : "bg");
       return;
     }
 
