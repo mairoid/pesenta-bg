@@ -8,14 +8,14 @@
   <meta name="application-name" content="Песента">
   <meta name="apple-mobile-web-app-title" content="Песента">
   <title>За Миро — Моят шофьор | Песента</title>
-  <meta name="description" content="Две песни за юбилея на Миро. Гледай клиповете, прочети текста и ги свали.">
+  <meta name="description" content="Песен за юбилея на Миро. Гледай клипа, прочети текста и я свали.">
 
   <!-- ЧАСТНА страница. PSN-261212-5929 — Маргарита и Миро за Миро „Тира“, юбилей, 12.12.2026.
        Втората от двете песни в поръчката (ориенталска); първата е „Миро Тира“.
        Виждат я те. Затова noindex, nofollow, няма я в sitemap.xml и НИЩО на сайта не сочи към нея.
        Илюстрацията е по техни снимки (акварел, KIE nano-banana-pro), обща за двете песни.
-       Клиповете на двете песни (обещани от Мирослав към цената на песните, 13.12) са <video> в .podarak-klip — по един прозорец
-       за песен, първо тази от страницата; аудио плейъра няма по негово искане („Остави само вграденото видео“). -->
+       Клипът (обещан от Мирослав към цената на песните, 13.12) е <video> в .podarak-klip. На страницата има САМО
+       този плейър — без аудио плейър и без клипа на другата песен (Мирослав, 13.12: „Искаме да има само един плеер“). -->
   <meta name="robots" content="noindex, nofollow">
   <link rel="canonical" href="https://pesenta.bg/pesni/moyat-shofyor.html">
   <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg?v=f65c17d0">
@@ -65,7 +65,6 @@
     .podarak-klip video { width: 100%; height: auto; aspect-ratio: 16 / 9; display: block; }
     .podarak-svalyane { flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: var(--sp-2); }
     .podarak-svalyane .podarak-svali { margin-left: 0; }
-    .podarak-klip-blok + .podarak-klip-blok { margin-top: var(--sp-12); }
     .podarak-klip-ime { flex: 1 1 auto; min-width: 0; font-family: var(--font-display); font-weight: 600; font-size: var(--fs-md); letter-spacing: -0.01em; margin: 0; }
     .podarak-tekst-ime { font-family: var(--font-display); font-weight: 600; font-size: var(--fs-md); letter-spacing: -0.01em; margin: 0 0 var(--sp-8); }
   </style>
@@ -82,7 +81,7 @@
     <p class="podarak-ot">от Маргарита и Миро</p>
   </div>
 
-  <!-- Два прозореца — по един за всяка песен, първо тази от страницата.
+  <!-- Един прозорец — клипът на тази песен.
        preload="none": клипът не се тегли, преди някой да го пусне; постерът стои дотогава. -->
   <section class="podarak-klipove" aria-label="Клиповете">
     <div class="podarak-klip-blok">
@@ -100,25 +99,6 @@
              download="Моят шофьор — Песента.mp3">Свали песента</a>
           <a class="podarak-svali" href="../assets/video/moyat-shofyor.mp4?v=a988eb8f"
              download="Моят шофьор — клип.mp4">Свали клипа</a>
-        </div>
-      </div>
-    </div>
-    <div class="podarak-klip-blok">
-      <figure class="podarak-klip">
-        <video controls playsinline preload="none" width="1280" height="720"
-               poster="../assets/img/pesen-miro-tira-klip-poster.jpg?v=57727b02"
-               aria-label="Клип към „Миро Тира“: снимките на Миро и Маргарита — сватбата им, семейството и приятелите — и рисувани сцени: Миро зад волана на тира, танцът на юбилея и пътят към дома.">
-          <source src="../assets/video/miro-tira.mp4?v=d24c1033" type="video/mp4">
-        </video>
-      </figure>
-      <div class="podarak-red">
-        <h2 class="podarak-klip-ime">Миро Тира</h2>
-        <div class="podarak-svalyane">
-          <a class="podarak-svali" href="../assets/audio/miro-tira.mp3?v=de0f5db2"
-             download="Миро Тира — Песента.mp3">Свали песента</a>
-          <a class="podarak-svali" href="../assets/video/miro-tira.mp4?v=d24c1033"
-             download="Миро Тира — клип.mp4">Свали клипа</a>
-          <a class="podarak-svali" href="miro-tira.html">Текстът на песента</a>
         </div>
       </div>
     </div>
@@ -199,16 +179,5 @@
 </main>
 
 <script src="../assets/js/main.js" defer></script>
-<!-- Двата клипа не свирят едновременно: пусне ли се единият, другият спира. -->
-<script>
-  (function () {
-    var vs = document.querySelectorAll(".podarak-klip video");
-    Array.prototype.forEach.call(vs, function (v) {
-      v.addEventListener("play", function () {
-        Array.prototype.forEach.call(vs, function (o) { if (o !== v && !o.paused) o.pause(); });
-      });
-    });
-  })();
-</script>
 </body>
 </html>
