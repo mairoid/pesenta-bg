@@ -8,12 +8,13 @@
   <meta name="application-name" content="Песента">
   <meta name="apple-mobile-web-app-title" content="Песента">
   <title>За Миро — Моят шофьор | Песента</title>
-  <meta name="description" content="Песен за юбилея на Миро. Послушай я, прочети текста и я свали.">
+  <meta name="description" content="Песен за юбилея на Миро. Гледай клипа, послушай я, прочети текста и я свали.">
 
   <!-- ЧАСТНА страница. PSN-261212-5929 — Маргарита и Миро за Миро „Тира“, юбилей, 12.12.2026.
        Втората от двете песни в поръчката (ориенталска); първата е „Миро Тира“.
        Виждат я те. Затова noindex, nofollow, няма я в sitemap.xml и НИЩО на сайта не сочи към нея.
-       Илюстрацията е по техни снимки (акварел, KIE nano-banana-pro), обща за двете песни. -->
+       Илюстрацията е по техни снимки (акварел, KIE nano-banana-pro), обща за двете песни.
+       Клипът (обещан от Мирослав към цената на песните, 13.12) е <video> в .podarak-klip, НЕ .podarak-kadar — както в sluchayno-shtastie.html. -->
   <meta name="robots" content="noindex, nofollow">
   <link rel="canonical" href="https://pesenta.bg/pesni/moyat-shofyor.html">
   <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg?v=f65c17d0">
@@ -57,6 +58,13 @@
        сайтът пак няма нужда от банер за съгласие. -->
   <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js"
           data-cf-beacon='{"token": "902a1340b733442da0ef0ebfe90903dc"}'></script>
+  <!-- Само за страниците с клип — затова тук, а не в style.css. Рамката повтаря .podarak-kadar. -->
+  <style>
+    .podarak-klip { margin: 0; border-radius: 14px; overflow: hidden; line-height: 0; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55); background: #000; }
+    .podarak-klip video { width: 100%; height: auto; aspect-ratio: 16 / 9; display: block; }
+    .podarak-svalyane { flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: var(--sp-2); }
+    .podarak-svalyane .podarak-svali { margin-left: 0; }
+  </style>
 </head>
 <body class="podarak">
 
@@ -70,13 +78,13 @@
     <p class="podarak-ot">от Маргарита и Миро</p>
   </div>
 
-  <!-- БЕЗ клас .reveal, както в останалите страници-подарък. -->
-  <figure class="podarak-kadar">
-    <img src="../assets/img/pesen-moyat-shofyor-hero.jpg?v=c87a294f"
-         srcset="../assets/img/pesen-moyat-shofyor-hero-600.jpg?v=89958151 600w, ../assets/img/pesen-moyat-shofyor-hero.jpg?v=c87a294f 1200w"
-         sizes="(max-width: 768px) 100vw, 720px" fetchpriority="high"
-         alt="Акварелен колаж: Миро слиза от бял тир пред осветена къща, Маргарита тича към него, приятели вдигат чаши на дълга маса по залез; около това сватбата им, бебето Тошко с цветя, Миро зад волана нощем, на син мотор, маса с приятели и танц на празник. Илюстрация."
-         width="1200" height="670">
+  <!-- preload="none": клипът не се тегли, преди някой да го пусне; постерът стои дотогава. -->
+  <figure class="podarak-klip">
+    <video controls playsinline preload="none" width="1280" height="720"
+           poster="../assets/img/pesen-moyat-shofyor-klip-poster.jpg?v=ec2c3bcd"
+           aria-label="Клип към „Моят шофьор“: снимките на Миро и Маргарита и рисувани сцени — пътят към дома, Миро зад волана нощем, Тошко като бебе, танцът на празника и сватбата.">
+      <source src="../assets/video/moyat-shofyor.mp4?v=a988eb8f" type="video/mp4">
+    </video>
   </figure>
 
   <div class="podarak-red">
@@ -91,8 +99,12 @@
         <span class="time">3:18</span>
       </div>
     </div>
-    <a class="podarak-svali" href="../assets/audio/moyat-shofyor.mp3?v=50002664"
-       download="Моят шофьор — Песента.mp3">Свали</a>
+    <div class="podarak-svalyane">
+      <a class="podarak-svali" href="../assets/audio/moyat-shofyor.mp3?v=50002664"
+         download="Моят шофьор — Песента.mp3">Свали песента</a>
+      <a class="podarak-svali" href="../assets/video/moyat-shofyor.mp4?v=a988eb8f"
+         download="Моят шофьор — клип.mp4">Свали клипа</a>
+    </div>
   </div>
 
   <!-- Без маркерите и без изписването за генератора — те не са правопис.
@@ -168,5 +180,19 @@
 </main>
 
 <script src="../assets/js/main.js" defer></script>
+<!-- Клипът и плейърът са с един и същ звук: пусне ли се едното, другото спира. -->
+<script>
+  (function () {
+    var v = document.querySelector(".podarak-klip video");
+    var p = document.querySelector(".podarak-player");
+    if (!v || !p) return;
+    /* sam: кликът е от нас, не от човек — иначе слушателят долу би спрял и самото видео. */
+    var sam = false;
+    v.addEventListener("play", function () {
+      if (p.classList.contains("playing")) { sam = true; p.click(); sam = false; }
+    });
+    p.addEventListener("click", function () { if (!sam && !v.paused) v.pause(); }, true);
+  })();
+</script>
 </body>
 </html>
