@@ -328,6 +328,29 @@
   }
   function slozhi(el, tekst) { if (el && el.textContent !== tekst) el.textContent = tekst; }
 
+  /* Цената под бутона (13.12.2026). С приложен промо код е намалената: иначе дошлият
+     с ?promo=KOLEDA50 вижда „19,90 €“ на всеки екран до последния и мисли, че кодът не е
+     хванал. Сумите се четат от обобщението на order.js (там е сметката); с видео
+     отстъпка няма, редът .discount липсва и остава обичайният надпис. */
+  function cenaPodButona() {
+    var ob = $("order-summary");
+    var popust = ob && ob.querySelector(".row.discount");
+    var parvi = ob && ob.querySelector(".row span:last-child");
+    var obshto = ob && ob.querySelector(".row.total span:last-child");
+    var kod = (($("promo") || {}).value || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+    if (popust && parvi && obshto && kod) {
+      var predi = suma(parvi), sled = suma(obshto);
+      return T("<s>" + predi + "</s> <b>" + sled + "</b> с код " + kod + " · готова до 24 часа",
+               "<s>" + predi + "</s> <b>" + sled + "</b> with " + kod + " · ready in 24 hours");
+    }
+    return T("<b>19,90 €</b> · готова до 24 часа или ти връщаме парите", "<b>€19.90</b> · ready within 24 hours or your money back");
+  }
+  /* order.js пише „€19,90“; на български в сайта е „19,90 €“ (на английски остава „€19.90“) */
+  function suma(el) {
+    var s = el.textContent.trim().replace(/[<>&"]/g, "");
+    return EN ? s : s.replace(/^€\s*([\d.,]+)$/, "$1 €");
+  }
+
   function osvezhi() {
     if (risuvam) return;
     risuvam = true;
@@ -407,13 +430,15 @@
       slozhi(btnNext, nadpis);
       btnNext.classList.toggle("tih", tih);
     }
-    /* за плащането се говори чак на екрана с плащането; дотам под бутона стои цената */
-    var cena = $("cena"), vid = n === OBSHTO ? "kasa" : "cena";
-    if (cena && cena.getAttribute("data-vid") !== vid) {
-      cena.setAttribute("data-vid", vid);
-      cena.innerHTML = vid === "kasa"
-        ? T("Плащането е през Stripe. Не пазим данни за картата ти.", "Secure payment by Stripe. We never see your card details.")
-        : T("<b>19,90 €</b> · готова до 24 часа или ти връщаме парите", "<b>€19.90</b> · ready within 24 hours or your money back");
+    /* за плащането се говори чак на екрана с плащането; дотам под бутона стои цената
+       (с кода — намалената, виж cenaPodButona; обобщението се следи с MutationObserver долу) */
+    var cena = $("cena");
+    var cenaHtml = n === OBSHTO
+      ? T("Плащането е през Stripe. Не пазим данни за картата ти.", "Secure payment by Stripe. We never see your card details.")
+      : cenaPodButona();
+    if (cena && cena.getAttribute("data-html") !== cenaHtml) {
+      cena.setAttribute("data-html", cenaHtml);
+      cena.innerHTML = cenaHtml;
     }
 
     if (n !== predishna) {
