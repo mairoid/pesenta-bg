@@ -8,13 +8,14 @@
   <meta name="application-name" content="Песента">
   <meta name="apple-mobile-web-app-title" content="Песента">
   <title>За Миро — Миро Тира | Песента</title>
-  <meta name="description" content="Песен за юбилея на Миро. Гледай клипа, послушай я, прочети текста и я свали.">
+  <meta name="description" content="Две песни за юбилея на Миро. Гледай клиповете, прочети текста и ги свали.">
 
   <!-- ЧАСТНА страница. PSN-261212-5929 — Маргарита и Миро за Миро „Тира“, юбилей, 12.12.2026.
        Първата от двете песни в поръчката (кючек); втората е „Моят шофьор“.
        Виждат я те. Затова noindex, nofollow, няма я в sitemap.xml и НИЩО на сайта не сочи към нея.
        Илюстрацията е по техни снимки (акварел, KIE nano-banana-pro), обща за двете песни.
-       Клипът (обещан от Мирослав към цената на песните, 13.12) е <video> в .podarak-klip, НЕ .podarak-kadar — както в sluchayno-shtastie.html. -->
+       Клиповете на двете песни (обещани от Мирослав към цената на песните, 13.12) са <video> в .podarak-klip — по един прозорец
+       за песен, първо тази от страницата; аудио плейъра няма по негово искане („Остави само вграденото видео“). -->
   <meta name="robots" content="noindex, nofollow">
   <link rel="canonical" href="https://pesenta.bg/pesni/miro-tira.html">
   <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg?v=f65c17d0">
@@ -64,6 +65,9 @@
     .podarak-klip video { width: 100%; height: auto; aspect-ratio: 16 / 9; display: block; }
     .podarak-svalyane { flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: var(--sp-2); }
     .podarak-svalyane .podarak-svali { margin-left: 0; }
+    .podarak-klip-blok + .podarak-klip-blok { margin-top: var(--sp-12); }
+    .podarak-klip-ime { flex: 1 1 auto; min-width: 0; font-family: var(--font-display); font-weight: 600; font-size: var(--fs-md); letter-spacing: -0.01em; margin: 0; }
+    .podarak-tekst-ime { font-family: var(--font-display); font-weight: 600; font-size: var(--fs-md); letter-spacing: -0.01em; margin: 0 0 var(--sp-8); }
   </style>
 </head>
 <body class="podarak">
@@ -78,38 +82,53 @@
     <p class="podarak-ot">от Маргарита и Миро</p>
   </div>
 
-  <!-- preload="none": клипът не се тегли, преди някой да го пусне; постерът стои дотогава. -->
-  <figure class="podarak-klip">
-    <video controls playsinline preload="none" width="1280" height="720"
-           poster="../assets/img/pesen-miro-tira-klip-poster.jpg?v=57727b02"
-           aria-label="Клип към „Миро Тира“: снимките на Миро и Маргарита — сватбата им, семейството и приятелите — и рисувани сцени: Миро зад волана на тира, танцът на юбилея и пътят към дома.">
-      <source src="../assets/video/miro-tira.mp4?v=d24c1033" type="video/mp4">
-    </video>
-  </figure>
-
-  <div class="podarak-red">
-    <!-- Свалянето е ИЗВЪН .player нарочно: main.js слага клик върху целия
-         елемент и щракването по линка щеше да пуска и песента. -->
-    <div class="podarak-player player" data-src="../assets/audio/miro-tira.mp3?v=de0f5db2"
-         role="button" tabindex="0" aria-label="Пусни „Миро Тира“">
-      <button class="play-btn" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
-      <div class="podarak-meta">
-        <h2 class="track-h">Миро Тира</h2>
-        <div class="progress" aria-hidden="true"><div class="progress-fill"></div></div>
-        <span class="time">2:39</span>
+  <!-- Два прозореца — по един за всяка песен, първо тази от страницата.
+       preload="none": клипът не се тегли, преди някой да го пусне; постерът стои дотогава. -->
+  <section class="podarak-klipove" aria-label="Клиповете">
+    <div class="podarak-klip-blok">
+      <figure class="podarak-klip">
+        <video controls playsinline preload="none" width="1280" height="720"
+               poster="../assets/img/pesen-miro-tira-klip-poster.jpg?v=57727b02"
+               aria-label="Клип към „Миро Тира“: снимките на Миро и Маргарита — сватбата им, семейството и приятелите — и рисувани сцени: Миро зад волана на тира, танцът на юбилея и пътят към дома.">
+          <source src="../assets/video/miro-tira.mp4?v=d24c1033" type="video/mp4">
+        </video>
+      </figure>
+      <div class="podarak-red">
+        <h2 class="podarak-klip-ime">Миро Тира</h2>
+        <div class="podarak-svalyane">
+          <a class="podarak-svali" href="../assets/audio/miro-tira.mp3?v=de0f5db2"
+             download="Миро Тира — Песента.mp3">Свали песента</a>
+          <a class="podarak-svali" href="../assets/video/miro-tira.mp4?v=d24c1033"
+             download="Миро Тира — клип.mp4">Свали клипа</a>
+        </div>
       </div>
     </div>
-    <div class="podarak-svalyane">
-      <a class="podarak-svali" href="../assets/audio/miro-tira.mp3?v=de0f5db2"
-         download="Миро Тира — Песента.mp3">Свали песента</a>
-      <a class="podarak-svali" href="../assets/video/miro-tira.mp4?v=d24c1033"
-         download="Миро Тира — клип.mp4">Свали клипа</a>
+    <div class="podarak-klip-blok">
+      <figure class="podarak-klip">
+        <video controls playsinline preload="none" width="1280" height="720"
+               poster="../assets/img/pesen-moyat-shofyor-klip-poster.jpg?v=ec2c3bcd"
+               aria-label="Клип към „Моят шофьор“: снимките на Миро и Маргарита и рисувани сцени — пътят към дома, Миро зад волана нощем, Тошко като бебе, танцът на празника и сватбата.">
+          <source src="../assets/video/moyat-shofyor.mp4?v=a988eb8f" type="video/mp4">
+        </video>
+      </figure>
+      <div class="podarak-red">
+        <h2 class="podarak-klip-ime">Моят шофьор</h2>
+        <div class="podarak-svalyane">
+          <a class="podarak-svali" href="../assets/audio/moyat-shofyor.mp3?v=50002664"
+             download="Моят шофьор — Песента.mp3">Свали песента</a>
+          <a class="podarak-svali" href="../assets/video/moyat-shofyor.mp4?v=a988eb8f"
+             download="Моят шофьор — клип.mp4">Свали клипа</a>
+          <a class="podarak-svali" href="moyat-shofyor.html">Текстът на песента</a>
+        </div>
+      </div>
     </div>
-  </div>
+  </section>
 
   <!-- Без маркерите и без изписването за генератора — те не са правопис.
        Текстът е същият, който е вграден в MP3-то. -->
   <div class="podarak-tekst">
+
+    <h2 class="podarak-tekst-ime">Текстът на „Миро Тира“</h2>
 
     <div class="strofa strofa-tiho">
       <p>Ей, Миро Тира, давай!</p>
@@ -180,18 +199,15 @@
 </main>
 
 <script src="../assets/js/main.js" defer></script>
-<!-- Клипът и плейърът са с един и същ звук: пусне ли се едното, другото спира. -->
+<!-- Двата клипа не свирят едновременно: пусне ли се единият, другият спира. -->
 <script>
   (function () {
-    var v = document.querySelector(".podarak-klip video");
-    var p = document.querySelector(".podarak-player");
-    if (!v || !p) return;
-    /* sam: кликът е от нас, не от човек — иначе слушателят долу би спрял и самото видео. */
-    var sam = false;
-    v.addEventListener("play", function () {
-      if (p.classList.contains("playing")) { sam = true; p.click(); sam = false; }
+    var vs = document.querySelectorAll(".podarak-klip video");
+    Array.prototype.forEach.call(vs, function (v) {
+      v.addEventListener("play", function () {
+        Array.prototype.forEach.call(vs, function (o) { if (o !== v && !o.paused) o.pause(); });
+      });
     });
-    p.addEventListener("click", function () { if (!sam && !v.paused) v.pause(); }, true);
   })();
 </script>
 </body>
