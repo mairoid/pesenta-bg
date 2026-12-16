@@ -89,8 +89,9 @@
     if (sid) {
       var zap = chetene() || {};
       var belezhka = sid.slice(-12);
-      /* Презареждане на страницата не бива да брои втора продажба. */
-      if (zap.kupeno !== belezhka) {
+      /* Презареждане на страницата не бива да брои втора продажба. Видео, доплатено към
+         готова песен (video=1, 5 €), не е нова поръчка и не се брои. */
+      if (zap.kupeno !== belezhka && q.get("video") !== "1") {
         window.fbq("track", "Purchase", { value: CENA, currency: "EUR", content_type: "product" });
         try {
           zap.kupeno = belezhka;

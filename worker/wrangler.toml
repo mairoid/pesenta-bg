@@ -106,15 +106,18 @@ VAUCHER_PLINK = "plink_1UQnFSJi5XII3dF8cu5AETgp"
 
 # Каса само в евро (worker/src/kasa.js, 16.12.2026). Цените и адресите са прочетени
 # от Payment Link-овете с tools/kasa-nastroyki.mjs. KASA_REZERVA_* са старите връзки:
-# касата праща там, ако Stripe откаже. Видео-доплащането (5 €) още е по старата връзка.
+# касата праща там, ако Stripe откаже.
 KASA_PRICE_PESEN = "price_1TvbWWJi5XII3dF8GtdOHcRh"
 KASA_PRICE_PESEN_EN = "price_1UQ6pSJi5XII3dF8Tvh8KadI"
 KASA_PRICE_VIDEO = "price_1UZnh6Ji5XII3dF8JUclhaxM"
 KASA_PRICE_VAUCHER = "price_1UQnDfJi5XII3dF8SnHuvSoq"
+KASA_PRICE_VIDEO_DOPL = "price_1UZnjWJi5XII3dF8AM8W4hGn"
 KASA_USPEH_PESEN = "https://pesenta.bg/blagodarim.html"
 KASA_USPEH_PESEN_EN = "https://pesenta.bg/en/thank-you.html"
 KASA_USPEH_VIDEO = "https://pesenta.bg/blagodarim.html"
 KASA_USPEH_VAUCHER = "https://pesenta.bg/vaucher-blagodarim.html"
+# video=1: текст за видеото вместо „песента пристига“, без нова покупка в пиксела.
+KASA_USPEH_VIDEO_DOPL = "https://pesenta.bg/blagodarim.html?video=1"
 KASA_REZERVA_PESEN = "https://buy.stripe.com/8x25kEf5e92r9h81Rh9IQ00"
 KASA_REZERVA_PESEN_EN = "https://buy.stripe.com/3cI8wQcX6guT64W9jJ9IQ02"
 KASA_REZERVA_VIDEO = "https://buy.stripe.com/fZuaEYbT26Ujbpg67x9IQ06"

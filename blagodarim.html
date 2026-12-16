@@ -6,7 +6,7 @@
        английския сайт (en/) оставя pesenta_lang=en — пращаме я на английската
        страница, с session_id, още преди да се е нарисувала българската. -->
   <script>
-  try { if (localStorage.getItem("pesenta_lang") === "en") location.replace("en/thank-you.html" + location.search); } catch (e) {}
+  try { if (!/[?&]video=1(&|$)/.test(location.search) && localStorage.getItem("pesenta_lang") === "en") location.replace("en/thank-you.html" + location.search); } catch (e) {}
   </script>
   <!-- resizes-content: при отворена клавиатура layout-ът се свива, вместо да се
        скролва — фиксираните елементи сядат НАД клавиатурата, не под нея.
@@ -129,6 +129,13 @@
   }
   document.querySelector(".success-box h2").textContent = "Плащането е успешно! 🎶";
 
+  /* Видео, доплатено към готова песен (5 €, /kasa/video, 16.12.2026): песента вече е при клиента. */
+  var samoVideo = q.get("video") === "1";
+  if (samoVideo && txt) {
+    txt.textContent = "Благодарим ти! Плащането за видеото е получено. Изпрати ни снимките в отговор на писмото с песента. " +
+      "Видеото е готово до 24 часа. Документът за продажбата пътува към имейла ти.";
+  }
+
   if (!WORKER) return;
 
   var box = document.getElementById("beleshka-box");
@@ -146,7 +153,7 @@
       .then(function (d) {
         if (d && d.ready && d.url) {
           document.getElementById("beleshka-link").href = d.url;
-          if (d.kartichka) {
+          if (d.kartichka && !samoVideo) {
             document.getElementById("kartichka-link").href = d.kartichka;
             document.getElementById("kartichka-ready").hidden = false;
           }
