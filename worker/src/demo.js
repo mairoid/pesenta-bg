@@ -66,7 +66,8 @@ export async function handleDemo(request, env, m) {
   const metaObj = await env.PESNI.get("demo/" + m.token + ".json");
   if (!metaObj) return new Response("Тази страница вече я няма.", { status: 404, headers: { "Content-Type": "text/plain; charset=utf-8" } });
   const d = JSON.parse(await metaObj.text());
-  const plashtane = /^https:\/\/buy\.stripe\.com\//.test(d.plashtane || "") ? d.plashtane : "https://pesenta.bg";
+  /* 16.12.2026: и касата в евро на този Worker (/kasa/…), не само старите buy.stripe.com. */
+  const plashtane = /^https:\/\/(buy\.stripe\.com\/|pesenta-nap\.pesenta-nap\.workers\.dev\/kasa\/)/.test(d.plashtane || "") ? d.plashtane : "https://pesenta.bg";
   // 12.12.2026: страницата е в същия вид като писмото с демото (тъмно, злато, розово-оранжева преливка).
   let kod = "";
   try { kod = new URL(plashtane).searchParams.get("prefilled_promo_code") || ""; } catch (e) { kod = ""; }
