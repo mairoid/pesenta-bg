@@ -39,6 +39,8 @@
 //   node tools/odobrenie.mjs demo-otkaz PSN-… "<причина>" без демо за тази поръчка (напомнянето си върви)
 // От Telegram (09.12.2026): neplateni връща и поръчките, за които Мирослав е писал (iskano / belezhka);
 // demo-zapochni ги заключва и печата бележките.
+//   node tools/odobrenie.mjs demo-zapochni PSN-… --nanovo   чакащо демо наново без бележка (Мирослав го е поискал
+//                                                 в чата; 16.12.2026). Само от „чака Прати“; старите бутони спират.
 //   node tools/odobrenie.mjs demo-varni PSN-…     отключва без промяна
 //   node tools/odobrenie.mjs demo-padna PSN-… "<грешка>"  демото е готово, но demo-tg падна → бутон „Пробвай пак“
 //   node tools/odobrenie.mjs demo-povtori-spisak  натиснатите „Пробвай пак“ (за стража)
@@ -609,8 +611,13 @@ async function neplateni() {
 // За поръчка, за която Мирослав е писал в Telegram (ред iskano, или чакащо демо с нова бележка):
 // заключва от това състояние, помни го в predi_status и ПЕЧАТА бележките, които поема, и
 // песента, ако вече има такава (тогава не се генерира втори път без изрично искане).
-async function demoZapochni(n) {
+// С --nanovo (16.12.2026) заключва и чакащо демо БЕЗ нова бележка — когато Мирослав е поискал
+// новото демо в чата, а не с бележка в Telegram. Само от chaka_odobrenie; пратено, платено или
+// пропуснато не се отваря. Назад: demo-varni го връща на „чака Прати“.
+async function demoZapochni(n, flag) {
   proveriNomer(n);
+  if (flag && flag !== "--nanovo") throw new Error("непознат флаг " + flag + " (има само --nanovo)");
+  const nanovo = flag === "--nanovo";
   const t = sega();
   let post = null;
   try {
@@ -620,7 +627,11 @@ async function demoZapochni(n) {
     if (!/no such column/i.test(String(e.stdout || "") + String(e.stderr || "") + e.message)) throw e;
   }
   const noviB = post ? noviBelezhki(post.belezhka, post.belezhka_vidyana_at) : [];
-  if (post && (post.status === "iskano" || (post.status === "chaka_odobrenie" && noviB.length))) {
+  if (nanovo && !(post && ["chaka_odobrenie", "iskano"].includes(post.status))) {
+    console.log(JSON.stringify({ ok: false, prichina: "--nanovo е само за демо, което чака „Прати“ (status " + (post ? post.status : "няма ред") + ")" }));
+    process.exit(3);
+  }
+  if (post && (post.status === "iskano" || (post.status === "chaka_odobrenie" && (noviB.length || nanovo)))) {
     const proba = PROBA_RE.test(n);
     const r = proba ? null : brifRed(n);
     if (!proba && !r) throw new Error("няма бриф с този номер");
@@ -809,7 +820,7 @@ async function demoTg(n, fail) {
       .concat(p20 ? [{ text: "👁 20 %", url: p.stranica + "/pismo20" }] : []),
     [{ text: "✓ Прати без отстъпка", callback_data: "dprati0:" + n }],
     [{ text: "✓ Прати + 10 %", callback_data: "dprati:" + n }].concat(p20 ? [{ text: "✓ Прати + 20 %", callback_data: "dprati20:" + n }] : []),
-    [{ text: "✕ Не пращай", callback_data: "dspri:" + n }]
+    [{ text: "↻ Ново демо", callback_data: "dnovo:" + n }, { text: "✕ Не пращай", callback_data: "dspri:" + n }]
   ] }));
   fd.append("audio", new Blob([fs.readFileSync(d.demo)], { type: "audio/mpeg" }), p.fail);
   const m1 = await tg("sendAudio", fd);
@@ -1163,7 +1174,7 @@ const komandi = {
   zaseknata: () => zaseknata(a1, a2 || "без описание"),
   belezhka: () => pratiTekst(a1 || "").then(() => console.log('{"ok":true}')),
   neplateni: () => neplateni(),
-  "demo-zapochni": () => demoZapochni(a1),
+  "demo-zapochni": () => demoZapochni(a1, a2),
   "demo-rezh": () => demoRezh(a1, a2, a3, a4),
   "demo-tg": () => demoTg(a1, a2),
   "demo-otkaz": () => demoOtkaz(a1, a2 || "без причина"),

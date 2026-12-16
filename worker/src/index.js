@@ -39,6 +39,7 @@ import { handleOtkaz, otkazCron } from "./otkaz.js";
 import { handleMagnit } from "./magnit.js";
 import { handleTelegram, handleGotova, handlePesenFail, handlePismoPregled } from "./telegram.js";
 import { demoMatch, handleDemo } from "./demo.js";
+import { kasaMatch, handleKasa } from "./kasa.js";
 
 export default {
   async fetch(request, env, ctx) {
@@ -50,6 +51,11 @@ export default {
 
     const dm = demoMatch(url.pathname);
     if (dm && (request.method === "GET" || request.method === "HEAD")) return handleDemo(request, env, dm);
+
+    /* Каса само в евро (16.12.2026, kasa.js). HEAD (проверки на линкове) не отваря сесия. */
+    const km = kasaMatch(url.pathname);
+    if (km && request.method === "GET") return handleKasa(request, env, km);
+    if (km && request.method === "HEAD") return new Response(null, { status: 200, headers: { "Cache-Control": "no-store" } });
 
     if (url.pathname === "/stripe-webhook" && request.method === "POST") {
       return handleWebhook(request, env, ctx);
@@ -522,7 +528,10 @@ async function recordSale(env, event, ctx) {
      свързва плащането с формата, а дали е ваучер решава коя връзка е платена.
      Номер VCH-… по друга връзка се записва като обикновена продажба и вдига тревога. */
   const crid = String(s.client_reference_id || "");
-  const jeVaucher = !!env.VAUCHER_PLINK && s.payment_link === env.VAUCHER_PLINK;
+  /* От 16.12.2026 и по касата в евро (kasa.js): metadata.pesenta_plan го слага Worker-ът при
+     създаването на сесията, купувачът не може да го смени. Цената там е пълната на ваучера. */
+  const jeVaucher = (!!env.VAUCHER_PLINK && s.payment_link === env.VAUCHER_PLINK) ||
+    (!s.payment_link && !!s.metadata && s.metadata.pesenta_plan === "vaucher");
   const vchPoDrugaVrazka = !jeVaucher && /^VCH-/.test(crid);
 
   const key = "cs:" + s.id;

@@ -33,7 +33,7 @@
    ретрайва едно и също натискане.
    ───────────────────────────────────────────────────────────────────── */
 
-const DATA_RE = /^(v1|v2|nanovo|otkaz|izprati|spri|dprati|dprati20|dprati0|dspri|dpak):(PSN-[0-9]{6}-[0-9]{4})$/;
+const DATA_RE = /^(v1|v2|nanovo|otkaz|izprati|spri|dprati|dprati20|dprati0|dspri|dpak|dnovo):(PSN-[0-9]{6}-[0-9]{4})$/;
 const VIDEO_RE = /^(vok|vdr):(PSN-[0-9]{6}-[0-9]{4}):([0-9]{1,2})$/;
 
 const IMENA = {
@@ -265,6 +265,8 @@ export async function pratiNaKlienta(env, orderNo, { signedToken }) {
    и праща в Telegram съобщение „НЕПЛАТЕНА ПОРЪЧКА“ с бутоните:
      dprati:PSN-…   chaka_odobrenie → prashta → izprateno | platena | greshka
      dspri:PSN-…    chaka_odobrenie → spryano
+     dnovo:PSN-…    „Ново демо“ (16.12.2026): записва бележка „не ми харесва, нова песен“ през
+                    demoBelezhka. Автоматът я поема като всяка бележка (ZADACHA Е, belezhka).
    Състоянията са в таблица demota — отделно от odobrenia, за да не се пипа веригата
    на платените. Преди пращането се гледа ПАК дали не е платено междувременно: тогава
    писмо с отстъпка не тръгва. Получателят трябва да е имейлът от брифа на поръчката.
@@ -627,6 +629,8 @@ export async function handlePismoPregled(request, env, orderNo, { signedToken, t
    всички нови бележки заедно. */
 const PSN_V_TEKST = /PSN-[0-9]{6}-[0-9]{4}/;
 const BELEZHKA_MAX = 1500;
+/* Бележката, която записва бутонът „Ново демо“ (16.12.2026). Ясна за автомата: нова песен. */
+const NOVO_DEMO_TEKST = "Не ми харесва това демо. Направи ново: нова песен в Suno по същия бриф (бутон „Ново демо“).";
 const BELEZHKI_OBSHTO_MAX = 30000;
 const GLAS_MAX_SEK = 180;
 const GLAS_MODEL = "@cf/openai/whisper-large-v3-turbo";
@@ -787,6 +791,12 @@ export async function handleTelegram(request, env, pom) {
       rez.vecheOtgovoreno = true;
     } else if (m[1] === "dspri") rez = await spriDemo(env.DB, m[2], new Date().toISOString());
     else if (m[1] === "dpak") rez = await povtoriDemo(env.DB, m[2], new Date().toISOString());
+    else if (m[1] === "dnovo") {
+      const r = await demoBelezhka(env.DB, m[2], NOVO_DEMO_TEKST, new Date().toISOString());
+      rez = r.ok
+        ? { ok: true, kratko: "Ще направя ново", belezhka: "↻ " + m[2] + ": записах „ново демо“. Компютърът прави нова песен при следващата проверка (08:00–22:30), около 10 кредита в Suno. Ако искаш нещо конкретно различно, отговори под демото с какво." }
+        : { ok: false, kratko: String(r.otgovor || "Не записах").slice(0, 190) };
+    }
     else rez = await prilozhi(env.DB, m[1], m[2], new Date().toISOString());
 
     if (!rez.vecheOtgovoreno) await tg(env, "answerCallbackQuery", { callback_query_id: cq.id, text: rez.kratko });
