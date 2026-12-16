@@ -6,6 +6,7 @@
    GET /demo/<токен>/pismo — прегледът на писмото с демото, преди Мирослав да натисне „Прати“
    (07.12.2026). Писмото е в demo/<токен>.pismo.json; адресът на клиента не се показва. */
 
+import { kamKasata } from "./kasa.js";
 const TOKEN_RE = /^\/demo\/([0-9a-f]{16})(\.mp3|\/pismo|\/pismo20|\/pismo0)?$/;
 
 export function demoMatch(pathname) {
@@ -67,7 +68,7 @@ export async function handleDemo(request, env, m) {
   if (!metaObj) return new Response("Тази страница вече я няма.", { status: 404, headers: { "Content-Type": "text/plain; charset=utf-8" } });
   const d = JSON.parse(await metaObj.text());
   /* 16.12.2026: и касата в евро на този Worker (/kasa/…), не само старите buy.stripe.com. */
-  const plashtane = /^https:\/\/(buy\.stripe\.com\/|pesenta-nap\.pesenta-nap\.workers\.dev\/kasa\/)/.test(d.plashtane || "") ? d.plashtane : "https://pesenta.bg";
+  const plashtane = /^https:\/\/(buy\.stripe\.com\/|pesenta-nap\.pesenta-nap\.workers\.dev\/kasa\/)/.test(d.plashtane || "") ? kamKasata(env, d.plashtane) : "https://pesenta.bg";
   // 12.12.2026: страницата е в същия вид като писмото с демото (тъмно, злато, розово-оранжева преливка).
   let kod = "";
   try { kod = new URL(plashtane).searchParams.get("prefilled_promo_code") || ""; } catch (e) { kod = ""; }

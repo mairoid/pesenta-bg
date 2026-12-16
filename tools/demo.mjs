@@ -99,7 +99,7 @@ export async function demoPismo(d) {
   if (!(sek >= DEMO_MIN_SEK && sek <= DEMO_MAX_SEK)) throw new Error("демото е " + d.sek + " s — трябва да е между " + DEMO_MIN_SEK + " и " + DEMO_MAX_SEK);
   const c = demoCena(d.plan, d.links, d.pct);
   if (!c) throw new Error("няма код за " + d.pct + " % за този пакет");
-  if (!/^https:\/\/buy\.stripe\.com\//.test(c.link || "")) throw new Error("няма каса за плащане");
+  if (!/^https:\/\/(buy\.stripe\.com\/|pesenta-nap\.pesenta-nap\.workers\.dev\/kasa\/)/.test(c.link || "")) throw new Error("няма каса за плащане");
 
   const F = "font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Helvetica Neue',Arial,sans-serif;";
   const SERIF = "font-family:Georgia,'Times New Roman',serif;";

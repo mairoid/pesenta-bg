@@ -90,6 +90,20 @@ export function kasaParametri(env, plan, vhod, promoId) {
   return b;
 }
 
+/* Стар адрес buy.stripe.com/… (KASA_REZERVA_*) → същият план в касата в евро, със същите
+   параметри. За демо страниците, направени преди 16.12.2026: файловете им в R2 не се пипат.
+   Непознат адрес или план без цена в касата се връща както е. */
+export function kamKasata(env, adres) {
+  const [osnova, q] = String(adres || "").split("?");
+  for (const plan of Object.keys(PLANOVE)) {
+    const p = PLANOVE[plan];
+    if (env[p.rezerva] && env[p.cena] && osnova === env[p.rezerva] && env.PUBLIC_BASE) {
+      return env.PUBLIC_BASE + "/kasa/" + plan + (q ? "?" + q : "");
+    }
+  }
+  return adres;
+}
+
 async function stripe(env, method, pat, body) {
   const res = await fetch(STRIPE + pat, {
     method,
