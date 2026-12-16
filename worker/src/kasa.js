@@ -127,7 +127,16 @@ export async function handleKasa(request, env, plan) {
     if (!env.STRIPE_API_KEY) throw new Error("няма STRIPE_API_KEY");
     const promoId = PLANOVE[plan].kodove ? await promoKod(env, vhod.kod) : null;
     if (vhod.kod && PLANOVE[plan].kodove && !promoId) console.log("kasa: кодът " + vhod.kod + " не е активен в Stripe (" + plan + ")");
-    const s = await stripe(env, "POST", "/checkout/sessions", kasaParametri(env, plan, vhod, promoId));
+    let s;
+    try {
+      s = await stripe(env, "POST", "/checkout/sessions", kasaParametri(env, plan, vhod, promoId));
+    } catch (e) {
+      /* Код, който не важи за този продукт (PESEN10 при видео или английска песен): Stripe отказва
+         цялата сесия. Отваряме я без него, пак само в евро, на пълна цена и с поле за код. */
+      if (!promoId) throw e;
+      console.log("kasa: " + plan + " " + (vhod.ref || "-") + " без код " + vhod.kod + ": " + (e && e.message || e));
+      s = await stripe(env, "POST", "/checkout/sessions", kasaParametri(env, plan, vhod, null));
+    }
     if (!s.url) throw new Error("Stripe не върна адрес на сесията");
     return nanyakade(s.url);
   } catch (e) {
