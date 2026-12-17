@@ -16,7 +16,8 @@
 
   /* Личните страници на песните носят имена и истории, а plati.html и otkaz.html —
      номер на поръчка в адреса. Meta не бива да вижда нито едно от тях. */
-  var IZKLUCHENI = /^\/(pesni\/|pesen(\.html)?$|plati(\.html)?$|otkaz(\.html)?$)/;
+  /* /ru/ и /el/ (17.12.2026): там реклами не водят, затова няма пиксел и няма въпрос за бисквитки. */
+  var IZKLUCHENI = /^\/(ru\/|el\/|pesni\/|pesen(\.html)?$|plati(\.html)?$|otkaz(\.html)?$)/;
   var STR_KUPUVANE = /^\/(blagodarim|vaucher-blagodarim|en\/thank-you)(\.html)?$/;
 
   if (!PIXEL_ID || IZKLUCHENI.test(location.pathname)) return;

@@ -37,6 +37,8 @@ for (const f of fs.readdirSync(KOREN).filter((x) => x.endsWith(".html"))) {
       "  <!-- hreflang -->",
       `  <link rel="alternate" hreflang="bg" href="${url("/", f)}">`,
       `  <link rel="alternate" hreflang="en" href="${url("/en/", en)}">`,
+      /* само началната има руска и гръцка страница (17.12.2026, tools/ezici-stranici.mjs) */
+      ...(f === "index.html" ? ['  <link rel="alternate" hreflang="ru" href="https://pesenta.bg/ru/">', '  <link rel="alternate" hreflang="el" href="https://pesenta.bg/el/">'] : []),
       `  <link rel="alternate" hreflang="x-default" href="${url("/en/", en)}">`,
       "  <!-- /hreflang -->"
     ].join(nl) + nl;

@@ -388,7 +388,7 @@
       if (!bar) return;
       bar.setAttribute("aria-valuenow", String(Math.round(del * 100)));
       if (audio.duration) {
-        bar.setAttribute("aria-valuetext", fmt(del * audio.duration) + (document.documentElement.lang === "en" ? " of " : " от ") + fmt(audio.duration));
+        bar.setAttribute("aria-valuetext", fmt(del * audio.duration) + ({ en: " of ", ru: " из ", el: " από " }[document.documentElement.lang] || " от ") + fmt(audio.duration));
       }
     }
 
@@ -736,8 +736,8 @@
 
   if (!INTRO.enabled) return;
   if (!document.querySelector(".hero")) return; // само на началната страница
-  /* Поздравът са български песни — на английската начална страница не тръгва. */
-  if (document.documentElement.lang === "en") return;
+  /* Поздравът са български песни — на страниците на друг език (en, ru, el) не тръгва. */
+  if (document.documentElement.lang !== "bg") return;
   try { if (localStorage.getItem("pesenta_intro_off") === "1") return; } catch (e) {}
 
   var track = INTRO_PLAYLIST[Math.floor(Math.random() * INTRO_PLAYLIST.length)];
@@ -1070,7 +1070,9 @@
   var tesno = window.matchMedia("(max-width: 768px)");
   if (!tesno.matches) return;
   var en = document.documentElement.lang === "en";
-  [[".faq-list", "details", 5, en ? ["more question", "more questions"] : ["въпрос", "въпроса"]],
+  /* /ru/ и /el/ (17.12.2026): цялата фраза, с числото отзад в скоби */
+  var oshte = { ru: "Ещё вопросы", el: "Περισσότερες ερωτήσεις" }[document.documentElement.lang];
+  [[".faq-list", "details", 5, oshte ? [oshte, oshte] : en ? ["more question", "more questions"] : ["въпрос", "въпроса"]],
    [".news-grid", ".news-card", 8, en ? ["more article", "more articles"] : ["статия", "статии"]]]
   .forEach(function (s) {
     document.querySelectorAll(s[0]).forEach(function (spisak) {
@@ -1082,7 +1084,7 @@
       var b = document.createElement("button");
       b.type = "button";
       b.className = "btn btn-ghost tracks-more oshte-btn";
-      b.textContent = (en ? "Show " : "Покажи още ") + skriti.length + " " + (skriti.length === 1 ? s[3][0] : s[3][1]);
+      b.textContent = oshte ? oshte + " (" + skriti.length + ")" : (en ? "Show " : "Покажи още ") + skriti.length + " " + (skriti.length === 1 ? s[3][0] : s[3][1]);
       b.addEventListener("click", function () {
         skriti.forEach(function (d) { d.hidden = false; });
         b.remove();

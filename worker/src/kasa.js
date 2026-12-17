@@ -59,6 +59,14 @@ export function kasaVhod(searchParams) {
   };
 }
 
+/* Продуктът в Stripe е с българско име и описание. До бутона „Плати“ клиентът от /ru/ и /el/ чете
+   на своя език какво купува (17.12.2026). Отделен продукт на тези езици би спрял PESEN10 — кодът е
+   вързан за сегашния продукт. Само за песен: видеото има друг срок и друга цена. */
+const TEKST_KASA = {
+  ru: "Вы оплачиваете песню на заказ от Pesenta (в заказе она указана по-болгарски: «Песен по поръчка»). Песня придёт на ваш email в течение 24 часов, или мы вернём деньги. Одна правка бесплатно.",
+  el: "Πληρώνετε ένα τραγούδι κατά παραγγελία από την Pesenta (στην παραγγελία γράφεται στα βουλγαρικά: «Песен по поръчка»). Θα έρθει στο email σας σε 24 ώρες, αλλιώς σας επιστρέφουμε τα χρήματα. Μία διόρθωση δωρεάν."
+};
+
 /* Параметрите на сесията — отделно, за да се проверяват без мрежа. */
 export function kasaParametri(env, plan, vhod, promoId) {
   const p = PLANOVE[plan];
@@ -77,6 +85,7 @@ export function kasaParametri(env, plan, vhod, promoId) {
   b.set("locale", vhod.locale);
   b.set("success_url", uspeh + (uspeh.includes("?") ? "&" : "?") + "session_id={CHECKOUT_SESSION_ID}");
   b.set("metadata[pesenta_plan]", plan);
+  if (plan === "pesen" && TEKST_KASA[vhod.locale]) b.set("custom_text[submit][message]", TEKST_KASA[vhod.locale]);
   if (vhod.ref) b.set("client_reference_id", vhod.ref);
   if (vhod.email) b.set("customer_email", vhod.email);
   /* Пълното име влиза в е-бележката (customer_details.name), както при Payment Link-а. */

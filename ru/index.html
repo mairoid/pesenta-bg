@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <!-- Прави се от tools/ezici-stranici.mjs — промените се правят там. -->
+  <script>document.documentElement.classList.add("js");setTimeout(function(){if(!window.__reveal)document.documentElement.classList.remove("js")},4000)</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#0b0a1a">
+  <meta name="application-name" content="Pesenta">
+  <meta name="apple-mobile-web-app-title" content="Pesenta">
+  <title>Песня на заказ в подарок на русском — 19,90 €, за 24 часа | Pesenta</title>
+  <meta name="description" content="Персональная песня на русском по вашей истории: с именем, шутками и воспоминаниями. 19,90 €, готова за 24 часа после оплаты или вернём деньги. Отрывок припева бесплатно.">
+  <link rel="canonical" href="https://pesenta.bg/ru/">
+  <!-- hreflang -->
+  <link rel="alternate" hreflang="bg" href="https://pesenta.bg/">
+  <link rel="alternate" hreflang="en" href="https://pesenta.bg/en/">
+  <link rel="alternate" hreflang="ru" href="https://pesenta.bg/ru/">
+  <link rel="alternate" hreflang="el" href="https://pesenta.bg/el/">
+  <link rel="alternate" hreflang="x-default" href="https://pesenta.bg/en/">
+  <!-- /hreflang -->
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="Pesenta">
+  <meta property="og:title" content="Песня на заказ в подарок на русском — 19,90 €, за 24 часа | Pesenta">
+  <meta property="og:description" content="Персональная песня на русском по вашей истории: с именем, шутками и воспоминаниями. 19,90 €, готова за 24 часа после оплаты или вернём деньги. Отрывок припева бесплатно.">
+  <meta property="og:url" content="https://pesenta.bg/ru/">
+  <meta property="og:image" content="https://pesenta.bg/assets/img/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="../assets/fonts/unbounded-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/fonts.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <style>
+    .ez-primer { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-8); align-items: start; max-width: 900px; margin: 0 auto; }
+    .ez-primer h3 { margin: 0 0 var(--sp-3); }
+    .ez-primer blockquote { margin: 0; color: var(--muted); }
+    .ez-stih { font-size: var(--fs-xl); line-height: 1.6; margin: 0; }
+    .ez-pleyar { margin-top: var(--sp-8); max-width: 34rem; background: var(--surface-strong); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: var(--sp-4); }
+    .ez-pleyar .player { margin: 0; cursor: pointer; }
+    .ez-pleyar .play-btn { width: 56px; height: 56px; }
+    .ez-ime { flex: 1; min-width: 0; }
+    .ez-ime span { display: block; color: var(--muted); font-size: var(--fs-sm); margin: 2px 0 var(--sp-3); }
+    .ez-forma { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: var(--sp-6); scroll-margin-top: 90px; }
+    .ez-forma h2 { font-size: var(--fs-2xl); margin: 0 0 var(--sp-5); }
+    .ez-forma .btn { width: 100%; }
+    .ez-forma .btn + .btn { margin-top: var(--sp-3); }
+    .ez-forma .hint { color: var(--muted); font-size: var(--fs-sm); margin: var(--sp-3) 0 0; }
+    .hero-grid.ez { align-items: start; }
+    .ez-kraj { text-align: center; }
+    @media (max-width: 768px) { .ez-primer { grid-template-columns: 1fr; } .ez-forma { padding: var(--sp-5) var(--sp-4); } }
+    @media (max-width: 480px) { .ez-forma .field-row { grid-template-columns: 1fr; gap: 0; } }
+  </style>
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://pesenta.bg/#org",
+   "name": "Pesenta",
+   "alternateName": "Песента",
+   "url": "https://pesenta.bg/",
+   "email": "sales@pesenta.bg",
+   "logo": {
+    "@type": "ImageObject",
+    "url": "https://pesenta.bg/assets/img/favicon-512.png",
+    "width": 512,
+    "height": 512
+   },
+   "sameAs": [
+    "https://www.tiktok.com/@pesentabg",
+    "https://www.instagram.com/pesenta.bg/",
+    "https://www.facebook.com/pesenta.bg",
+    "https://www.youtube.com/@pesenta",
+    "https://www.trustpilot.com/review/pesenta.bg"
+   ]
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://pesenta.bg/ru/#page",
+   "url": "https://pesenta.bg/ru/",
+   "name": "Песня на заказ в подарок на русском — 19,90 €, за 24 часа | Pesenta",
+   "description": "Персональная песня на русском по вашей истории: с именем, шутками и воспоминаниями. 19,90 €, готова за 24 часа после оплаты или вернём деньги. Отрывок припева бесплатно.",
+   "inLanguage": "ru",
+   "publisher": {
+    "@id": "https://pesenta.bg/#org"
+   }
+  },
+  {
+   "@type": "Service",
+   "name": "Песня на заказ на русском языке",
+   "serviceType": "Песня на заказ на русском языке",
+   "provider": {
+    "@id": "https://pesenta.bg/#org"
+   },
+   "description": "Персональная песня на русском по истории клиента: слова, музыка и запись. Готова за 24 часа после оплаты, 19,90 €, одна бесплатная правка.",
+   "url": "https://pesenta.bg/ru/",
+   "offers": {
+    "@type": "Offer",
+    "price": "19.90",
+    "priceCurrency": "EUR",
+    "url": "https://pesenta.bg/ru/#order",
+    "availability": "https://schema.org/InStock"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "inLanguage": "ru",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Сколько стоит песня на заказ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "19,90 € за целую песню. Это окончательная цена: слова, музыка, MP3, личная страница с обложкой и одна бесплатная правка. Подписки нет."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Как быстро будет готова песня?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "За 24 часа после оплаты, часто раньше. Если за это время песни нет, вернём деньги."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Можно послушать до оплаты?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Да. Заполните форму и нажмите «Сначала послушать отрывок бесплатно». Мы сделаем песню и пришлём на email припев, до 30 секунд. Понравится — оплатите и получите её целиком. Один отрывок на адрес."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Песню делает искусственный интеллект?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Музыку и голос создаёт ИИ, при написании слов он нам тоже помогает. Говорим об этом прямо. Основа — ваша история, а песня уходит к вам только после того, как её одобрит Миро, основатель Pesenta."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "А если ударение или имя прозвучит неверно?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Напишите нам в течение 7 дней, какое слово исправить, и мы сделаем правку бесплатно. Мы небольшая студия из Болгарии, русский для нас не родной, поэтому такие замечания нам очень помогают."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Как оплатить?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "На защищённой странице Stripe, в евро: картой или другим способом, который она предложит (например, PayPal). Сразу после оплаты на email придёт документ о продаже. Карты, выпущенные российскими банками, Stripe не принимает."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Можно вернуть деньги?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Если песня не пришла за 24 часа после оплаты, вернём всю сумму. Когда работа уже началась с вашего согласия, право на отказ в течение 14 дней не действует, потому что песня делается лично для вас. Вместо этого есть бесплатная правка. Подробности — в условиях (на английском)."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Что можно делать с песней?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Дарить, включать на празднике, выкладывать в соцсети. Для рекламы и другого коммерческого использования сначала напишите нам."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Кто вы?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Pesenta — маленькая студия из Велико-Тырново, Болгария. Её ведёт Миро, а работает она через фирму BAUFIZIK EOOD. Пишите на sales@pesenta.bg, можно по-русски."
+     }
+    }
+   ]
+  }
+ ]
+}
+  </script>
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon='{"token": "902a1340b733442da0ef0ebfe90903dc"}'></script>
+</head>
+<body>
+<a class="skip-link" href="#main">К содержанию</a>
+<header class="site-header">
+  <div class="container header-in">
+    <a class="logo" href="./" aria-label="Pesenta — главная">
+      <img src="../assets/img/logo-en.svg" alt="Pesenta" width="190" height="44">
+    </a>
+    <a class="btn btn-primary nav-cta" href="#order" aria-label="Заказать песню">Заказать</a>
+    <button class="nav-toggle" aria-label="Меню" aria-expanded="false">☰</button>
+    <nav class="main-nav" aria-label="Основная навигация">
+      <a href="#primer">Пример</a>
+      <a href="#kak">Как это работает</a>
+      <a href="#cena">Цена</a>
+      <a href="#vaprosi">Вопросы</a>
+      <a class="btn btn-primary" href="#order">Заказать песню</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="container hero-grid ez">
+      <div>
+        <span class="kicker">Подарок, который поют за столом</span>
+        <h1>Песня на заказ <span class="grad-text">на русском</span> по вашей истории за 19,90&nbsp;€</h1>
+        <p class="lead">Расскажите о человеке и поводе. Мы напишем слова с именем, шутками и воспоминаниями и сделаем песню в нужном стиле. <strong class="garancia">Готова за 24 часа после оплаты — или вернём деньги.</strong></p>
+        <div class="ez-pleyar">
+          <div class="player" data-src="../assets/audio/ru-natasha-tantsuem.mp3" role="button" tabindex="0" aria-label="Включить отрывок «Наташа, танцуем»">
+            <button class="play-btn" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+            <div class="ez-ime"><strong>Послушайте припев</strong><span>Наташа, танцуем · 50 лет · поп с аккордеоном и гитарой</span>
+              <div class="progress" aria-hidden="true"><div class="progress-fill"></div></div></div>
+            <span class="time">0:19</span>
+          </div>
+        </div>
+      </div>
+      <div class="ez-forma" id="order">
+        <form id="forma-ezik" novalidate>
+          <h2>Расскажите о песне</h2>
+          <div class="field">
+            <label for="f-razkaz">Ваша история * <span class="hint">Кто этот человек, какой повод, привычки, любимые фразы, смешные случаи. Чем больше деталей, тем точнее песня.</span></label>
+            <textarea id="f-razkaz" rows="6" maxlength="7500" aria-describedby="f-err" placeholder="Например: маме Наташе 50. Солит двадцать банок огурцов, за рулём поёт громче радио и спорит с навигатором…" required></textarea>
+          </div>
+          <div class="field-row">
+            <div class="field"><label for="f-za">Для кого песня <span class="hint">Имя так, как его надо спеть</span></label><input type="text" id="f-za" maxlength="120" placeholder="Наташа" autocomplete="off"></div>
+            <div class="field"><label for="f-data">Дата праздника <span class="hint">Необязательно</span></label><input type="date" id="f-data"></div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label for="f-povod">Повод</label><select id="f-povod"><option value="">Выбрать…</option><option value="Рожден ден">День рождения</option><option value="Юбилей">Юбилей</option><option value="Сватба">Свадьба</option><option value="Годишнина">Годовщина</option><option value="За мама">Для мамы</option><option value="За татко">Для папы</option><option value="Нова година">Новый год</option><option value="Друг повод">Другой повод</option></select></div>
+            <div class="field"><label for="f-stil">Стиль музыки</label><select id="f-stil"><option value="">Выберите за меня</option><option value="Поп">Поп</option><option value="Балада">Баллада</option><option value="Ретро / естрада">Ретро, эстрада</option><option value="Шансон">Шансон</option><option value="Рок">Рок</option><option value="Рап / Хип-хоп">Рэп</option><option value="Акустична китара">Под гитару</option><option value="Диско">Диско</option></select></div>
+          </div>
+          <div class="field"><label for="f-email">Email, на который прислать песню *</label><input type="email" id="f-email" autocomplete="email" inputmode="email" maxlength="200" aria-describedby="f-err" placeholder="you@example.com" required></div>
+          <div class="field"><label for="f-ime">Ваше имя <span class="hint">Необязательно</span></label><input type="text" id="f-ime" autocomplete="given-name" maxlength="80"></div>
+          <label class="consent"><input type="checkbox" id="f-saglasie" aria-describedby="f-err"><span>Я прочитал(а) <a href="../en/terms.html" target="_blank" rel="noopener" style="color:var(--orange);text-decoration:underline;">условия</a> и <a href="../en/privacy.html" target="_blank" rel="noopener" style="color:var(--orange);text-decoration:underline;">политику конфиденциальности</a> (на английском) и согласен(на), что мои данные используются для создания песни. Прошу начать работу сразу после оплаты и понимаю, что <strong>теряю право на отказ в течение 14 дней</strong> (ст. 16(м) Директивы 2011/83/ЕС): песня делается лично для меня.</span></label>
+          <div class="form-error" id="f-err" role="alert"></div>
+          <button type="submit" class="btn btn-primary btn-lg" id="f-plati">К оплате · 19,90 €</button>
+          <button type="button" class="btn btn-ghost btn-lg" id="f-otkas">Сначала послушать отрывок бесплатно</button>
+          <p class="hint">Оплата на защищённой странице Stripe. Отрывок — это припев вашей песни, до 30 секунд, один на адрес; платить за него не нужно. Нужен счёт на фирму? Напишите на <a href="mailto:sales@pesenta.bg" style="color:var(--orange);text-decoration:underline;">sales@pesenta.bg</a> до оплаты.</p>
+          <p class="hint">Запрашивая отрывок, вы соглашаетесь, что мы используем историю и email, чтобы сделать его и написать вам о заказе (<a href="../en/privacy.html" target="_blank" rel="noopener" style="color:var(--orange);text-decoration:underline;">конфиденциальность, на английском</a>).</p>
+        </form>
+        <div id="f-gotovo" tabindex="-1" hidden>
+          <h2>Мы получили вашу историю 🎶</h2>
+          <p>Отрывок припева пришлём на <strong id="f-gotovo-email"></strong>. Если письма нет, проверьте папку «Спам».</p>
+          <p>Не хотите ждать отрывок? Оплатите сейчас, и целая песня будет у вас за 24 часа.</p>
+          <a class="btn btn-primary btn-lg" id="f-gotovo-kasa" href="#order">К оплате · 19,90 €</a>
+          <p class="hint">Оплачивая, вы просите начать работу сразу и теряете право на отказ в течение 14 дней (<a href="../en/terms.html" target="_blank" rel="noopener" style="color:var(--orange);text-decoration:underline;">условия, на английском</a>).</p>
+        </div>
+        <script type="application/json" id="forma-tekst">{"razkaz":"Напишите пару предложений: для кого песня и какой повод.","email":"Проверьте email: на него придёт песня.","saglasie":"Отметьте согласие с условиями, чтобы перейти к оплате.","mrezha":"Не получилось отправить историю. Текст сохранён в форме, попробуйте ещё раз или напишите на sales@pesenta.bg.","otvaryam":"Открываем оплату…","prashtam":"Отправляем…"}</script>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="primer">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-eyebrow"><span class="kicker">Пример</span></span>
+        <h2>Так звучит припев</h2>
+        <p>Наташа и её история придуманы для примера. В вашей песне будут ваши имена и ваши истории.</p>
+      </div>
+      <div class="ez-primer reveal">
+        <div><h3>Из чего он вырос</h3><blockquote>«Маме Наташе 50. Приехала из Самары в Мюнхен, солит двадцать банок огурцов, за рулём поёт громче всех и спорит с навигатором. Всё откладывает на потом, хотим, чтобы этот вечер был её».</blockquote></div>
+        <div><h3>Припев</h3><p class="ez-stih">Наташа, Наташа, сегодня пятьдесят!<br>И дети, и внуки за столом сидят!<br>Ты смейся, как раньше, до слёз, до утра,<br>Наташа, Наташа, танцуем, пора!</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="kak">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-eyebrow"><span class="kicker">Всё просто</span></span>
+        <h2>Как это работает</h2>
+      </div>
+      <ol class="steps-short reveal" style="margin:0 auto;">
+        <li><span class="step-num" aria-hidden="true">1</span><p><strong>Вы рассказываете.</strong> Имя, повод и несколько живых деталей в форме на этой странице.</p></li>
+        <li><span class="step-num" aria-hidden="true">2</span><p><strong>Мы делаем песню.</strong> Слова по вашей истории, музыка в выбранном стиле.</p></li>
+        <li><span class="step-num" aria-hidden="true">3</span><p><strong>Вы получаете её на email</strong> за 24 часа после оплаты: MP3, слова и личную страницу песни с обложкой.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="cena">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-eyebrow"><span class="kicker">Одна цена</span></span>
+        <h2>Сколько стоит песня на заказ</h2>
+      </div>
+      <div class="pricing-grid pricing-single">
+        <div class="price-card featured reveal">
+          <h3>Песня на русском</h3>
+          <div class="price-line"><span class="amount">19,90 €</span></div>
+          <div class="price-note">окончательная цена</div>
+          <ul>
+            <li>Слова по вашей истории, с именем</li>
+            <li>Целая песня в выбранном стиле</li>
+            <li>MP3 и текст на email за 24 часа</li>
+            <li>Личная страница песни с обложкой</li>
+            <li>Одна бесплатная правка</li>
+          </ul>
+          <a class="btn btn-primary" href="#order">Заказать песню</a>
+          <p class="price-guarantee">Не получили за 24 часа после оплаты? Вернём деньги.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="vaprosi">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-eyebrow"><span class="kicker">Коротко и честно</span></span>
+        <h2>Вопросы и ответы</h2>
+      </div>
+      <div class="faq-list reveal">
+        <details class="faq-item"><summary>Сколько стоит песня на заказ?</summary><div class="faq-body">19,90 € за целую песню. Это окончательная цена: слова, музыка, MP3, личная страница с обложкой и одна бесплатная правка. Подписки нет.</div></details>
+        <details class="faq-item"><summary>Как быстро будет готова песня?</summary><div class="faq-body">За 24 часа после оплаты, часто раньше. Если за это время песни нет, вернём деньги.</div></details>
+        <details class="faq-item"><summary>Можно послушать до оплаты?</summary><div class="faq-body">Да. Заполните форму и нажмите «Сначала послушать отрывок бесплатно». Мы сделаем песню и пришлём на email припев, до 30 секунд. Понравится — оплатите и получите её целиком. Один отрывок на адрес.</div></details>
+        <details class="faq-item"><summary>Песню делает искусственный интеллект?</summary><div class="faq-body">Музыку и голос создаёт ИИ, при написании слов он нам тоже помогает. Говорим об этом прямо. Основа — ваша история, а песня уходит к вам только после того, как её одобрит Миро, основатель Pesenta.</div></details>
+        <details class="faq-item"><summary>А если ударение или имя прозвучит неверно?</summary><div class="faq-body">Напишите нам в течение 7 дней, какое слово исправить, и мы сделаем правку бесплатно. Мы небольшая студия из Болгарии, русский для нас не родной, поэтому такие замечания нам очень помогают.</div></details>
+        <details class="faq-item"><summary>Как оплатить?</summary><div class="faq-body">На защищённой странице Stripe, в евро: картой или другим способом, который она предложит (например, PayPal). Сразу после оплаты на email придёт документ о продаже. Карты, выпущенные российскими банками, Stripe не принимает.</div></details>
+        <details class="faq-item"><summary>Можно вернуть деньги?</summary><div class="faq-body">Если песня не пришла за 24 часа после оплаты, вернём всю сумму. Когда работа уже началась с вашего согласия, право на отказ в течение 14 дней не действует, потому что песня делается лично для вас. Вместо этого есть бесплатная правка. Подробности — в <a href="../en/terms.html" target="_blank" rel="noopener" style="color:var(--orange);text-decoration:underline;">условиях (на английском)</a>.</div></details>
+        <details class="faq-item"><summary>Что можно делать с песней?</summary><div class="faq-body">Дарить, включать на празднике, выкладывать в соцсети. Для рекламы и другого коммерческого использования сначала напишите нам.</div></details>
+        <details class="faq-item"><summary>Кто вы?</summary><div class="faq-body">Pesenta — маленькая студия из Велико-Тырново, Болгария. Её ведёт Миро, а работает она через фирму BAUFIZIK EOOD. Пишите на sales@pesenta.bg, можно по-русски.</div></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container ez-kraj reveal">
+      <h2>У кого скоро праздник?</h2>
+      <p>Расскажите о нём. Сначала пришлём припев, а решите потом.</p>
+      <p><a class="btn btn-primary btn-lg" href="#order">Заказать песню</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col" style="max-width:320px;">
+        <img src="../assets/img/logo-en.svg" alt="Pesenta" width="160" height="37" style="margin-bottom:1rem;" loading="lazy">
+        <p>Песни на заказ. Ваша история, наша музыка.</p>
+      </div>
+      <div class="footer-col">
+        <div class="footer-links">
+          <a href="mailto:sales@pesenta.bg">sales@pesenta.bg</a>
+          <a href="../en/terms.html" hreflang="en">Условия (англ.)</a>
+          <a href="../en/privacy.html" hreflang="en">Конфиденциальность (англ.)</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-links">
+          <a href="../" hreflang="bg" lang="bg">Български</a>
+          <a href="../en/" hreflang="en" lang="en">English</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © <span id="year">2026</span> Pesenta.bg — BAUFIZIK EOOD, ЕИК 207427793, Veliko Tarnovo, Bulgaria. Все права защищены.
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/main.js" defer></script>
+<script src="../assets/js/forma-ezik.js" defer></script>
+</body>
+</html>

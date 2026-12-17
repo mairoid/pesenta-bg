@@ -34,7 +34,9 @@ function glava(p) {
   const en = enUrl(p.file);
   const alt = p.bg
     ? `  <link rel="alternate" hreflang="en" href="${en}">
-  <link rel="alternate" hreflang="bg" href="${bgUrl(p.bg)}">
+  <link rel="alternate" hreflang="bg" href="${bgUrl(p.bg)}">${p.file === "index.html" ? `
+  <link rel="alternate" hreflang="ru" href="https://pesenta.bg/ru/">
+  <link rel="alternate" hreflang="el" href="https://pesenta.bg/el/">` : ""}
   <link rel="alternate" hreflang="x-default" href="${en}">`
     : `  <link rel="alternate" hreflang="en" href="${en}">`;
   const ld = (p.ld || []).map((o) => `  <script type="application/ld+json">\n${JSON.stringify(o, null, 2)}\n  </script>`).join("\n");
