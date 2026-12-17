@@ -77,6 +77,8 @@ async function svali(url, cel) {
 const pad = (n) => String(n).padStart(2, "0");
 const pechat = (ms) => { const d = new Date(ms); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}_${pad(d.getHours())}-${pad(d.getMinutes())}-${pad(d.getSeconds())}`; };
 const chovek = (ms) => { const d = new Date(ms); return `${pad(d.getDate())}.${pad(d.getMonth() + 1)}.${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}`; };
+// 17.12.2026: KIE вече връща песните в resultObject.lyricsData (преди: data). Четат се и двата вида.
+const versii = (o) => [o.data, o.resultObject && o.resultObject.lyricsData].map((x) => (Array.isArray(x) ? x : []).filter((p) => p && p.audio_url)).find((x) => x.length) || [];
 const mss = (s) => Math.floor(s / 60) + ":" + pad(Math.floor(s % 60));
 
 function argumenti(sp) {
@@ -115,7 +117,7 @@ async function pesen(papka, a) {
   fs.writeFileSync(path.join(papka, "kie-suno.json"), JSON.stringify({ taskId, sazdadena: new Date(t0).toISOString(), status: "chaka" }, null, 1));
 
   const d = await izchakai(taskId, 12);
-  const pesni = (otgovor(d).data || []).filter((x) => x && x.audio_url);
+  const pesni = versii(otgovor(d));
   if (pesni.length < 2) throw new Error("KIE върна " + pesni.length + " версии вместо 2 (taskId " + taskId + ")");
   const sled = await balans().catch(() => null);
   const krediti = sled == null ? null : Math.round((predi - sled) * 10) / 10;
