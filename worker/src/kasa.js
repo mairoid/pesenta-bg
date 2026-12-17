@@ -55,7 +55,7 @@ export function kasaVhod(searchParams) {
     ref: REF_RE.test(ref) ? ref : "",
     email: email.length <= 254 && EMAIL_RE.test(email) ? email : "",
     kod: KOD_RE.test(kod) ? kod : "",
-    locale: loc === "bg" || loc === "en" ? loc : "auto"
+    locale: ["bg", "en", "ru", "el"].includes(loc) ? loc : "auto"
   };
 }
 
@@ -64,7 +64,8 @@ export function kasaParametri(env, plan, vhod, promoId) {
   const p = PLANOVE[plan];
   const cena = String(env[p.cena] || "");
   if (!/^price_[A-Za-z0-9]+$/.test(cena)) throw new Error("няма цена за " + plan + " (" + p.cena + ")");
-  const uspeh = String(env[p.uspeh] || "");
+  /* Страница „Благодарим“ на езика на клиента, щом я има: KASA_USPEH_PESEN_RU / _EL (17.12.2026). */
+  const uspeh = String((["ru", "el"].includes(vhod.locale) && env[p.uspeh + "_" + vhod.locale.toUpperCase()]) || env[p.uspeh] || "");
   if (!uspeh.startsWith(SAYT + "/")) throw new Error("няма адрес след плащане за " + plan + " (" + p.uspeh + ")");
 
   const b = new URLSearchParams();

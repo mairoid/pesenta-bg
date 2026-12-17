@@ -430,7 +430,7 @@
     bar.setAttribute("aria-valuemin", "0");
     bar.setAttribute("aria-valuemax", "100");
     kazhiStoinost(0);
-    bar.setAttribute("aria-label", document.documentElement.lang === "en" ? "Seek the song" : "Превърти песента");
+    bar.setAttribute("aria-label", ({ en: "Seek the song", ru: "Перемотать песню", el: "Μετακίνηση στο τραγούδι" })[document.documentElement.lang] || "Превърти песента");
     bar.addEventListener("keydown", function (e) {
       if (!audio.duration) return;
       var stapka = e.shiftKey ? 30 : 5;

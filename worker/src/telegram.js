@@ -32,6 +32,7 @@
    Отговорът към Telegram е винаги 200 след проверката на подписа, за да не
    ретрайва едно и също натискане.
    ───────────────────────────────────────────────────────────────────── */
+import { imaPrevod, tekstove } from "./ezici.js";
 
 const DATA_RE = /^(v1|v2|nanovo|otkaz|izprati|spri|dprati|dprati20|dprati0|dspri|dpak|dnovo):(PSN-[0-9]{6}-[0-9]{4})$/;
 const VIDEO_RE = /^(vok|vdr):(PSN-[0-9]{6}-[0-9]{4}):([0-9]{1,2})$/;
@@ -216,7 +217,7 @@ export async function pratiNaKlienta(env, orderNo, { signedToken }) {
   }
   const skrito = notifySpisak(env).filter(a => a !== p.to.trim().toLowerCase()).map(email => ({ email }));
   const telo = {
-    sender: { name: env.MAIL_SENDER_NAME || "Песента", email: env.MAIL_SENDER },
+    sender: { name: imaPrevod(p.ezik) ? tekstove(p.ezik).podatel : (env.MAIL_SENDER_NAME || "Песента"), email: env.MAIL_SENDER },
     replyTo: { email: env.MAIL_SENDER },
     to: [{ email: p.to.trim(), name: p.toName || undefined }],
     subject: p.subject,
@@ -491,7 +492,7 @@ export async function pratiDemo(env, orderNo, pct) {
 
   const skrito = notifySpisak(env).filter(a => a !== to).map(email => ({ email }));
   const telo = {
-    sender: { name: env.MAIL_SENDER_NAME || "Песента", email: env.MAIL_SENDER },
+    sender: { name: imaPrevod(p.ezik) ? tekstove(p.ezik).podatel : (env.MAIL_SENDER_NAME || "Песента"), email: env.MAIL_SENDER },
     replyTo: { email: env.MAIL_SENDER },
     to: [{ email: p.to.trim(), name: p.toName || undefined }],
     subject: p.subject,

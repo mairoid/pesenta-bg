@@ -7,6 +7,7 @@
    (07.12.2026). Писмото е в demo/<токен>.pismo.json; адресът на клиента не се показва. */
 
 import { kamKasata } from "./kasa.js";
+import { imaPrevod, tekstove } from "./ezici.js";
 const TOKEN_RE = /^\/demo\/([0-9a-f]{16})(\.mp3|\/pismo|\/pismo20|\/pismo0)?$/;
 
 export function demoMatch(pathname) {
@@ -69,6 +70,15 @@ export async function handleDemo(request, env, m) {
   const d = JSON.parse(await metaObj.text());
   /* 16.12.2026: и касата в евро на този Worker (/kasa/…), не само старите buy.stripe.com. */
   const plashtane = /^https:\/\/(buy\.stripe\.com\/|pesenta-nap\.pesenta-nap\.workers\.dev\/kasa\/)/.test(d.plashtane || "") ? kamKasata(env, d.plashtane) : "https://pesenta.bg";
+  /* Страницата е на езика на клиента (17.12.2026): ezik идва от demoPismo, липсва за български. */
+  const ezik = imaPrevod(d.ezik) ? d.ezik : "bg";
+  const D = ezik === "bg" ? {
+    pripev: "Припев", nadzaglavie: "Песен по поръчка · първо слушане", uvodStr: "Ето припева — пусни го:",
+    samoPripev: "Това е само припевът.", cyala: "Цялата песен, с куплетите от твоята история, е при теб до 24 часа след плащането.",
+    buton: "Хайде да я запеем!", kod: "Кодът е вече в линка, не е нужно да го пишеш.", lozung: "pesenta.bg · песни с история",
+    pusni: "Пусни припева", spri: "Спри", porachka: "Поръчка", naslov: "припевът", podpis: "Миро",
+    zaglavie: (za) => za ? "Песента за " + za + " вече звучи" : "Песента ти вече звучи"
+  } : { ...tekstove(ezik).demo, naslov: tekstove(ezik).demo.pripev, podpis: tekstove(ezik).podpis };
   // 12.12.2026: страницата е в същия вид като писмото с демото (тъмно, злато, розово-оранжева преливка).
   let kod = "";
   try { kod = new URL(plashtane).searchParams.get("prefilled_promo_code") || ""; } catch (e) { kod = ""; }
@@ -77,11 +87,11 @@ export async function handleDemo(request, env, m) {
   const stara = d.staraCena && d.novaCena && d.staraCena !== d.novaCena ? d.staraCena : "";
   const sek = Math.round(Number(d.sek));
   const dalzh = sek > 0 ? Math.floor(sek / 60) + ":" + String(sek % 60).padStart(2, "0") : "";
-  const zaglavieGore = d.ime ? "Песента за " + esc(d.ime) + " вече звучи" : "Песента ти вече звучи";
+  const zaglavieGore = D.zaglavie(esc(d.ime));
   const VIS = [6, 10, 16, 22, 14, 8, 12, 20, 26, 18, 10, 6, 12, 18, 24, 16, 9, 14, 22, 26, 20, 12, 8, 14, 20, 16, 10, 6, 11, 17, 23, 15, 9, 13, 19, 24];
   const lenti = VIS.map((h) => '<i style="height:' + h + 'px"></i>').join("");
-  const html = `<!doctype html><html lang="bg"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><title>${esc(d.zaglavie)} · припевът</title>
+  const html = `<!doctype html><html lang="${ezik}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>${esc(d.zaglavie)} · ${D.naslov}</title>
 <style>
 :root{color-scheme:dark}
 *{box-sizing:border-box}
@@ -115,21 +125,21 @@ h1{margin:0 0 18px;font-family:Georgia,'Times New Roman',serif;font-size:32px;li
 @media (max-width:480px){.k{padding:24px 22px 0}h1{font-size:28px}.pl{padding:16px;gap:14px}}
 </style></head><body><main class="k">
 <a href="https://pesenta.bg"><img class="logo" src="https://pesenta.bg/assets/img/logo-mail-v1-podpis.png" width="157" height="30" alt="pesenta.bg"></a>
-<p class="vh">Песен по поръчка · първо слушане</p>
+<p class="vh">${D.nadzaglavie}</p>
 <h1>${zaglavieGore}</h1>
-<p class="t">Ето припева — пусни го:</p>
-<div class="pl" id="pl"><button class="bt" id="b" aria-label="Пусни припева">&#9654;</button><div class="in">
+<p class="t">${D.uvodStr}</p>
+<div class="pl" id="pl"><button class="bt" id="b" aria-label="${D.pusni}">&#9654;</button><div class="in">
 <p class="ime">${esc(d.zaglavie)}</p>
-<p class="pr">Припев<span id="v">${dalzh ? " · " + dalzh : ""}</span></p>
+<p class="pr">${D.pripev}<span id="v">${dalzh ? " · " + dalzh : ""}</span></p>
 <div class="vl" id="w" aria-hidden="true">${lenti}</div></div></div>
 <audio id="a" src="/demo/${m.token}.mp3" preload="metadata"></audio>
-<p class="t">Това е само припевът. Цялата песен, с куплетите от твоята история, е при теб до 24 часа след плащането.</p>
-<div class="cn"><span class="nv">${esc(nova)}</span>${stara ? '<s class="st">' + esc(stara) + "</s>" : ""}${kod ? '<span class="kd">−10 % · ' + esc(kod) + "</span>" : ""}</div>
-<a class="cta" href="${esc(plashtane)}">Хайде да я запеем!</a>
-${kod ? '<p class="ms">Кодът е вече в линка, не е нужно да го пишеш.</p>' : ""}
+<p class="t">${D.samoPripev} ${D.cyala}</p>
+<div class="cn"><span class="nv">${esc(nova)}</span>${stara ? '<s class="st">' + esc(stara) + "</s>" : ""}${kod ? '<span class="kd">−' + (Number(d.pct) || 10) + ' % · ' + esc(kod) + "</span>" : ""}</div>
+<a class="cta" href="${esc(plashtane)}">${D.buton}</a>
+${kod ? '<p class="ms">' + D.kod + "</p>" : ""}
 <div class="ln"></div>
-<div class="pd"><b>Миро</b><a href="tel:+359899456326" style="color:#C9C5E2">+359 899 456 326</a> · <a href="mailto:sales@pesenta.bg">sales@pesenta.bg</a> · Поръчка ${esc(d.porachka)}</div>
-</main><p class="dn">pesenta.bg · песни с история</p>
+<div class="pd"><b>${D.podpis}</b><a href="tel:+359899456326" style="color:#C9C5E2">+359 899 456 326</a> · <a href="mailto:sales@pesenta.bg">sales@pesenta.bg</a> · ${D.porachka} ${esc(d.porachka)}</div>
+</main><p class="dn">${D.lozung}</p>
 <script>
 const a=document.getElementById('a'),b=document.getElementById('b'),v=document.getElementById('v'),L=[...document.querySelectorAll('#w i')];
 const f=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
@@ -139,8 +149,8 @@ const pokaji=p=>{const n=Math.round(p*L.length);L.forEach((e,i)=>e.classList.tog
 pokaji(.25);
 const t=()=>{a.paused?a.play():a.pause()};
 document.getElementById('pl').onclick=e=>{if(!b.contains(e.target))t()};b.onclick=t;
-a.onplay=()=>{b.innerHTML='&#10074;&#10074;';b.setAttribute('aria-label','Спри')};
-a.onpause=()=>{b.innerHTML='&#9654;';b.setAttribute('aria-label','Пусни припева')};
+a.onplay=()=>{b.innerHTML='&#10074;&#10074;';b.setAttribute('aria-label','${D.spri}')};
+a.onpause=()=>{b.innerHTML='&#9654;';b.setAttribute('aria-label','${D.pusni}')};
 a.onended=()=>{a.onpause();pokaji(1)};
 a.ontimeupdate=()=>{if(a.duration){pokaji(a.currentTime/a.duration);v.textContent=' · '+f(a.currentTime)+' / '+f(a.duration)}};
 a.onloadedmetadata=()=>{if(!a.played.length)v.textContent=' · '+f(a.duration)};

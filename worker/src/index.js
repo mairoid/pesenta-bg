@@ -27,6 +27,7 @@
 /* .cjs, а не .js: библиотеката е UMD/CommonJS, а package.json е с
    "type": "module". Без разширението Node и esbuild я четат като ESM и
    не намират default export. Съдържанието ѝ не е пипано. */
+import { ezikOtVid, imaPrevod, tekstove } from "./ezici.js";
 import qrcode from "./qrcode.cjs";
 import { ADMIN_HTML } from "./admin.js";
 import { renderKartichka, renderPesenChaka } from "./kartichka.js";
@@ -326,7 +327,7 @@ export function brandPismo(zaglavie, obrashtenie, redove, lang) {
         '<a href="https://pesenta.bg" style="text-decoration:none;"><img src="https://pesenta.bg/assets/img/logo-mail-v1.png" width="230" height="44" alt="pesenta.bg" ' +
         'style="display:block;width:230px;height:44px;border:0;' + PISMO_F + 'font-size:22px;font-weight:bold;color:#F4F2FF;"></a>' +
         '<p style="margin:10px 0 0 0;' + PISMO_F + 'font-size:11px;line-height:1.4;color:#8F8AB0;letter-spacing:0.18em;text-transform:uppercase;">' +
-        (lang === "en" ? "A song made for you" : "Песен по поръчка") + "</p>" +
+        (lang === "en" ? "A song made for you" : imaPrevod(lang) ? tekstove(lang).podzaglavie : "Песен по поръчка") + "</p>" +
       "</td></tr>" +
       '<tr><td bgcolor="#D2577F" height="3" style="background-color:#D2577F;height:3px;font-size:0;line-height:0;">&nbsp;</td></tr>' +
       td('<p style="margin:0 0 14px 0;' + PISMO_F + 'font-size:20px;line-height:1.3;font-weight:bold;color:#F4F2FF;">' + obrashtenie + "</p>" +
@@ -341,8 +342,8 @@ export function pismoPodpis(lang) {
     '<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">' +
     '<tr><td bgcolor="#2A2640" height="1" style="background-color:#2A2640;height:1px;font-size:0;line-height:0;">&nbsp;</td></tr>' +
     '<tr><td bgcolor="#12101F" style="background-color:#12101F;padding-top:24px;">' +
-    '<p style="margin:0 0 14px 0;' + PISMO_F + 'font-size:15px;line-height:1.6;color:#D9D5EE;">' + (lang === "en" ? "Best," : "Поздрави,") + "</p>" +
-    '<p style="margin:0 0 3px 0;' + PISMO_F + 'font-size:19px;line-height:1.25;color:#F4F2FF;font-weight:bold;">' + (lang === "en" ? "Miro" : "Миро") + "</p>" +
+    '<p style="margin:0 0 14px 0;' + PISMO_F + 'font-size:15px;line-height:1.6;color:#D9D5EE;">' + (lang === "en" ? "Best," : imaPrevod(lang) ? tekstove(lang).pozdrav : "Поздрави,") + "</p>" +
+    '<p style="margin:0 0 3px 0;' + PISMO_F + 'font-size:19px;line-height:1.25;color:#F4F2FF;font-weight:bold;">' + (lang === "en" ? "Miro" : imaPrevod(lang) ? tekstove(lang).podpis : "Миро") + "</p>" +
     '<a href="https://pesenta.bg" style="text-decoration:none;"><img src="https://pesenta.bg/assets/img/logo-mail-v1-podpis.png" width="150" height="29" alt="pesenta.bg" ' +
     'style="display:block;width:150px;height:29px;border:0;outline:none;text-decoration:none;margin:4px 0 14px 0;' + PISMO_F + 'font-size:12px;color:#8F8AB0;"></a>' +
     '<p style="margin:0;' + PISMO_F + 'font-size:14px;line-height:1.85;color:#A9A4C9;">' +
@@ -353,7 +354,8 @@ export function pismoPodpis(lang) {
 }
 
 export function napomnyanePismo(env, r, p, email, sega, koe) {
-  const en = /\(EN\)/.test(String(r.vid || ""));
+  const klient = ezikOtVid(r.vid);
+  const en = klient === "en";
   /* Песен с видео (plan = pesenVideo) има своя каса и цена — 24,90 € (07.12.2026).
      Преди напомнянето винаги даваше 19,90 € и касата само за песен. Английска
      каса за видео няма, затова там остава песента. */
@@ -364,7 +366,7 @@ export function napomnyanePismo(env, r, p, email, sega, koe) {
     : "Песента е при теб до 24 часа след плащането";
   const url = link + (link.indexOf("?") === -1 ? "?" : "&") +
     "client_reference_id=" + encodeURIComponent(r.order_no) +
-    "&prefilled_email=" + encodeURIComponent(email) + "&locale=" + (en ? "auto" : "bg");
+    "&prefilled_email=" + encodeURIComponent(email) + "&locale=" + (en ? "auto" : klient);
   const zaKogo = napomnyaneZaKogo(p);
   const ime = napomnyaneIme(p);
   const nomer = xmlEscape(r.order_no);
@@ -402,6 +404,8 @@ export function napomnyanePismo(env, r, p, email, sega, koe) {
     ], "en") };
   }
 
+  if (imaPrevod(klient)) return napomnyaneNaEzik(klient, { r, ime, url, cena, tel, vtoro, data: predi ? d[3] + "." + d[2] + "." + d[1] : "" });
+
   const zdr = "Здравей" + (ime ? ", " + xmlEscape(ime) : "") + ",";
   if (vtoro) {
     const subject = "Да започваме ли песента" + (zaKogo ? " за " + zaKogo : "") + "? — " + r.order_no;
@@ -426,6 +430,24 @@ export function napomnyanePismo(env, r, p, email, sega, koe) {
     (predi ? A("Поводът е на " + d[3] + "." + d[2] + "." + d[1] + " — платиш ли днес, песента е при теб навреме.") : ""),
     A(gotova + " — или ти връщаме парите.")
   ]) };
+}
+
+/* Същите две писма на руски и гръцки (17.12.2026). Без името на получателя — виж ezici.js. */
+function napomnyaneNaEzik(klient, n) {
+  const L = tekstove(klient), A = pismoAbzac, nomer = xmlEscape(n.r.order_no);
+  const zdr = L.zdravey(n.ime ? xmlEscape(n.ime) : "");
+  const buton = pismoButon(n.url, L.butonPlati);
+  if (n.vtoro) {
+    const subject = L.nap2Tema(n.r.order_no);
+    return { subject, url: n.url, html: brandPismo(subject, zdr, [
+      A(L.nap2(nomer)), buton, A(n.cena + ". " + L.garanciya), A(L.nap2Pomosht(n.tel)),
+      A(L.nap2Kraj, "font-size:13px;color:#A9A4C9;")
+    ], klient) };
+  }
+  return { subject: L.nap1Tema, url: n.url, html: brandPismo(L.nap1Tema, zdr, [
+    ...L.nap1(nomer, n.tel).map((t) => A(t)), A(L.nap1Kasa(n.cena)), buton,
+    (n.data ? A(L.nap1Data(n.data)) : ""), A(L.garanciya)
+  ], klient) };
 }
 
 /* Известие до нас за нов разказ (18.11.2026). Досега текстът стигаше само през
@@ -456,13 +478,13 @@ export function brifIzvestieHtml(telo) {
 
 async function pratiNapomnyane(env, r, p, email, sega, koe) {
   const m = napomnyanePismo(env, r, p, email, sega, koe);
-  const en = /\(EN\)/.test(String(r.vid || ""));
+  const chuzhd = ezikOtVid(r.vid) !== "bg";
   try {
     const res = await fetch("https://api.brevo.com/v3/smtp/email", {
       method: "POST",
       headers: { "api-key": env.BREVO_API_KEY, "content-type": "application/json", "accept": "application/json" },
       body: JSON.stringify({
-        sender: { name: en ? "Pesenta" : (env.MAIL_SENDER_NAME || "Песента"), email: env.MAIL_SENDER },
+        sender: { name: chuzhd ? "Pesenta" : (env.MAIL_SENDER_NAME || "Песента"), email: env.MAIL_SENDER },
         replyTo: { email: env.MAIL_SENDER },
         to: [{ email: email }],
         subject: m.subject,
@@ -731,15 +753,25 @@ export async function sendRefundEmail(env, sale, amountC, natrupanoC) {
   const sum = money(amountC) + " €";
   const bgn = money(eurToSt(amountC, Number(env.BGN_RATE))) + " лв.";
 
-  const subject = (full ? "Върнахме плащането" : "Върнахме част от плащането") +
+  /* Клиент от /ru/ или /el/ (17.12.2026): същото писмо на неговия език. Липсва ли брифът — български. */
+  let klient = "bg";
+  try {
+    const b = await env.DB.prepare("SELECT vid FROM briefs WHERE order_no = ?").bind(sale.order_no).first();
+    klient = ezikOtVid(b && b.vid);
+  } catch (e) { klient = "bg"; }
+  const L = imaPrevod(klient) ? tekstove(klient) : null;
+
+  const subject = L ? L.vrTema(sale.order_no, full) : (full ? "Върнахме плащането" : "Върнахме част от плащането") +
              " по поръчка " + sale.order_no + " — Песента";
   const A = pismoAbzac;
   const body = {
-    sender: { name: env.MAIL_SENDER_NAME || "Песента", email: env.MAIL_SENDER },
+    sender: { name: L ? L.podatel : (env.MAIL_SENDER_NAME || "Песента"), email: env.MAIL_SENDER },
     to: [{ email: sale.customer_email, name: sale.customer_name || undefined }],
     subject,
     /* Брандираният шаблон с подписа от писмото за готова песен (18.11.2026). */
-    htmlContent: brandPismo(subject, "Здравей" + (sale.customer_name ? ", " + xmlEscape(sale.customer_name) : "") + ",", [
+    htmlContent: L ? brandPismo(subject, L.zdravey(sale.customer_name ? xmlEscape(sale.customer_name) : ""), [
+      A(L.vr1(xmlEscape(sale.order_no), full)), A(L.vr2(sum, padDoc(sale.doc_n))), A(L.vr3), (full ? A(L.vr4) : "")
+    ], klient) : brandPismo(subject, "Здравей" + (sale.customer_name ? ", " + xmlEscape(sale.customer_name) : "") + ",", [
       A(full
         ? "Плащането по поръчка <strong>" + xmlEscape(sale.order_no) + "</strong> е върнато изцяло."
         : "Част от плащането по поръчка <strong>" + xmlEscape(sale.order_no) + "</strong> е върната."),
@@ -1088,9 +1120,10 @@ async function handlePesen(request, env, orderNo) {
    съществува на адрес. Ако върнем 500, Stripe ще ретрайва и рискуваме
    втори документ за същото плащане — по-лошото от двете. Грешката се
    записва в email_error, за да се види при проверка. */
-/* „en“ за чужд клиент, „bg“ за всички останали. Изнесена за проверката в tools/. */
+/* „ru“/„el“ от формите на тези езици (17.12.2026), „en“ за друг чужд клиент, „bg“ за всички останали. Изнесена за проверката в tools/. */
 export function ezikNaKlienta(vidBrif, darzhava) {
-  if (/\(EN\)/.test(String(vidBrif || ""))) return "en";
+  const otForma = ezikOtVid(vidBrif);
+  if (otForma !== "bg") return otForma;   /* (EN), (RU), (EL) — формата решава преди държавата на картата */
   const d = String(darzhava || "").toUpperCase();
   if (d && d !== "BG") return "en";
   return "bg";
@@ -1113,6 +1146,12 @@ export function beleshkaPismo(sale, url, kart) {
       A("Your song will arrive at this email within 24 hours, together with the lyrics.")
     ], "en") };
   }
+  if (imaPrevod(sale.ezik)) {
+    const L = tekstove(sale.ezik), subject = L.dokTema(doc);
+    return { subject, html: brandPismo(subject, L.zdravey(ime), [
+      A(L.dok1(doc, nomer)), pismoButon(url, L.dokButon), A(L.dok2, "font-size:13px;color:#A9A4C9;"), A(L.dok3)
+    ], sale.ezik) };
+  }
   const subject = "Документ за продажба " + doc + " — Песента";
   return { subject, html: brandPismo(subject, "Здравей" + (ime ? ", " + ime : "") + ",", [
     A("Плащането е получено. Ето документа за продажбата <strong>" + doc + "</strong> по поръчка <strong>" + nomer + "</strong>:"),
@@ -1134,7 +1173,7 @@ async function sendBeleshkaEmail(env, sale) {
 
   const m = beleshkaPismo(sale, url, kart);
   const body = {
-    sender: { name: sale.ezik === "en" ? "Pesenta" : (env.MAIL_SENDER_NAME || "Песента"), email: env.MAIL_SENDER },
+    sender: { name: sale.ezik && sale.ezik !== "bg" ? "Pesenta" : (env.MAIL_SENDER_NAME || "Песента"), email: env.MAIL_SENDER },
     to: [{ email: sale.customer_email, name: sale.customer_name || undefined }],
     subject: m.subject,
     htmlContent: m.html

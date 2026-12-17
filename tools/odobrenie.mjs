@@ -59,6 +59,8 @@ import path from "node:path";
 import crypto from "node:crypto";
 import { prochetiSpec, napraviVideo, KREDITI_LIST } from "./video.mjs";
 import { demoReshenie, demoPismo, demoCena, demoNadpis, brifEmail, DEMO_MAX_CH, DEMO_DNI_NA_IMEIL, DEMO_MIN_SEK, DEMO_MAX_SEK, SLUG_RE } from "./demo.mjs";
+import { IME_NA_EZIK, ezikNaPesenta, ezikOtVid, imaPrevod } from "../worker/src/ezici.js";
+import { chuzhdaPesen } from "./izpyato.mjs";
 
 const WORKER_DIR = path.resolve(import.meta.dirname, "../worker");
 const BASE = "https://pesenta-nap.pesenta-nap.workers.dev";
@@ -215,7 +217,10 @@ async function novi() {
     const sVideo = PLAN_S_VIDEO.test(r.artikuli || "");
     if (/видео/i.test(r.artikuli || "") && !sVideo) prichini.push("с видео добавка");
     if (/ваучер/i.test(r.artikuli || "")) prichini.push("ваучер");
-    if (r.ezik && r.ezik !== "Български") prichini.push("език: " + r.ezik);
+    // Руски и гръцки минават през автомата (17.12.2026); друг или смесен език остава ръчен.
+    const ep = ezikNaPesenta(r.ezik), ek = ezikOtVid(r.vid);
+    if (ep === null) prichini.push("език: " + r.ezik);
+    if (sVideo && ep !== null && ep !== "bg") prichini.push("видео към песен на " + IME_NA_EZIK[ep]);
     if (/\(EN\)/.test(r.vid || "")) prichini.push("поръчка от английския сайт");
     if (!r.razkaz && minuti >= 120) prichini.push("няма бриф 2 часа след плащането");
     const chakay = minuti < MIN_VAZRAST || (!r.razkaz && minuti < 120);
@@ -223,6 +228,7 @@ async function novi() {
       order_no: r.order_no, minuti, customer_name: r.customer_name,
       artikuli: r.artikuli, total_eur: (r.total_eur_c || 0) / 100,
       vid: r.vid, povod: r.povod, stilove: r.stilove, ezik: r.ezik, razkaz: r.razkaz,
+      ezik_pesen: ep, ezik_klient: ek, // на ezik_klient са писмото и страницата
       poleta, // целият бриф (получател, качества, шеги, задължително, да се избягва…)
       reshenie: chakay ? "chakay" : prichini.length ? "rachna" : "avtomat",
       prichini,
@@ -399,7 +405,13 @@ async function snimki(n, papka) {
   console.log(JSON.stringify({ broy: svaleni.length, failove: svaleni }, null, 1));
 }
 
-// данни.json за tg1:
+/* Езиците на поръчката — винаги от брифа, не от файла на автомата. Песен на руски или гръцки
+   не стига до Мирослав без български превод и без проверка на изпятото (izpyato.mjs). */
+function eziciNa(n) {
+  const b = sql(`SELECT vid, ezik FROM briefs WHERE order_no=${lit(n)} LIMIT 1`)[0] || {};
+  return { pesen: ezikNaPesenta(b.ezik), klient: ezikOtVid(b.vid) };
+}
+// данни.json за tg1 (за песен на руски/гръцки още "prevod" и "proverka_izpyato": [v1.json, v2.json]):
 // { "zaglavie": "…", "opisanie": "1–2 изречения за песента", "ilyustracia": "D:/KIE/….png",
 //   "suno": [{ "id": "…", "url": "https://suno.com/song/…", "trae": "3:41" }, {…}],
 //   "tekst": "текстът за клиента", "kie_task": "…", "kie_prompt": "…",
@@ -416,7 +428,8 @@ async function tg1(n, fail) {
                  FROM sales WHERE order_no=${lit(n)}`)[0] || {};
 
   // 1) Текстът и промптът — отделно, защото надписът под снимка е до 1024 знака.
-  const chast1 = "📝 " + n + " — „" + d.zaglavie + "“\n\n" + d.tekst.trim() +
+  const ez = eziciNa(n);
+  const chast1 = "📝 " + n + " — „" + d.zaglavie + "“\n\n" + d.tekst.trim() + chuzhdaPesen(ez.pesen, d) +
     "\n\n— — —\n🎨 Илюстрация: nano-banana-pro, 2K (KIE, " + d.krediti_kie + " кр.)\nПромпт:\n" + d.kie_prompt.trim() +
     (d.belezhki ? "\n\n📌 " + d.belezhki.trim() : "");
   const m0 = await pratiTekst(chast1);
@@ -426,6 +439,7 @@ async function tg1(n, fail) {
     (s.ime || "") + " · " + ((s.c || 0) / 100).toFixed(2).replace(".", ",") + " €\n" +
     "„" + d.zaglavie + "“ — " + (d.opisanie || "") + "\n" +
     "Версия 1: " + (d.suno[0].trae || "?") + " · Версия 2: " + (d.suno[1].trae || "?") +
+    (imaPrevod(ez.pesen) ? "\n🌍 Песента е на " + IME_NA_EZIK[ez.pesen] + ", писмото ще е на " + IME_NA_EZIK[ez.klient] : "") +
     "\nSuno: " + d.krediti_suno + " кр. · сваляне след избора: 1 кр." +
     (zapazeniOt(o).length ? "\nЗапазени от преди: " + zapazeniOt(o).map((z) => "„" + (z.zaglavie || "версия " + z.versia) + "“").join(", ") + " — тръгват заедно с избраната." : "") +
     "\nБележка: отговори с текст или гласово, колкото пъти трябва.").slice(0, 1020);
@@ -475,7 +489,13 @@ async function kachi(n, fail) {
     mp3.push({ key: n + "/" + ime, name: ime });
   }
   if (!mp3.length) throw new Error("няма MP3");
+  // Клиент от /ru/ или /el/: писмото трябва да е на неговия език (tools/pismo-ezik.mjs).
+  const klient = eziciNa(n).klient;
+  if (imaPrevod(klient) && !fs.readFileSync(d.html, "utf8").includes('<html lang="' + klient + '"')) {
+    throw new Error("клиентът е поръчал на " + IME_NA_EZIK[klient] + ", а писмото не е на " + IME_NA_EZIK[klient] + " (tools/pismo-ezik.mjs)");
+  }
   const pismo = {
+    ...(imaPrevod(klient) ? { ezik: klient } : {}),
     to: s.customer_email, toName: d.toName || "", subject: d.tema,
     html: fs.readFileSync(d.html, "utf8"),
     ...(d.text ? { text: fs.readFileSync(d.text, "utf8") } : {}),
@@ -571,7 +591,7 @@ async function neplateni() {
     if (resh.reshenie === "demo") resh = demoReshenie(r, t, demoKontekst(r));
     return {
       order_no: r.order_no, minuti: resh.minuti, vid: r.vid, povod: r.povod, stilove: r.stilove, ezik: r.ezik,
-      razkaz: r.razkaz, poleta: r.poleta, plan: r.poleta.plan || "pesen", reshenie: resh.reshenie, prichini: resh.prichini
+      razkaz: r.razkaz, ezik_pesen: ezikNaPesenta(r.ezik), ezik_klient: ezikOtVid(r.vid), poleta: r.poleta, plan: r.poleta.plan || "pesen", reshenie: resh.reshenie, prichini: resh.prichini
     };
   });
 
@@ -598,7 +618,7 @@ async function neplateni() {
     const pryasna = d.belezhka_at && t - Date.parse(d.belezhka_at) < BELEZHKA_CHAKANE_MIN * 60e3;
     izhod.push({
       order_no: d.order_no, minuti: d.created_at ? Math.round((t - Date.parse(d.created_at)) / 60000) : null,
-      vid: d.vid, povod: d.povod, stilove: d.stilove, ezik: d.ezik, razkaz: d.razkaz, poleta: r.poleta, plan: r.poleta.plan || "pesen",
+      vid: d.vid, povod: d.povod, stilove: d.stilove, ezik: d.ezik, razkaz: d.razkaz, ezik_pesen: ezikNaPesenta(d.ezik), ezik_klient: ezikOtVid(d.vid), poleta: r.poleta, plan: r.poleta.plan || "pesen",
       reshenie: pryasna ? "chakay" : d.status === "iskano" ? "demo" : "belezhka",
       prichini: [], iskano: d.status === "iskano", belezhki_novi: novi,
       ...(d.suno_v1 ? { pesen: { zaglavie: d.zaglavie, tekst: d.tekst, suno_v1: d.suno_v1, suno_v2: d.suno_v2, izbrana: d.izbrana, krediti_suno: d.krediti_suno } } : {})
@@ -721,7 +741,8 @@ function r2put(kliuch, fail, tip) {
 //   "tekst": "текстът на песента", "suno": [{ "id", "url", "trae" }, {…}], "izbrana": 1|2 (от коя версия е припевът),
 //   "demo": "…/demo.mp3" (изрязаният припев), "krediti_suno": 21,
 //   "tema": по желание, "molba": по желание — едно изречение, ако в брифа липсва нещо важно,
-//   "belezhki": по желание — какво от брифа не е влязло }
+//   "belezhki": по желание — какво от брифа не е влязло,
+//   за песен на руски/гръцки: "prevod" (на български) и "proverka_izpyato": ["…/izpyato-v1.json"] за избраната версия }
 // Получателят НЕ се подава: взима се от брифа (Worker-ът проверява същото преди пращане).
 async function demoTg(n, fail) {
   proveriNomer(n);
@@ -746,6 +767,9 @@ async function demoTg(n, fail) {
   if (!email) throw new Error("няма имейл");
   const minuti = r ? Math.round((Date.now() - Date.parse(r.created_at)) / 60000) : 0;
 
+  const ep = r ? ezikNaPesenta(r.ezik) : "bg", ek = r ? ezikOtVid(r.vid) : "bg";
+  const dobavka = chuzhdaPesen(ep, d, [izbrana]);   // спира тук, преди нещо да е тръгнало
+
   // Платено ли е, докато се правеше демото? Тогава нищо не тръгва.
   const plat = proba ? "" : platenaVeche(n, email, r.created_at);
   if (plat) {
@@ -760,14 +784,14 @@ async function demoTg(n, fail) {
   const token = crypto.randomBytes(8).toString("hex");
   const p = await demoPismo({
     orderNo: n, token, slug: d.slug, zaglavie: d.zaglavie, ime: d.ime, zaKogo: d.zaKogo, tema: d.tema, molba: d.molba,
-    sek, plan: r ? r.poleta.plan : d.plan, email, links: kasi(), base: BASE
+    sek, plan: r ? r.poleta.plan : d.plan, email, links: kasi(), base: BASE, ezik: ek
   });
   // Второ писмо с 20 % (12.12.2026) — само където има код за 20 % (песен без видео) —
   // и трето без отстъпка (12.12.2026), за всеки пакет.
   const plan = r ? r.poleta.plan : d.plan;
   const vid = (pct) => demoPismo({
     orderNo: n, token, slug: d.slug, zaglavie: d.zaglavie, ime: d.ime, zaKogo: d.zaKogo, tema: d.tema, molba: d.molba,
-    sek, plan, email, links: kasi(), base: BASE, pct
+    sek, plan, email, links: kasi(), base: BASE, ezik: ek, pct
   });
   const p20 = demoCena(plan, kasi(), 20) ? await vid(20) : null;
   const p0 = await vid(0);
@@ -802,14 +826,14 @@ async function demoTg(n, fail) {
     if (!h.ok) throw new Error(ime + " не се отваря (" + h.status + "): " + adres);
   }
 
-  const m0 = await pratiTekst("📝 НЕПЛАТЕНА " + n + " — „" + d.zaglavie + "“\n\n" + d.tekst.trim() + (d.belezhki ? "\n\n📌 " + d.belezhki.trim() : ""));
+  const m0 = await pratiTekst("📝 НЕПЛАТЕНА " + n + " — „" + d.zaglavie + "“\n\n" + d.tekst.trim() + dobavka + (d.belezhki ? "\n\n📌 " + d.belezhki.trim() : ""));
   const fd = new FormData();
   fd.append("chat_id", chat());
   fd.append("caption", demoNadpis({
     orderNo: n, proba, ime: d.ime, zaKogo: d.zaKogo, povod: r && r.povod, video: p.video, minuti,
     provereno: new Date().toLocaleTimeString("bg-BG", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Sofia" }),
     zaglavie: d.zaglavie, sek, izbrana, kod: p.kod, staraCena: p.staraCena, novaCena: p.novaCena, email, krediti: Number(d.krediti_suno) || 0,
-    kod20: p20 && p20.kod, novaCena20: p20 && p20.novaCena
+    ezikPesen: ep, ezik: ek, kod20: p20 && p20.kod, novaCena20: p20 && p20.novaCena
   }));
   fd.append("title", d.zaglavie + " — припевът");
   fd.append("performer", "pesenta.bg · НЕПЛАТЕНА");

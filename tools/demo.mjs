@@ -2,6 +2,8 @@
 // Ползва ги tools/odobrenie.mjs (командите neplateni, demo-zapochni, demo-tg) и тестът
 // tools/demo-proba.mjs. Веригата е описана в worker/src/telegram.js.
 
+import { IME_NA_EZIK, ezikNaPesenta, imaPrevod, tekstove } from "../worker/src/ezici.js";
+
 export const DEMO_MIN_MIN = 15;         // толкова минути след брифа не се пипа: клиентът може още да плаща
 export const DEMO_MAX_CH = 24;          // по-стар бриф не получава демо
 export const DEMO_MAX_CH_ISKANO = 72;   // когато Мирослав сам го поиска: докато вървят напомнянията
@@ -42,7 +44,7 @@ export function demoReshenie(r, segaMs, k) {
   if (!IMEIL_RE.test(email)) prichini.push("без имейл");
   else if (VATRESHNI.test(email)) prichini.push("вътрешен адрес (проба)");
   if (/\(EN\)/.test(String(r.vid || ""))) prichini.push("поръчка от английския сайт");
-  if (r.ezik && r.ezik !== "Български") prichini.push("език: " + r.ezik);
+  if (ezikNaPesenta(r.ezik) === null) prichini.push("език: " + r.ezik);
   if (/ваучер/i.test(String(r.vid || ""))) prichini.push("ваучер");
   const obem = ["razkaz", "qualities", "jokes", "must_have"].map((f) => String(p[f] || "")).join(" ").trim().length +
     (p.razkaz ? 0 : String(r.razkaz || "").trim().length);
@@ -101,11 +103,17 @@ export async function demoPismo(d) {
   if (!c) throw new Error("няма код за " + d.pct + " % за този пакет");
   if (!/^https:\/\/(buy\.stripe\.com\/|pesenta-nap\.pesenta-nap\.workers\.dev\/kasa\/)/.test(c.link || "")) throw new Error("няма каса за плащане");
 
+  /* Език на КЛИЕНТА (17.12.2026): „ru“/„el“ само от /ru/ и /el/. Руска песен, поръчана от
+     българската форма, е с българско писмо. zaKogo за тях идва вече в правилния падеж. */
+  const ezik = imaPrevod(d.ezik) ? d.ezik : "bg";
+  const L = ezik === "bg" ? null : tekstove(ezik), D = L && L.demo;
+  if (L && c.video) throw new Error("няма текст за видео на " + ezik);
+
   const F = "font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Helvetica Neue',Arial,sans-serif;";
   const SERIF = "font-family:Georgia,'Times New Roman',serif;";
   const ZLATO = "#E8C27A", ZLATO_TAMNO = "#4A3F2A";
   const PREL = "background-image:linear-gradient(90deg,#FF4D8D,#FFA14D);";
-  const bezImeil = c.link + "?client_reference_id=" + encodeURIComponent(d.orderNo) + "&locale=bg" + (c.kod ? "&prefilled_promo_code=" + c.kod : "");
+  const bezImeil = c.link + "?client_reference_id=" + encodeURIComponent(d.orderNo) + "&locale=" + ezik + (c.kod ? "&prefilled_promo_code=" + c.kod : "");
   const url = bezImeil + "&prefilled_email=" + encodeURIComponent(String(d.email).trim());
   const str = d.base + "/demo/" + d.token;
   const zaKogo = String(d.zaKogo || "").trim();
@@ -135,11 +143,11 @@ export async function demoPismo(d) {
     '<table ' + TBL + ' width="100%"><tr>' +
     '<td width="56" valign="top" style="width:56px;min-width:56px;max-width:56px;">' +
     // Картинка, не знак ▶: Gmail рисува знака със свой шрифт и го слага встрани от центъра (12.12.2026).
-    '<img src="https://pesenta.bg/assets/img/mail-play.png" width="56" height="56" alt="&#9654; Пусни" ' +
+    '<img src="https://pesenta.bg/assets/img/mail-play.png" width="56" height="56" alt="&#9654; ' + (D ? D.pusni : "Пусни") + '" ' +
     'style="display:block;width:56px;min-width:56px;height:56px;border:0;border-radius:28px;background-color:#FF6F6E;' + F + 'font-size:14px;line-height:56px;color:#FFFFFF;text-align:center;"></td>' +
     '<td valign="middle" style="padding-left:14px;">' +
     '<p style="margin:0;' + SERIF + 'font-size:18px;line-height:1.25;color:#F4F2FF;">' + esc(d.zaglavie) + "</p>" +
-    '<p style="margin:4px 0 0 0;' + F + 'font-size:11px;line-height:1.3;letter-spacing:0.16em;text-transform:uppercase;color:' + ZLATO + ';">Припев&nbsp;·&nbsp;' + mss(sek) + "</p>" +
+    '<p style="margin:4px 0 0 0;' + F + 'font-size:11px;line-height:1.3;letter-spacing:0.16em;text-transform:uppercase;color:' + ZLATO + ';">' + (D ? D.pripev : "Припев") + '&nbsp;·&nbsp;' + mss(sek) + "</p>" +
     lenti + "</td></tr></table></a></td></tr></table>";
 
   const cena = !c.kod
@@ -154,37 +162,37 @@ export async function demoPismo(d) {
   const buton = '<table ' + TBL + ' width="100%" style="margin:0 0 16px 0;"><tr>' +
     '<td align="center" bgcolor="#FF6F6E" style="background-color:#FF6F6E;' + PREL + 'border-radius:14px;">' +
     '<a href="' + esc(url) + '" style="display:block;padding:18px 24px;' + F + 'font-size:17px;font-weight:700;letter-spacing:0.01em;color:#FFFFFF;text-decoration:none;border-radius:14px;">' +
-    "Хайде да я запеем!</a></td></tr></table>";
+    (D ? D.buton : "Хайде да я запеем!") + "</a></td></tr></table>";
 
   const zlatnaLiniya = (w) => '<table ' + TBL + ' width="' + w + '"><tr><td height="1" bgcolor="' + ZLATO_TAMNO + '" style="height:1px;background-color:' + ZLATO_TAMNO + ';font-size:0;line-height:0;">&nbsp;</td></tr></table>';
 
-  const subject = String(d.tema || "").trim() || ("Чуй припева на песента" + (zaKogo ? " за " + zaKogo : "") + " ♪");
-  const zaglavieGore = zaKogo ? "Песента за " + esc(zaKogo) + " вече звучи" : "Песента ти вече звучи";
+  const subject = String(d.tema || "").trim() || (D ? D.tema : "Чуй припева на песента" + (zaKogo ? " за " + zaKogo : "") + " ♪");
+  const zaglavieGore = D ? D.zaglavie(esc(zaKogo)) : zaKogo ? "Песента за " + esc(zaKogo) + " вече звучи" : "Песента ти вече звучи";
   const sadarzhanie =
-    '<p style="margin:0 0 14px 0;' + F + 'font-size:11px;line-height:1.4;letter-spacing:0.22em;text-transform:uppercase;color:' + ZLATO + ';">Песен по поръчка · първо слушане</p>' +
+    '<p style="margin:0 0 14px 0;' + F + 'font-size:11px;line-height:1.4;letter-spacing:0.22em;text-transform:uppercase;color:' + ZLATO + ';">' + (D ? D.nadzaglavie : "Песен по поръчка · първо слушане") + '</p>' +
     '<h1 style="margin:0 0 18px 0;' + SERIF + 'font-size:28px;line-height:1.2;font-weight:normal;color:#F4F2FF;">' + zaglavieGore + "</h1>" +
-    p("Здравей" + (ime ? ", " + esc(ime) : "") + ". Започнахме я. Ето припева — пусни го:") +
+    p(D ? L.zdravey(esc(ime)) + " " + D.uvod : "Здравей" + (ime ? ", " + esc(ime) : "") + ". Започнахме я. Ето припева — пусни го:") +
     karta +
     (d.molba ? p(esc(String(d.molba).trim())) : "") +
-    p(c.video
+    p(D ? D.cyala : c.video
       ? "Цялата песен и видеото са при теб до 24 часа след плащането."
       : "Цялата песен, с куплетите от твоята история, е при теб до 24 часа след плащането.") +
     cena + buton +
-    (c.kod ? p("Кодът е вече в линка, не е нужно да го пишеш.", "font-size:13px;color:#8F8AB0;margin:0 0 6px 0;") : "") +
-    p("Припевът е прикачен и към писмото. Ако вече не ти трябва, не е нужно да правиш нищо.", "font-size:13px;color:#8F8AB0;");
+    (c.kod ? p(D ? D.kod : "Кодът е вече в линка, не е нужно да го пишеш.", "font-size:13px;color:#8F8AB0;margin:0 0 6px 0;") : "") +
+    p(D ? D.prikachen : "Припевът е прикачен и към писмото. Ако вече не ти трябва, не е нужно да правиш нищо.", "font-size:13px;color:#8F8AB0;");
 
   const podpis =
     '<tr><td style="padding:0 24px;">' + zlatnaLiniya("100%") + "</td></tr>" +
     '<tr><td style="padding:22px 24px 30px 24px;">' +
-    '<p style="margin:0 0 2px 0;' + F + 'font-size:15px;line-height:1.5;color:#C9C5E2;">Поздрави,</p>' +
-    '<p style="margin:0 0 10px 0;' + SERIF + 'font-size:20px;line-height:1.3;color:' + ZLATO + ';">Миро</p>' +
+    '<p style="margin:0 0 2px 0;' + F + 'font-size:15px;line-height:1.5;color:#C9C5E2;">' + (L ? L.pozdrav : "Поздрави,") + '</p>' +
+    '<p style="margin:0 0 10px 0;' + SERIF + 'font-size:20px;line-height:1.3;color:' + ZLATO + ';">' + (L ? L.podpis : "Миро") + '</p>' +
     '<p style="margin:0;' + F + 'font-size:13px;line-height:1.7;color:#8F8AB0;">' +
     '<a href="tel:+359899456326" style="color:#C9C5E2;text-decoration:none;">+359 899 456 326</a>&nbsp;&middot;&nbsp;' +
     '<a href="mailto:sales@pesenta.bg" style="color:#8F8AB0;text-decoration:none;">sales@pesenta.bg</a>&nbsp;&middot;&nbsp;' +
     '<a href="https://pesenta.bg" style="color:#8F8AB0;text-decoration:none;">pesenta.bg</a></p>' +
     "</td></tr>";
 
-  const html = '<!DOCTYPE html><html lang="bg"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">' +
+  const html = '<!DOCTYPE html><html lang="' + ezik + '"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">' +
     '<meta name="color-scheme" content="dark"><meta name="supported-color-schemes" content="dark"><title>' + esc(subject) + "</title></head>" +
     '<body style="margin:0;padding:0;background-color:#0B0A1A;" bgcolor="#0B0A1A">' +
     '<table ' + TBL + ' width="100%" bgcolor="#0B0A1A" style="background-color:#0B0A1A;"><tr><td align="center" style="padding:20px 8px;">' +
@@ -194,14 +202,14 @@ export async function demoPismo(d) {
     '<tr><td style="padding:22px 24px 12px 24px;">' + sadarzhanie + "</td></tr>" +
     podpis +
     "</table>" +
-    '<p style="margin:18px 0 0 0;' + F + 'font-size:11px;line-height:1.5;letter-spacing:0.18em;text-transform:uppercase;color:#4E4A6E;">pesenta.bg · песни с история</p>' +
+    '<p style="margin:18px 0 0 0;' + F + 'font-size:11px;line-height:1.5;letter-spacing:0.18em;text-transform:uppercase;color:#4E4A6E;">' + (D ? D.lozung : "pesenta.bg · песни с история") + '</p>' +
     "</td></tr></table></body></html>";
 
   const fail = d.slug + "-pripev.mp3";
   return {
     subject, html, url, fail, kod: c.kod, pct: c.pct, staraCena: c.stara, novaCena: c.nova, video: c.video, stranica: str,
-    meta: { token: d.token, ime: zaKogo, zaglavie: d.zaglavie, porachka: d.orderNo, plashtane: bezImeil, staraCena: c.stara, novaCena: c.nova, pct: c.pct, fail, sek },
-    pismo: { order_no: d.orderNo, to: String(d.email).trim(), toName: ime, subject, html, fail, kod: c.kod, pct: c.pct }
+    meta: { token: d.token, ime: zaKogo, zaglavie: d.zaglavie, porachka: d.orderNo, plashtane: bezImeil, staraCena: c.stara, novaCena: c.nova, pct: c.pct, fail, sek, ...(L ? { ezik } : {}) },
+    pismo: { order_no: d.orderNo, to: String(d.email).trim(), toName: ime, subject, html, fail, kod: c.kod, pct: c.pct, ...(L ? { ezik } : {}) }
   };
 }
 
@@ -215,6 +223,7 @@ export function demoNadpis(d) {
     "Бриф: преди " + (d.minuti >= 120 ? Math.round(d.minuti / 60) + " ч" : d.minuti + " мин") + " · плащане няма (проверено " + d.provereno + ")",
     "„" + d.zaglavie + "“ — припевът, " + mss(d.sek) + ", от версия " + d.izbrana,
     "Писма: без отстъпка " + d.staraCena + " · " + d.kod + " → " + d.novaCena + (d.kod20 ? " · " + d.kod20 + " → " + d.novaCena20 : " · 20 % няма за този пакет"),
+    ...(d.ezikPesen && d.ezikPesen !== "bg" ? ["🌍 Песента е на " + IME_NA_EZIK[d.ezikPesen] + ", писмото е на " + IME_NA_EZIK[d.ezik || "bg"] + ". Преводът е в текста горе."] : []),
     "До: " + d.email,
     "Suno: " + d.krediti + " кр.",
     "",
