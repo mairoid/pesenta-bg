@@ -16,7 +16,7 @@
   <meta name="application-name" content="Песента">
   <meta name="apple-mobile-web-app-title" content="Песента">
   <title>Песента · Песен по поръчка за 19,90 €, готова до 24 часа</title>
-  <meta name="description" content="Авторска песен по твоята история — 19,90 €, готова до 24 часа, идва по имейл. Текст, музика и безплатна корекция. Без абонамент.">
+  <meta name="description" content="Песен по поръчка за рожден ден, сватба, юбилей или друг повод, по твоята история. 19,90 €, готова до 24 часа, идва по имейл. С безплатна корекция.">
   <link rel="canonical" href="https://pesenta.bg/">
   <!-- hreflang -->
   <link rel="alternate" hreflang="bg" href="https://pesenta.bg/">
@@ -34,7 +34,7 @@
   <meta property="og:locale" content="bg_BG">
   <meta property="og:site_name" content="Песента">
   <meta property="og:title" content="Песента · Песен по поръчка за 19,90 €, готова до 24 часа">
-  <meta property="og:description" content="Авторска песен по твоята история — 19,90 €, готова до 24 часа, идва по имейл. Текст, музика и безплатна корекция. Без абонамент.">
+  <meta property="og:description" content="Песен по поръчка за рожден ден, сватба, юбилей или друг повод, по твоята история. 19,90 €, готова до 24 часа, идва по имейл. С безплатна корекция.">
   <meta property="og:url" content="https://pesenta.bg/">
   <meta property="og:image" content="https://pesenta.bg/assets/img/produkt-pesen-og.jpg?v=8cad0e5e">
   <meta property="og:image:width" content="1200">
@@ -44,7 +44,7 @@
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Песента · Песен по поръчка за 19,90 €, готова до 24 часа">
-  <meta name="twitter:description" content="Авторска песен по твоята история — 19,90 €, готова до 24 часа, идва по имейл. Текст, музика и безплатна корекция. Без абонамент.">
+  <meta name="twitter:description" content="Песен по поръчка за рожден ден, сватба, юбилей или друг повод, по твоята история. 19,90 €, готова до 24 часа, идва по имейл. С безплатна корекция.">
   <meta name="twitter:image" content="https://pesenta.bg/assets/img/produkt-pesen-og.jpg?v=8cad0e5e">
 
   <!-- Шрифтове -->
@@ -140,13 +140,28 @@
           },
           {
             "@type": "Question",
+            "name": "За какви поводи мога да поръчам песен?",
+            "acceptedAnswer": { "@type": "Answer", "text": "За рожден ден, имен ден, юбилей, сватба, годишнина, годеж, кръщене, бебе, ергенско и моминско парти, абитуриентски бал, дипломиране, пенсиониране, нов дом и фирмено събитие. Може и без повод: за мама, за приятел, за шега или изненада. Цената е една и съща, 19,90 €." }
+          },
+          {
+            "@type": "Question",
             "name": "Колко време отнема създаването на песента?",
             "acceptedAnswer": { "@type": "Answer", "text": "Песента е готова до 24 часа, след като получим твоята история. Ако ти трябва за същия ден, пиши ни на sales@pesenta.bg или се обади на +359 899 456 326 — при възможност е готова още същия ден. За сватбени и фирмени поръчки препоръчваме да поръчаш поне седмица предварително, за да има време за спокойни корекции." }
           },
           {
             "@type": "Question",
+            "name": "Мога ли да чуя песента, преди да платя?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Да, откъс от припева, до 30 секунди, безплатно. Попълваш формата, пишеш имейла си на последната стъпка и спираш, без да плащаш. Правим песента и ти пращаме откъса. Ако ти хареса, плащаш и получаваш цялата песен. Демото е по едно на имейл адрес и засега е само за песни на български." }
+          },
+          {
+            "@type": "Question",
             "name": "Как се плаща?",
             "acceptedAnswer": { "@type": "Answer", "text": "Плащаш цялата сума при поръчката — 19,90 €. Разказваш историята, после отиваш на защитената страница на Stripe и плащаш с карта. Веднага след това получаваш на имейла си електронен документ за продажбата, а ние започваме работа — оттам се броят 24-те часа. Ако предпочиташ банков превод, пиши ни на sales@pesenta.bg." }
+          },
+          {
+            "@type": "Question",
+            "name": "Мога ли да поръчам песента през ChatGPT?",
+            "acceptedAnswer": { "@type": "Answer", "text": "ChatGPT може да ти помогне да подредиш историята, но поръчката и плащането стават на pesenta.bg. Отваряш формата, поставяш разказа си и плащаш 19,90 € с карта. Песента идва на имейла ти до 24 часа." }
           },
           {
             "@type": "Question",
@@ -195,6 +210,13 @@
        чужд сървър, а нищо не се записваше. -->
   <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js"
           data-cf-beacon='{"token": "902a1340b733442da0ef0ebfe90903dc"}'></script>
+  <style>
+    .hero .nachalo p.nachalo-demo { margin: var(--sp-4) 0 0; max-width: 540px; font-size: var(--fs-md); line-height: 1.55; color: var(--muted); }
+    .nachalo-demo strong { color: var(--text); }
+    .povodi-idei { margin: var(--sp-6) 0 0; color: var(--muted); line-height: 1.9; }
+    .povodi-idei a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+    .povod-start-zag { margin: var(--sp-8) 0 var(--sp-4); font-size: var(--fs-lg); }
+  </style>
 </head>
 <body>
   <canvas id="prah-bg" aria-hidden="true"></canvas>
@@ -286,7 +308,8 @@
               <a class="nachalo-plochka" href="poruchay.html?za=men"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="g" cx="11" cy="8.2" r="3.7"/><path class="g" d="M4 19.6c.3-3.7 3.2-6.2 7-6.2s6.7 2.5 7 6.2c.03.22-.15.4-.37.4H4.37c-.22 0-.4-.18-.37-.4z"/><path class="t" d="M19.3 2.8l.55 1.65 1.65.55-1.65.55-.55 1.65-.55-1.65L17.1 5l1.65-.55z"/></svg><span>За мен</span></a>
               <a class="nachalo-plochka" href="poruchay.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="g" cx="5.3" cy="12" r="2.2"/><circle class="g" cx="12" cy="12" r="2.2"/><circle class="g" cx="18.7" cy="12" r="2.2"/></svg><span>Друг</span></a>
             </div>
-            <p class="lead nachalo-lead">Разказваш ни за човека и повода. Ние правим текста — дума по дума, по твоята история — и музиката в стила, който избереш. <strong class="garancia">При теб до 24 часа — или ти връщаме парите.</strong></p>
+            <p class="lead nachalo-lead">Песен по поръчка за рожден ден, сватба, юбилей, годишнина или без повод. Разказваш ни за човека, а ние пишем текста по твоята история и правим музиката в стила, който избереш. <strong class="garancia">При теб до 24 часа — или ти връщаме парите.</strong></p>
+            <p class="nachalo-demo"><strong>Не си сигурен?</strong> Разкажи историята и остави имейл. Ще ти пратим откъс от припева, преди да платиш.</p>
           </div>
           <div class="hero-ctas">
             <a class="btn btn-ghost btn-lg hero-demo-link" href="#demo">Чуй примери</a>
@@ -983,6 +1006,7 @@
         </a>
         </div>
       </div>
+      <p class="povodi-idei">Още избираш подарък? Виж <a href="novini/podarak-za-bashta-za-60-godishen-jubilej.html">9 идеи за баща на 60</a> и <a href="novini/podarak-ot-kumovete-za-svatba.html">8 идеи от кумовете за сватба</a>.</p>
     </div>
   </section>
 
@@ -1003,6 +1027,17 @@
         <li><span class="step-num" aria-hidden="true">2</span><p><strong>Правим я.</strong> Пишем текста по историята ти, а музиката е в стила, който избереш. Преди да тръгне към теб, я слушаме цялата.</p></li>
         <li><span class="step-num" aria-hidden="true">3</span><p><strong>Получаваш я</strong> на имейла до 24 часа — или ти връщаме парите. Не е точно? Коригираме безплатно.</p></li>
       </ol>
+      <h3 class="povod-start-zag" id="povod-start">Знаеш повода? Започни поръчката</h3>
+      <div class="styles-cloud" role="group" aria-labelledby="povod-start">
+        <a class="style-chip" href="poruchay.html?povod=rojden-den">Рожден ден</a>
+        <a class="style-chip" href="poruchay.html?povod=svatba">Сватба</a>
+        <a class="style-chip" href="poruchay.html?povod=jubilej">Юбилей</a>
+        <a class="style-chip" href="poruchay.html?povod=godishnina">Годишнина</a>
+        <a class="style-chip" href="poruchay.html?povod=imen-den">Имен ден</a>
+        <a class="style-chip" href="poruchay.html?povod=krashtene">Кръщене</a>
+        <a class="style-chip" href="poruchay.html?povod=ergensko">Ергенско</a>
+        <a class="style-chip" href="poruchay.html?povod=pensionirane">Пенсиониране</a>
+      </div>
     </div>
   </section>
 
@@ -1189,12 +1224,24 @@
           <div class="faq-body">Музиката и гласът — да, генерират се с музикален софтуер с изкуствен интелект и го казваме открито. Разликата е в работата около тях: текстът пишем ние по твоята история, всяка песен се слуша преди изпращане, ударенията и имената на български се проверяват на слух, а изпято накриво име означава нова песен. Затова получаваш една готова и проверена песен, а не няколко версии, от които сам да избираш.</div>
         </details>
         <details class="faq-item">
+          <summary>За какви поводи мога да поръчам песен?</summary>
+          <div class="faq-body">За рожден ден, имен ден, юбилей, сватба, годишнина, годеж, кръщене, бебе, ергенско и моминско парти, абитуриентски бал, дипломиране, пенсиониране, нов дом и фирмено събитие. Може и без повод: за мама, за приятел, за шега или изненада. Цената е една и съща, 19,90 €.</div>
+        </details>
+        <details class="faq-item">
           <summary>Колко време отнема създаването на песента?</summary>
           <div class="faq-body">Песента е готова до 24 часа, след като получим твоята история. Ако ти трябва за същия ден, пиши ни на sales@pesenta.bg или се обади на +359 899 456 326 — при възможност е готова още същия ден. За сватбени и фирмени поръчки препоръчваме да поръчаш поне седмица предварително, за да има време за спокойни корекции.</div>
         </details>
         <details class="faq-item">
+          <summary>Мога ли да чуя песента, преди да платя?</summary>
+          <div class="faq-body">Да, откъс от припева, до 30 секунди, безплатно. Попълваш формата, пишеш имейла си на последната стъпка и спираш, без да плащаш. Правим песента и ти пращаме откъса. Ако ти хареса, плащаш и получаваш цялата песен. Демото е по едно на имейл адрес и засега е само за песни на български.</div>
+        </details>
+        <details class="faq-item">
           <summary>Как се плаща?</summary>
           <div class="faq-body">Плащаш цялата сума при поръчката — 19,90 €. Разказваш историята, после отиваш на защитената страница на Stripe и плащаш с карта. Веднага след това получаваш на имейла си електронен документ за продажбата, а ние започваме работа — оттам се броят 24-те часа. Ако предпочиташ банков превод, пиши ни на sales@pesenta.bg.</div>
+        </details>
+        <details class="faq-item">
+          <summary>Мога ли да поръчам песента през ChatGPT?</summary>
+          <div class="faq-body">ChatGPT може да ти помогне да подредиш историята, но поръчката и плащането стават на pesenta.bg. Отваряш <a href="poruchay.html" style="color:var(--orange);">формата</a>, поставяш разказа си и плащаш 19,90 € с карта. Песента идва на имейла ти до 24 часа.</div>
         </details>
         <details class="faq-item">
           <summary>На какъв език може да бъде песента?</summary>

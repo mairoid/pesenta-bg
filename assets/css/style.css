@@ -3653,3 +3653,10 @@ h1, h2, h3, h4, p, li { overflow-wrap: break-word; }
 @media (max-width: 380px) {
   .nachalo-plochka { font-size: var(--fs-sm); min-height: 82px; }
 }
+
+/* Страниците за поводи: „Как се поръчва“ и текстът за ChatGPT (17.12.2026, pomosht.js) */
+.pomosht-buton { margin: var(--sp-6) 0 0; }
+.pomosht { max-width: 760px; }
+.pomosht-tekst { white-space: pre-line; overflow-wrap: anywhere; padding: var(--sp-6); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); color: var(--text); font-size: var(--fs-base); line-height: 1.65; }
+.pomosht-red { display: flex; align-items: center; flex-wrap: wrap; gap: var(--sp-4); margin: var(--sp-4) 0; }
+.pomosht-dreben, #pomosht-status { color: var(--muted); font-size: var(--fs-md); margin: 0; }

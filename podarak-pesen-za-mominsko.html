@@ -99,6 +99,54 @@
        чужд сървър, а нищо не се записваше. -->
   <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js"
           data-cf-beacon='{"token": "902a1340b733442da0ef0ebfe90903dc"}'></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Може ли песента да е от цялата компания приятелки, не само от една от нас?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Да — кажи ни имената или поне групата, от чието име е подаръкът, и я включваме в текста или в посвещението. Много моминско партита поръчват точно така — общ подарък от всички."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Мога ли да поръчам песента през ChatGPT?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "ChatGPT може да ти помогне да подредиш историята, но поръчката и плащането стават на pesenta.bg. Отваряш формата с отбелязан повод „Моминско“, поставяш разказа си и плащаш 19,90 € с карта. Песента идва на имейла ти до 24 часа."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Може ли да остане изненада до самото парти?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Точно за това е направена — булката не получава нищо предварително, цялата комуникация е с теб/организаторката. Пускате я на партито в момента, който изберете."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Трябва ли текстът да е сериозен, или може да е забавен?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ти решаваш тона — от нежна благодарност до закачлив куплет с вътрешни шеги. Повечето моминско поръчки са някъде по средата: топло, но с усмивка."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Може ли песента да е общ подарък от цялата компания?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Да — точно така поръчват повечето моминско партита: обща изненада от приятелките, с техните имена или вътрешни шеги в текста, вместо всяка да купува подарък поотделно."
+      }
+    }
+  ]
+}
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Към съдържанието</a>
@@ -145,6 +193,51 @@
       <a class="btn btn-primary" href="./?povod=%D0%9C%D0%BE%D0%BC%D0%B8%D0%BD%D1%81%D0%BA%D0%BE#order">Поръчай песен за моминско парти — 19,90 €</a>
     </div>
   </article>
+
+  <!-- КАК СЕ ПОРЪЧВА -->
+  <section class="section" id="kak-se-porachva">
+    <div class="container">
+      <div class="section-head">
+        <h2>Как се поръчва песен за моминско парти</h2>
+      </div>
+      <ol class="steps-short">
+        <li><span class="step-num" aria-hidden="true">1</span><p><strong>Избираш за кого е.</strong> Поводът „Моминско“ вече е отбелязан. Добавяш името, стила и гласа, или оставяш избора на нас.</p></li>
+        <li><span class="step-num" aria-hidden="true">2</span><p><strong>Разказваш историята.</strong> Три-четири изречения стигат, писмено или с глас. После плащаш 19,90&nbsp;€ с карта.</p></li>
+        <li><span class="step-num" aria-hidden="true">3</span><p><strong>Получаваш песента</strong> на имейла до 24 часа, или ти връщаме парите. Не е точно? Една корекция е безплатна.</p></li>
+      </ol>
+      <p class="pomosht-buton"><a class="btn btn-primary" href="poruchay.html?povod=mominsko">Започни поръчката</a></p>
+    </div>
+  </section>
+
+  <!-- ПОМОЩ ЗА ИСТОРИЯТА -->
+  <section class="section" id="pomosht-za-istoriyata">
+    <div class="container">
+      <div class="section-head">
+        <h2>Не знаеш какво да разкажеш?</h2>
+        <p>Копирай този текст в ChatGPT. Той ще ти зададе шест въпроса и ще подреди отговорите ти в разказ, който поставяш във формата.</p>
+      </div>
+      <div class="pomosht">
+        <div class="pomosht-tekst" id="pomosht-tekst">Искам да поръчам песен за моминско парти от pesenta.bg. Помогни ми да подредя историята за нея.
+
+Задавай ми въпросите един по един и чакай отговора ми:
+1. Как се казва булката и кои сме ние, приятелките?
+2. Коя обща случка разказваме най-често?
+3. Какъв прякор, навик или лаф има?
+4. Какво искаме да ѝ пожелаем преди сватбата?
+5. Песента да е весела, трогателна или шеговита?
+6. Какво не бива да се споменава?
+
+Накрая събери отговорите ми в разказ до 200 думи. Ползвай само моите отговори, с моите думи. Не добавяй случки, чувства и оценки от себе си. Не пиши текст на песен, него го пишат от pesenta.bg.
+
+После ми напомни да поставя разказа тук: https://pesenta.bg/poruchay.html?povod=mominsko</div>
+        <div class="pomosht-red">
+          <button type="button" class="btn btn-ghost" id="pomosht-kopirai">Копирай текста</button>
+          <span id="pomosht-status" role="status"></span>
+        </div>
+        <p class="pomosht-dreben">Не пиши в ChatGPT фамилии, адреси и телефони, за песента не трябват. Ако ти е по-лесно да говориш, разкажи историята с глас направо във формата.</p>
+      </div>
+    </div>
+  </section>
 
   <!-- ДЕМО ПЕСНИ -->
   <section class="section" id="demo">
@@ -200,6 +293,10 @@
         <details class="faq-item">
           <summary>Може ли песента да е от цялата компания приятелки, не само от една от нас?</summary>
           <div class="faq-body">Да — кажи ни имената или поне групата, от чието име е подаръкът, и я включваме в текста или в посвещението. Много моминско партита поръчват точно така — общ подарък от всички.</div>
+        </details>
+        <details class="faq-item">
+          <summary>Мога ли да поръчам песента през ChatGPT?</summary>
+          <div class="faq-body">ChatGPT може да ти помогне да подредиш историята, но поръчката и плащането стават на pesenta.bg. Отваряш <a href="poruchay.html?povod=mominsko">формата с отбелязан повод „Моминско“</a>, поставяш разказа си и плащаш 19,90&nbsp;€ с карта. Песента идва на имейла ти до 24 часа.</div>
         </details>
         <details class="faq-item">
           <summary>Може ли да остане изненада до самото парти?</summary>
@@ -368,6 +465,7 @@
 </footer>
 
 <script src="assets/js/main.js" defer></script>
+<script src="assets/js/pomosht.js" defer></script>
 <!-- Плаващ бутон за връзка: Viber на мобилно (+359899456326 — ПЛЕЙСХОЛЪР номер, смени с реалния), имейл при десктоп -->
 <a class="float-contact float-contact--mobile" href="viber://chat?number=+359899456326" aria-label="Пиши ни във Viber">
   <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>

@@ -99,6 +99,54 @@
        чужд сървър, а нищо не се записваше. -->
   <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js"
           data-cf-beacon='{"token": "902a1340b733442da0ef0ebfe90903dc"}'></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Подходяща ли е песента за официално тържество с реч?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Да — много клиенти пускат песента точно преди или след официалната реч, като кулминация на вечерта. Можем да композираме в по-тържествен, епичен стил, ако случаят го изисква."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Мога ли да поръчам песента през ChatGPT?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "ChatGPT може да ти помогне да подредиш историята, но поръчката и плащането стават на pesenta.bg. Отваряш формата с отбелязан повод „Юбилей“, поставяш разказа си и плащаш 19,90 € с карта. Песента идва на имейла ти до 24 часа."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Може ли да споменем децата и внуците в текста?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Разбира се — имена на деца, внуци, съпруг/а, дори конкретни спомени от годините, ако искаш песента да звучи като семейна история, разказана на глас."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Юбилеят е фирмен — може ли да получим фактура на компанията?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Да — при поръчката посочваш данните за фактуриране на фирмата в бележките, а ние издаваме документ на нейно име."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Подходящ ли е този подарък за юбилей на родител или баба и дядо?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Точно за такива поводи е най-търсен — песента разказва целия им път, с имена на деца и внуци, ако искаш. По-личен подарък за кръгла годишнина трудно ще намериш."
+      }
+    }
+  ]
+}
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Към съдържанието</a>
@@ -145,6 +193,51 @@
       <a class="btn btn-primary" href="./?povod=%D0%AE%D0%B1%D0%B8%D0%BB%D0%B5%D0%B9#order">Поръчай песен за юбилей — 19,90 €</a>
     </div>
   </article>
+
+  <!-- КАК СЕ ПОРЪЧВА -->
+  <section class="section" id="kak-se-porachva">
+    <div class="container">
+      <div class="section-head">
+        <h2>Как се поръчва песен за юбилей</h2>
+      </div>
+      <ol class="steps-short">
+        <li><span class="step-num" aria-hidden="true">1</span><p><strong>Избираш за кого е.</strong> Поводът „Юбилей“ вече е отбелязан. Добавяш името, стила и гласа, или оставяш избора на нас.</p></li>
+        <li><span class="step-num" aria-hidden="true">2</span><p><strong>Разказваш историята.</strong> Три-четири изречения стигат, писмено или с глас. После плащаш 19,90&nbsp;€ с карта.</p></li>
+        <li><span class="step-num" aria-hidden="true">3</span><p><strong>Получаваш песента</strong> на имейла до 24 часа, или ти връщаме парите. Не е точно? Една корекция е безплатна.</p></li>
+      </ol>
+      <p class="pomosht-buton"><a class="btn btn-primary" href="poruchay.html?povod=jubilej">Започни поръчката</a></p>
+    </div>
+  </section>
+
+  <!-- ПОМОЩ ЗА ИСТОРИЯТА -->
+  <section class="section" id="pomosht-za-istoriyata">
+    <div class="container">
+      <div class="section-head">
+        <h2>Не знаеш какво да разкажеш?</h2>
+        <p>Копирай този текст в ChatGPT. Той ще ти зададе шест въпроса и ще подреди отговорите ти в разказ, който поставяш във формата.</p>
+      </div>
+      <div class="pomosht">
+        <div class="pomosht-tekst" id="pomosht-tekst">Искам да поръчам песен за юбилей от pesenta.bg. Помогни ми да подредя историята за нея.
+
+Задавай ми въпросите един по един и чакай отговора ми:
+1. Как се казва юбилярят, какъв ми е и колко години навършва?
+2. С какво се гордее най-много в живота си?
+3. Коя случка с този човек разказваме в семейството или в компанията?
+4. За какво искаме да благодарим?
+5. Песента да е весела, трогателна или шеговита?
+6. Какво не бива да се споменава?
+
+Накрая събери отговорите ми в разказ до 200 думи. Ползвай само моите отговори, с моите думи. Не добавяй случки, чувства и оценки от себе си. Не пиши текст на песен, него го пишат от pesenta.bg.
+
+После ми напомни да поставя разказа тук: https://pesenta.bg/poruchay.html?povod=jubilej</div>
+        <div class="pomosht-red">
+          <button type="button" class="btn btn-ghost" id="pomosht-kopirai">Копирай текста</button>
+          <span id="pomosht-status" role="status"></span>
+        </div>
+        <p class="pomosht-dreben">Не пиши в ChatGPT фамилии, адреси и телефони, за песента не трябват. Ако ти е по-лесно да говориш, разкажи историята с глас направо във формата.</p>
+      </div>
+    </div>
+  </section>
 
   <!-- ДЕМО ПЕСНИ -->
   <section class="section" id="demo">
@@ -200,6 +293,10 @@
         <details class="faq-item">
           <summary>Подходяща ли е песента за официално тържество с реч?</summary>
           <div class="faq-body">Да — много клиенти пускат песента точно преди или след официалната реч, като кулминация на вечерта. Можем да композираме в по-тържествен, епичен стил, ако случаят го изисква.</div>
+        </details>
+        <details class="faq-item">
+          <summary>Мога ли да поръчам песента през ChatGPT?</summary>
+          <div class="faq-body">ChatGPT може да ти помогне да подредиш историята, но поръчката и плащането стават на pesenta.bg. Отваряш <a href="poruchay.html?povod=jubilej">формата с отбелязан повод „Юбилей“</a>, поставяш разказа си и плащаш 19,90&nbsp;€ с карта. Песента идва на имейла ти до 24 часа.</div>
         </details>
         <details class="faq-item">
           <summary>Може ли да споменем децата и внуците в текста?</summary>
@@ -368,6 +465,7 @@
 </footer>
 
 <script src="assets/js/main.js" defer></script>
+<script src="assets/js/pomosht.js" defer></script>
 <!-- Плаващ бутон за връзка: Viber на мобилно (+359899456326 — ПЛЕЙСХОЛЪР номер, смени с реалния), имейл при десктоп -->
 <a class="float-contact float-contact--mobile" href="viber://chat?number=+359899456326" aria-label="Пиши ни във Viber">
   <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
