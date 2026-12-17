@@ -767,7 +767,8 @@ async function demoTg(n, fail) {
   if (!email) throw new Error("няма имейл");
   const minuti = r ? Math.round((Date.now() - Date.parse(r.created_at)) / 60000) : 0;
 
-  const ep = r ? ezikNaPesenta(r.ezik) : "bg", ek = r ? ezikOtVid(r.vid) : "bg";
+  // PROBA_EZIK=ru|el важи само за пробните PSN-991231-*: истинските взимат езика от брифа.
+  const ep = r ? ezikNaPesenta(r.ezik) : process.env.PROBA_EZIK || "bg", ek = r ? ezikOtVid(r.vid) : process.env.PROBA_EZIK || "bg";
   const dobavka = chuzhdaPesen(ep, d, [izbrana]);   // спира тук, преди нещо да е тръгнало
 
   // Платено ли е, докато се правеше демото? Тогава нищо не тръгва.
