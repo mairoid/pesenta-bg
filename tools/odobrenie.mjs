@@ -767,8 +767,9 @@ async function demoTg(n, fail) {
   if (!email) throw new Error("няма имейл");
   const minuti = r ? Math.round((Date.now() - Date.parse(r.created_at)) / 60000) : 0;
 
-  // PROBA_EZIK=ru|el важи само за пробните PSN-991231-*: истинските взимат езика от брифа.
-  const ep = r ? ezikNaPesenta(r.ezik) : process.env.PROBA_EZIK || "bg", ek = r ? ezikOtVid(r.vid) : process.env.PROBA_EZIK || "bg";
+  // PROBA_EZIK=ru|el|en важи само за пробните PSN-991231-*: истинските взимат езика от брифа.
+  // „drug“ = език извън български, руски и гръцки (от 18.12.2026 и за него се прави демо).
+  const ep = r ? ezikNaPesenta(r.ezik) || "drug" : process.env.PROBA_EZIK || "bg", ek = r ? ezikOtVid(r.vid) : process.env.PROBA_EZIK || "bg";
   const dobavka = chuzhdaPesen(ep, d, [izbrana]);   // спира тук, преди нещо да е тръгнало
 
   // Платено ли е, докато се правеше демото? Тогава нищо не тръгва.
@@ -834,7 +835,7 @@ async function demoTg(n, fail) {
     orderNo: n, proba, ime: d.ime, zaKogo: d.zaKogo, povod: r && r.povod, video: p.video, minuti,
     provereno: new Date().toLocaleTimeString("bg-BG", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Sofia" }),
     zaglavie: d.zaglavie, sek, izbrana, kod: p.kod, staraCena: p.staraCena, novaCena: p.novaCena, email, krediti: Number(d.krediti_suno) || 0,
-    ezikPesen: ep, ezik: ek, kod20: p20 && p20.kod, novaCena20: p20 && p20.novaCena
+    ezikPesen: ep, ezikSurov: r && r.ezik, ezik: ek, kod20: p20 && p20.kod, novaCena20: p20 && p20.novaCena
   }));
   fd.append("title", d.zaglavie + " — припевът");
   fd.append("performer", "pesenta.bg · НЕПЛАТЕНА");

@@ -7,7 +7,7 @@
    (07.12.2026). Писмото е в demo/<токен>.pismo.json; адресът на клиента не се показва. */
 
 import { kamKasata } from "./kasa.js";
-import { imaPrevod, tekstove } from "./ezici.js";
+import { imaDemo, tekstoveDemo } from "./ezici.js";
 const TOKEN_RE = /^\/demo\/([0-9a-f]{16})(\.mp3|\/pismo|\/pismo20|\/pismo0)?$/;
 
 export function demoMatch(pathname) {
@@ -71,14 +71,14 @@ export async function handleDemo(request, env, m) {
   /* 16.12.2026: и касата в евро на този Worker (/kasa/…), не само старите buy.stripe.com. */
   const plashtane = /^https:\/\/(buy\.stripe\.com\/|pesenta-nap\.pesenta-nap\.workers\.dev\/kasa\/)/.test(d.plashtane || "") ? kamKasata(env, d.plashtane) : "https://pesenta.bg";
   /* Страницата е на езика на клиента (17.12.2026): ezik идва от demoPismo, липсва за български. */
-  const ezik = imaPrevod(d.ezik) ? d.ezik : "bg";
+  const ezik = imaDemo(d.ezik) ? d.ezik : "bg";
   const D = ezik === "bg" ? {
     pripev: "Припев", nadzaglavie: "Песен по поръчка · първо слушане", uvodStr: "Ето припева — пусни го:",
     samoPripev: "Това е само припевът.", cyala: "Цялата песен, с куплетите от твоята история, е при теб до 24 часа след плащането.",
     buton: "Хайде да я запеем!", kod: "Кодът е вече в линка, не е нужно да го пишеш.", lozung: "pesenta.bg · песни с история",
     pusni: "Пусни припева", spri: "Спри", porachka: "Поръчка", naslov: "припевът", podpis: "Миро",
     zaglavie: (za) => za ? "Песента за " + za + " вече звучи" : "Песента ти вече звучи"
-  } : { ...tekstove(ezik).demo, naslov: tekstove(ezik).demo.pripev, podpis: tekstove(ezik).podpis };
+  } : { ...tekstoveDemo(ezik).demo, naslov: tekstoveDemo(ezik).demo.pripev, podpis: tekstoveDemo(ezik).podpis };
   // 12.12.2026: страницата е в същия вид като писмото с демото (тъмно, злато, розово-оранжева преливка).
   let kod = "";
   try { kod = new URL(plashtane).searchParams.get("prefilled_promo_code") || ""; } catch (e) { kod = ""; }

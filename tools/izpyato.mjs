@@ -89,18 +89,19 @@ export function sravni(tekst, chasti, ezik) {
 
 export function chetiProverka(fail, ezik) {
   const p = typeof fail === "string" ? JSON.parse(fs.readFileSync(fail, "utf8")) : fail;
-  if (p.ezik !== ezik || !(p.redove > 0)) throw new Error("проверката на изпятото не е за този език");
+  // За руски и гръцки езикът трябва да съвпада; за друг език стига проверката да не е българска.
+  if ((imaPrevod(ezik) ? p.ezik !== ezik : !/^[a-z]{2}$/.test(p.ezik || "") || p.ezik === "bg") || !(p.redove > 0)) throw new Error("проверката на изпятото не е за този език");
   return "разпознати " + p.razpoznati + " от " + p.redove + " реда" +
     (p.neyasni.length ? "; неясни: " + p.neyasni.slice(0, 4).map((x) => "„" + x.red + "“").join(", ") + (p.neyasni.length > 4 ? " и още " + (p.neyasni.length - 4) : "") : "") +
     (p.udareniya.length ? "; съмнително ударение: " + p.udareniya.slice(0, 6).map((u) => u.duma + " (чува се " + (u.i_vyarno ? "и " : "") + u.chuto[0] + ")").join(", ") : "") +
-    (ezik === "ru" ? ". Ударенията на руски не се проверяват автоматично." : ".");
+    (ezik === "ru" ? ". Ударенията на руски не се проверяват автоматично." : ezik === "el" ? "." : ". Ударенията на този език не се проверяват автоматично.");
 }
 
 // Връща добавката към съобщението с текста („“ за българска песен) или хвърля грешка.
 // versii: номерата, за които трябва проверка — [1, 2] при платена, само избраната при демо (решение от 12.12.2026).
 export function chuzhdaPesen(pesen, d, versii = [1, 2]) {
-  if (!imaPrevod(pesen)) return "";
-  if (!String(d.prevod || "").trim()) throw new Error("песента е на " + IME_NA_EZIK[pesen] + " — липсва български превод (prevod)");
+  if (pesen === "bg") return "";
+  if (!String(d.prevod || "").trim()) throw new Error("песента е на " + (IME_NA_EZIK[pesen] || "чужд език") + " — липсва български превод (prevod)");
   if (!/[а-я]/i.test(d.prevod)) throw new Error("prevod не е на български");
   const pr = d.proverka_izpyato || [];
   if (!Array.isArray(pr) || pr.length !== versii.length) throw new Error("липсва проверката на изпятото: трябва по един файл за версия " + versii.join(" и ") + " (proverka_izpyato)");
@@ -126,7 +127,8 @@ function sluhay(mp3, ezik, chast) {
 
 if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename) {
   const [mp3, txt, ezik, izhod] = process.argv.slice(2);
-  if (!izhod || !imaPrevod(ezik)) { console.error("node tools/izpyato.mjs <песен.mp3> <текст.txt> ru|el <изход.json>"); process.exit(2); }
+  // Езикът е кодът на Whisper с две букви (ru, el, en, de, sr, tr…). Ударения се гледат само за гръцки.
+  if (!izhod || !/^[a-z]{2}$/.test(ezik || "") || ezik === "bg") { console.error("node tools/izpyato.mjs <песен.mp3> <текст.txt> <ru|el|en|de|…> <изход.json>"); process.exit(2); }
   // Whisper товари всички ядра; с нисък приоритет стражът и другите поръчки не чакат (наследява се).
   try { os.setPriority(os.constants.priority.PRIORITY_LOW); } catch { /* по желание */ }
   const tekst = fs.readFileSync(txt, "utf8");

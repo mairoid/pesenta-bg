@@ -2,7 +2,7 @@
 // Ползва ги tools/odobrenie.mjs (командите neplateni, demo-zapochni, demo-tg) и тестът
 // tools/demo-proba.mjs. Веригата е описана в worker/src/telegram.js.
 
-import { IME_NA_EZIK, ezikNaPesenta, imaPrevod, tekstove } from "../worker/src/ezici.js";
+import { IME_NA_EZIK, ezikOtVid, imaDemo, imeNaEzika, tekstoveDemo } from "../worker/src/ezici.js";
 
 export const DEMO_MIN_MIN = 15;         // толкова минути след брифа не се пипа: клиентът може още да плаща
 export const DEMO_MAX_CH = 24;          // по-стар бриф не получава демо
@@ -43,8 +43,9 @@ export function demoReshenie(r, segaMs, k) {
   if (minuti > maxCh * 60) prichini.push("брифът е по-стар от " + maxCh + " часа");
   if (!IMEIL_RE.test(email)) prichini.push("без имейл");
   else if (VATRESHNI.test(email)) prichini.push("вътрешен адрес (проба)");
-  if (/\(EN\)/.test(String(r.vid || ""))) prichini.push("поръчка от английския сайт");
-  if (ezikNaPesenta(r.ezik) === null) prichini.push("език: " + r.ezik);
+  /* 18.12.2026, Мирослав: „да правим демото за всички езици“. Езикът на песента и английският
+     сайт вече не са причина. Остава само песен с видео от чужда форма: за нея няма текст. */
+  if (String(p.plan || "") === "pesenVideo" && ezikOtVid(r.vid) !== "bg") prichini.push("песен с видео от чужда форма");
   if (/ваучер/i.test(String(r.vid || ""))) prichini.push("ваучер");
   const obem = ["razkaz", "qualities", "jokes", "must_have"].map((f) => String(p[f] || "")).join(" ").trim().length +
     (p.razkaz ? 0 : String(r.razkaz || "").trim().length);
@@ -105,8 +106,8 @@ export async function demoPismo(d) {
 
   /* Език на КЛИЕНТА (17.12.2026): „ru“/„el“ само от /ru/ и /el/. Руска песен, поръчана от
      българската форма, е с българско писмо. zaKogo за тях идва вече в правилния падеж. */
-  const ezik = imaPrevod(d.ezik) ? d.ezik : "bg";
-  const L = ezik === "bg" ? null : tekstove(ezik), D = L && L.demo;
+  const ezik = imaDemo(d.ezik) ? d.ezik : "bg";
+  const L = ezik === "bg" ? null : tekstoveDemo(ezik), D = L && L.demo;
   if (L && c.video) throw new Error("няма текст за видео на " + ezik);
 
   const F = "font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Helvetica Neue',Arial,sans-serif;";
@@ -223,7 +224,7 @@ export function demoNadpis(d) {
     "Бриф: преди " + (d.minuti >= 120 ? Math.round(d.minuti / 60) + " ч" : d.minuti + " мин") + " · плащане няма (проверено " + d.provereno + ")",
     "„" + d.zaglavie + "“ — припевът, " + mss(d.sek) + ", от версия " + d.izbrana,
     "Писма: без отстъпка " + d.staraCena + " · " + d.kod + " → " + d.novaCena + (d.kod20 ? " · " + d.kod20 + " → " + d.novaCena20 : " · 20 % няма за този пакет"),
-    ...(d.ezikPesen && d.ezikPesen !== "bg" ? ["🌍 Песента е на " + IME_NA_EZIK[d.ezikPesen] + ", писмото е на " + IME_NA_EZIK[d.ezik || "bg"] + ". Преводът е в текста горе."] : []),
+    ...(d.ezikPesen && d.ezikPesen !== "bg" ? ["🌍 Песента е на " + imeNaEzika(d.ezikPesen, d.ezikSurov) + ", писмото е на " + IME_NA_EZIK[d.ezik || "bg"] + ". Преводът е в текста горе."] : []),
     "До: " + d.email,
     "Suno: " + d.krediti + " кр.",
     "",

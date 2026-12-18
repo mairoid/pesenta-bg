@@ -80,8 +80,9 @@ glava("правилата");
   proveri(demoReshenie(r(25 * 60), SEGA).reshenie === "propusni", "над 24 часа — не");
   proveri(demoReshenie(r(30, { email: "" }), SEGA).reshenie === "propusni", "без имейл — не");
   proveri(demoReshenie(r(30, { email: "proba@pesenta.bg" }), SEGA).reshenie === "propusni", "вътрешен адрес — не");
-  proveri(demoReshenie(r(30, {}, { vid: "пълна форма (EN)" }), SEGA).reshenie === "propusni", "английският сайт — не");
-  proveri(demoReshenie(r(30, {}, { ezik: "English" }), SEGA).reshenie === "propusni", "друг език — не");
+  proveri(demoReshenie(r(30, {}, { vid: "пълна форма (EN)" }), SEGA).reshenie === "demo", "английският сайт — да (от 18.12)");
+  proveri(demoReshenie(r(30, {}, { ezik: "English" }), SEGA).reshenie === "demo", "друг език — да (от 18.12)");
+  proveri(demoReshenie(r(30, { plan: "pesenVideo" }, { vid: "пълна форма (EN)" }), SEGA).reshenie === "propusni" && demoReshenie(r(30, { plan: "pesenVideo" }), SEGA).reshenie === "demo", "песен с видео: от чужда форма не, от българската да");
   proveri(demoReshenie(r(30, { razkaz: "Запознахме се" }, { razkaz: "Запознахме се" }), SEGA).reshenie === "demo", "разказ от две думи — да (от 11.12 демо за всеки с имейл)");
   proveri(demoReshenie(r(30, { event_date: "2026-12-01" }), SEGA).reshenie === "propusni", "поводът мина — не");
   proveri(demoReshenie(r(30, { event_date: "2026-12-24" }), SEGA).reshenie === "demo", "поводът предстои — да");
@@ -394,7 +395,7 @@ glava("бележки към неплатени, „Пробвай пак“, /s
   proveri(demoReshenie(r(30), SEGA, { ...I, demoNaImeil: true, dnes: DEMO_NA_DEN }).reshenie === "demo", "поискано: таванът за деня и „едно на адрес“ не спират");
   proveri(demoReshenie(r(30), SEGA, { ...I, platilDrug: true }).reshenie === "propusni", "поискано, но вече платил → не");
   proveri(demoReshenie(r(30, { email: "" }), SEGA, I).reshenie === "propusni", "поискано, но без имейл → не");
-  proveri(demoReshenie(r(30, {}, { ezik: "English" }), SEGA, I).reshenie === "propusni", "поискано, но на друг език → не");
+  proveri(demoReshenie(r(30, {}, { ezik: "English" }), SEGA, I).reshenie === "demo", "поискано, на друг език → да");
 }
 
 console.log(gr ? "FAIL: " + gr + " паднаха, " + ok + " минаха" : "OK: " + ok + " проверки");

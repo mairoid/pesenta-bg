@@ -13,7 +13,8 @@
 
 export const IME_NA_EZIK = { bg: "български", ru: "руски", el: "гръцки", en: "английски" };
 
-/* Език на песента: "bg" | "ru" | "el" или null — друг или смесен език, остава ръчен. */
+/* Език на песента: "bg" | "ru" | "el" или null — друг или смесен език. От 18.12.2026 (Мирослав:
+   „да правим демото за всички езици“) null вече не спира демото; платената остава ръчна. */
 export function ezikNaPesenta(ezik) {
   /* Чиповете дават „Гръцки“; руският се пише на ръка: „Друг: руски“, „руски език“. */
   const s = String(ezik || "").trim().toLowerCase().replace(/^друг\s*[:,+-]?\s*(?=\S)/, "").replace(/\s+език$/, "");
@@ -28,8 +29,36 @@ export function ezikOtVid(vid) {
 }
 
 export const imaPrevod = (e) => e === "ru" || e === "el";
+/* Писмото и страницата с демото ги има и на английски. */
+export const imaDemo = (e) => imaPrevod(e) || e === "en";
+/* Как да се каже езикът на песента в съобщение: „руски“ или, за непознат, както го е писал клиентът. */
+export const imeNaEzika = (kod, surov) => IME_NA_EZIK[kod] || ("„" + String(surov || "друг език").trim() + "“");
 
 const T = {
+  /* Английски (18.12.2026): само за писмото и страницата с демото. Напомнянията и бележката на
+     английски са в index.js отпреди; доставката за английския сайт остава ръчна. */
+  en: {
+    podatel: "Pesenta",
+    podzaglavie: "A song made for you",
+    pozdrav: "Best,", podpis: "Miro",
+    zdravey: (ime) => "Hi" + (ime ? " " + ime : "") + "!",
+    demo: {
+      tema: "Listen to the chorus of your song ♪",
+      nadzaglavie: "Custom song · first listen",
+      zaglavie: (za) => za ? "The song for " + za + " is already playing" : "Your song is already playing",
+      uvod: "We have started. Here is the chorus — press play:",
+      uvodStr: "Here is the chorus — press play:",
+      pripev: "Chorus",
+      cyala: "The full song, with the verses from your story, will be with you within 24 hours of payment.",
+      samoPripev: "This is only the chorus.",
+      buton: "Let's sing the whole song!",
+      kod: "The code is already in the link, you don't need to type it.",
+      prikachen: "The chorus is also attached to this email. If you no longer need the song, there is nothing you need to do.",
+      lozung: "pesenta.bg · songs with a story",
+      pusni: "Play the chorus", spri: "Stop", porachka: "Order", nyama: "This page is no longer here."
+    }
+  },
+
   ru: {
     podatel: "Pesenta",
     podzaglavie: "Песня на заказ",
@@ -181,6 +210,12 @@ const T = {
     }
   }
 };
+
+export function tekstoveDemo(e) {
+  if (!imaDemo(e)) throw new Error("няма текст за демо на език " + e);
+  return T[e];
+}
+export const podatelNa = (e) => (imaDemo(e) ? T[e].podatel : "");
 
 export function tekstove(e) {
   if (!imaPrevod(e)) throw new Error("няма текстове за език " + e);
