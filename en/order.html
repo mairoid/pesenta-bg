@@ -303,9 +303,19 @@
 
     <div class="dolu">
       <button type="button" class="napred" id="btn-next">Next</button>
+      <button type="button" class="napred tih" id="btn-otkas" style="margin-top:10px;" hidden>Send me a free sample first</button>
       <p class="cena" id="cena"><b>€19.90</b> · ready within 24 hours or your money back</p>
     </div>
   </form>
+
+  <!-- Безплатен откъс без каса (18.12.2026): показва го order.js след бутона #btn-otkas. -->
+  <div class="success-box" id="otkas-gotovo" tabindex="-1" hidden>
+    <h2>Your request is in</h2>
+    <p>We'll make your song and email the chorus, up to 30 seconds, to <strong id="otkas-email"></strong>. If you can't find it, check your spam folder.</p>
+    <p style="margin-top:0.8rem;">Don't want to wait? Pay now and the full song is yours within 24 hours.</p>
+    <p style="margin-top:1rem;"><a class="btn btn-primary" id="otkas-kasa" href="./">Pay now · €19.90</a></p>
+    <p class="hint" style="margin-top:0.8rem;">The free sample is the chorus of your own song, one per email address. Questions? Email <a href="mailto:sales@pesenta.bg">sales@pesenta.bg</a>.</p>
+  </div>
 
   <!-- Вижда се само ако касата не може да се отвори направо (изключени плащания). -->
   <div class="success-box" id="success-box" hidden>

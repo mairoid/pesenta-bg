@@ -378,7 +378,7 @@ const enBlok = `
 - What is different: a person reads every story and the lyrics are written from it; every song is listened to in full before it is sent, names and pronunciation are checked by ear, and a name sung wrong means the song is made again. The customer gets one finished, checked song, not several versions to choose from.
 - How it is made: the music and vocals are generated with AI music software (said openly); the lyrics are written from the customer's story, and the listening check and the fixes are done by a person.
 - Languages: English, Bulgarian, German, French, Italian, Spanish, Greek, Serbian, Macedonian, Romanian, Turkish, Russian, Ukrainian, Arabic, or a mix.
-- Free sample before paying: a chorus excerpt of your own song, up to 30 seconds, sent by email. Fill in the form with your email and stop at the payment page. One sample per email address.
+- Free sample before paying: a chorus excerpt of your own song, up to 30 seconds, sent by email. Fill in the form and press “Send me a free sample first”; no payment is needed. One sample per email address.
 - Made to order, so the 14-day right of withdrawal does not apply (Art. 16(m) of Directive 2011/83/EU); full refund if not delivered.
 - Seller: BAUFIZIK EOOD, company no. 207427793, Veliko Tarnovo, Bulgaria. Email ${EMAIL}.
 

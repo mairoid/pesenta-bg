@@ -374,6 +374,8 @@
     });
     btnBack.style.visibility = step === 1 ? "hidden" : "visible";
     btnNext.textContent = step === TOTAL_STEPS ? posledenNadpis() : t2("Напред →", "Next →");
+    var bo = document.getElementById("btn-otkas");
+    if (bo) bo.hidden = step !== TOTAL_STEPS;
     clearError();
     if (step === TOTAL_STEPS) {
       renderSummary();
@@ -861,10 +863,8 @@
 
   /* Брифът към нашата база (Worker /brief). Вика се два пъти: при започната поръчка
      (ranoZapishi) и при изпращането — със същия номер, второто презаписва първото. */
-  function pratiBrifa(d, orderNo, vid) {
-    try {
-      if (navigator.sendBeacon) {
-        navigator.sendBeacon(BRIEF_ENDPOINT, new Blob([JSON.stringify({
+  function brifTyalo(d, orderNo, vid) {
+    return {
           order_no: orderNo,
           vid: vid,
           povod: d.occasion || "",
@@ -890,10 +890,78 @@
           landing: atr("psn_landing"),
           ref_parvi: atr("psn_ref"),
           ref_posleden: document.referrer || ""
-        })], { type: "text/plain;charset=UTF-8" }));
+    };
+  }
+  function pratiBrifa(d, orderNo, vid) {
+    try {
+      if (navigator.sendBeacon) {
+        navigator.sendBeacon(BRIEF_ENDPOINT, new Blob([JSON.stringify(brifTyalo(d, orderNo, vid))], { type: "text/plain;charset=UTF-8" }));
       }
     } catch (e) { /* брифът към worker-а е допълнителен път; писмото през FormSubmit остава */ }
   }
+
+  /* ---------- Безплатен откъс без каса (18.12.2026) ----------
+     Вторият бутон на последния екран (#btn-otkas, само в en/order.html). Същите проверки
+     като за плащане; брифът отива в /brief с „· иска откъс“ и чакаме отговора (fetch, не
+     beacon), защото после обещаваме писмо. Автоматът прави откъса за всеки неплатен бриф
+     с имейл. Снимките и писмото до нас тръгват във фон. Пътят към касата не е пипан. */
+  var btnOtkas = document.getElementById("btn-otkas"), otkasGotovo = document.getElementById("otkas-gotovo");
+  function otkasIzprati() {
+    var d = collectData(), t = calcTotal();
+    var orderNo = rannoNo || genOrderNo();
+    var brief = buildBrief(d, orderNo);
+    var etiket = btnOtkas.textContent;
+    btnNext.disabled = true; btnOtkas.disabled = true;
+    btnOtkas.textContent = t2("Изпращане…", "Sending…");
+    var chas = null, ac = window.AbortController ? new AbortController() : null;
+    if (ac) chas = setTimeout(function () { ac.abort(); }, 15000);
+    fetch(BRIEF_ENDPOINT, {
+      method: "POST", headers: { "Content-Type": "text/plain;charset=UTF-8" },
+      body: JSON.stringify(brifTyalo(d, orderNo, (EN ? "пълна форма (EN)" : "пълна форма") + " · иска откъс")),
+      signal: ac ? ac.signal : undefined
+    }).then(function (r) { clearTimeout(chas); if (!r.ok) throw new Error("HTTP " + r.status); })
+      .then(function () {
+        trackPlausible("Sample Requested", { plan: planNadpis(), method: "wizard" });
+        if (rannoChasovnik) { clearTimeout(rannoChasovnik); rannoChasovnik = null; }
+        rannoNo = null; rannoPrateno = kontaktOtpechatak(d);
+        try {
+          sessionStorage.removeItem("psn_ranno_no");
+          sessionStorage.setItem("psn_ranno_prateno", rannoPrateno);
+          localStorage.setItem("pesenta_lang", EN ? "en" : "bg");
+          localStorage.removeItem("pesenta_draft");
+        } catch (e) { /* без запис */ }
+        try {
+          var payload = podgotviPismo(d, orderNo, t, brief);
+          payload["Иска"] = "безплатен откъс преди плащане (не е стигнал до касата)";
+          snimkiKamWorker(orderNo).catch(function () {});
+          fetch(FORM_ENDPOINT, { method: "POST", keepalive: true, headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(payload) }).catch(function () {});
+        } catch (e) { /* писмото до нас е удобство */ }
+        var c = window.PESENTA_PAYMENTS, pl = c && c.enabled && c.paymentLinks;
+        var link = pl && (state.plan === "pesenVideo" ? pl.pesenVideo : ((EN && pl.pesenEn) || pl.pesen));
+        var em = document.getElementById("otkas-email"), ka = document.getElementById("otkas-kasa");
+        if (em) em.textContent = d.email || "";
+        if (ka) {
+          if (link) ka.href = link + (link.indexOf("?") === -1 ? "?" : "&") + "client_reference_id=" + encodeURIComponent(orderNo) +
+            (d.email ? "&prefilled_email=" + encodeURIComponent(d.email) : "") + "&locale=" + (EN ? "auto" : "bg");
+          else ka.hidden = true;
+        }
+        form.hidden = true;
+        otkasGotovo.hidden = false;
+        otkasGotovo.focus({ preventScroll: true });
+        window.scrollTo(0, 0);
+      })
+      .catch(function () {
+        clearTimeout(chas);
+        btnNext.disabled = false; btnOtkas.disabled = false; btnOtkas.textContent = etiket;
+        showError(t2("Не успяхме да изпратим заявката. Опитай пак след малко или ни пиши на " + ORDER_EMAIL + ".", "We couldn't send your request. Please try again in a moment, or email " + ORDER_EMAIL + "."));
+      });
+  }
+  if (btnOtkas && otkasGotovo) btnOtkas.addEventListener("click", function () {
+    clearError();
+    var err = validateStep(TOTAL_STEPS);
+    if (err) { funiya("Order Step", "откъс спира: " + err.field); showError(err.msg, err.field); return; }
+    otkasIzprati();
+  });
 
   /* ---------- Започната поръчка (10.12.2026) ----------
      От 72 стигнали до последния екран 62 си тръгваха, без да натиснат бутона — и от тях

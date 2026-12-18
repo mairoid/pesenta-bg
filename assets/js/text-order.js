@@ -882,6 +882,13 @@
     });
   })();
 
+  /* Безплатен откъс без каса (18.12.2026, английската форма): вторият бутон минава през същите
+     проверки, записва заявката в /brief с „иска откъс“ и показва панела #text-gotovo. Автоматът
+     прави откъса за всеки неплатен бриф с имейл. Бутонът го има само където е в разметката. */
+  var otkasBtn = document.getElementById("text-otkas"), gotovoEl = document.getElementById("text-gotovo");
+  var iskaOtkas = false;
+  if (otkasBtn && gotovoEl) otkasBtn.addEventListener("click", function () { iskaOtkas = true; sendBtn.click(); });
+
   sendBtn.addEventListener("click", function () {
     clearFail();
     /* Запис, който още тече, се приключва първо — иначе последните думи и самият
@@ -891,6 +898,7 @@
       window.__glasSpri().then(function () { sendBtn.click(); });
       return;
     }
+    var otkas = iskaOtkas; iskaOtkas = false;
     var story = storyEl.value.trim();
     if (!story) { fail(t("Разкажи накратко за кого е песента и повода.", "Tell us briefly who the song is for and the occasion.")); return; }
     var emailEl = document.getElementById("text-email");
@@ -987,11 +995,13 @@
     };
     if (vch) fields["Ваучер"] = vchOpis;
 
+    if (vch) otkas = false;
     /* С ваучер поръчката се помни чак когато Worker-ът приеме кода (долу). */
     if (!vch) rememberOrder(orderNo);
 
     sendBtn.disabled = true;
-    sendBtn.textContent = vch ? "Изпращаме разказа…" : t("Отваряме плащането…", "Opening checkout…");
+    if (otkas) { otkasBtn.disabled = true; otkasBtn.textContent = t("Изпращаме…", "Sending…"); }
+    else sendBtn.textContent = vch ? "Изпращаме разказа…" : t("Отваряме плащането…", "Opening checkout…");
     /* blagodarim.html е една за двата езика (там връща Stripe) — по този запис
        праща английския клиент на en/thank-you.html. */
     try { localStorage.setItem("pesenta_lang", EN ? "en" : "bg"); } catch (e) {}
@@ -1004,7 +1014,7 @@
     function briefTyalo() {
       return {
         order_no: orderNo,
-        vid: (EN ? "бърза текстова (EN)" : "бърза текстова") + (vch ? " (ваучер)" : ""),
+        vid: (EN ? "бърза текстова (EN)" : "бърза текстова") + (vch ? " (ваучер)" : "") + (otkas ? " · иска откъс" : ""),
         povod: fields["Повод"],
         event_date: eventDate,
         stilove: fields["Стилове"],
@@ -1085,6 +1095,36 @@
        FormSubmit — клиентът не бива да спира пред касата заради нас. Но
        вече има и трети предпазител: ако до плащането разказ няма, писмото
        за плащане идва с [БЕЗ РАЗКАЗ] в темата. */
+    /* Откъс: заявката трябва да е стигнала, преди да обещаем нещо — затова fetch с отговор,
+       не beacon. Снимките и известието тръгват след това и не бавят панела. */
+    if (otkas) {
+      var otkasEtiket = t("Първо безплатен откъс", "Send me a free sample first");
+      var chas = null, ac = window.AbortController ? new AbortController() : null;
+      if (ac) chas = setTimeout(function () { ac.abort(); }, 15000);
+      fetch(BRIEF_ENDPOINT, { method: "POST", headers: { "Content-Type": "text/plain;charset=UTF-8" }, body: JSON.stringify(briefTyalo()), signal: ac ? ac.signal : undefined })
+        .then(function (r) { clearTimeout(chas); if (!r.ok) throw new Error("HTTP " + r.status); })
+        .then(function () {
+          if (window.plausible) window.plausible("Sample Requested", { props: { method: "text-quick" } });
+          pratiSnimki(orderNo).then(function (lipsvat) {
+            snimkiVPismoto(fd, orderNo, lipsvat);
+            return fetch(FORM_ENDPOINT, { method: "POST", headers: { "Accept": "application/json" }, body: fd });
+          }).catch(function () {});
+          sendBtn.hidden = true; otkasBtn.hidden = true;
+          var em = document.getElementById("text-gotovo-email"), ka = document.getElementById("text-gotovo-kasa");
+          if (em) em.textContent = email;
+          if (ka) ka.href = paymentUrl(orderNo, email);
+          gotovoEl.hidden = false;
+          gotovoEl.focus({ preventScroll: true });
+          gotovoEl.scrollIntoView({ block: "center" });
+        })
+        .catch(function () {
+          clearTimeout(chas);
+          sendBtn.disabled = false; otkasBtn.disabled = false; otkasBtn.textContent = otkasEtiket;
+          fail(t("Не успяхме да изпратим заявката. Опитай пак след малко или ни пиши на sales@pesenta.bg.", "We couldn't send your request. Please try again in a moment, or email sales@pesenta.bg."));
+        });
+      return;
+    }
+
     try {
       if (navigator.sendBeacon) {
         navigator.sendBeacon(BRIEF_ENDPOINT, new Blob([JSON.stringify(briefTyalo())], { type: "text/plain;charset=UTF-8" }));
