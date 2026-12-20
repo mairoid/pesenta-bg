@@ -121,7 +121,9 @@
         <div class="chips" id="occasion-chips" data-single>
           <!-- Редът следва картите „Има повод? Има песен.“ на началната и чиповете в бързата
                форма (21.09.2026); след тях са поводите без карта и „Друго“. POVOD_MAP в order.js
-               предизбира чипа по ?povod=<slug>. tools/povod-proba.js пази списъците да съвпадат. -->
+               предизбира чипа по ?povod=<slug>. tools/povod-proba.js пази списъците да съвпадат.
+               20.12.2026: „За мама“, „За учител“, „За кумовете“, „За ловец“ и „За приятел“ не са
+               поводи, а казват за кого е песента — избират се от „Какъв ти е този човек?“. -->
           <span class="chip" data-value="Рожден ден">Рожден ден</span>
           <span class="chip" data-value="Сватба">Сватба</span>
           <span class="chip" data-value="Ергенско">Ергенско</span>
@@ -134,16 +136,11 @@
           <span class="chip" data-value="Годеж">Годеж</span>
           <span class="chip" data-value="Абитуриентски бал">Абитуриентски бал</span>
           <span class="chip" data-value="Имен ден">Имен ден</span>
-          <span class="chip" data-value="За мама">За мама</span>
           <span class="chip" data-value="Пълнолетие">Пълнолетие</span>
           <span class="chip" data-value="Фирмено събитие">Фирмено събитие</span>
           <span class="chip" data-value="Дипломиране">Дипломиране</span>
           <span class="chip" data-value="Нов дом">Нов дом</span>
-          <span class="chip" data-value="За учител">За учител</span>
-          <span class="chip" data-value="За кумовете">За кумовете</span>
-          <span class="chip" data-value="За ловец">За ловец</span>
           <span class="chip" data-value="Признание в любов">Признание в любов</span>
-          <span class="chip" data-value="За приятел">За приятел</span>
           <span class="chip" data-value="Коледа">Коледа</span>
           <span class="chip" data-value="Нова година">Нова година</span>
           <span class="chip" data-value="Свети Валентин">Свети Валентин</span>
@@ -174,6 +171,9 @@
             <option>Баба / Дядо</option>
             <option>Кръстник / Кръстница</option>
             <option>Треньор</option>
+            <option>Учител</option>
+            <option>Кумове</option>
+            <option>Ловец</option>
             <option>Колега</option>
             <option>Шеф</option>
             <option>Песента е за мен</option>

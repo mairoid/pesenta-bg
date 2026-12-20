@@ -34,7 +34,11 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     (s.match(/poruchka\.html\?[^"#]*/g) || []).forEach(u => {
       const p = new URLSearchParams(u.split("?")[1].replace(/&amp;/g, "&"));
       const pv = p.get("povod"), za = p.get("za");
-      if (pv && (!POVOD[pv] || poruchka.indexOf('data-value="' + POVOD[pv] + '"') < 0)) lipsi.push(f + " → povod=" + pv);
+      /* 20.12.2026: mama/uchitel/kumove/lovec вече не са чипове за повод — order.js (POVOD_KAM_ZA)
+         ги превръща в избор на човека, затова за тях се търси опция в „Какъв ти е този човек?“. */
+      const kamZa = { mama: "Майка / Баща", uchitel: "Учител", kumove: "Кумове", lovec: "Ловец" }[pv];
+      if (pv && kamZa) { if (poruchka.indexOf("<option>" + kamZa + "</option>") < 0) lipsi.push(f + " → povod=" + pv + " (няма опция " + kamZa + ")"); }
+      else if (pv && (!POVOD[pv] || poruchka.indexOf('data-value="' + POVOD[pv] + '"') < 0)) lipsi.push(f + " → povod=" + pv);
       if (za && (!ZA[za] || poruchka.indexOf("<option>" + ZA[za] + "</option>") < 0)) lipsi.push(f + " → za=" + za);
     });
   });
