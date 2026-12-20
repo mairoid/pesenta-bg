@@ -1137,12 +1137,14 @@
     function kasaVednazh() { if (kamKasata) return; kamKasata = true; toPayment(); }
     pratiSnimki(orderNo).then(function (lipsvat) {
       snimkiVPismoto(fd, orderNo, lipsvat);
-      setTimeout(kasaVednazh, 8000);
-      return fetch(FORM_ENDPOINT, { method: "POST", headers: { "Accept": "application/json" }, body: fd })
-        .then(function (res) {
-          if (!res.ok) throw new Error("HTTP " + res.status);
-          return res.json();
-        });
+      /* 20.12.2026: касата не чака FormSubmit изобщо — както в order.js от 10.12. Услугата
+         отговаря за 9–18 s и бутонът висеше до 8 s на „Отваряме плащането…“. Писмото тръгва
+         във фон (keepalive го довършва след смяната на страницата; полетата са само текст,
+         под границата от 64 KB); брифът вече е в базата през beacon-а горе. */
+      try {
+        fetch(FORM_ENDPOINT, { method: "POST", keepalive: true, headers: { "Accept": "application/json" }, body: fd })
+          .catch(function () { /* писмото е удобство */ });
+      } catch (e) { /* без писмо */ }
     }).then(kasaVednazh).catch(kasaVednazh);
   });
 })();
