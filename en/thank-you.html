@@ -188,6 +188,17 @@
 
 <script src="../assets/js/main.js?v=24075986" defer></script>
 <script>
+/* 20.12.2026: платено е — черновата на формата, стъпката и номерът на поръчката вече не
+   трябват. order.js ги пази до тук, за да не намери празна форма човек, върнал се от касата. */
+try {
+  if (/[?&]session_id=/.test(location.search)) {
+    localStorage.removeItem("pesenta_draft");
+    sessionStorage.removeItem("psn_stapka");
+    sessionStorage.removeItem("psn_ranno_no");
+  }
+} catch (e) { /* без достъп до паметта — нищо за чистене */ }
+</script>
+<script>
 /* Същото като в blagodarim.html: Stripe връща с ?session_id=, а webhook-ът,
    който издава документа, може да закъснее секунда-две — питаме няколко пъти. */
 (function () {

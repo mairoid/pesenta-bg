@@ -366,6 +366,9 @@
 
   function goTo(step) {
     state.step = step;
+    /* 20.12.2026: стъпката се помни за този раздел — при презареждане и при „назад“ от
+       касата формата се отваря, където е бил човекът, а не на първия въпрос. */
+    try { sessionStorage.setItem("psn_stapka", String(step)); } catch (e) { /* без запис */ }
     document.querySelectorAll(".wizard-step").forEach(function (s) {
       s.classList.toggle("current", Number(s.getAttribute("data-step")) === step);
     });
@@ -856,6 +859,13 @@
       sessionStorage.removeItem("psn_ranno_no");
       sessionStorage.setItem("psn_ranno_prateno", rannoPrateno);
     } catch (e) { /* без запис */ }
+    /* 20.12.2026: при право на касата номерът остава. Който натисне „назад“ в Stripe и
+       плати втори път, презаписва същата поръчка, вместо да отвори втора със същия разказ.
+       blagodarim.html го чисти след плащане — следващата поръчка там вече е нова. */
+    if (imaDirektnaKasa()) {
+      rannoNo = orderNo;
+      try { sessionStorage.setItem("psn_ranno_no", orderNo); } catch (e) { /* без запис */ }
+    }
 
     var payload = podgotviPismo(d, orderNo, t, brief);
     izpratiSled(orderNo, t, d, brief, payload);
@@ -1224,6 +1234,8 @@
     /* запази в „Моите заявки“ */
     try {
       var orders = JSON.parse(localStorage.getItem("pesenta_orders") || "[]");
+      /* същият номер втори път (върнал се е от касата) — един ред, не два */
+      orders = orders.filter(function (o) { return o && o.no !== orderNo; });
       orders.unshift({
         no: orderNo,
         date: new Date().toISOString().slice(0, 10),
@@ -1232,7 +1244,9 @@
         status: t2("Приета", "Received")
       });
       localStorage.setItem("pesenta_orders", JSON.stringify(orders));
-      localStorage.removeItem("pesenta_draft");
+      /* 20.12.2026: при право на касата черновата ОСТАВА — „назад“ от Stripe връщаше
+         празна форма на първия въпрос. Трие я страницата „Благодарим“ след плащане. */
+      if (!imaDirektnaKasa()) localStorage.removeItem("pesenta_draft");
     } catch (e) { /* localStorage недостъпен — не е фатално */ }
 
     /* Право на касата (poruchay.html). Само при пълна цена: връзката на Stripe е за
@@ -1448,6 +1462,35 @@
       if (applyBtn) applyBtn.click();
     }
   }
+
+  /* 20.12.2026: кодът от черновата. Досега след презареждане стоеше в полето, но не беше
+     приложен — бутонът показваше пълната цена и касата не получаваше кода. */
+  if (!state.promoCode) {
+    var promoOtChernova = val("promo").toUpperCase();
+    if (promoOtChernova && PROMOS[promoOtChernova]) applyPromo();
+  }
+
+  /* Презареждане или „назад“/„напред“ в браузъра: обратно на въпроса, до който е стигнал.
+     Само тогава — който идва по връзка (плочка от началната, реклама), започва отначало. */
+  try {
+    var navVid = (performance.getEntriesByType("navigation")[0] || {}).type;
+    var stapkaPredi = Number(sessionStorage.getItem("psn_stapka"));
+    var imaChernova = !!localStorage.getItem("pesenta_draft");
+    if ((navVid === "reload" || navVid === "back_forward") && imaChernova &&
+        stapkaPredi > 1 && stapkaPredi <= TOTAL_STEPS && state.step === 1) goTo(stapkaPredi);
+  } catch (e) { /* остава на първия въпрос */ }
+
+  /* Safari връща страницата от кеша си (bfcache) точно както е била при тръгването към
+     касата — с изключен бутон „Изпращане…“. Без това човек, върнал се от Stripe, не може
+     да плати. Номерът на поръчката е същият (submitOrder го пази). */
+  window.addEventListener("pageshow", function (e) {
+    if (!e.persisted) return;
+    btnNext.disabled = false;
+    btnNext.textContent = state.step === TOTAL_STEPS ? posledenNadpis() : t2("Напред →", "Next →");
+    var bo2 = document.getElementById("btn-otkas");
+    if (bo2) bo2.disabled = false;
+    form.dispatchEvent(new Event("input", { bubbles: true }));   /* forma.js пише своя надпис */
+  });
 
   renderSummary();
   renderMyOrders();

@@ -220,9 +220,13 @@
      лента и главата и покриваше реда под заглавието. Сега излиза при първото превъртане или
      докосване, или след 6 s — до тогава нищо не се зарежда (пикселът чака съгласие). */
   if (!izbor) {
-    var izlez = function () {
+    var izlez = function (e) {
       window.removeEventListener("scroll", izlez); window.removeEventListener("pointerdown", izlez); window.removeEventListener("keydown", izlez);
-      clearTimeout(tm); pokaji();
+      clearTimeout(tm);
+      /* 20.12.2026: при докосване лентата излиза чак след самото натискане. Тя свива формата
+         за поръчка със 72 px и бутонът долу се местеше между „пръстът долу“ и „пръстът горе“ —
+         първото натискане на „Плати“ след презареждане не хващаше нищо. */
+      if (e && e.type === "pointerdown") setTimeout(pokaji, 400); else pokaji();
     };
     var tm = setTimeout(izlez, 6000);
     window.addEventListener("scroll", izlez, { passive: true }); window.addEventListener("pointerdown", izlez); window.addEventListener("keydown", izlez);
