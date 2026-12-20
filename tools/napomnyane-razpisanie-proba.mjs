@@ -141,6 +141,10 @@ ok('второто също е в шаблона и с име', napomnyanePismo(
 const iz = brifIzvestieHtml({ order_no: 'PSN-261118-0001', vid: 'бърза текстова', povod: 'Юбилей', razkaz: 'Ред 1 <b>x</b>', email: 'k@example.com', phone: '0888', snimki: 1 });
 ok('известие: номер, разказ екраниран, имейл', iz.includes('PSN-261118-0001') && iz.includes('Ред 1 &lt;b&gt;x&lt;/b&gt;') && !iz.includes('<b>x</b>') && iz.includes('k@example.com') && iz.includes('0888'));
 ok('известие: празен разказ се вижда', brifIzvestieHtml({ order_no: 'PSN-261118-0002' }).includes('— празен —'));
+// CLAUDE BRIEF в известието (20.12.2026): показва се екраниран, с редовете си; без полето блокът липсва
+const izb = brifIzvestieHtml({ order_no: 'PSN-261220-0001', razkaz: 'x', claude_brief: '# Бриф <script>\n- Повод: Юбилей' });
+ok('известие: CLAUDE BRIEF е вътре и е екраниран', izb.includes('CLAUDE BRIEF') && izb.includes('# Бриф &lt;script&gt;\n- Повод: Юбилей') && !izb.includes('<script>'));
+ok('известие: без claude_brief няма блок', !iz.includes('CLAUDE BRIEF') && !brifIzvestieHtml({ order_no: 'PSN-261220-0002', claude_brief: '   ' }).includes('CLAUDE BRIEF'));
 if (process.argv[2]) { const fsx = await import('node:fs'); fsx.writeFileSync(process.argv[2] + '/pismo-1.html', pi.html); fsx.writeFileSync(process.argv[2] + '/pismo-2.html', napomnyanePismo(env, red, { ime: 'Петя', recipient: 'Мария' }, 'a@b.bg', s('19 12:17'), 2).html); fsx.writeFileSync(process.argv[2] + '/izvestie.html', '<meta charset=utf-8>' + iz); }
 console.log(minali + ' минаха, ' + greshki + ' паднаха');
 process.exit(greshki ? 1 : 0);

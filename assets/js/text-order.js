@@ -1011,7 +1011,15 @@
 
     /* Брифът за нашата база — едно и също тяло за /brief (beacon долу) и за
        /vaucher/izpolzvai (там Worker-ът го записва в същата транзакция с кода). */
+    /* 20.12.2026: с готовия CLAUDE BRIEF (както в order.js) — Worker-ът го показва в своите писма,
+       защото писмото от FormSubmit не стига всеки път. До 20 000 знака тяло: не се ли побира, без него. */
     function briefTyalo() {
+      var telo = briefTyaloBez();
+      telo.claude_brief = fields["CLAUDE BRIEF"];
+      if (JSON.stringify(telo).length > 18500) delete telo.claude_brief;
+      return telo;
+    }
+    function briefTyaloBez() {
       return {
         order_no: orderNo,
         vid: (EN ? "бърза текстова (EN)" : "бърза текстова") + (vch ? " (ваучер)" : "") + (otkas ? " · иска откъс" : ""),

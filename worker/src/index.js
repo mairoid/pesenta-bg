@@ -454,6 +454,18 @@ function napomnyaneNaEzik(klient, n) {
    FormSubmit от браузъра на клиента и се губеше, когато страницата тръгне към
    касата преди заявката да е минала (PSN-261118-7584). Worker-ът вече го има в
    базата, затова го праща сам — веднъж, при първото записване. */
+/* CLAUDE BRIEF в нашите писма (20.12.2026). Готовият бриф идваше само с писмото от FormSubmit,
+   а то не стига при около една от пет поръчки (за 10 дни: 47 известия оттук, 37 оттам). Формата
+   вече го праща и в /brief (поле claude_brief); тук се показва като текст, готов за копиране.
+   Без полето (стара версия на сайта, започната поръчка) блокът просто липсва. */
+export function claudeBriefBlok(tekst) {
+  const t = String(tekst === undefined || tekst === null ? "" : tekst).trim();
+  if (!t) return "";
+  return '<p style="margin:18px 0 4px 0;color:#666;font:14px sans-serif;">CLAUDE BRIEF</p>' +
+    '<pre style="white-space:pre-wrap;word-break:break-word;font:13px/1.5 Consolas,Menlo,monospace;' +
+    'background:#F6F5FA;border:1px solid #E2DFEE;padding:12px 14px;margin:0;">' + xmlEscape(t) + "</pre>";
+}
+
 export function brifIzvestieHtml(telo) {
   const e = (v) => xmlEscape(String(v === undefined || v === null ? "" : v));
   const red = (ime, v) => (v === undefined || v === null || String(v).trim() === "") ? "" :
@@ -473,6 +485,7 @@ export function brifIzvestieHtml(telo) {
       return (v === undefined || v === null || String(v).trim() === "") ? "" :
         '<p style="margin:14px 0 4px 0;color:#666;">' + k[1] + '</p><div style="white-space:pre-wrap;">' + e(v) + "</div>";
     }).join("") +
+    claudeBriefBlok(telo.claude_brief) +
     '<p style="margin-top:16px;color:#888;font-size:12px;">Пратено от Worker-а при записването в базата, преди плащане. Още не е платено.</p></div>';
 }
 
@@ -1344,6 +1357,8 @@ export async function notifyVatreshno(env, n) {
         "<p style=\"font:14px/1.6 sans-serif;background:#F6F5FA;border-left:3px solid #D2577F;" +
         "padding:12px 16px;margin-top:12px;white-space:pre-wrap\">" +
         xmlEscape(String(brief.razkaz || "—")) + "</p>";
+      /* готовият бриф от формата, ако го има в записа (20.12.2026) */
+      try { razkazBlok += claudeBriefBlok((JSON.parse(brief.poleta || "{}") || {}).claude_brief); } catch (e) { /* без брифа */ }
     }
 
     var telo = {

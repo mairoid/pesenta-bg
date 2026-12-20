@@ -847,7 +847,7 @@
     var orderNo = rannoNo || genOrderNo();
     var brief = buildBrief(d, orderNo);
 
-    pratiBrifa(d, orderNo, EN ? "пълна форма (EN)" : "пълна форма");
+    pratiBrifa(d, orderNo, EN ? "пълна форма (EN)" : "пълна форма", brief);
     /* Следващата поръчка от същия раздел е нова — не бива да презапише тази. Контактът се
        помни, за да не тръгне „започната“ поръчка за човек, който току-що е изпратил тази. */
     if (rannoChasovnik) { clearTimeout(rannoChasovnik); rannoChasovnik = null; }
@@ -863,7 +863,18 @@
 
   /* Брифът към нашата база (Worker /brief). Вика се два пъти: при започната поръчка
      (ranoZapishi) и при изпращането — със същия номер, второто презаписва първото. */
-  function brifTyalo(d, orderNo, vid) {
+  /* 20.12.2026: brief е готовият CLAUDE BRIEF — същият текст като в писмото от FormSubmit, което
+     не стига при около една от пет поръчки. Worker-ът го показва в своите писма. Тялото на /brief
+     е до 20 000 знака: ако с брифа не се побира, тръгва без него (разказът е по-важен). */
+  function brifTyalo(d, orderNo, vid, brief) {
+    var telo = brifTyaloBez(d, orderNo, vid);
+    if (brief) {
+      telo.claude_brief = brief;
+      if (JSON.stringify(telo).length > 19000) delete telo.claude_brief;
+    }
+    return telo;
+  }
+  function brifTyaloBez(d, orderNo, vid) {
     return {
           order_no: orderNo,
           vid: vid,
@@ -892,10 +903,10 @@
           ref_posleden: document.referrer || ""
     };
   }
-  function pratiBrifa(d, orderNo, vid) {
+  function pratiBrifa(d, orderNo, vid, brief) {
     try {
       if (navigator.sendBeacon) {
-        navigator.sendBeacon(BRIEF_ENDPOINT, new Blob([JSON.stringify(brifTyalo(d, orderNo, vid))], { type: "text/plain;charset=UTF-8" }));
+        navigator.sendBeacon(BRIEF_ENDPOINT, new Blob([JSON.stringify(brifTyalo(d, orderNo, vid, brief))], { type: "text/plain;charset=UTF-8" }));
       }
     } catch (e) { /* брифът към worker-а е допълнителен път; писмото през FormSubmit остава */ }
   }
@@ -917,7 +928,7 @@
     if (ac) chas = setTimeout(function () { ac.abort(); }, 15000);
     fetch(BRIEF_ENDPOINT, {
       method: "POST", headers: { "Content-Type": "text/plain;charset=UTF-8" },
-      body: JSON.stringify(brifTyalo(d, orderNo, (EN ? "пълна форма (EN)" : "пълна форма") + " · иска откъс")),
+      body: JSON.stringify(brifTyalo(d, orderNo, (EN ? "пълна форма (EN)" : "пълна форма") + " · иска откъс", brief)),
       signal: ac ? ac.signal : undefined
     }).then(function (r) { clearTimeout(chas); if (!r.ok) throw new Error("HTTP " + r.status); })
       .then(function () {
