@@ -74,7 +74,7 @@
         <h1 class="step-title" tabindex="-1" id="relation-etiket">За кого е песента?</h1>
         <p class="pod">Избери едно и продължаваме.</p>
         <!-- Не е в CHIP_GROUPS на order.js: стойността се пази в #relation отдолу. -->
-        <div class="chips plochki" id="relation-chips" data-single data-auto aria-labelledby="relation-etiket">
+        <div class="chips plochki chetiri" id="relation-chips" data-single data-auto aria-labelledby="relation-etiket">
           <button type="button" class="chip tile" data-i="heart" data-value="Половинка / Партньор"><span class="lb">Половинка</span></button>
           <button type="button" class="chip tile" data-i="home" data-value="Майка / Баща"><span class="lb">Мама / Татко</span></button>
           <button type="button" class="chip tile" data-i="friends" data-value="Приятел / Приятелка"><span class="lb">Приятел</span></button>
@@ -83,11 +83,10 @@
           <button type="button" class="chip tile" data-i="balloon" data-value="Син / Дъщеря"><span class="lb">Син / Дъщеря</span></button>
           <button type="button" class="chip tile" data-i="case" data-value="Колега"><span class="lb">Колега</span></button>
           <button type="button" class="chip tile" data-i="me" data-value="Песента е за мен"><span class="lb">За мен</span></button>
-          <button type="button" class="chip tile ryadak" data-value="Шеф"><span class="lb">Шеф</span></button>
-          <button type="button" class="chip tile ryadak" data-value="Кръстник / Кръстница"><span class="lb">Кръстник / Кръстница</span></button>
-          <button type="button" class="chip tile ryadak" data-value="Треньор"><span class="lb">Треньор</span></button>
-          <button type="button" class="chip tile ryadak" data-value="Друго"><span class="lb">Друг</span></button>
-          <button type="button" class="tile oshte" data-i="dots" data-za="relation-chips" data-zag="За кого е?" data-nadpis="Друг"><span class="lb">Друг</span></button>
+          <button type="button" class="chip tile" data-i="tie" data-value="Шеф"><span class="lb">Шеф</span></button>
+          <button type="button" class="chip tile" data-i="cross" data-value="Кръстник / Кръстница"><span class="lb">Кръстник</span></button>
+          <button type="button" class="chip tile" data-i="whistle" data-value="Треньор"><span class="lb">Треньор</span></button>
+          <button type="button" class="chip tile" data-i="dots" data-value="Друго"><span class="lb">Друг</span></button>
         </div>
         <select id="relation" name="relation" hidden aria-hidden="true" tabindex="-1">
           <option value="">Избери…</option>
@@ -118,8 +117,10 @@
         <h2 class="step-title" tabindex="-1" id="povod-etiket">Какъв е поводът?</h2>
         <p class="pod">Избери едно и продължаваме.</p>
         <!-- Същите 27 стойности като в poruchka.html (tools/povod-proba.js ги сверява там).
-             .ryadak са по-редките: стоят скрити и се избират от списъка зад „Още поводи“. -->
-        <div class="chips plochki" id="occasion-chips" data-single data-auto aria-labelledby="povod-etiket">
+             .ryadak са по-редките: стоят скрити и се избират от списъка зад „Още поводи“.
+             20.12.2026: четири реда вместо три (.chetiri) — отпред излязоха и Нова година,
+             Свети Валентин и За мама; на телефон под деветте плочки оставаше празно място. -->
+        <div class="chips plochki chetiri" id="occasion-chips" data-single data-auto aria-labelledby="povod-etiket">
           <button type="button" class="chip tile" data-i="tree" data-value="Коледа"><span class="lb">Коледа</span></button>
           <button type="button" class="chip tile" data-i="cake" data-value="Рожден ден"><span class="lb">Рожден ден</span></button>
           <button type="button" class="chip tile" data-i="gift" data-value="Имен ден"><span class="lb">Имен ден</span></button>
@@ -128,9 +129,9 @@
           <button type="button" class="chip tile" data-i="ring" data-value="Сватба"><span class="lb">Сватба</span></button>
           <button type="button" class="chip tile" data-i="letter" data-value="Признание в любов"><span class="lb">Любов</span></button>
           <button type="button" class="chip tile" data-i="smile" data-value="Шега / Изненада"><span class="lb">Шега</span></button>
-          <button type="button" class="chip tile ryadak" data-value="Нова година"><span class="lb">Нова година</span></button>
-          <button type="button" class="chip tile ryadak" data-value="Свети Валентин"><span class="lb">Свети Валентин</span></button>
-          <button type="button" class="chip tile ryadak" data-value="За мама"><span class="lb">За мама</span></button>
+          <button type="button" class="chip tile" data-i="clock" data-value="Нова година"><span class="lb">Нова година</span></button>
+          <button type="button" class="chip tile" data-i="cupid" data-value="Свети Валентин"><span class="lb">Св. Валентин</span></button>
+          <button type="button" class="chip tile" data-i="flower" data-value="За мама"><span class="lb">За мама</span></button>
           <button type="button" class="chip tile ryadak" data-value="За приятел"><span class="lb">За приятел</span></button>
           <button type="button" class="chip tile ryadak" data-value="Ергенско"><span class="lb">Ергенско</span></button>
           <button type="button" class="chip tile ryadak" data-value="Моминско"><span class="lb">Моминско</span></button>
@@ -172,7 +173,7 @@
         <p class="pod">До два стила. Не си сигурен? Остави на нас.</p>
         <!-- Същите 19 стойности като в poruchka.html. „Изберете вие“ не е чип: значи
              „нито един избран“ и order.js праща „по преценка“. -->
-        <div class="chips plochki" id="style-chips" aria-labelledby="stil-etiket">
+        <div class="chips plochki chetiri" id="style-chips" aria-labelledby="stil-etiket">
           <button type="button" class="tile" id="stil-nie" data-i="wand"><span class="lb">Изберете вие</span></button>
           <button type="button" class="chip tile" data-i="mic" data-value="Поп"><span class="lb">Поп</span></button>
           <button type="button" class="chip tile" data-i="piano" data-value="Балада"><span class="lb">Балада</span></button>
@@ -181,8 +182,10 @@
           <button type="button" class="chip tile" data-i="drum" data-value="Народна музика"><span class="lb">Народна</span></button>
           <button type="button" class="chip tile" data-i="phones" data-value="Рап / Хип-хоп"><span class="lb">Рап</span></button>
           <button type="button" class="chip tile" data-i="disco" data-value="Диско / Ретро"><span class="lb">Диско</span></button>
-          <button type="button" class="chip tile ryadak" data-value="Кючек"><span class="lb">Кючек</span></button>
-          <button type="button" class="chip tile ryadak" data-value="EDM / Денс"><span class="lb">EDM / Денс</span></button>
+          <button type="button" class="chip tile" data-i="darbuka" data-value="Кючек"><span class="lb">Кючек</span></button>
+          <button type="button" class="chip tile" data-i="bear" data-value="Детска песен"><span class="lb">Детска</span></button>
+          <button type="button" class="chip tile" data-i="retro" data-value="Естрада / Шансон"><span class="lb">Естрада</span></button>
+                    <button type="button" class="chip tile ryadak" data-value="EDM / Денс"><span class="lb">EDM / Денс</span></button>
           <button type="button" class="chip tile ryadak" data-value="R&amp;B / Соул"><span class="lb">R&amp;B / Соул</span></button>
           <button type="button" class="chip tile ryadak" data-value="Джаз / Суинг"><span class="lb">Джаз / Суинг</span></button>
           <button type="button" class="chip tile ryadak" data-value="Кънтри"><span class="lb">Кънтри</span></button>
@@ -190,9 +193,7 @@
           <button type="button" class="chip tile ryadak" data-value="Ориенталски"><span class="lb">Ориенталски</span></button>
           <button type="button" class="chip tile ryadak" data-value="Акустична китара"><span class="lb">Акустична китара</span></button>
           <button type="button" class="chip tile ryadak" data-value="Метъл"><span class="lb">Метъл</span></button>
-          <button type="button" class="chip tile ryadak" data-value="Детска песен"><span class="lb">Детска песен</span></button>
-          <button type="button" class="chip tile ryadak" data-value="Естрада / Шансон"><span class="lb">Естрада / Шансон</span></button>
-          <button type="button" class="chip tile ryadak" data-value="Кино / Епично"><span class="lb">Кино / Епично</span></button>
+                              <button type="button" class="chip tile ryadak" data-value="Кино / Епично"><span class="lb">Кино / Епично</span></button>
           <button type="button" class="tile oshte" data-i="dots" data-za="style-chips" data-zag="Още стилове" data-nadpis="Още стилове"><span class="lb">Още стилове</span></button>
         </div>
       </section>
@@ -209,17 +210,25 @@
         </div>
         <!-- Няколко езика наведнъж. order.js чете #language като текст, forma.js записва
              избора там: „Български + Английски“. Само знаменца (04.12.2026) — името на
-             избрания език стои в реда до „Език“ и в aria-label на всяко знаме. -->
+             избрания език стои в реда до „Език“ и в aria-label на всяко знаме.
+             20.12.2026: три реда по пет — добавени руски и украински (питат за тях), сръбски,
+             македонски, румънски и нидерландски; до тогава минаваха през „Друг“. -->
         <span class="etiket" id="language-etiket">Език <small id="language-izbor">· Български</small></span>
         <div class="chips znamena" id="language-chips" aria-labelledby="language-etiket">
           <button type="button" class="chip zn selected" data-value="Български" aria-label="Български"><svg class="zname" viewBox="0 0 30 21" aria-hidden="true"><rect width="30" height="7" fill="#fff"/><rect y="7" width="30" height="7" fill="#00966E"/><rect y="14" width="30" height="7" fill="#D62612"/></svg></button>
           <button type="button" class="chip zn" data-value="Английски" aria-label="Английски"><svg class="zname" viewBox="0 0 30 21" aria-hidden="true"><rect width="30" height="21" fill="#012169"/><path d="M0 0l30 21M30 0L0 21" stroke="#fff" stroke-width="4"/><path d="M0 0l30 21M30 0L0 21" stroke="#C8102E" stroke-width="1.5"/><path d="M15 0v21M0 10.5h30" stroke="#fff" stroke-width="7"/><path d="M15 0v21M0 10.5h30" stroke="#C8102E" stroke-width="4"/></svg></button>
+          <button type="button" class="chip zn" data-value="Руски" aria-label="Руски"><svg class="zname" viewBox="0 0 30 21" aria-hidden="true"><rect width="30" height="7" fill="#fff"/><rect y="7" width="30" height="7" fill="#0039A6"/><rect y="14" width="30" height="7" fill="#D52B1E"/></svg></button>
+          <button type="button" class="chip zn" data-value="Украински" aria-label="Украински"><svg class="zname" viewBox="0 0 30 21" aria-hidden="true"><rect width="30" height="10.5" fill="#0057B7"/><rect y="10.5" width="30" height="10.5" fill="#FFD700"/></svg></button>
           <button type="button" class="chip zn" data-value="Немски" aria-label="Немски"><svg class="zname" viewBox="0 0 30 21" aria-hidden="true"><rect width="30" height="7" fill="#000"/><rect y="7" width="30" height="7" fill="#DD0000"/><rect y="14" width="30" height="7" fill="#FFCE00"/></svg></button>
           <button type="button" class="chip zn" data-value="Френски" aria-label="Френски"><svg class="zname" viewBox="0 0 30 21" aria-hidden="true"><rect width="10" height="21" fill="#0055A4"/><rect x="10" width="10" height="21" fill="#fff"/><rect x="20" width="10" height="21" fill="#EF4135"/></svg></button>
           <button type="button" class="chip zn" data-value="Италиански" aria-label="Италиански"><svg class="zname" viewBox="0 0 30 21" aria-hidden="true"><rect width="10" height="21" fill="#009246"/><rect x="10" width="10" height="21" fill="#fff"/><rect x="20" width="10" height="21" fill="#CE2B37"/></svg></button>
           <button type="button" class="chip zn" data-value="Испански" aria-label="Испански"><svg class="zname" viewBox="0 0 30 21" aria-hidden="true"><rect width="30" height="21" fill="#AA151B"/><rect y="5.25" width="30" height="10.5" fill="#F1BF00"/></svg></button>
           <button type="button" class="chip zn" data-value="Гръцки" aria-label="Гръцки"><svg class="zname" viewBox="0 0 30 21" aria-hidden="true"><rect width="30" height="21" fill="#0D5EAF"/><path d="M0 3.5h30M0 8.17h30M0 12.83h30M0 17.5h30" stroke="#fff" stroke-width="2.33"/><rect width="11.67" height="11.67" fill="#0D5EAF"/><path d="M5.83 0v11.67M0 5.83h11.67" stroke="#fff" stroke-width="2.33"/></svg></button>
           <button type="button" class="chip zn" data-value="Турски" aria-label="Турски"><svg class="zname" viewBox="0 0 30 21" aria-hidden="true"><rect width="30" height="21" fill="#E30A17"/><circle cx="11" cy="10.5" r="5.2" fill="#fff"/><circle cx="12.4" cy="10.5" r="4.2" fill="#E30A17"/><path d="M19 10.5l-3.6 1.17 2.22-3.06v3.78l-2.22-3.06z" fill="#fff"/></svg></button>
+          <button type="button" class="chip zn" data-value="Сръбски" aria-label="Сръбски"><svg class="zname" viewBox="0 0 30 21" aria-hidden="true"><rect width="30" height="7" fill="#C6363C"/><rect y="7" width="30" height="7" fill="#0C4076"/><rect y="14" width="30" height="7" fill="#fff"/></svg></button>
+          <button type="button" class="chip zn" data-value="Македонски" aria-label="Македонски"><svg class="zname" viewBox="0 0 30 21" aria-hidden="true"><rect width="30" height="21" fill="#D20000"/><path d="M0 0l15 10.5L0 21M30 0L15 10.5 30 21M12 0h6l-3 10.500zM12 21h6l-3-10.500zM0 8h0l15 2.500L0 13zM30 8l-15 2.500L30 13z" fill="#FFE600"/><circle cx="15" cy="10.5" r="4" fill="#D20000"/><circle cx="15" cy="10.5" r="3" fill="#FFE600"/></svg></button>
+          <button type="button" class="chip zn" data-value="Румънски" aria-label="Румънски"><svg class="zname" viewBox="0 0 30 21" aria-hidden="true"><rect width="10" height="21" fill="#002B7F"/><rect x="10" width="10" height="21" fill="#FCD116"/><rect x="20" width="10" height="21" fill="#CE1126"/></svg></button>
+          <button type="button" class="chip zn" data-value="Нидерландски" aria-label="Нидерландски"><svg class="zname" viewBox="0 0 30 21" aria-hidden="true"><rect width="30" height="7" fill="#AE1C28"/><rect y="7" width="30" height="7" fill="#fff"/><rect y="14" width="30" height="7" fill="#21468B"/></svg></button>
           <button type="button" class="chip zn" data-value="Друг" aria-label="Друг език" data-i="globe"></button>
         </div>
         <div class="red" id="ezik-drug-red" hidden><input class="pole" id="ezik-drug" type="text" autocomplete="off" placeholder="Кой език?" aria-label="Кой език?"></div>
