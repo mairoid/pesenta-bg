@@ -1202,7 +1202,10 @@
 
   function imaDirektnaKasa() {
     var c = window.PESENTA_PAYMENTS;
-    return !!(NAPRAVO_KASA && (!state.promoPct || EN) && c && c.enabled && c.paymentLinks &&
+    /* 20.12.2026: и с промо код — право на касата. Дотук българската форма с код чакаше
+       отговора на FormSubmit (9–18 s, без горна граница) и после показваше междинен екран
+       с още един бутон към plati.html. Касата на Worker-а (16.12) прилага кода сама. */
+    return !!(NAPRAVO_KASA && c && c.enabled && c.paymentLinks &&
               (state.plan === "pesenVideo" ? c.paymentLinks.pesenVideo : c.paymentLinks.pesen));
   }
 
@@ -1232,8 +1235,9 @@
        затова с промо код клиентът оставаше без каса („we'll email you a payment link“).
        На английски и с код — пак право на касата, кодът тръгва като prefilled_promo_code
        (както в text-order.js); отстъпката я прави Stripe. Българският път не е пипан. */
-    var kasaKod = EN && state.promoCode ? state.promoCode : "";
-    var kasaLink = NAPRAVO_KASA && (!state.promoPct || EN) && kasaCfg && kasaCfg.enabled && kasaCfg.paymentLinks &&
+    /* 20.12.2026: същото и на български. С видео кодът не важи (calcTotal) — не го подаваме. */
+    var kasaKod = state.promoCode && (EN || (state.promoPct && state.plan === "pesen")) ? state.promoCode : "";
+    var kasaLink = NAPRAVO_KASA && kasaCfg && kasaCfg.enabled && kasaCfg.paymentLinks &&
                    (state.plan === "pesenVideo" ? kasaCfg.paymentLinks.pesenVideo
                      : ((EN && kasaCfg.paymentLinks.pesenEn) || kasaCfg.paymentLinks.pesen));
     if (kasaLink) {
