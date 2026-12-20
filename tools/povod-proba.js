@@ -50,7 +50,10 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
      order.js го превръща в избор на човека (POVOD_KAM_ZA). Картите на началната остават. */
   const ZA_KOGO = ["За мама", "За учител", "За кумовете", "За ловец"];
   const loshi = [];
-  fs.readdirSync(KOREN).filter(n => /^podarak-(pesen-za|za)-.*\.html$/.test(n)).forEach(n => {
+  /* podarak-za-chovek-koyto-ima-vsichko.html е страницата с безплатния списък: единствената ѝ
+     цел е имейлът, затова нарочно няма бутон „Поръчай“ — не е страница за повод. */
+  const NE_SA_POVODI = ["podarak-za-chovek-koyto-ima-vsichko.html"];
+  fs.readdirSync(KOREN).filter(n => /^podarak-(pesen-za|za)-.*\.html$/.test(n) && NE_SA_POVODI.indexOf(n) < 0).forEach(n => {
     const s = fs.readFileSync(path.join(KOREN, n), "utf8");
     const hrefs = (s.match(/class="btn btn-primary[^"]*" href="([^"]+)"/g) || []).map(x => x.replace(/.*href="/, "").slice(0, -1).replace(/&amp;/g, "&"));
     const kamFormata = hrefs.filter(h => /^\.\/(\?[^#]*)?#order$/.test(h));
