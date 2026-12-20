@@ -235,6 +235,18 @@ export function PRAVNI() {
     <p style="margin-top:1.5rem;"><a class="btn btn-primary" href="./">← Back to the home page</a></p>
   </div>`,
       inline: `<script>
+/* 20.12.2026: платено е — черновата на формата, стъпката и номерът на поръчката вече не
+   трябват. order.js ги пази до тук, за да не намери празна форма човек, върнал се от касата.
+   Стои тук, в източника: ръчна добавка в en/thank-you.html изчезва при следващото build. */
+try {
+  if (/[?&]session_id=/.test(location.search)) {
+    localStorage.removeItem("pesenta_draft");
+    sessionStorage.removeItem("psn_stapka");
+    sessionStorage.removeItem("psn_ranno_no");
+  }
+} catch (e) { /* без достъп до паметта — нищо за чистене */ }
+</script>
+<script>
 /* Същото като в blagodarim.html: Stripe връща с ?session_id=, а webhook-ът,
    който издава документа, може да закъснее секунда-две — питаме няколко пъти. */
 (function () {

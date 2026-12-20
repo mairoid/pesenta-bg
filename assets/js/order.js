@@ -1416,7 +1416,10 @@
      poruchay.html — казват за кого е песента. Страниците podarak-pesen-za-<…>.html още
      водят с ?povod=mama и т.н.; щом такъв чип няма, връзката избира човека. Старият
      съветник и английската форма пазят чиповете си и минават по пътя горе. */
-  var POVOD_KAM_ZA = { "mama": "Майка / Баща", "uchitel": "Учител", "kumove": "Кумове", "lovec": "Ловец" };
+  var POVOD_KAM_ZA = { "mama": "Майка / Баща", "uchitel": "Учител", "kumove": "Кумове", "lovec": "Ловец",
+    /* и по името на стария чип — така идват от началната и от en/ */
+    "За мама": "Майка / Баща", "За учител": "Учител", "За кумовете": "Кумове", "За ловец": "Ловец", "За приятел": "Приятел / Приятелка",
+    "For mom": "Майка / Баща", "For dad": "Майка / Баща", "For a teacher": "Учител", "For a hunter": "Ловец", "For a friend": "Приятел / Приятелка" };
   if (urlPovod && POVOD_KAM_ZA[urlPovod] && !povodChip && !params.get("za")) {
     var relOtPovod = document.getElementById("relation");
     if (relOtPovod) {

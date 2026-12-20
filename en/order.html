@@ -75,7 +75,7 @@
       <section class="wizard-step current" data-step="1">
         <h1 class="step-title" tabindex="-1" id="relation-etiket">Who is the song for?</h1>
         <p class="pod">Pick one and we'll go on.</p>
-        <div class="chips plochki" id="relation-chips" data-single data-auto aria-labelledby="relation-etiket">
+        <div class="chips plochki chetiri" id="relation-chips" data-single data-auto aria-labelledby="relation-etiket">
           <button type="button" class="chip tile" data-i="heart" data-value="Половинка / Партньор"><span class="lb">Partner</span></button>
           <button type="button" class="chip tile" data-i="home" data-value="Майка / Баща"><span class="lb">Mom / Dad</span></button>
           <button type="button" class="chip tile" data-i="friends" data-value="Приятел / Приятелка"><span class="lb">Friend</span></button>
@@ -84,8 +84,12 @@
           <button type="button" class="chip tile" data-i="balloon" data-value="Син / Дъщеря"><span class="lb">Son / Daughter</span></button>
           <button type="button" class="chip tile" data-i="case" data-value="Колега"><span class="lb">Coworker</span></button>
           <button type="button" class="chip tile" data-i="me" data-value="Песента е за мен"><span class="lb">For me</span></button>
-          <button type="button" class="chip tile ryadak" data-value="Шеф"><span class="lb">Boss</span></button>
-          <button type="button" class="chip tile ryadak" data-value="Кръстник / Кръстница"><span class="lb">Godparent</span></button>
+          <button type="button" class="chip tile" data-i="tie" data-value="Шеф"><span class="lb">Boss</span></button>
+          <button type="button" class="chip tile" data-i="cross" data-value="Кръстник / Кръстница"><span class="lb">Godparent</span></button>
+          <button type="button" class="chip tile" data-i="book" data-value="Учител"><span class="lb">Teacher</span></button>
+          <!-- 20.12.2026: Teacher, Best man / Maid of honour и Hunter дойдоха от поводите — казват за кого е песента. -->
+          <button type="button" class="chip tile ryadak" data-value="Кумове"><span class="lb">Best man / Maid of honour</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Ловец"><span class="lb">Hunter</span></button>
           <button type="button" class="chip tile ryadak" data-value="Треньор"><span class="lb">Coach</span></button>
           <button type="button" class="chip tile ryadak" data-value="Друго"><span class="lb">Someone else</span></button>
           <button type="button" class="tile oshte" data-i="dots" data-za="relation-chips" data-zag="Who is it for?" data-nadpis="Someone else"><span class="lb">Someone else</span></button>
@@ -102,6 +106,9 @@
           <option>Треньор</option>
           <option>Колега</option>
           <option>Шеф</option>
+          <option>Учител</option>
+          <option>Кумове</option>
+          <option>Ловец</option>
           <option>Песента е за мен</option>
           <option>Друго</option>
         </select>
@@ -118,19 +125,20 @@
       <section class="wizard-step" data-step="3">
         <h2 class="step-title" tabindex="-1" id="povod-etiket">What's the occasion?</h2>
         <p class="pod">Pick one and we'll go on.</p>
-        <div class="chips plochki" id="occasion-chips" data-single data-auto aria-labelledby="povod-etiket">
+        <div class="chips plochki chetiri" id="occasion-chips" data-single data-auto aria-labelledby="povod-etiket">
           <button type="button" class="chip tile" data-i="tree" data-value="Коледа" data-en="Christmas"><span class="lb">Christmas</span></button>
           <button type="button" class="chip tile" data-i="cake" data-value="Рожден ден" data-en="Birthday"><span class="lb">Birthday</span></button>
           <button type="button" class="chip tile" data-i="hearts" data-value="Годишнина" data-en="Anniversary"><span class="lb">Anniversary</span></button>
           <button type="button" class="chip tile" data-i="ring" data-value="Сватба" data-en="Wedding"><span class="lb">Wedding</span></button>
-          <button type="button" class="chip tile" data-i="glass" data-value="Юбилей" data-en="Milestone birthday"><span class="lb">Milestone birthday</span></button>
+          <button type="button" class="chip tile" data-i="glass" data-value="Юбилей" data-en="Milestone birthday"><span class="lb">Milestone</span></button>
           <button type="button" class="chip tile" data-i="letter" data-value="Признание в любов" data-en="Declaration of love"><span class="lb">Love</span></button>
           <button type="button" class="chip tile" data-i="gift" data-value="Бебе" data-en="New baby"><span class="lb">New baby</span></button>
           <button type="button" class="chip tile" data-i="smile" data-value="Шега / Изненада" data-en="Just for fun / surprise"><span class="lb">Just for fun</span></button>
-          <button type="button" class="chip tile ryadak" data-value="Нова година" data-en="New Year"><span class="lb">New Year</span></button>
-          <button type="button" class="chip tile ryadak" data-value="Свети Валентин" data-en="Valentine's Day"><span class="lb">Valentine's Day</span></button>
-          <button type="button" class="chip tile ryadak" data-value="За мама" data-en="For mom"><span class="lb">For mom</span></button>
-          <button type="button" class="chip tile ryadak" data-value="За приятел" data-en="For a friend"><span class="lb">For a friend</span></button>
+          <button type="button" class="chip tile" data-i="clock" data-value="Нова година" data-en="New Year"><span class="lb">New Year</span></button>
+          <button type="button" class="chip tile" data-i="cupid" data-value="Свети Валентин" data-en="Valentine's Day"><span class="lb">Valentine's</span></button>
+          <!-- 20.12.2026: четири реда (.chetiri); „For mom“, „For a friend“, „For a teacher“, „For the best man…“
+               и „For a hunter“ ги няма тук — те са отговор на първия въпрос. -->
+          <button type="button" class="chip tile" data-i="book" data-value="Дипломиране" data-en="Graduation"><span class="lb">Graduation</span></button>
           <button type="button" class="chip tile ryadak" data-value="Ергенско" data-en="Bachelor party"><span class="lb">Bachelor party</span></button>
           <button type="button" class="chip tile ryadak" data-value="Моминско" data-en="Bachelorette party"><span class="lb">Bachelorette party</span></button>
           <button type="button" class="chip tile ryadak" data-value="Кръщене" data-en="Christening"><span class="lb">Christening</span></button>
@@ -139,12 +147,8 @@
           <button type="button" class="chip tile ryadak" data-value="Абитуриентски бал" data-en="Prom / school graduation"><span class="lb">Prom / school graduation</span></button>
           <button type="button" class="chip tile ryadak" data-value="Пълнолетие" data-en="18th birthday"><span class="lb">18th birthday</span></button>
           <button type="button" class="chip tile ryadak" data-value="Фирмено събитие" data-en="Company event"><span class="lb">Company event</span></button>
-          <button type="button" class="chip tile ryadak" data-value="Дипломиране" data-en="Graduation"><span class="lb">Graduation</span></button>
           <button type="button" class="chip tile ryadak" data-value="Нов дом" data-en="Housewarming"><span class="lb">Housewarming</span></button>
-          <button type="button" class="chip tile ryadak" data-value="За учител" data-en="For a teacher"><span class="lb">For a teacher</span></button>
           <button type="button" class="chip tile ryadak" data-value="Имен ден" data-en="Name day"><span class="lb">Name day</span></button>
-          <button type="button" class="chip tile ryadak" data-value="За кумовете" data-en="For the best man and maid of honour"><span class="lb">For the best man and maid of honour</span></button>
-          <button type="button" class="chip tile ryadak" data-value="За ловец" data-en="For a hunter"><span class="lb">For a hunter</span></button>
           <button type="button" class="chip tile ryadak" data-value="Друго" data-en="Something else"><span class="lb">Something else</span></button>
           <button type="button" class="tile oshte" data-i="dots" data-za="occasion-chips" data-zag="More occasions" data-nadpis="More occasions"><span class="lb">More occasions</span></button>
         </div>
