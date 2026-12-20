@@ -99,6 +99,7 @@
     "saprug": "Половинка / Партньор", "sapruga": "Половинка / Партньор", "gadzhe": "Половинка / Партньор",
     "sestra": "Брат / Сестра", "brat": "Брат / Сестра", "priyatelka": "Приятел / Приятелка",
     "shef": "Шеф", "krastnik": "Кръстник / Кръстница", "trenyor": "Треньор",
+    "uchitel": "Учител", "kumove": "Кумове", "lovec": "Ловец",
     /* плочките „За кого е песента?“ на началната (04.12.2026) */
     "polovinka": "Половинка / Партньор", "roditel": "Майка / Баща", "priyatel": "Приятел / Приятелка",
     "dete": "Син / Дъщеря", "kolega": "Колега", "men": "Песента е за мен"
@@ -1396,8 +1397,8 @@
   /* От 04.12.2026 поводът идва и със самата стойност на чипа (?povod=Имен ден) — така го
      носят връзките към началната, а плочките там го предават насам. */
   var povodStoinost = urlPovod ? (POVOD_MAP[urlPovod] || urlPovod) : "";
+  var povodChip = null;
   if (povodStoinost && povodGroup) {
-    var povodChip = null;
     /* data-en: английското име на повода в en/order.html — така идва от en/ (?povod=Wedding). */
     povodGroup.querySelectorAll(".chip").forEach(function (c) {
       if (!povodChip && (c.getAttribute("data-value") === povodStoinost || c.getAttribute("data-en") === povodStoinost)) povodChip = c;
@@ -1411,6 +1412,18 @@
     }
   }
   if (oshteBtn) oshteBtn.addEventListener("click", razganiPovodite);
+  /* 20.12.2026: „За мама“, „За учител“, „За кумовете“ и „За ловец“ вече не са поводи в
+     poruchay.html — казват за кого е песента. Страниците podarak-pesen-za-<…>.html още
+     водят с ?povod=mama и т.н.; щом такъв чип няма, връзката избира човека. Старият
+     съветник и английската форма пазят чиповете си и минават по пътя горе. */
+  var POVOD_KAM_ZA = { "mama": "Майка / Баща", "uchitel": "Учител", "kumove": "Кумове", "lovec": "Ловец" };
+  if (urlPovod && POVOD_KAM_ZA[urlPovod] && !povodChip && !params.get("za")) {
+    var relOtPovod = document.getElementById("relation");
+    if (relOtPovod) {
+      relOtPovod.value = POVOD_KAM_ZA[urlPovod];
+      if (relOtPovod.value === POVOD_KAM_ZA[urlPovod]) { window.PSN_ZA_OT_POVOD = true; saveDraft(); }
+    }
+  }
   /* Човекът от връзката: poruchka.html?za=baba → „Баба / Дядо“. И той печели пред черновата. */
   var urlZa = params.get("za");
   if (urlZa && ZA_MAP[urlZa]) {

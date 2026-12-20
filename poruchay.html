@@ -85,8 +85,14 @@
           <button type="button" class="chip tile" data-i="me" data-value="Песента е за мен"><span class="lb">За мен</span></button>
           <button type="button" class="chip tile" data-i="tie" data-value="Шеф"><span class="lb">Шеф</span></button>
           <button type="button" class="chip tile" data-i="cross" data-value="Кръстник / Кръстница"><span class="lb">Кръстник</span></button>
-          <button type="button" class="chip tile" data-i="whistle" data-value="Треньор"><span class="lb">Треньор</span></button>
-          <button type="button" class="chip tile" data-i="dots" data-value="Друго"><span class="lb">Друг</span></button>
+          <button type="button" class="chip tile" data-i="book" data-value="Учител"><span class="lb">Учител</span></button>
+          <!-- 20.12.2026: Учител, Кумове и Ловец дойдоха от поводите („За учител“ и т.н.) —
+               те казват за кого е песента, не какъв е поводът. -->
+          <button type="button" class="chip tile ryadak" data-value="Кумове"><span class="lb">Кумове</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Ловец"><span class="lb">Ловец</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Треньор"><span class="lb">Треньор</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Друго"><span class="lb">Друго</span></button>
+          <button type="button" class="tile oshte" data-i="dots" data-za="relation-chips" data-zag="За кого е?" data-nadpis="Друг"><span class="lb">Друг</span></button>
         </div>
         <select id="relation" name="relation" hidden aria-hidden="true" tabindex="-1">
           <option value="">Избери…</option>
@@ -100,6 +106,9 @@
           <option>Треньор</option>
           <option>Колега</option>
           <option>Шеф</option>
+          <option>Учител</option>
+          <option>Кумове</option>
+          <option>Ловец</option>
           <option>Песента е за мен</option>
           <option>Друго</option>
         </select>
@@ -119,7 +128,10 @@
         <!-- Същите 27 стойности като в poruchka.html (tools/povod-proba.js ги сверява там).
              .ryadak са по-редките: стоят скрити и се избират от списъка зад „Още поводи“.
              20.12.2026: четири реда вместо три (.chetiri) — отпред излязоха и Нова година,
-             Свети Валентин и За мама; на телефон под деветте плочки оставаше празно място. -->
+             Свети Валентин и Бебе; на телефон под деветте плочки оставаше празно място.
+             „За мама“, „За приятел“, „За учител“, „За кумовете“ и „За ловец“ ги няма тук от
+             20.12.2026 — те са отговор на „За кого е песента?“ (стъпка 1), не повод. Връзките
+             ?povod=mama и т.н. order.js вече превръща в избор на човека. -->
         <div class="chips plochki chetiri" id="occasion-chips" data-single data-auto aria-labelledby="povod-etiket">
           <button type="button" class="chip tile" data-i="tree" data-value="Коледа"><span class="lb">Коледа</span></button>
           <button type="button" class="chip tile" data-i="cake" data-value="Рожден ден"><span class="lb">Рожден ден</span></button>
@@ -131,11 +143,9 @@
           <button type="button" class="chip tile" data-i="smile" data-value="Шега / Изненада"><span class="lb">Шега</span></button>
           <button type="button" class="chip tile" data-i="clock" data-value="Нова година"><span class="lb">Нова година</span></button>
           <button type="button" class="chip tile" data-i="cupid" data-value="Свети Валентин"><span class="lb">Св. Валентин</span></button>
-          <button type="button" class="chip tile" data-i="flower" data-value="За мама"><span class="lb">За мама</span></button>
-          <button type="button" class="chip tile ryadak" data-value="За приятел"><span class="lb">За приятел</span></button>
+          <button type="button" class="chip tile" data-i="pram" data-value="Бебе"><span class="lb">Бебе</span></button>
           <button type="button" class="chip tile ryadak" data-value="Ергенско"><span class="lb">Ергенско</span></button>
           <button type="button" class="chip tile ryadak" data-value="Моминско"><span class="lb">Моминско</span></button>
-          <button type="button" class="chip tile ryadak" data-value="Бебе"><span class="lb">Бебе</span></button>
           <button type="button" class="chip tile ryadak" data-value="Кръщене"><span class="lb">Кръщене</span></button>
           <button type="button" class="chip tile ryadak" data-value="Пенсиониране"><span class="lb">Пенсиониране</span></button>
           <button type="button" class="chip tile ryadak" data-value="Годеж"><span class="lb">Годеж</span></button>
@@ -144,9 +154,6 @@
           <button type="button" class="chip tile ryadak" data-value="Фирмено събитие"><span class="lb">Фирмено събитие</span></button>
           <button type="button" class="chip tile ryadak" data-value="Дипломиране"><span class="lb">Дипломиране</span></button>
           <button type="button" class="chip tile ryadak" data-value="Нов дом"><span class="lb">Нов дом</span></button>
-          <button type="button" class="chip tile ryadak" data-value="За учител"><span class="lb">За учител</span></button>
-          <button type="button" class="chip tile ryadak" data-value="За кумовете"><span class="lb">За кумовете</span></button>
-          <button type="button" class="chip tile ryadak" data-value="За ловец"><span class="lb">За ловец</span></button>
           <button type="button" class="chip tile ryadak" data-value="Друго"><span class="lb">Друго</span></button>
           <button type="button" class="tile oshte" data-i="dots" data-za="occasion-chips" data-zag="Още поводи" data-nadpis="Още поводи"><span class="lb">Още поводи</span></button>
         </div>
