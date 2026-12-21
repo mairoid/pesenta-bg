@@ -1352,6 +1352,9 @@
         (draft.chips[gid] || []).forEach(function (v) {
           var chip = document.querySelector("#" + gid + ' .chip[data-value="' + v.replace(/"/g, '\\"') + '"]');
           if (chip) chip.classList.add("selected");
+          /* 21.12.2026: местните стилове (шлагер, лаико…) ги прави forma.js според езика и ги
+             няма още на страницата — помним ги, за да ги избере той след презареждане. */
+          else { window.PSN_CHERNOVA_LIPSI = window.PSN_CHERNOVA_LIPSI || {}; (window.PSN_CHERNOVA_LIPSI[gid] = window.PSN_CHERNOVA_LIPSI[gid] || []).push(v); }
         });
       });
       if (draft.plan && PLANS[draft.plan]) state.plan = draft.plan;

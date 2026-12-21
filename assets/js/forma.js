@@ -227,6 +227,87 @@
     if (ezikDrug) ezikDrug.addEventListener("input", function (e) { e.stopPropagation(); ezikKamPole(false); });
   }
 
+  /* ---------- Стиловете следват езика на песента (21.12.2026) ----------
+     Поп-фолк, народна и кючек са български жанрове — за песен на немски не са нужни. Вместо
+     тях излизат до три жанра на избрания език (шлагер, лаико, шансон…). Затова езикът се пита
+     преди стила. Стойността (data-value) е на български с пояснение, защото я чете автоматът —
+     същите описания като в tools/ezici/*.mjs. Ред: [стойност, надпис, надпис на английски, икона]. */
+  var SAMO_BG = ["Поп-фолк / Чалга", "Народна музика", "Кючек"];
+  var MESTNI = {
+    /* в poruchay.html тези три са плочки по начало; тук са за английската форма, където стоят зад „More styles“ */
+    "Български": [["Поп-фолк / Чалга", "Поп-фолк", "Pop-folk", "gem"], ["Народна музика", "Народна", "Bulgarian folk", "drum"], ["Кючек", "Кючек", "Kyuchek", "darbuka"]],
+    "Английски": [["Кънтри", "Кънтри", "Country", "hat"], ["R&B / Соул", "R&B / Соул", "R&B / Soul", "gem"], ["Джаз / Суинг", "Джаз", "Jazz", "retro"]],
+    "Немски": [["Немски шлагер", "Шлагер", "Schlager", "tape"], ["Немска народна музика (духов оркестър и акордеон)", "Фолксмузик", "Volksmusik", "drum"], ["Аустропоп (австрийски поп на диалект)", "Аустропоп", "Austropop", "peak"]],
+    "Руски": [["Шансон", "Шансон", "Chanson", "rose"], ["Руска народна (гармошка, баян)", "Руска народна", "Russian folk", "drum"], ["Авторска песен с китара (бардове)", "Бардовска", "Bard song", "note"]],
+    "Украински": [["Украинска народна (бандура, сопилка)", "Украинска", "Ukrainian folk", "drum"], ["Украинска сватбарска (весилна)", "Сватбарска", "Wedding folk", "ring"]],
+    "Френски": [["Френски шансон", "Шансон", "Chanson", "rose"], ["Френски мюзет (акордеон)", "Мюзет", "Musette", "note"], ["Френско вариете", "Вариете", "Variété", "tape"]],
+    "Италиански": [["Италианска канцона (Сан Ремо)", "Канцона", "Canzone", "rose"], ["Неаполитанска песен (мандолина)", "Неаполитанска", "Neapolitan", "sun"], ["Тарантела", "Тарантела", "Tarantella", "drum"]],
+    "Испански": [["Фламенко", "Фламенко", "Flamenco", "rose"], ["Испанска румба (румба фламенка)", "Румба", "Rumba", "drum"], ["Латино / Регетон", "Латино", "Latin", "sun"]],
+    "Гръцки": [["Гръцко лаико (бузуки)", "Лаико", "Laïko", "note"], ["Зейбекико (бузуки, бавно 9/8)", "Зейбекико", "Zeibekiko", "glass"], ["Ребетико", "Ребетико", "Rebetiko", "tape"]],
+    "Турски": [["Турски арабеск", "Арабеск", "Arabesque", "rose"], ["Турска народна (тюркю, саз)", "Тюркю", "Türkü", "note"], ["Ориенталски", "Ориенталски", "Oriental", "darbuka"]],
+    "Сръбски": [["Сръбска народна (акордеон, фрула)", "Сръбски фолк", "Serbian folk", "drum"], ["Сръбски турбофолк", "Турбофолк", "Turbo-folk", "gem"], ["Сръбски духов оркестър (трубачи)", "Трубачи", "Brass band", "sun"]],
+    "Македонски": [["Македонско оро (7/8, зурли и тъпан)", "Оро", "Oro", "drum"], ["Македонска староградска песен (чалгия)", "Староградска", "Starogradska", "tape"]],
+    "Румънски": [["Румънски манеле", "Манеле", "Manele", "gem"], ["Румънска лаутарска музика (цигулка, цимбал)", "Лаутарска", "Lăutari", "note"], ["Румънска народна музика", "Популара", "Populară", "drum"]],
+    "Нидерландски": [["Нидерландски левенслид (сантиментален шлагер)", "Левенслид", "Levenslied", "rose"], ["Нидерландска карнавална песен (за купон)", "Карнавал", "Carnaval", "wink"], ["Нидерландски поп (недерпоп)", "Недерпоп", "Nederpop", "tape"]]
+  };
+  var stilVidimi = null;   /* чиповете, които са плочки по начало (не са зад „Още“) */
+  function stilovePoEzik(otChernova) {
+    if (!stilChips || !ezikChips) return;
+    var chipove = function () { return Array.prototype.slice.call(stilChips.querySelectorAll(".chip")); };
+    if (!stilVidimi) stilVidimi = chipove().filter(function (c) { return !c.classList.contains("ryadak"); });
+    var ezici = izbrani("language-chips").map(function (c) { return c.getAttribute("data-value"); });
+    var bg = ezici.indexOf("Български") > -1;
+    /* кои местни трябват: по ред на езиците, през един, най-много три */
+    var redove = ezici.map(function (e) { return (MESTNI[e] || []).slice(); }), iskani = [];
+    while (iskani.length < 3 && redove.some(function (r) { return r.length; })) {
+      redove.forEach(function (r) { if (r.length && iskani.length < 3) iskani.push(r.shift()); });
+    }
+    /* вече е плочка по начало (Country в английската форма) — не се повтаря */
+    iskani = iskani.filter(function (m) { return !stilVidimi.some(function (c) { return c.getAttribute("data-value") === m[0]; }); });
+    var promeneno = false;
+    var stari = Array.prototype.slice.call(stilChips.querySelectorAll(".chip.mesten"));
+    var pomni = (otChernova && window.PSN_CHERNOVA_LIPSI && window.PSN_CHERNOVA_LIPSI["style-chips"]) || [];
+    stari.forEach(function (c) {
+      if (iskani.some(function (m) { return m[0] === c.getAttribute("data-value"); })) return;
+      if (c.classList.contains("selected")) promeneno = true;
+      c.parentNode.removeChild(c);
+    });
+    var sled = stilNie;
+    iskani.forEach(function (m) {
+      var c = stilChips.querySelector('.chip.mesten[data-value="' + m[0] + '"]');
+      if (!c) {
+        c = document.createElement("button");
+        c.type = "button"; c.className = "chip tile mesten";
+        c.setAttribute("data-value", m[0]); c.setAttribute("data-en", m[2]); c.setAttribute("data-i", m[3]);
+        c.innerHTML = ic(m[3]) + '<span class="lb"></span><span class="ck">' + ic("check") + "</span>";
+        c.querySelector(".lb").textContent = T(m[1], m[2]);
+        if (pomni.indexOf(m[0]) > -1) { c.classList.add("selected"); promeneno = true; }
+      }
+      sled.parentNode.insertBefore(c, sled.nextSibling);
+      sled = c;
+    });
+    /* постоянните чипове: българските се крият при чужд език; същият жанр зад „Още“ не се повтаря */
+    var budzhet = stilVidimi.length - iskani.length;
+    chipove().forEach(function (c) {
+      if (c.classList.contains("mesten")) return;
+      var v = c.getAttribute("data-value");
+      var skrit = (!bg && SAMO_BG.indexOf(v) > -1) || iskani.some(function (m) { return m[0] === v; });
+      if (skrit && c.classList.contains("selected")) {
+        /* избраният жанр остава избран, ако вече е местна плочка със същото име */
+        var m = stilChips.querySelector('.chip.mesten[data-value="' + v + '"]');
+        if (m) m.classList.add("selected");
+        c.classList.remove("selected"); promeneno = true;
+      }
+      c.classList.toggle("skrit", skrit);
+      var plochka = stilVidimi.indexOf(c) > -1 && !skrit && budzhet-- > 0;
+      c.classList.toggle("ryadak", !plochka);
+    });
+    stilPodredi();
+    if (promeneno) zapazi(stilChips);
+  }
+  stilovePoEzik(true);
+  if (ezikChips) ezikChips.addEventListener("click", function () { stilovePoEzik(false); });
+
   /* ---------- Списъкът зад „Още“ ----------
      Редовете са скритите .ryadak чипове на групата. Натискането на ред натиска самия
      чип — така order.js и слушателите горе вършат работата си, сякаш е плочка. */
@@ -235,6 +316,7 @@
   function listNarisuvai() {
     listTelo.innerHTML = "";
     listGrupa.querySelectorAll(".chip.ryadak").forEach(function (c) {
+      if (c.classList.contains("skrit")) return;   /* български стил при чужд език — виж stilovePoEzik */
       var b = document.createElement("button");
       b.type = "button";
       if (c.classList.contains("selected")) b.className = "on";
@@ -329,7 +411,7 @@
   var broyach = $("stapka-broi"), prog = $("prog"), progKutia = form.parentNode.querySelector(".prog");
   var kor = $("kor"), plocha = $("plocha"), sreda = $("sreda");
   var predishna = tekushta(), otIstoriya = false, risuvam = false;
-  var S_PLOCHKI = { 1: 1, 3: 1, 4: 1, 5: 1 };
+  var S_PLOCHKI = { 1: 1, 3: 1, 4: 1, 6: 1 };   /* 6 = стилът (от 21.12.2026 е след езика) */
 
   function prazenEkran(n) {
     if (n === 1) return !relChips.querySelector(".chip.selected");

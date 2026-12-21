@@ -174,39 +174,9 @@
         </div>
       </section>
 
-      <!-- 5: СТИЛ -->
+      <!-- 21.12.2026: езикът е ПРЕДИ стила — плочките за стил следват избраното знаме (forma.js, MESTNI). -->
+      <!-- 5: ГЛАС И ЕЗИК -->
       <section class="wizard-step" data-step="5">
-        <h2 class="step-title" tabindex="-1" id="stil-etiket">Какъв стил музика?</h2>
-        <p class="pod">До два стила. Не си сигурен? Остави на нас.</p>
-        <!-- Същите 19 стойности като в poruchka.html. „Изберете вие“ не е чип: значи
-             „нито един избран“ и order.js праща „по преценка“. -->
-        <div class="chips plochki chetiri" id="style-chips" aria-labelledby="stil-etiket">
-          <button type="button" class="tile" id="stil-nie" data-i="wand"><span class="lb">Изберете вие</span></button>
-          <button type="button" class="chip tile" data-i="mic" data-value="Поп"><span class="lb">Поп</span></button>
-          <button type="button" class="chip tile" data-i="piano" data-value="Балада"><span class="lb">Балада</span></button>
-          <button type="button" class="chip tile" data-i="pick" data-value="Рок"><span class="lb">Рок</span></button>
-          <button type="button" class="chip tile" data-i="gem" data-value="Поп-фолк / Чалга"><span class="lb">Поп-фолк</span></button>
-          <button type="button" class="chip tile" data-i="drum" data-value="Народна музика"><span class="lb">Народна</span></button>
-          <button type="button" class="chip tile" data-i="phones" data-value="Рап / Хип-хоп"><span class="lb">Рап</span></button>
-          <button type="button" class="chip tile" data-i="disco" data-value="Диско / Ретро"><span class="lb">Диско</span></button>
-          <button type="button" class="chip tile" data-i="darbuka" data-value="Кючек"><span class="lb">Кючек</span></button>
-          <button type="button" class="chip tile" data-i="bear" data-value="Детска песен"><span class="lb">Детска</span></button>
-          <button type="button" class="chip tile" data-i="retro" data-value="Естрада / Шансон"><span class="lb">Естрада</span></button>
-                    <button type="button" class="chip tile ryadak" data-value="EDM / Денс"><span class="lb">EDM / Денс</span></button>
-          <button type="button" class="chip tile ryadak" data-value="R&amp;B / Соул"><span class="lb">R&amp;B / Соул</span></button>
-          <button type="button" class="chip tile ryadak" data-value="Джаз / Суинг"><span class="lb">Джаз / Суинг</span></button>
-          <button type="button" class="chip tile ryadak" data-value="Кънтри"><span class="lb">Кънтри</span></button>
-          <button type="button" class="chip tile ryadak" data-value="Латино / Регетон"><span class="lb">Латино / Регетон</span></button>
-          <button type="button" class="chip tile ryadak" data-value="Ориенталски"><span class="lb">Ориенталски</span></button>
-          <button type="button" class="chip tile ryadak" data-value="Акустична китара"><span class="lb">Акустична китара</span></button>
-          <button type="button" class="chip tile ryadak" data-value="Метъл"><span class="lb">Метъл</span></button>
-                              <button type="button" class="chip tile ryadak" data-value="Кино / Епично"><span class="lb">Кино / Епично</span></button>
-          <button type="button" class="tile oshte" data-i="dots" data-za="style-chips" data-zag="Още стилове" data-nadpis="Още стилове"><span class="lb">Още стилове</span></button>
-        </div>
-      </section>
-
-      <!-- 6: ГЛАС И ЕЗИК -->
-      <section class="wizard-step" data-step="6">
         <h2 class="step-title" tabindex="-1" id="glas-etiket">Кой да пее?</h2>
         <p class="pod">Можеш направо да продължиш — избираме ние.</p>
         <div class="chips plochki dve" id="voice-chips" data-single aria-labelledby="glas-etiket">
@@ -244,6 +214,37 @@
              Отметката остава скрита и изключена, защото order.js я чете при всяко
              записване на чернова и в брифа — там излиза „НЕ — напълно цензурен“. -->
         <input type="checkbox" id="explicit" name="explicit" hidden tabindex="-1" aria-hidden="true">
+      </section>
+
+      <!-- 6: СТИЛ -->
+      <section class="wizard-step" data-step="6">
+        <h2 class="step-title" tabindex="-1" id="stil-etiket">Какъв стил музика?</h2>
+        <p class="pod">До два стила. Не си сигурен? Остави на нас.</p>
+        <!-- Същите 19 стойности като в poruchka.html. „Изберете вие“ не е чип: значи
+             „нито един избран“ и order.js праща „по преценка“. -->
+        <div class="chips plochki chetiri" id="style-chips" aria-labelledby="stil-etiket">
+          <button type="button" class="tile" id="stil-nie" data-i="wand"><span class="lb">Изберете вие</span></button>
+          <button type="button" class="chip tile" data-i="mic" data-value="Поп"><span class="lb">Поп</span></button>
+          <button type="button" class="chip tile" data-i="piano" data-value="Балада"><span class="lb">Балада</span></button>
+          <button type="button" class="chip tile" data-i="pick" data-value="Рок"><span class="lb">Рок</span></button>
+          <button type="button" class="chip tile" data-i="gem" data-value="Поп-фолк / Чалга"><span class="lb">Поп-фолк</span></button>
+          <button type="button" class="chip tile" data-i="drum" data-value="Народна музика"><span class="lb">Народна</span></button>
+          <button type="button" class="chip tile" data-i="phones" data-value="Рап / Хип-хоп"><span class="lb">Рап</span></button>
+          <button type="button" class="chip tile" data-i="disco" data-value="Диско / Ретро"><span class="lb">Диско</span></button>
+          <button type="button" class="chip tile" data-i="darbuka" data-value="Кючек"><span class="lb">Кючек</span></button>
+          <button type="button" class="chip tile" data-i="bear" data-value="Детска песен"><span class="lb">Детска</span></button>
+          <button type="button" class="chip tile" data-i="retro" data-value="Естрада / Шансон"><span class="lb">Естрада</span></button>
+                    <button type="button" class="chip tile ryadak" data-value="EDM / Денс"><span class="lb">EDM / Денс</span></button>
+          <button type="button" class="chip tile ryadak" data-value="R&amp;B / Соул"><span class="lb">R&amp;B / Соул</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Джаз / Суинг"><span class="lb">Джаз / Суинг</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Кънтри"><span class="lb">Кънтри</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Латино / Регетон"><span class="lb">Латино / Регетон</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Ориенталски"><span class="lb">Ориенталски</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Акустична китара"><span class="lb">Акустична китара</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Метъл"><span class="lb">Метъл</span></button>
+                              <button type="button" class="chip tile ryadak" data-value="Кино / Епично"><span class="lb">Кино / Епично</span></button>
+          <button type="button" class="tile oshte" data-i="dots" data-za="style-chips" data-zag="Още стилове" data-nadpis="Още стилове"><span class="lb">Още стилове</span></button>
+        </div>
       </section>
 
       <!-- 7: РАЗКАЗЪТ -->
