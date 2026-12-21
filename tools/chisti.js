@@ -469,7 +469,7 @@ var MARTI_STROFI = [
   { k: "tiho", r: ["от Камелия... за Марти..."] }
 ];
 PESNI["marti-znaesh-si"] = { zaglavie: "Марти, знаеш си", strofi: MARTI_STROFI };
-PESNI["marti-znaesh-si-2"] = { zaglavie: "Марти, знаеш си — втора версия", strofi: MARTI_STROFI };
+PESNI["marti-znaesh-si-2"] = { zaglavie: "Марти, знаеш си", strofi: MARTI_STROFI };
 
 (process.argv.length > 2 ? process.argv.slice(2) : Object.keys(PESNI)).forEach(function (slug) {
   var p = PESNI[slug];
