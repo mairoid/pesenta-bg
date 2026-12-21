@@ -22,8 +22,24 @@
 
   if (!PIXEL_ID || IZKLUCHENI.test(location.pathname)) return;
 
-  var EN = document.documentElement.lang === "en";
-  var T = EN ? {
+  /* Чуждите страници (/ru/, /de/ …): бутоните на техния език, политиката е английската. */
+  var EZ = (document.documentElement.lang || "bg").slice(0, 2).toLowerCase();
+  var DRUGI = {
+    ru: ["Принять", "Отклонить", "Рекламные cookie Meta", "Cookie"],
+    el: ["Αποδοχή", "Απόρριψη", "Cookies διαφήμισης Meta", "Cookies"],
+    de: ["Akzeptieren", "Ablehnen", "Meta-Werbe-Cookies", "Cookies"],
+    lt: ["Sutinku", "Nesutinku", "„Meta“ reklamos slapukai", "Slapukai"],
+    et: ["Nõustun", "Keeldun", "Meta reklaamiküpsised", "Küpsised"],
+    lv: ["Piekrītu", "Noraidu", "Meta reklāmas sīkdatnes", "Sīkdatnes"],
+    sk: ["Súhlasím", "Odmietam", "Reklamné cookies Meta", "Cookies"],
+    hr: ["Prihvaćam", "Odbijam", "Meta oglasni kolačići", "Kolačići"]
+  }[EZ];
+  var EN = EZ === "en";
+  var T = DRUGI ? {
+    tekst: "?",
+    priemi: DRUGI[0], otkaji: DRUGI[1], poveche: DRUGI[2], etiket: DRUGI[3],
+    politika: "/en/privacy.html#cookies"
+  } : EN ? {
     tekst: "?",
     priemi: "Accept", otkaji: "Decline", poveche: "Meta ad cookies", etiket: "Cookies",
     politika: "/en/privacy.html#cookies"

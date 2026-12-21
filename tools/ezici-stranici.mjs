@@ -7,7 +7,8 @@
 // който говори езика. Пише се, че една поправка е безплатна.
 import fs from "node:fs";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import { NOVI, hreflangRedove } from "./ezici/spisak.mjs";
 
 const R = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -142,10 +143,16 @@ const IGRAY = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><
 const HREFLANG = `  <!-- hreflang -->
   <link rel="alternate" hreflang="bg" href="https://pesenta.bg/">
   <link rel="alternate" hreflang="en" href="https://pesenta.bg/en/">
-  <link rel="alternate" hreflang="ru" href="https://pesenta.bg/ru/">
-  <link rel="alternate" hreflang="el" href="https://pesenta.bg/el/">
+${hreflangRedove().join("\n")}
   <link rel="alternate" hreflang="x-default" href="https://pesenta.bg/en/">
   <!-- /hreflang -->`;
+
+/* Новите езици (20.12.2026): текстовете са в tools/ezici/<код>.mjs, по един файл на език. */
+for (const k of NOVI) {
+  const f = path.join(R, "tools/ezici", k + ".mjs");
+  const L = (await import(pathToFileURL(f).href)).default({ MEIL, VR });
+  EZICI[k] = { shrift: ["unbounded-latin", "manrope-latin"], ...L };
+}
 
 const glava = (z, L, o) => `<!DOCTYPE html>
 <html lang="${z}">
@@ -436,11 +443,40 @@ ${podval(z, L)}
 `;
 }
 
+/* BEZ_AUDIO=1 само за локален преглед, преди пробната песен да е готова. */
 for (const [z, L] of Object.entries(EZICI)) {
   const mp3 = path.join(R, "assets/audio", L.audio);
-  if (!fs.existsSync(mp3)) throw new Error("липсва " + mp3);
+  if (!fs.existsSync(mp3) && process.env.BEZ_AUDIO !== "1") throw new Error("липсва " + mp3);
   fs.mkdirSync(path.join(R, z), { recursive: true });
   fs.writeFileSync(path.join(R, z, "index.html"), nachalna(z, L));
   fs.writeFileSync(path.join(R, z, "thank-you.html"), blagodarim(z, L));
   console.log(`${z}/index.html, ${z}/thank-you.html`);
+}
+
+/* sitemap.xml и llms.txt: блок за новите езици между маркери EZICI:… (руски и гръцки са вписани
+   на ръка над тях и не се пипат). Датата се сменя само когато страницата на езика е променена. */
+{
+  const dnes = new Date().toISOString().slice(0, 10);
+  const smPat = path.join(R, "sitemap.xml");
+  let sm = fs.readFileSync(smPat, "utf8");
+  const nl = sm.includes("\r\n") ? "\r\n" : "\n";
+  const stari = Object.fromEntries([...sm.matchAll(/<loc>https:\/\/pesenta\.bg\/([a-z]{2})\/<\/loc>\s*<lastmod>([0-9-]+)<\/lastmod>/g)].map((m) => [m[1], m[2]]));
+  const smeneni = new Set(String(process.env.SMENENI || "").split(",").filter(Boolean));
+  const url = (k) => ["  <url>", "    <loc>https://pesenta.bg/" + k + "/</loc>", "    <lastmod>" + (smeneni.has(k) || !stari[k] ? dnes : stari[k]) + "</lastmod>",
+    "    <changefreq>monthly</changefreq>", "    <priority>0.8</priority>", "  </url>"].join(nl);
+  const blok = "  <!-- EZICI:SITEMAP — пише го tools/ezici-stranici.mjs; не пипай на ръка -->" + nl + NOVI.map(url).join(nl) + nl + "  <!-- /EZICI:SITEMAP -->" + nl;
+  sm = sm.replace(/  <!-- EZICI:SITEMAP[\s\S]*?<!-- \/EZICI:SITEMAP -->\r?\n/, "");
+  const kotva = "  <!-- EN:SITEMAP";
+  if (!sm.includes(kotva)) throw new Error("sitemap.xml: няма маркер EN:SITEMAP");
+  fs.writeFileSync(smPat, sm.replace(kotva, () => blok + kotva));
+
+  const llPat = path.join(R, "llms.txt");
+  let ll = fs.readFileSync(llPat, "utf8");
+  const n2 = ll.includes("\r\n") ? "\r\n" : "\n";
+  const razdel = NOVI.map((k) => { const L = EZICI[k]; return ["## " + L.llmsVrazka, "", "> " + L.llmsOpis, "", "- [" + L.llmsVrazka + "](https://pesenta.bg/" + k + "/): " + L.llmsPod].join(n2); }).join(n2 + n2);
+  const lblok = "<!-- EZICI:LLMS -->" + n2 + razdel + n2 + "<!-- /EZICI:LLMS -->" + n2 + n2;
+  ll = ll.replace(/<!-- EZICI:LLMS -->[\s\S]*?<!-- \/EZICI:LLMS -->(\r?\n)*/, "");
+  if (!ll.includes("<!-- EN:LLMS -->")) throw new Error("llms.txt: няма маркер EN:LLMS");
+  fs.writeFileSync(llPat, ll.replace("<!-- EN:LLMS -->", () => lblok + "<!-- EN:LLMS -->"));
+  console.log("sitemap.xml и llms.txt: " + NOVI.join(", "));
 }

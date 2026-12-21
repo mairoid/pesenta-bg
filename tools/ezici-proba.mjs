@@ -8,9 +8,9 @@ import { DatabaseSync } from "node:sqlite";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { pathToFileURL } from "node:url";
+import { pathToFileURL, fileURLToPath } from "node:url";
 import { napomnyanePismo, ezikNaKlienta, beleshkaPismo, sendRefundEmail } from "../worker/src/index.js";
-import { ezikNaPesenta, ezikOtVid } from "../worker/src/ezici.js";
+import { ezikNaPesenta, ezikOtVid, EZICI_PREVOD, IME_NA_EZIK, tekstove, tekstoveDemo } from "../worker/src/ezici.js";
 import { kasaVhod, kasaParametri } from "../worker/src/kasa.js";
 import { handleDemo, demoMatch } from "../worker/src/demo.js";
 import { pratiDemo, pratiNaKlienta } from "../worker/src/telegram.js";
@@ -75,6 +75,45 @@ proveri(/в правилния падеж/.test(hvarlya(() => pismoEzik({ ezik: 
     proveri(e === "bg" ? m.sender.name === "Песента" && /Върнахме плащането/.test(m.subject) : m.sender.name === "Pesenta" && !chisto(m.subject + " " + m.htmlContent, e), "връщане на пари: " + e, m.subject);
   }
   globalThis.fetch = f0;
+}
+
+glava("новите езици (20.12.2026)");
+{
+  const KOREN = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+  const NOVI = EZICI_PREVOD.filter((k) => k !== "ru" && k !== "el");
+  const kir = (h) => (vidimo(h).match(/[Ѐ-ӿ]+/) || [null])[0];
+  const glavna = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+  const toml = fs.readFileSync(path.join(KOREN, "worker/wrangler.toml"), "utf8"), formaJs = fs.readFileSync(path.join(KOREN, "assets/js/forma-ezik.js"), "utf8");
+  proveri(NOVI.length === 6, "шест нови езика", NOVI);
+  for (const e of NOVI) {
+    const bgIme = glavna(IME_NA_EZIK[e]), vid = "бърза текстова (" + e.toUpperCase() + ")", L = tekstove(e);
+    proveri(ezikNaPesenta(bgIme) === e && ezikNaPesenta("Друг: " + IME_NA_EZIK[e]) === e && L.imena.every((i) => ezikNaPesenta(i) === e), e + ": езикът на песента се познава", L.imena);
+    proveri(ezikOtVid(vid) === e && ezikOtVid(vid + " · иска откъс") === e && ezikNaKlienta(vid, "BG") === e, e + ": езикът на клиента идва от формата");
+    const pp = { email: "a@example.test", ime: "Anna", recipient: "Zzqxname", event_date: "2026-12-24" };
+    for (const koe of [1, 2]) {
+      const m = napomnyanePismo(env, { order_no: "PSN-261220-0001", vid }, pp, pp.email, new Date("2026-12-20T10:00:00Z"), koe);
+      proveri(!kir(m.subject + " " + m.html) && m.html.includes('<html lang="' + e + '"') && m.url.includes("locale=" + e) && /19[,.]90/.test(m.html) && !m.html.includes("Zzqxname") && !/undefined/.test(m.html), e + " напомняне " + koe + ": език, каса, цена, без кирилица", kir(m.subject + " " + m.html) || m.url);
+      zapishi(e + "-napomnyane-" + koe + ".html", m.html);
+    }
+    const b = beleshkaPismo({ doc_n: 7, order_no: "PSN-261220-0001", customer_name: "Anna", ezik: e }, "https://w.example.test/b", "https://w.example.test/k");
+    proveri(!kir(b.subject + " " + b.html) && b.html.includes("https://w.example.test/b") && !/undefined/.test(b.html), e + " документът: език и връзка", kir(b.subject + " " + b.html));
+    zapishi(e + "-dokument.html", b.html);
+    const d = pismoEzik({ ezik: e, ime: "Anna", zaKogo: "Zzq", pesni: [{ zaglavie: "Qqz", page_url: "https://pesenta.bg/pesni/x.html" }] });
+    proveri(!kir(d.tema + " " + d.html) && d.html.includes("Zzq") && d.html.includes("Qqz") && !/undefined/.test(d.tema + d.html), e + " доставката: език, получател, заглавие", kir(d.tema + " " + d.html));
+    zapishi(e + "-dostavka.html", d.html);
+    const D = tekstoveDemo(e).demo;
+    proveri(D.tema && D.zaglavie("Zzq").includes("Zzq") && D.zaglavie("") && D.buton && !/[Ѐ-ӿ]/.test(JSON.stringify(D)), e + " демото: текстовете са на място");
+    const K = { KASA_PRICE_PESEN: "price_1", KASA_USPEH_PESEN: "https://pesenta.bg/blagodarim.html" };
+    const usp = (/^KASA_USPEH_PESEN_/m.test(toml) && new RegExp("^KASA_USPEH_PESEN_" + e.toUpperCase() + ' = "(https://pesenta\\.bg/' + e + '/thank-you\\.html)"', "m").exec(toml) || [])[1];
+    const sess = kasaParametri({ ...K, ["KASA_USPEH_PESEN_" + e.toUpperCase()]: usp }, "pesen", kasaVhod(new URLSearchParams("client_reference_id=PSN-261220-0001&locale=" + e)), null);
+    proveri(usp && sess.get("locale") === e && sess.get("success_url").startsWith("https://pesenta.bg/" + e + "/thank-you.html") && sess.get("custom_text[submit][message]") === L.kasaTekst && L.kasaTekst.includes("Песен по поръчка") && sess.get("adaptive_pricing[enabled]") === "false", e + " касата: език, „Благодарим“, обяснение, само евро", usp);
+    const str = path.join(KOREN, e, "index.html"), bl = path.join(KOREN, e, "thank-you.html");
+    const h = fs.existsSync(str) ? fs.readFileSync(str, "utf8") : "";
+    proveri(h.includes('<html lang="' + e + '"') && h.includes('id="forma-ezik"') && h.includes('hreflang="' + e + '" href="https://pesenta.bg/' + e + '/"') && h.includes('"priceCurrency": "EUR"') && fs.existsSync(bl), e + " страницата: език, форма, hreflang, цена в евро");
+    proveri(new RegExp("\\b" + e + ': "' + bgIme + '"').test(formaJs), e + " формата праща песен на " + IME_NA_EZIK[e]);
+    proveri(!/на слух|by ear/i.test(h), e + " страницата не обещава проверка на слух");
+  }
+  proveri(ezikOtVid("пълна форма (XX)") === "bg" && ezikNaPesenta("Турски") === null && ezikNaPesenta("Български + Немски") === null, "непознат и смесен език остават както преди");
 }
 
 glava("касата");
@@ -177,7 +216,7 @@ if(u.includes("/demo/")||u.endsWith("/odobrenie/gotova"))return new Response('{"
   proveri(kr.kod === 0, "руското писмо минава", kr.gr);
 
   // Неплатени → демо
-  const NE = [["PSN-261217-0101", "Руски", "пълна форма (RU)", "demo"], ["PSN-261217-0102", "Гръцки", "пълна форма (EL)", "demo"], ["PSN-261217-0103", "Руски", "пълна форма", "demo"], ["PSN-261217-0104", "Немски", "пълна форма", "demo"], ["PSN-261217-0105", "English", "пълна форма (EN)", "demo"]];
+  const NE = [["PSN-261217-0101", "Руски", "пълна форма (RU)", "demo"], ["PSN-261217-0102", "Гръцки", "пълна форма (EL)", "demo"], ["PSN-261217-0103", "Руски", "пълна форма", "demo"], ["PSN-261217-0104", "Турски", "пълна форма", "demo"], ["PSN-261217-0105", "English", "пълна форма (EN)", "demo"]];
   for (const [n, e, v] of NE) brif(n, e, v, 40, "n" + n.slice(-1) + "@example.test");
   const ne = Object.fromEntries((pusni("neplateni").j || []).map((x) => [x.order_no, x]));
   for (const [n, e, , o] of NE) proveri(ne[n] && ne[n].reshenie === o, "неплатена, " + e + " → " + o, ne[n]);
@@ -187,13 +226,13 @@ if(u.includes("/demo/")||u.endsWith("/odobrenie/gotova"))return new Response('{"
     BREVO_API_KEY: "k", AUDIT_TOKEN: "a", MAIL_SENDER: "sales@example.test", MAIL_SENDER_NAME: "Песента", PUBLIC_BASE: "https://pesenta-nap.pesenta-nap.workers.dev", NOTIFY_EMAILS: "nie@example.test" });
   const W = we(), pisma = [], f0 = globalThis.fetch;
   globalThis.fetch = async (u, o) => { if (!String(u).includes("api.brevo.com")) throw new Error("НЕОЧАКВАНА МРЕЖА: " + u); pisma.push(JSON.parse(o.body)); return new Response('{"messageId":"<proba>"}', { status: 201 }); };
-  for (const [n, e, za, tekst, prevod, kl] of [["PSN-261217-0101", "ru", "Наташи", "Наташа, танцуем", "Наташа, да танцуваме", "ru"], ["PSN-261217-0102", "el", "τον Νίκο", "Νίκο μου, Νίκο", "Мой Нико, Нико", "el"], ["PSN-261217-0103", "ru", "Наташа", "Наташа, танцуем", "Наташа, да танцуваме", "bg"], ["PSN-261217-0104", "de", "Анна", "Anna, Anna, vierzig Kerzen", "Анна, Анна, четиресет свещи", "bg"], ["PSN-261217-0105", "en", "Anna", "Anna, Anna, forty candles", "Анна, Анна, четиресет свещи", "en"]]) {
+  for (const [n, e, za, tekst, prevod, kl] of [["PSN-261217-0101", "ru", "Наташи", "Наташа, танцуем", "Наташа, да танцуваме", "ru"], ["PSN-261217-0102", "el", "τον Νίκο", "Νίκο μου, Νίκο", "Мой Нико, Нико", "el"], ["PSN-261217-0103", "ru", "Наташа", "Наташа, танцуем", "Наташа, да танцуваме", "bg"], ["PSN-261217-0104", "tr", "Анна", "Anna, Anna, kırk mum", "Анна, Анна, четиресет свещи", "bg"], ["PSN-261217-0105", "en", "Anna", "Anna, Anna, forty candles", "Анна, Анна, четиресет свещи", "en"]]) {
     for (const f of [v1, v2]) { const p = JSON.parse(fs.readFileSync(f)); fs.writeFileSync(f, JSON.stringify({ ...p, ezik: e })); }
     proveri(pusni("demo-zapochni", n).kod === 0, n + " се заключва за демо");
     const pr = tg().length;
     pish({ zaglavie: tekst, slug: "proba-" + e, ime: kl === "el" ? "Μαρία" : kl === "ru" ? "Наталья" : kl === "en" ? "Emma" : "Петя", zaKogo: za, tekst, prevod, proverka_izpyato: [v1], suno, izbrana: 1, demo, krediti_suno: 12 });
     const s = pusni("demo-tg", n, dj), nov = tg().slice(pr);
-    proveri(s.kod === 0 && nov.length === 2 && nov[0].text.includes(prevod) && nov[0].text.includes("Версия 1: ") && !nov[0].text.includes("Версия 2: ") && nov[1].caption.includes("писмото е на " + { ru: "руски", el: "гръцки", bg: "български", en: "английски" }[kl]) && (e !== "de" || nov[1].caption.includes("Песента е на „Немски“")), n + ": демото е в Telegram с превод", s.gr || nov);
+    proveri(s.kod === 0 && nov.length === 2 && nov[0].text.includes(prevod) && nov[0].text.includes("Версия 1: ") && !nov[0].text.includes("Версия 2: ") && nov[1].caption.includes("писмото е на " + { ru: "руски", el: "гръцки", bg: "български", en: "английски" }[kl]) && (e !== "tr" || nov[1].caption.includes("Песента е на „Турски“")), n + ": демото е в Telegram с превод", s.gr || nov);
     if (s.kod) continue;
     zapishi("telegram-demo-" + e + "-" + kl + ".txt", nov.map((x) => x.text || x.caption).join("\n\n=====\n\n"));
     const r = await pratiDemo(W, n, 10), m = pisma.at(-1);

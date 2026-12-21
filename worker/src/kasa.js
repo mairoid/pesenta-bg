@@ -17,6 +17,8 @@
    Тайна: STRIPE_API_KEY (restricted: Checkout Sessions Write, Promotion
    Codes Read). Настройки: KASA_* в wrangler.toml. */
 
+import { EZICI_PREVOD, kasaTekstNa } from "./ezici.js";
+
 const STRIPE = "https://api.stripe.com/v1";
 /* Същата версия като webhook-а (we_1Tzd5c…), за да е ясно какво връщат обектите. */
 const STRIPE_VERSION = "2026-06-24.dahlia";
@@ -55,7 +57,7 @@ export function kasaVhod(searchParams) {
     ref: REF_RE.test(ref) ? ref : "",
     email: email.length <= 254 && EMAIL_RE.test(email) ? email : "",
     kod: KOD_RE.test(kod) ? kod : "",
-    locale: ["bg", "en", "ru", "el"].includes(loc) ? loc : "auto"
+    locale: loc === "bg" || loc === "en" || EZICI_PREVOD.includes(loc) ? loc : "auto"
   };
 }
 
@@ -73,7 +75,7 @@ export function kasaParametri(env, plan, vhod, promoId) {
   const cena = String(env[p.cena] || "");
   if (!/^price_[A-Za-z0-9]+$/.test(cena)) throw new Error("няма цена за " + plan + " (" + p.cena + ")");
   /* Страница „Благодарим“ на езика на клиента, щом я има: KASA_USPEH_PESEN_RU / _EL (17.12.2026). */
-  const uspeh = String((["ru", "el"].includes(vhod.locale) && env[p.uspeh + "_" + vhod.locale.toUpperCase()]) || env[p.uspeh] || "");
+  const uspeh = String((EZICI_PREVOD.includes(vhod.locale) && env[p.uspeh + "_" + vhod.locale.toUpperCase()]) || env[p.uspeh] || "");
   if (!uspeh.startsWith(SAYT + "/")) throw new Error("няма адрес след плащане за " + plan + " (" + p.uspeh + ")");
 
   const b = new URLSearchParams();
@@ -85,7 +87,8 @@ export function kasaParametri(env, plan, vhod, promoId) {
   b.set("locale", vhod.locale);
   b.set("success_url", uspeh + (uspeh.includes("?") ? "&" : "?") + "session_id={CHECKOUT_SESSION_ID}");
   b.set("metadata[pesenta_plan]", plan);
-  if (plan === "pesen" && TEKST_KASA[vhod.locale]) b.set("custom_text[submit][message]", TEKST_KASA[vhod.locale]);
+  const tk = TEKST_KASA[vhod.locale] || kasaTekstNa(vhod.locale);
+  if (plan === "pesen" && tk) b.set("custom_text[submit][message]", tk);
   if (vhod.ref) b.set("client_reference_id", vhod.ref);
   if (vhod.email) b.set("customer_email", vhod.email);
   /* Пълното име влиза в е-бележката (customer_details.name), както при Payment Link-а. */

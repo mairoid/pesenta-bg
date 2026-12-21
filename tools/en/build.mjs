@@ -16,6 +16,7 @@
    Цената, имейлът и телефонът са константи тук — смени ли се цената, сменя се
    на едно място и за 40-те страници. */
 import fs from "node:fs";
+import { hreflangRedove } from "../ezici/spisak.mjs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { POVODI, GRUPI } from "./povodi.mjs";
@@ -35,8 +36,7 @@ function glava(p) {
   const alt = p.bg
     ? `  <link rel="alternate" hreflang="en" href="${en}">
   <link rel="alternate" hreflang="bg" href="${bgUrl(p.bg)}">${p.file === "index.html" ? `
-  <link rel="alternate" hreflang="ru" href="https://pesenta.bg/ru/">
-  <link rel="alternate" hreflang="el" href="https://pesenta.bg/el/">` : ""}
+${hreflangRedove().join("\n")}` : ""}
   <link rel="alternate" hreflang="x-default" href="${en}">`
     : `  <link rel="alternate" hreflang="en" href="${en}">`;
   const ld = (p.ld || []).map((o) => `  <script type="application/ld+json">\n${JSON.stringify(o, null, 2)}\n  </script>`).join("\n");

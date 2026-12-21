@@ -11,7 +11,22 @@
    на получателя, а в демото и доставката „zaKogo“ се подава вече в правилния падеж.
    Обръщението е на „вы“ / „εσείς“. */
 
-export const IME_NA_EZIK = { bg: "български", ru: "руски", el: "гръцки", en: "английски" };
+import de from "./ezici/de.js";
+import lt from "./ezici/lt.js";
+import et from "./ezici/et.js";
+import lv from "./ezici/lv.js";
+import sk from "./ezici/sk.js";
+import hr from "./ezici/hr.js";
+
+/* Нови езици (20.12.2026, „повече поръчки от европейски държави“): всеки е отделен файл в ezici/
+   със същите ключове като T.ru плюс kasaTekst и imena. Нов език = нов файл + ред тук + ред в
+   IME_NA_EZIK; страницата му е в tools/ezici/<код>.mjs. */
+const NOVI = { de, lt, et, lv, sk, hr };
+
+export const IME_NA_EZIK = { bg: "български", ru: "руски", el: "гръцки", en: "английски",
+  de: "немски", lt: "литовски", et: "естонски", lv: "латвийски", sk: "словашки", hr: "хърватски" };
+/* Езиците с пълен превод: страница, каса, писма, доставка. */
+export const EZICI_PREVOD = ["ru", "el", ...Object.keys(NOVI)];
 
 /* Език на песента: "bg" | "ru" | "el" или null — друг или смесен език. От 18.12.2026 (Мирослав:
    „да правим демото за всички езици“) null вече не спира демото; платената остава ръчна. */
@@ -19,16 +34,20 @@ export function ezikNaPesenta(ezik) {
   /* Чиповете дават „Гръцки“; руският се пише на ръка: „Друг: руски“, „руски език“. */
   const s = String(ezik || "").trim().toLowerCase().replace(/^друг\s*[:,+-]?\s*(?=\S)/, "").replace(/\s+език$/, "");
   if (!s) return "bg";
-  return { "български": "bg", "руски": "ru", "русский": "ru", "гръцки": "el", "ελληνικά": "el" }[s] || null;
+  const stari = { "български": "bg", "руски": "ru", "русский": "ru", "гръцки": "el", "ελληνικά": "el" }[s];
+  if (stari) return stari;
+  for (const k of Object.keys(NOVI)) if (IME_NA_EZIK[k] === s || (NOVI[k].imena || []).includes(s)) return k;
+  return null;
 }
 
 /* Език на клиента според формата, от която е поръчал. */
 export function ezikOtVid(vid) {
-  const m = /\((EN|RU|EL)\)/.exec(String(vid || ""));
-  return m ? m[1].toLowerCase() : "bg";
+  const m = /\(([A-Z]{2})\)/.exec(String(vid || ""));
+  const k = m ? m[1].toLowerCase() : "bg";
+  return k === "en" || EZICI_PREVOD.includes(k) ? k : "bg";
 }
 
-export const imaPrevod = (e) => e === "ru" || e === "el";
+export const imaPrevod = (e) => EZICI_PREVOD.includes(e);
 /* Писмото и страницата с демото ги има и на английски. */
 export const imaDemo = (e) => imaPrevod(e) || e === "en";
 /* Как да се каже езикът на песента в съобщение: „руски“ или, за непознат, както го е писал клиентът. */
@@ -210,6 +229,11 @@ const T = {
     }
   }
 };
+
+Object.assign(T, NOVI);
+
+/* Какво чете клиентът до бутона „Плати“ в Stripe (руският и гръцкият текст са в kasa.js). */
+export const kasaTekstNa = (e) => (NOVI[e] && NOVI[e].kasaTekst) || "";
 
 export function tekstoveDemo(e) {
   if (!imaDemo(e)) throw new Error("няма текст за демо на език " + e);

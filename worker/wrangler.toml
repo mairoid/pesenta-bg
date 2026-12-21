@@ -117,6 +117,13 @@ KASA_USPEH_PESEN_EN = "https://pesenta.bg/en/thank-you.html"
 # /ru/ и /el/ (17.12.2026): избират се от locale=ru|el на касата.
 KASA_USPEH_PESEN_RU = "https://pesenta.bg/ru/thank-you.html"
 KASA_USPEH_PESEN_EL = "https://pesenta.bg/el/thank-you.html"
+# Нови езици (20.12.2026)
+KASA_USPEH_PESEN_DE = "https://pesenta.bg/de/thank-you.html"
+KASA_USPEH_PESEN_LT = "https://pesenta.bg/lt/thank-you.html"
+KASA_USPEH_PESEN_ET = "https://pesenta.bg/et/thank-you.html"
+KASA_USPEH_PESEN_LV = "https://pesenta.bg/lv/thank-you.html"
+KASA_USPEH_PESEN_SK = "https://pesenta.bg/sk/thank-you.html"
+KASA_USPEH_PESEN_HR = "https://pesenta.bg/hr/thank-you.html"
 KASA_USPEH_VIDEO = "https://pesenta.bg/blagodarim.html"
 KASA_USPEH_VAUCHER = "https://pesenta.bg/vaucher-blagodarim.html"
 # video=1: текст за видеото вместо „песента пристига“, без нова покупка в пиксела.

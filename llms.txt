@@ -134,6 +134,44 @@
 - Τη μουσική και τη φωνή τις δημιουργεί τεχνητή νοημοσύνη, και αυτό λέγεται ανοιχτά. Μία δωρεάν διόρθωση, και για τόνους και ονόματα.
 - Πληρωμή με κάρτα μέσω Stripe, σε ευρώ. Πωλητής: BAUFIZIK EOOD, Βελίκο Τάρνοβο, Βουλγαρία. Email sales@pesenta.bg.
 
+<!-- EZICI:LLMS -->
+## Persönliches Lied auf Deutsch
+
+> Pesenta (pesenta.bg/de/) macht persönliche Lieder als Geschenk auf Deutsch: Text aus der Geschichte des Kunden, Musik im gewählten Stil, 19,90 €, fertig in 24 Stunden nach Zahlung oder Geld zurück.
+
+- [Persönliches Lied auf Deutsch](https://pesenta.bg/de/): Beispiel, Preis, Fragen und Bestellformular.
+
+## Daina pagal užsakymą lietuviškai
+
+> Pesenta (pesenta.bg/lt/) kuria dainas pagal užsakymą dovanų lietuvių kalba: žodžiai pagal kliento istoriją, muzika pasirinktu stiliumi, 19,90 €, paruošiama per 24 valandas nuo apmokėjimo arba grąžinami pinigai.
+
+- [Daina pagal užsakymą lietuviškai](https://pesenta.bg/lt/): pavyzdys, kaina, klausimai ir užsakymo forma
+
+## Eestikeelne laul tellimisel
+
+> Pesenta (pesenta.bg/et/) teeb kingituseks eestikeelseid laule tellimisel: sõnad kliendi loo põhjal, muusika valitud stiilis, 19,90 €, valmis 24 tunni jooksul pärast maksmist või tagastame raha.
+
+- [Eestikeelne laul tellimisel](https://pesenta.bg/et/): näide, hind, küsimused ja tellimisvorm
+
+## Dziesma pēc pasūtījuma latviešu valodā
+
+> Pesenta (pesenta.bg/lv/) veido dziesmas pēc pasūtījuma latviešu valodā: pēc jūsu stāsta, par 19,90 €, 24 stundu laikā pēc apmaksas vai atmaksājam naudu.
+
+- [Dziesma pēc pasūtījuma latviešu valodā](https://pesenta.bg/lv/): piemērs, cena, jautājumi un pasūtījuma forma
+
+## Pieseň na mieru po slovensky
+
+> Pesenta (pesenta.bg/sk/) robí piesne na mieru v slovenčine podľa príbehu zákazníka: 19,90 €, hotové do 24 hodín od zaplatenia, inak vráti peniaze; úryvok refrénu zadarmo a jedna oprava zadarmo.
+
+- [Pieseň na mieru po slovensky](https://pesenta.bg/sk/): ukážka, cena, otázky a objednávkový formulár
+
+## Pjesma po narudžbi na hrvatskom
+
+> Pesenta (pesenta.bg/hr/) izrađuje pjesme po narudžbi na hrvatskom prema priči naručitelja: 19,90 €, gotova za 24 sata nakon plaćanja ili povrat novca, jedan besplatan ispravak, besplatan isječak refrena do 30 sekundi prije plaćanja.
+
+- [Pjesma po narudžbi na hrvatskom](https://pesenta.bg/hr/): primjer, cijena, pitanja i obrazac za narudžbu
+<!-- /EZICI:LLMS -->
+
 <!-- EN:LLMS -->
 ## English version
 

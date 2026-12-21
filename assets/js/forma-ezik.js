@@ -13,8 +13,8 @@
   var f = document.getElementById("forma-ezik");
   if (!f) return;
   var WORKER = "https://pesenta-nap.pesenta-nap.workers.dev";
-  var EZ = document.documentElement.lang;                       /* ru | el */
-  var PESEN = { ru: "Руски", el: "Гръцки" }[EZ];
+  var EZ = document.documentElement.lang;                       /* ru | el | de | lt | et | lv | sk | hr */
+  var PESEN = { ru: "Руски", el: "Гръцки", de: "Немски", lt: "Литовски", et: "Естонски", lv: "Латвийски", sk: "Словашки", hr: "Хърватски" }[EZ];
   if (!PESEN) return;
   var el = function (id) { return document.getElementById(id); };
   var T = JSON.parse(el("forma-tekst").textContent);

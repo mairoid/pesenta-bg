@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+  <meta charset="UTF-8">
+  <!-- Прави се от tools/ezici-stranici.mjs — промените се правят там. -->
+  <script>document.documentElement.classList.add("js");setTimeout(function(){if(!window.__reveal)document.documentElement.classList.remove("js")},4000)</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#0b0a1a">
+  <meta name="application-name" content="Pesenta">
+  <meta name="apple-mobile-web-app-title" content="Pesenta">
+  <title>Dziesma pēc pasūtījuma dāvanai latviešu valodā — 19,90 €, 24 stundās | Pesenta</title>
+  <meta name="description" content="Personīga dziesma latviešu valodā pēc jūsu stāsta: ar vārdu, jokiem un atmiņām. 19,90 €, gatava 24 stundu laikā pēc apmaksas vai atmaksāsim naudu. Piedziedājuma fragments bez maksas.">
+  <link rel="canonical" href="https://pesenta.bg/lv/">
+  <!-- hreflang -->
+  <link rel="alternate" hreflang="bg" href="https://pesenta.bg/">
+  <link rel="alternate" hreflang="en" href="https://pesenta.bg/en/">
+  <link rel="alternate" hreflang="ru" href="https://pesenta.bg/ru/">
+  <link rel="alternate" hreflang="el" href="https://pesenta.bg/el/">
+  <link rel="alternate" hreflang="de" href="https://pesenta.bg/de/">
+  <link rel="alternate" hreflang="lt" href="https://pesenta.bg/lt/">
+  <link rel="alternate" hreflang="et" href="https://pesenta.bg/et/">
+  <link rel="alternate" hreflang="lv" href="https://pesenta.bg/lv/">
+  <link rel="alternate" hreflang="sk" href="https://pesenta.bg/sk/">
+  <link rel="alternate" hreflang="hr" href="https://pesenta.bg/hr/">
+  <link rel="alternate" hreflang="x-default" href="https://pesenta.bg/en/">
+  <!-- /hreflang -->
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="lv_LV">
+  <meta property="og:site_name" content="Pesenta">
+  <meta property="og:title" content="Dziesma pēc pasūtījuma dāvanai latviešu valodā — 19,90 €, 24 stundās | Pesenta">
+  <meta property="og:description" content="Personīga dziesma latviešu valodā pēc jūsu stāsta: ar vārdu, jokiem un atmiņām. 19,90 €, gatava 24 stundu laikā pēc apmaksas vai atmaksāsim naudu. Piedziedājuma fragments bez maksas.">
+  <meta property="og:url" content="https://pesenta.bg/lv/">
+  <meta property="og:image" content="https://pesenta.bg/assets/img/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="../assets/fonts/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/fonts.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <style>
+    .ez-primer { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-8); align-items: start; max-width: 900px; margin: 0 auto; }
+    .ez-primer h3 { margin: 0 0 var(--sp-3); }
+    .ez-primer blockquote { margin: 0; color: var(--muted); }
+    .ez-stih { font-size: var(--fs-xl); line-height: 1.6; margin: 0; }
+    .ez-pleyar { margin-top: var(--sp-8); max-width: 34rem; background: var(--surface-strong); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: var(--sp-4); }
+    .ez-pleyar .player { margin: 0; cursor: pointer; }
+    .ez-pleyar .play-btn { width: 56px; height: 56px; }
+    .ez-ime { flex: 1; min-width: 0; }
+    .ez-ime span { display: block; color: var(--muted); font-size: var(--fs-sm); margin: 2px 0 var(--sp-3); }
+    .ez-forma { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: var(--sp-6); scroll-margin-top: 90px; }
+    .ez-forma h2 { font-size: var(--fs-2xl); margin: 0 0 var(--sp-5); }
+    .ez-forma .btn { width: 100%; }
+    .ez-forma .btn + .btn { margin-top: var(--sp-3); }
+    .ez-forma .hint { color: var(--muted); font-size: var(--fs-sm); margin: var(--sp-3) 0 0; }
+    .hero-grid.ez { align-items: start; }
+    .ez-kraj { text-align: center; }
+    @media (max-width: 768px) { .ez-primer { grid-template-columns: 1fr; } .ez-forma { padding: var(--sp-5) var(--sp-4); } }
+    @media (max-width: 480px) { .ez-forma .field-row { grid-template-columns: 1fr; gap: 0; } }
+  </style>
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://pesenta.bg/#org",
+   "name": "Pesenta",
+   "alternateName": "Песента",
+   "url": "https://pesenta.bg/",
+   "email": "sales@pesenta.bg",
+   "logo": {
+    "@type": "ImageObject",
+    "url": "https://pesenta.bg/assets/img/favicon-512.png",
+    "width": 512,
+    "height": 512
+   },
+   "sameAs": [
+    "https://www.tiktok.com/@pesentabg",
+    "https://www.instagram.com/pesenta.bg/",
+    "https://www.facebook.com/pesenta.bg",
+    "https://www.youtube.com/@pesenta",
+    "https://www.trustpilot.com/review/pesenta.bg"
+   ]
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://pesenta.bg/lv/#page",
+   "url": "https://pesenta.bg/lv/",
+   "name": "Dziesma pēc pasūtījuma dāvanai latviešu valodā — 19,90 €, 24 stundās | Pesenta",
+   "description": "Personīga dziesma latviešu valodā pēc jūsu stāsta: ar vārdu, jokiem un atmiņām. 19,90 €, gatava 24 stundu laikā pēc apmaksas vai atmaksāsim naudu. Piedziedājuma fragments bez maksas.",
+   "inLanguage": "lv",
+   "publisher": {
+    "@id": "https://pesenta.bg/#org"
+   }
+  },
+  {
+   "@type": "Service",
+   "name": "Dziesma pēc pasūtījuma latviešu valodā",
+   "serviceType": "Dziesma pēc pasūtījuma latviešu valodā",
+   "provider": {
+    "@id": "https://pesenta.bg/#org"
+   },
+   "description": "Personīga dziesma latviešu valodā pēc klienta stāsta: vārdi, mūzika un ieraksts. Gatava 24 stundu laikā pēc apmaksas, 19,90 €, viens labojums bez maksas.",
+   "url": "https://pesenta.bg/lv/",
+   "offers": {
+    "@type": "Offer",
+    "price": "19.90",
+    "priceCurrency": "EUR",
+    "url": "https://pesenta.bg/lv/#order",
+    "availability": "https://schema.org/InStock"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "inLanguage": "lv",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Cik maksā dziesma pēc pasūtījuma?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "19,90 € par veselu dziesmu. Tā ir galīgā cena: vārdi, mūzika, MP3, personīgā lapa ar vāciņu un viens labojums bez maksas. Abonementa nav."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Cik ātri dziesma būs gatava?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "24 stundu laikā pēc apmaksas, bieži ātrāk. Ja šajā laikā dziesmas nav, atmaksāsim naudu."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Vai var noklausīties pirms apmaksas?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Jā. Aizpildiet formu un nospiediet „Vispirms noklausīties fragmentu bez maksas”. Mēs izveidosim dziesmu un nosūtīsim uz e-pastu piedziedājumu, līdz 30 sekundēm. Ja patiks, apmaksājiet un saņemiet visu dziesmu. Viens fragments uz vienu adresi."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Vai dziesmu veido mākslīgais intelekts?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Mūziku un balsi rada mākslīgais intelekts, un tas mums palīdz arī ar vārdiem. Par to runājam atklāti. Pamatā ir jūsu stāsts, un dziesma pie jums aiziet tikai tad, kad to ir apstiprinājis Miro, Pesenta dibinātājs."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Ja nu kāds vārds vai uzsvars izskan nepareizi?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Septiņu dienu laikā uzrakstiet mums, kurš vārds jālabo, un mēs to izlabosim bez maksas. Esam neliela studija no Bulgārijas, un latviešu valoda nav mūsu dzimtā, tāpēc šādas piezīmes mums ļoti palīdz."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Kā apmaksāt?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Drošā Stripe lapā, eiro: ar karti vai citā veidā, ko tā piedāvās (piemēram, PayPal). Uzreiz pēc apmaksas e-pastā saņemsiet pirkuma dokumentu."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Vai var atgūt naudu?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Ja dziesma nav atnākusi 24 stundu laikā pēc apmaksas, atmaksāsim visu summu. Kad darbs ar jūsu piekrišanu jau ir sākts, 14 dienu atteikuma tiesības nav spēkā, jo dziesma tiek veidota personīgi jums. Tā vietā ir labojums bez maksas. Sīkāk — noteikumos (angļu valodā)."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Ko drīkst darīt ar dziesmu?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Dāvināt, atskaņot svētkos, publicēt sociālajos tīklos. Par reklāmu un citu komerciālu izmantošanu vispirms uzrakstiet mums."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Kas jūs esat?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Pesenta ir neliela studija Veliko Tirnovā, Bulgārijā. To vada Miro, un tā strādā ar uzņēmuma BAUFIZIK EOOD starpniecību. Rakstiet uz sales@pesenta.bg, var arī latviski."
+     }
+    }
+   ]
+  }
+ ]
+}
+  </script>
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon='{"token": "902a1340b733442da0ef0ebfe90903dc"}'></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Uz saturu</a>
+<header class="site-header">
+  <div class="container header-in">
+    <a class="logo" href="./" aria-label="Pesenta — sākumlapa">
+      <img src="../assets/img/logo-en.svg" alt="Pesenta" width="190" height="44">
+    </a>
+    <a class="btn btn-primary nav-cta" href="#order" aria-label="Pasūtīt dziesmu">Pasūtīt</a>
+    <button class="nav-toggle" aria-label="Izvēlne" aria-expanded="false">☰</button>
+    <nav class="main-nav" aria-label="Galvenā navigācija">
+      <a href="#primer">Piemērs</a>
+      <a href="#kak">Kā tas notiek</a>
+      <a href="#cena">Cena</a>
+      <a href="#vaprosi">Jautājumi</a>
+      <a class="btn btn-primary" href="#order">Pasūtīt dziesmu</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="container hero-grid ez">
+      <div>
+        <span class="kicker">Dāvana, ko dzied pie svētku galda</span>
+        <h1>Dziesma pēc pasūtījuma <span class="grad-text">latviešu valodā</span> no jūsu stāsta par 19,90&nbsp;€</h1>
+        <p class="lead">Pastāstiet par cilvēku un notikumu. Mēs uzrakstīsim vārdus ar viņa vārdu, jokiem un atmiņām un izveidosim dziesmu jūsu izvēlētajā stilā. <strong class="garancia">Gatava 24 stundu laikā pēc apmaksas — vai atmaksāsim naudu.</strong></p>
+        <div class="ez-pleyar">
+          <div class="player" data-src="../assets/audio/lv-ilze-tava-diena.mp3" role="button" tabindex="0" aria-label="Atskaņot fragmentu „Ilze, tava diena”">
+            <button class="play-btn" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+            <div class="ez-ime"><strong>Noklausieties piedziedājumu</strong><span>Ilze, tava diena · 50 gadu jubileja · popmūzika ar akordeonu un kokli</span>
+              <div class="progress" aria-hidden="true"><div class="progress-fill"></div></div></div>
+            <span class="time">0:19</span>
+          </div>
+        </div>
+      </div>
+      <div class="ez-forma" id="order">
+        <form id="forma-ezik" novalidate>
+          <h2>Pastāstiet par dziesmu</h2>
+          <div class="field">
+            <label for="f-razkaz">Jūsu stāsts * <span class="hint">Kas ir šis cilvēks, kāds ir notikums, paradumi, iemīļoti teicieni, smieklīgi atgadījumi. Jo vairāk sīkumu, jo trāpīgāka dziesma.</span></label>
+            <textarea id="f-razkaz" rows="6" maxlength="7500" aria-describedby="f-err" placeholder="Piemēram: mammai Ilzei paliek 50. Cep pīrāgus visai ielai, korī dzied skaļāk par visiem un nevienam nerāda savas sēņu vietas…" required></textarea>
+          </div>
+          <div class="field-row">
+            <div class="field"><label for="f-za">Kam dziesma domāta <span class="hint">Vārds tā, kā tas jādzied</span></label><input type="text" id="f-za" maxlength="120" placeholder="Ilze" autocomplete="off"></div>
+            <div class="field"><label for="f-data">Svētku datums <span class="hint">Nav obligāti</span></label><input type="date" id="f-data"></div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label for="f-povod">Notikums</label><select id="f-povod"><option value="">Izvēlēties…</option><option value="Рожден ден">Dzimšanas diena</option><option value="Юбилей">Jubileja</option><option value="Имен ден">Vārda diena</option><option value="Сватба">Kāzas</option><option value="Годишнина">Gadadiena</option><option value="За мама">Mammai</option><option value="За татко">Tētim</option><option value="Друг повод">Cits notikums</option></select></div>
+            <div class="field"><label for="f-stil">Mūzikas stils</label><select id="f-stil"><option value="">Izvēlieties manā vietā</option><option value="Поп">Popmūzika</option><option value="Латвийски шлагер">Šlāgeris</option><option value="Балада">Balāde</option><option value="Латвийска народна музика (кокле, акордеон)">Tautiskā garā, ar kokli</option><option value="Рок">Roks</option><option value="Рап / Хип-хоп">Reps</option><option value="Акустична китара">Ar ģitāru</option><option value="Диско">Disko</option></select></div>
+          </div>
+          <div class="field"><label for="f-email">E-pasts, uz kuru nosūtīt dziesmu *</label><input type="email" id="f-email" autocomplete="email" inputmode="email" maxlength="200" aria-describedby="f-err" placeholder="you@example.com" required></div>
+          <div class="field"><label for="f-ime">Jūsu vārds <span class="hint">Nav obligāti</span></label><input type="text" id="f-ime" autocomplete="given-name" maxlength="80"></div>
+          <label class="consent"><input type="checkbox" id="f-saglasie" aria-describedby="f-err"><span>Esmu izlasījis(-usi) <a href="../en/terms.html" target="_blank" rel="noopener" style="color:var(--orange);text-decoration:underline;">noteikumus</a> un <a href="../en/privacy.html" target="_blank" rel="noopener" style="color:var(--orange);text-decoration:underline;">privātuma politiku</a> (angļu valodā) un piekrītu, ka mani dati tiek izmantoti dziesmas radīšanai. Lūdzu sākt darbu uzreiz pēc apmaksas un saprotu, ka <strong>zaudēju 14 dienu atteikuma tiesības</strong> (Direktīvas 2011/83/ES 16. panta m) punkts): dziesma tiek veidota personīgi man.</span></label>
+          <div class="form-error" id="f-err" role="alert"></div>
+          <button type="submit" class="btn btn-primary btn-lg" id="f-plati">Uz apmaksu · 19,90 €</button>
+          <button type="button" class="btn btn-ghost btn-lg" id="f-otkas">Vispirms noklausīties fragmentu bez maksas</button>
+          <p class="hint">Apmaksa notiek drošā Stripe lapā. Fragments ir jūsu dziesmas piedziedājums, līdz 30 sekundēm, viens uz vienu adresi; par to nav jāmaksā. Vajadzīgs rēķins uzņēmumam? Pirms apmaksas uzrakstiet uz <a href="mailto:sales@pesenta.bg" style="color:var(--orange);text-decoration:underline;">sales@pesenta.bg</a>.</p>
+          <p class="hint">Pieprasot fragmentu, jūs piekrītat, ka izmantojam jūsu stāstu un e-pastu, lai to izveidotu un rakstītu jums par pasūtījumu (<a href="../en/privacy.html" target="_blank" rel="noopener" style="color:var(--orange);text-decoration:underline;">privātums, angļu valodā</a>).</p>
+        </form>
+        <div id="f-gotovo" tabindex="-1" hidden>
+          <h2>Jūsu stāstu esam saņēmuši 🎶</h2>
+          <p>Piedziedājuma fragmentu nosūtīsim uz <strong id="f-gotovo-email"></strong>. Ja vēstules nav, ieskatieties mēstuļu („Spam”) mapē.</p>
+          <p>Negribat gaidīt fragmentu? Apmaksājiet tagad, un visa dziesma būs pie jums 24 stundu laikā.</p>
+          <a class="btn btn-primary btn-lg" id="f-gotovo-kasa" href="#order">Uz apmaksu · 19,90 €</a>
+          <p class="hint">Apmaksājot jūs lūdzat sākt darbu uzreiz un zaudējat 14 dienu atteikuma tiesības (<a href="../en/terms.html" target="_blank" rel="noopener" style="color:var(--orange);text-decoration:underline;">noteikumi, angļu valodā</a>).</p>
+        </div>
+        <script type="application/json" id="forma-tekst">{"razkaz":"Uzrakstiet pāris teikumu: kam dziesma domāta un kāds ir notikums.","email":"Pārbaudiet e-pastu: uz to atnāks dziesma.","saglasie":"Lai pārietu uz apmaksu, atzīmējiet, ka piekrītat noteikumiem.","mrezha":"Neizdevās nosūtīt stāstu. Teksts ir saglabāts formā, mēģiniet vēlreiz vai rakstiet uz sales@pesenta.bg.","otvaryam":"Atveram apmaksu…","prashtam":"Sūtām…"}</script>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="primer">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-eyebrow"><span class="kicker">Piemērs</span></span>
+        <h2>Tā skan piedziedājums</h2>
+        <p>Ilze un viņas stāsts ir izdomāti piemēram. Jūsu dziesmā skanēs jūsu vārdi un jūsu stāsti.</p>
+      </div>
+      <div class="ez-primer reveal">
+        <div><h3>No kā tas izauga</h3><blockquote>„Mammai Ilzei paliek 50. Dzīvo Cēsīs, korī dzied skaļāk par visiem, cep pīrāgus visai ielai un nevienam nerāda savas sēņu vietas. Tomātus siltumnīcā sauc vārdā, un bez trim burkām no viņas neviens mājās netiek. Pati apsēsties nekad nepaspēj, tāpēc gribam, lai šis vakars ir viņas.”</blockquote></div>
+        <div><h3>Piedziedājums</h3><p class="ez-stih">Ilze, Ilze, šodien tava diena,<br>Tāda mamma mums ir tikai viena!<br>Smejies, dziedi, dejo līdz pat rītam,<br>Ilze, Ilze, mēs no kājām krītam!</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="kak">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-eyebrow"><span class="kicker">Viss ir vienkārši</span></span>
+        <h2>Kā tas notiek</h2>
+      </div>
+      <ol class="steps-short reveal" style="margin:0 auto;">
+        <li><span class="step-num" aria-hidden="true">1</span><p><strong>Jūs pastāstāt.</strong> Vārds, notikums un daži dzīvi sīkumi šīs lapas formā.</p></li>
+        <li><span class="step-num" aria-hidden="true">2</span><p><strong>Mēs izveidojam dziesmu.</strong> Vārdi pēc jūsu stāsta, mūzika izvēlētajā stilā.</p></li>
+        <li><span class="step-num" aria-hidden="true">3</span><p><strong>Jūs to saņemat e-pastā</strong> 24 stundu laikā pēc apmaksas: MP3, vārdus un dziesmas personīgo lapu ar vāciņu.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="cena">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-eyebrow"><span class="kicker">Viena cena</span></span>
+        <h2>Cik maksā dziesma pēc pasūtījuma</h2>
+      </div>
+      <div class="pricing-grid pricing-single">
+        <div class="price-card featured reveal">
+          <h3>Dziesma latviešu valodā</h3>
+          <div class="price-line"><span class="amount">19,90 €</span></div>
+          <div class="price-note">galīgā cena</div>
+          <ul>
+            <li>Vārdi pēc jūsu stāsta, ar vārdu</li>
+            <li>Vesela dziesma izvēlētajā stilā</li>
+            <li>MP3 un teksts e-pastā 24 stundu laikā</li>
+            <li>Dziesmas personīgā lapa ar vāciņu</li>
+            <li>Viens labojums bez maksas</li>
+          </ul>
+          <a class="btn btn-primary" href="#order">Pasūtīt dziesmu</a>
+          <p class="price-guarantee">Nesaņēmāt 24 stundu laikā pēc apmaksas? Atmaksāsim naudu.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="vaprosi">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-eyebrow"><span class="kicker">Īsi un godīgi</span></span>
+        <h2>Jautājumi un atbildes</h2>
+      </div>
+      <div class="faq-list reveal">
+        <details class="faq-item"><summary>Cik maksā dziesma pēc pasūtījuma?</summary><div class="faq-body">19,90 € par veselu dziesmu. Tā ir galīgā cena: vārdi, mūzika, MP3, personīgā lapa ar vāciņu un viens labojums bez maksas. Abonementa nav.</div></details>
+        <details class="faq-item"><summary>Cik ātri dziesma būs gatava?</summary><div class="faq-body">24 stundu laikā pēc apmaksas, bieži ātrāk. Ja šajā laikā dziesmas nav, atmaksāsim naudu.</div></details>
+        <details class="faq-item"><summary>Vai var noklausīties pirms apmaksas?</summary><div class="faq-body">Jā. Aizpildiet formu un nospiediet „Vispirms noklausīties fragmentu bez maksas”. Mēs izveidosim dziesmu un nosūtīsim uz e-pastu piedziedājumu, līdz 30 sekundēm. Ja patiks, apmaksājiet un saņemiet visu dziesmu. Viens fragments uz vienu adresi.</div></details>
+        <details class="faq-item"><summary>Vai dziesmu veido mākslīgais intelekts?</summary><div class="faq-body">Mūziku un balsi rada mākslīgais intelekts, un tas mums palīdz arī ar vārdiem. Par to runājam atklāti. Pamatā ir jūsu stāsts, un dziesma pie jums aiziet tikai tad, kad to ir apstiprinājis Miro, Pesenta dibinātājs.</div></details>
+        <details class="faq-item"><summary>Ja nu kāds vārds vai uzsvars izskan nepareizi?</summary><div class="faq-body">Septiņu dienu laikā uzrakstiet mums, kurš vārds jālabo, un mēs to izlabosim bez maksas. Esam neliela studija no Bulgārijas, un latviešu valoda nav mūsu dzimtā, tāpēc šādas piezīmes mums ļoti palīdz.</div></details>
+        <details class="faq-item"><summary>Kā apmaksāt?</summary><div class="faq-body">Drošā Stripe lapā, eiro: ar karti vai citā veidā, ko tā piedāvās (piemēram, PayPal). Uzreiz pēc apmaksas e-pastā saņemsiet pirkuma dokumentu.</div></details>
+        <details class="faq-item"><summary>Vai var atgūt naudu?</summary><div class="faq-body">Ja dziesma nav atnākusi 24 stundu laikā pēc apmaksas, atmaksāsim visu summu. Kad darbs ar jūsu piekrišanu jau ir sākts, 14 dienu atteikuma tiesības nav spēkā, jo dziesma tiek veidota personīgi jums. Tā vietā ir labojums bez maksas. Sīkāk — <a href="../en/terms.html" target="_blank" rel="noopener" style="color:var(--orange);text-decoration:underline;">noteikumos (angļu valodā)</a>.</div></details>
+        <details class="faq-item"><summary>Ko drīkst darīt ar dziesmu?</summary><div class="faq-body">Dāvināt, atskaņot svētkos, publicēt sociālajos tīklos. Par reklāmu un citu komerciālu izmantošanu vispirms uzrakstiet mums.</div></details>
+        <details class="faq-item"><summary>Kas jūs esat?</summary><div class="faq-body">Pesenta ir neliela studija Veliko Tirnovā, Bulgārijā. To vada Miro, un tā strādā ar uzņēmuma BAUFIZIK EOOD starpniecību. Rakstiet uz sales@pesenta.bg, var arī latviski.</div></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container ez-kraj reveal">
+      <h2>Kam drīz svētki?</h2>
+      <p>Pastāstiet par viņu. Vispirms atsūtīsim piedziedājumu, bet izlemsiet pēc tam.</p>
+      <p><a class="btn btn-primary btn-lg" href="#order">Pasūtīt dziesmu</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col" style="max-width:320px;">
+        <img src="../assets/img/logo-en.svg" alt="Pesenta" width="160" height="37" style="margin-bottom:1rem;" loading="lazy">
+        <p>Dziesmas pēc pasūtījuma. Jūsu stāsts, mūsu mūzika.</p>
+      </div>
+      <div class="footer-col">
+        <div class="footer-links">
+          <a href="mailto:sales@pesenta.bg">sales@pesenta.bg</a>
+          <a href="../en/terms.html" hreflang="en">Noteikumi (angliski)</a>
+          <a href="../en/privacy.html" hreflang="en">Privātums (angliski)</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-links">
+          <a href="../" hreflang="bg" lang="bg">Български</a>
+          <a href="../en/" hreflang="en" lang="en">English</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © <span id="year">2026</span> Pesenta.bg — BAUFIZIK EOOD, ЕИК 207427793, Veliko Tarnovo, Bulgaria. Visas tiesības aizsargātas.
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/main.js" defer></script>
+<script src="../assets/js/forma-ezik.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <!-- Прави се от tools/ezici-stranici.mjs — промените се правят там. -->
+  <script>document.documentElement.classList.add("js");setTimeout(function(){if(!window.__reveal)document.documentElement.classList.remove("js")},4000)</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#0b0a1a">
+  <meta name="application-name" content="Pesenta">
+  <meta name="apple-mobile-web-app-title" content="Pesenta">
+  <title>Danke – Pesenta</title>
+  <meta name="description" content="Ihre Bestellung ist eingegangen.">
+  <link rel="canonical" href="https://pesenta.bg/de/thank-you.html">
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:site_name" content="Pesenta">
+  <meta property="og:title" content="Danke – Pesenta">
+  <meta property="og:description" content="Ihre Bestellung ist eingegangen.">
+  <meta property="og:url" content="https://pesenta.bg/de/thank-you.html">
+  <meta property="og:image" content="https://pesenta.bg/assets/img/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="../assets/fonts/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/fonts.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon='{"token": "902a1340b733442da0ef0ebfe90903dc"}'></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Zum Inhalt</a>
+<header class="site-header">
+  <div class="container header-in">
+    <a class="logo" href="./" aria-label="Pesenta – Startseite">
+      <img src="../assets/img/logo-en.svg" alt="Pesenta" width="190" height="44">
+    </a>
+    <a class="btn btn-primary nav-cta" href="./#order" aria-label="Lied bestellen">Bestellen</a>
+    <button class="nav-toggle" aria-label="Menü" aria-expanded="false">☰</button>
+    <nav class="main-nav" aria-label="Hauptnavigation">
+      <a href="./#primer">Beispiel</a>
+      <a href="./#kak">So geht’s</a>
+      <a href="./#cena">Preis</a>
+      <a href="./#vaprosi">Fragen</a>
+      <a class="btn btn-primary" href="./#order">Lied bestellen</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="container order-wrap">
+  <div class="success-box">
+    <div class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></div>
+    <h1 id="b-zag" style="font-size:var(--fs-3xl);">Bestellung eingegangen! 🎶</h1>
+    <p id="b-tekst">Vielen Dank! Das Lied kommt in 24 Stunden nach Zahlung per E-Mail: MP3 und Liedtext.</p>
+    <div id="b-dok" hidden style="margin-top:1.5rem;">
+      <p id="b-chakam">Der Kaufbeleg wird erstellt …</p>
+      <p id="b-ima" hidden><a class="btn btn-primary" id="b-vrazka" href="#" target="_blank" rel="noopener">Kaufbeleg öffnen</a><span class="hint" style="display:block;margin-top:.5rem;">Das ist ein bulgarischer Kassenbeleg, deshalb ist er auf Bulgarisch.</span></p>
+      <p id="b-kasno" hidden class="hint">Der Kaufbeleg kommt per E-Mail. Falls er nicht ankommt, schreiben Sie an <a href="mailto:sales@pesenta.bg" style="color:var(--orange);text-decoration:underline;">sales@pesenta.bg</a>.</p>
+    </div>
+    <p style="margin-top:1.5rem;"><a class="btn btn-ghost" href="./">← Zur Startseite</a></p>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col" style="max-width:320px;">
+        <img src="../assets/img/logo-en.svg" alt="Pesenta" width="160" height="37" style="margin-bottom:1rem;" loading="lazy">
+        <p>Persönliche Lieder. Ihre Geschichte, unsere Musik.</p>
+      </div>
+      <div class="footer-col">
+        <div class="footer-links">
+          <a href="mailto:sales@pesenta.bg">sales@pesenta.bg</a>
+          <a href="../en/terms.html" hreflang="en">AGB (Englisch)</a>
+          <a href="../en/privacy.html" hreflang="en">Datenschutz (Englisch)</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-links">
+          <a href="../" hreflang="bg" lang="bg">Български</a>
+          <a href="../en/" hreflang="en" lang="en">English</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © <span id="year">2026</span> Pesenta.bg — BAUFIZIK EOOD, ЕИК 207427793, Veliko Tarnovo, Bulgaria. Alle Rechte vorbehalten.
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/main.js" defer></script>
+<script>
+/* Както в en/thank-you.html: webhook-ът, който издава документа, може да закъснее — питаме няколко пъти. */
+(function () {
+  "use strict";
+  var sid = new URLSearchParams(location.search).get("session_id"), g = function (i) { return document.getElementById(i); };
+  if (!sid) return;
+  g("b-zag").textContent = "Zahlung erhalten! 🎶";
+  g("b-tekst").textContent = "Vielen Dank! Wir haben Ihre Zahlung erhalten und legen los. Der Kaufbeleg ist schon unterwegs zu Ihrer E-Mail-Adresse. Das Lied kommt innerhalb von 24 Stunden: MP3 und Liedtext.";
+  g("b-dok").hidden = false;
+  var pauzi = [800, 1500, 2500, 4000, 6000], i = 0;
+  function pitay() {
+    fetch("https://pesenta-nap.pesenta-nap.workers.dev/beleshka-link?session=" + encodeURIComponent(sid))
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (d && d.ready && d.url) { g("b-vrazka").href = d.url; g("b-chakam").hidden = true; g("b-ima").hidden = false; return; }
+        pak();
+      }).catch(pak);
+  }
+  function pak() {
+    if (i >= pauzi.length) { g("b-chakam").hidden = true; g("b-kasno").hidden = false; return; }
+    setTimeout(pitay, pauzi[i++]);
+  }
+  pitay();
+})();
+</script>
+</body>
+</html>
