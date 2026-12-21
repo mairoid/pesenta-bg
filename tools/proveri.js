@@ -5,7 +5,7 @@ var R = "D:/My Documents 2026/Cyber Hora/pesenta.bg/";
 var gr = 0;
 function lo(u) { gr++; console.log("    ✗ " + u); }
 
-["babo-asi", "cyal-edin-svyat", "nashiyat-otbor", "chestit-krasi", "nazdrave-salute-sherefe", "za-sekundi", "kade-sa-kapachkite", "kade-sa-kapachkite-2", "s-teb-vseki-den-e-yuli", "bez-kray", "lelya-svetla", "za-teb-e-tazi-pesen-stelche", "stelche-slanchitse", "tsartsorkov-ti-me-zapali", "day-gaz-lyubomire", "doktor-karov", "noshtna-smyana", "vseki-mig-do-teb", "sluchayno-shtastie", "pat-i-krila", "miro-tira", "moyat-shofyor", "za-odnim-stolom", "pak-teb-shte-izbera", "ruka-za-ruka", "vie-ste-nashiyat-dom", "marti-znaesh-si", "marti-znaesh-si-2"].forEach(function (slug) {
+["babo-asi", "cyal-edin-svyat", "nashiyat-otbor", "chestit-krasi", "nazdrave-salute-sherefe", "za-sekundi", "kade-sa-kapachkite", "kade-sa-kapachkite-2", "s-teb-vseki-den-e-yuli", "bez-kray", "lelya-svetla", "za-teb-e-tazi-pesen-stelche", "stelche-slanchitse", "tsartsorkov-ti-me-zapali", "day-gaz-lyubomire", "doktor-karov", "noshtna-smyana", "vseki-mig-do-teb", "sluchayno-shtastie", "pat-i-krila", "miro-tira", "moyat-shofyor", "za-odnim-stolom", "pak-teb-shte-izbera", "ruka-za-ruka", "vie-ste-nashiyat-dom", "marti-znaesh-si", "marti-znaesh-si-2", "dvechkite", "siyana-nashata-vila"].forEach(function (slug) {
   console.log("  == " + slug + " ==");
   var f = R + "pesni/" + slug + ".html";
   var syr = fs.readFileSync(f, "utf8");
@@ -66,6 +66,8 @@ function lo(u) { gr++; console.log("    ✗ " + u); }
   /* 6. текстът на страницата = вграденият в MP3-то */
   var stranica = (telo.match(/<div class="podarak-tekst"[^>]*>[\s\S]*?\n  <\/div>/) || [""])[0]
     /* дуетите: „тя/той/двамата“ са само на страницата, в MP3-то ги няма (18.10.2026) */
+    /* заглавието над текста („Текстът на …“, страниците с клип от 13.12.2026) не е част от песента */
+    .replace(/<h2 class="podarak-tekst-ime">[^<]*<\/h2>/g, "")
     .replace(/<span class="glas">[^<]*<\/span>/g, "")
     /* преводът на руските строфи е само на страницата (21.10.2026, „Леля Светла“) */
     .replace(/<p class="prevod"[^>]*>[^<]*<\/p>/g, "")
