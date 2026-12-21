@@ -18,7 +18,7 @@ export default ({ MEIL, VR }) => ({
   povod: "Proga", data: "Šventės data", dataHint: "Neprivaloma",
   stil: "Muzikos stilius", izberi: "Pasirinkite…", neznam: "Parinkite už mane",
   povodi: [["Рожден ден", "Gimtadienis"], ["Юбилей", "Jubiliejus"], ["Сватба", "Vestuvės"], ["Годишнина", "Metinės"], ["Кръщене", "Krikštynos"], ["За мама", "Mamai"], ["За татко", "Tėčiui"], ["Друг повод", "Kita proga"]],
-  stilove: [["Поп", "Popmuzika"], ["Балада", "Baladė"], ["Литовски шлагер", "Šlageris"], ["Литовска народна музика (канклес, акордеон)", "Liaudiška"], ["Ретро / естрада", "Retro, estrada"], ["Рок", "Rokas"], ["Рап / Хип-хоп", "Repas"], ["Акустична китара", "Su gitara"]],
+  stilove: [["Поп", "Popmuzika"], ["Балада", "Baladė"], ["Литовски шлагер", "Šlageris"], ["Литовска народна музика (канклес, акордеон)", "Liaudiška"], ["Ретро / естрада", "Retro, estrada"], ["Пята поезия (авторска песен с китара)", "Dainuojamoji poezija"], ["Рок", "Rokas"], ["Рап / Хип-хоп", "Repas"], ["Акустична китара", "Su gitara"], ["Кънтри", "Kantri"], ["Диско", "Disko"], ["Детска песен", "Vaikiška daina"]],
   ime: "Jūsų vardas", imeHint: "Neprivaloma", email: "El. paštas, kuriuo atsiųsime dainą *",
   saglasie: `Perskaičiau ${VR("../en/terms.html", "sąlygas")} ir ${VR("../en/privacy.html", "privatumo politiką")} (anglų kalba) ir sutinku, kad mano duomenys būtų naudojami dainai sukurti. Prašau pradėti darbą iškart po apmokėjimo ir suprantu, kad <strong>netenku teisės per 14 dienų atsisakyti sutarties</strong> (Direktyvos 2011/83/ES 16 straipsnio m punktas): daina kuriama asmeniškai man.`,
   butonPlati: "Apmokėti · 19,90 €", butonOtkas: "Pirmiausia nemokamai paklausyti ištraukos",

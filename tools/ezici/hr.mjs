@@ -18,7 +18,7 @@ export default ({ MEIL, VR }) => ({
   povod: "Prigoda", data: "Datum slavlja", dataHint: "Nije obavezno",
   stil: "Stil glazbe", izberi: "Odaberite…", neznam: "Odaberite vi umjesto mene",
   povodi: [["Рожден ден", "Rođendan"], ["Имен ден", "Imendan"], ["Сватба", "Vjenčanje"], ["Годишнина", "Godišnjica"], ["Кръщене", "Krštenje"], ["За мама", "Za mamu"], ["За татко", "Za tatu"], ["Друг повод", "Druga prigoda"]],
-  stilove: [["Поп", "Pop"], ["Балада", "Balada"], ["Далматинска песен (клапа, мандолина)", "Dalmatinska, uz mandolinu"], ["Тамбурашка музика (Славония)", "Tamburaši"], ["Рок", "Rock"], ["Рап / Хип-хоп", "Rap"], ["Акустична китара", "Uz gitaru"], ["Ретро / естрада", "Zabavna, retro"]],
+  stilove: [["Поп", "Pop"], ["Балада", "Balada"], ["Далматинска песен (клапа, мандолина)", "Dalmatinska, uz mandolinu"], ["Тамбурашка музика (Славония)", "Tamburaši"], ["Хърватска народна (с акордеон)", "Narodna, uz harmoniku"], ["Рок", "Rock"], ["Рап / Хип-хоп", "Rap"], ["Акустична китара", "Uz gitaru"], ["Ретро / естрада", "Zabavna, retro"], ["Шансон", "Šansona"], ["Диско", "Disko"], ["Детска песен", "Dječja pjesma"]],
   ime: "Vaše ime", imeHint: "Nije obavezno", email: "E-mail na koji šaljemo pjesmu *",
   saglasie: `Pročitao/la sam ${VR("../en/terms.html", "uvjete")} i ${VR("../en/privacy.html", "pravila privatnosti")} (na engleskom) i pristajem da se moji podaci koriste za izradu pjesme. Tražim da rad počne odmah nakon plaćanja i razumijem da time <strong>gubim pravo na jednostrani raskid ugovora u roku od 14 dana</strong> (članak 16. točka (m) Direktive 2011/83/EU): pjesma se izrađuje osobno za mene.`,
   butonPlati: "Na plaćanje · 19,90 €", butonOtkas: "Prvo želim besplatan isječak",
