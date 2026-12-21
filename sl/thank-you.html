@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8">
+  <!-- Прави се от tools/ezici-stranici.mjs — промените се правят там. -->
+  <script>document.documentElement.classList.add("js");setTimeout(function(){if(!window.__reveal)document.documentElement.classList.remove("js")},4000)</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#0b0a1a">
+  <meta name="application-name" content="Pesenta">
+  <meta name="apple-mobile-web-app-title" content="Pesenta">
+  <title>Hvala – Pesenta</title>
+  <meta name="description" content="Vaše naročilo je prejeto.">
+  <link rel="canonical" href="https://pesenta.bg/sl/thank-you.html">
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="sl_SI">
+  <meta property="og:site_name" content="Pesenta">
+  <meta property="og:title" content="Hvala – Pesenta">
+  <meta property="og:description" content="Vaše naročilo je prejeto.">
+  <meta property="og:url" content="https://pesenta.bg/sl/thank-you.html">
+  <meta property="og:image" content="https://pesenta.bg/assets/img/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="../assets/fonts/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/fonts.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon='{"token": "902a1340b733442da0ef0ebfe90903dc"}'></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Na vsebino</a>
+<header class="site-header">
+  <div class="container header-in">
+    <a class="logo" href="./" aria-label="Pesenta – domača stran">
+      <img src="../assets/img/logo-en.svg" alt="Pesenta" width="190" height="44">
+    </a>
+    <a class="btn btn-primary nav-cta" href="./#order" aria-label="Naročite pesem">Naročite</a>
+    <button class="nav-toggle" aria-label="Meni" aria-expanded="false">☰</button>
+    <nav class="main-nav" aria-label="Glavna navigacija">
+      <a href="./#primer">Primer</a>
+      <a href="./#kak">Kako poteka</a>
+      <a href="./#cena">Cena</a>
+      <a href="./#vaprosi">Vprašanja</a>
+      <a class="btn btn-primary" href="./#order">Naročite pesem</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="container order-wrap">
+  <div class="success-box">
+    <div class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></div>
+    <h1 id="b-zag" style="font-size:var(--fs-3xl);">Naročilo je prejeto! 🎶</h1>
+    <p id="b-tekst">Najlepša hvala! Pesem pride po e-pošti v 24 urah po plačilu: MP3 in besedilo.</p>
+    <div id="b-dok" hidden style="margin-top:1.5rem;">
+      <p id="b-chakam">Račun se pripravlja …</p>
+      <p id="b-ima" hidden><a class="btn btn-primary" id="b-vrazka" href="#" target="_blank" rel="noopener">Odpri račun</a><span class="hint" style="display:block;margin-top:.5rem;">To je bolgarski blagajniški račun, zato je v bolgarščini.</span></p>
+      <p id="b-kasno" hidden class="hint">Račun pride po e-pošti. Če ga ne bo, pišite na <a href="mailto:sales@pesenta.bg" style="color:var(--orange);text-decoration:underline;">sales@pesenta.bg</a>.</p>
+    </div>
+    <p style="margin-top:1.5rem;"><a class="btn btn-ghost" href="./">← Na domačo stran</a></p>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col" style="max-width:320px;">
+        <img src="../assets/img/logo-en.svg" alt="Pesenta" width="160" height="37" style="margin-bottom:1rem;" loading="lazy">
+        <p>Pesmi po naročilu. Vaša zgodba, naša glasba.</p>
+      </div>
+      <div class="footer-col">
+        <div class="footer-links">
+          <a href="mailto:sales@pesenta.bg">sales@pesenta.bg</a>
+          <a href="../en/terms.html" hreflang="en">Splošni pogoji (v angleščini)</a>
+          <a href="../en/privacy.html" hreflang="en">Zasebnost (v angleščini)</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-links">
+          <a href="../" hreflang="bg" lang="bg">Български</a>
+          <a href="../en/" hreflang="en" lang="en">English</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © <span id="year">2026</span> Pesenta.bg — BAUFIZIK EOOD, ЕИК 207427793, Veliko Tarnovo, Bulgaria. Vse pravice pridržane.
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/main.js" defer></script>
+<script>
+/* 21.12.2026: платено е — номерът и черновата на формата вече не трябват (пази ги forma-ezik.js). */
+try {
+  if (/[?&]session_id=/.test(location.search)) {
+    localStorage.removeItem("pesenta_draft_sl");
+    sessionStorage.removeItem("psn_ez_no_sl");
+  }
+} catch (e) { /* без достъп до паметта — нищо за чистене */ }
+</script>
+<script>
+/* Както в en/thank-you.html: webhook-ът, който издава документа, може да закъснее — питаме няколко пъти. */
+(function () {
+  "use strict";
+  var sid = new URLSearchParams(location.search).get("session_id"), g = function (i) { return document.getElementById(i); };
+  if (!sid) return;
+  g("b-zag").textContent = "Plačilo je prejeto! 🎶";
+  g("b-tekst").textContent = "Najlepša hvala! Vaše plačilo smo prejeli in začenjamo. Račun je že na poti na vaš e-naslov. Pesem pride v 24 urah: MP3 in besedilo.";
+  g("b-dok").hidden = false;
+  var pauzi = [800, 1500, 2500, 4000, 6000], i = 0;
+  function pitay() {
+    fetch("https://pesenta-nap.pesenta-nap.workers.dev/beleshka-link?session=" + encodeURIComponent(sid))
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (d && d.ready && d.url) { g("b-vrazka").href = d.url; g("b-chakam").hidden = true; g("b-ima").hidden = false; return; }
+        pak();
+      }).catch(pak);
+  }
+  function pak() {
+    if (i >= pauzi.length) { g("b-chakam").hidden = true; g("b-kasno").hidden = false; return; }
+    setTimeout(pitay, pauzi[i++]);
+  }
+  pitay();
+})();
+</script>
+</body>
+</html>

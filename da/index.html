@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8">
+  <!-- Прави се от tools/ezici-stranici.mjs — промените се правят там. -->
+  <script>document.documentElement.classList.add("js");setTimeout(function(){if(!window.__reveal)document.documentElement.classList.remove("js")},4000)</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#0b0a1a">
+  <meta name="application-name" content="Pesenta">
+  <meta name="apple-mobile-web-app-title" content="Pesenta">
+  <title>Personlig sang på dansk som gave – 19,90 €, klar på 24 timer | Pesenta</title>
+  <meta name="description" content="En personlig sang på dansk ud fra din historie: med navne, humor og minder. 19,90 €, klar senest 24 timer efter betaling – ellers får du pengene tilbage. Gratis smagsprøve på omkvædet.">
+  <link rel="canonical" href="https://pesenta.bg/da/">
+  <!-- hreflang -->
+  <link rel="alternate" hreflang="bg" href="https://pesenta.bg/">
+  <link rel="alternate" hreflang="en" href="https://pesenta.bg/en/">
+  <link rel="alternate" hreflang="ru" href="https://pesenta.bg/ru/">
+  <link rel="alternate" hreflang="el" href="https://pesenta.bg/el/">
+  <link rel="alternate" hreflang="de" href="https://pesenta.bg/de/">
+  <link rel="alternate" hreflang="lt" href="https://pesenta.bg/lt/">
+  <link rel="alternate" hreflang="et" href="https://pesenta.bg/et/">
+  <link rel="alternate" hreflang="lv" href="https://pesenta.bg/lv/">
+  <link rel="alternate" hreflang="sk" href="https://pesenta.bg/sk/">
+  <link rel="alternate" hreflang="hr" href="https://pesenta.bg/hr/">
+  <link rel="alternate" hreflang="ro" href="https://pesenta.bg/ro/">
+  <link rel="alternate" hreflang="hu" href="https://pesenta.bg/hu/">
+  <link rel="alternate" hreflang="pl" href="https://pesenta.bg/pl/">
+  <link rel="alternate" hreflang="cs" href="https://pesenta.bg/cs/">
+  <link rel="alternate" hreflang="sl" href="https://pesenta.bg/sl/">
+  <link rel="alternate" hreflang="fi" href="https://pesenta.bg/fi/">
+  <link rel="alternate" hreflang="pt" href="https://pesenta.bg/pt/">
+  <link rel="alternate" hreflang="it" href="https://pesenta.bg/it/">
+  <link rel="alternate" hreflang="es" href="https://pesenta.bg/es/">
+  <link rel="alternate" hreflang="fr" href="https://pesenta.bg/fr/">
+  <link rel="alternate" hreflang="nl" href="https://pesenta.bg/nl/">
+  <link rel="alternate" hreflang="sv" href="https://pesenta.bg/sv/">
+  <link rel="alternate" hreflang="da" href="https://pesenta.bg/da/">
+  <link rel="alternate" hreflang="x-default" href="https://pesenta.bg/en/">
+  <!-- /hreflang -->
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="da_DK">
+  <meta property="og:site_name" content="Pesenta">
+  <meta property="og:title" content="Personlig sang på dansk som gave – 19,90 €, klar på 24 timer | Pesenta">
+  <meta property="og:description" content="En personlig sang på dansk ud fra din historie: med navne, humor og minder. 19,90 €, klar senest 24 timer efter betaling – ellers får du pengene tilbage. Gratis smagsprøve på omkvædet.">
+  <meta property="og:url" content="https://pesenta.bg/da/">
+  <meta property="og:image" content="https://pesenta.bg/assets/img/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="../assets/fonts/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/fonts.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <style>
+    .ez-primer { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-8); align-items: start; max-width: 900px; margin: 0 auto; }
+    .ez-primer h3 { margin: 0 0 var(--sp-3); }
+    .ez-primer blockquote { margin: 0; color: var(--muted); }
+    .ez-stih { font-size: var(--fs-xl); line-height: 1.6; margin: 0; }
+    .ez-pleyar { margin-top: var(--sp-8); max-width: 34rem; background: var(--surface-strong); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: var(--sp-4); }
+    .ez-pleyar .player { margin: 0; cursor: pointer; }
+    .ez-pleyar .play-btn { width: 56px; height: 56px; }
+    .ez-ime { flex: 1; min-width: 0; }
+    .ez-ime span { display: block; color: var(--muted); font-size: var(--fs-sm); margin: 2px 0 var(--sp-3); }
+    .ez-forma { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: var(--sp-6); scroll-margin-top: 90px; }
+    .ez-forma h2 { font-size: var(--fs-2xl); margin: 0 0 var(--sp-5); }
+    .ez-forma .btn { width: 100%; }
+    .ez-forma .btn + .btn { margin-top: var(--sp-3); }
+    .ez-forma .hint { color: var(--muted); font-size: var(--fs-sm); margin: var(--sp-3) 0 0; }
+    .hero-grid.ez { align-items: start; }
+    .ez-kraj { text-align: center; }
+    @media (max-width: 768px) { .ez-primer { grid-template-columns: 1fr; } .ez-forma { padding: var(--sp-5) var(--sp-4); } }
+    @media (max-width: 480px) { .ez-forma .field-row { grid-template-columns: 1fr; gap: 0; } }
+  </style>
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://pesenta.bg/#org",
+   "name": "Pesenta",
+   "alternateName": "Песента",
+   "url": "https://pesenta.bg/",
+   "email": "sales@pesenta.bg",
+   "logo": {
+    "@type": "ImageObject",
+    "url": "https://pesenta.bg/assets/img/favicon-512.png",
+    "width": 512,
+    "height": 512
+   },
+   "sameAs": [
+    "https://www.tiktok.com/@pesentabg",
+    "https://www.instagram.com/pesenta.bg/",
+    "https://www.facebook.com/pesenta.bg",
+    "https://www.youtube.com/@pesenta",
+    "https://www.trustpilot.com/review/pesenta.bg"
+   ]
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://pesenta.bg/da/#page",
+   "url": "https://pesenta.bg/da/",
+   "name": "Personlig sang på dansk som gave – 19,90 €, klar på 24 timer | Pesenta",
+   "description": "En personlig sang på dansk ud fra din historie: med navne, humor og minder. 19,90 €, klar senest 24 timer efter betaling – ellers får du pengene tilbage. Gratis smagsprøve på omkvædet.",
+   "inLanguage": "da",
+   "publisher": {
+    "@id": "https://pesenta.bg/#org"
+   }
+  },
+  {
+   "@type": "Service",
+   "name": "Personlig sang på dansk",
+   "serviceType": "Personlig sang på dansk",
+   "provider": {
+    "@id": "https://pesenta.bg/#org"
+   },
+   "description": "En personlig sang på dansk ud fra kundens historie: tekst, musik og indspilning. Klar senest 24 timer efter betaling, 19,90 €, én gratis rettelse.",
+   "url": "https://pesenta.bg/da/",
+   "offers": {
+    "@type": "Offer",
+    "price": "19.90",
+    "priceCurrency": "EUR",
+    "url": "https://pesenta.bg/da/#order",
+    "availability": "https://schema.org/InStock"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "inLanguage": "da",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Hvad koster en personlig sang?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "19,90 € for hele sangen. Det er den endelige pris: tekst, musik, mp3, en side kun til sangen med cover og én gratis rettelse. Der er ikke noget abonnement."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Hvor hurtigt er sangen klar?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Senest 24 timer efter betaling, ofte før. Er sangen ikke kommet inden da, får du pengene tilbage."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Kan jeg høre noget, før jeg betaler?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Ja. Udfyld formularen, og klik på »Hør først en gratis smagsprøve«. Vi laver sangen og sender dig omkvædet på e-mail, op til 30 sekunder. Kan du lide det, betaler du og får hele sangen. Én smagsprøve pr. adresse."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Er det kunstig intelligens, der laver sangen?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Musikken og stemmen bliver lavet af kunstig intelligens, og den hjælper os også med teksten. Det siger vi åbent. Udgangspunktet er din historie, og sangen bliver først sendt til dig, når Miro, der har startet Pesenta, har godkendt den."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Hvad nu, hvis et navn eller et tryk lyder forkert?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Skriv til os inden for 7 dage, og fortæl, hvilket ord vi skal rette, så gør vi det gratis. Vi er et lille studie fra Bulgarien, og dansk er ikke vores modersmål, så den slags tilbagemeldinger hjælper os meget."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Hvordan betaler jeg?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "På Stripes sikre side, i euro: med kort eller en anden betalingsmåde, som bliver vist der. Lige efter betalingen får du kvitteringen på e-mail."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Kan jeg få pengene tilbage?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Hvis sangen ikke er kommet senest 24 timer efter betaling, får du hele beløbet tilbage. Er arbejdet begyndt med dit samtykke, gælder den 14 dages fortrydelsesret ikke længere, fordi sangen bliver lavet personligt til dig. Til gengæld er der én gratis rettelse. Detaljerne står i handelsbetingelserne (på engelsk)."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Hvad må jeg bruge sangen til?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Giv den i gave, spil den til festen, del den på sociale medier. Vil du bruge den til reklame eller andet kommercielt, så skriv til os først."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Hvem er I?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Pesenta er et lille studie fra Veliko Tarnovo i Bulgarien. Det drives af Miro gennem firmaet BAUFIZIK EOOD. Skriv til os på sales@pesenta.bg – gerne på dansk."
+     }
+    }
+   ]
+  }
+ ]
+}
+  </script>
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon='{"token": "902a1340b733442da0ef0ebfe90903dc"}'></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Gå til indhold</a>
+<header class="site-header">
+  <div class="container header-in">
+    <a class="logo" href="./" aria-label="Pesenta – forside">
+      <img src="../assets/img/logo-en.svg" alt="Pesenta" width="190" height="44">
+    </a>
+    <a class="btn btn-primary nav-cta" href="#order" aria-label="Bestil en sang">Bestil</a>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false">☰</button>
+    <nav class="main-nav" aria-label="Hovednavigation">
+      <a href="#primer">Eksempel</a>
+      <a href="#kak">Sådan gør du</a>
+      <a href="#cena">Pris</a>
+      <a href="#vaprosi">Spørgsmål</a>
+      <a class="btn btn-primary" href="#order">Bestil en sang</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="container hero-grid ez">
+      <div>
+        <span class="kicker">Gaven, hvor alle synger med</span>
+        <h1>En personlig sang <span class="grad-text">på dansk</span> ud fra din historie til 19,90&nbsp;€</h1>
+        <p class="lead">Fortæl os om personen og anledningen. Vi skriver teksten med navne, humor og minder og laver den til en sang i den stil, du vælger. <strong class="garancia">Klar senest 24 timer efter betaling – ellers får du pengene tilbage.</strong></p>
+        <div class="ez-pleyar">
+          <div class="player" data-src="../assets/audio/da-henrik-flaget.mp3" role="button" tabindex="0" aria-label="Afspil smagsprøven »Henrik, det er dagen«">
+            <button class="play-btn" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+            <div class="ez-ime"><strong>Hør omkvædet</strong><span>Henrik, det er dagen · 50-års fødselsdag · dansktop med harmonika og guitar</span>
+              <div class="progress" aria-hidden="true"><div class="progress-fill"></div></div></div>
+            <span class="time">0:16</span>
+          </div>
+        </div>
+      </div>
+      <div class="ez-forma" id="order">
+        <form id="forma-ezik" novalidate>
+          <h2>Fortæl os om sangen</h2>
+          <div class="field">
+            <label for="f-razkaz">Din historie * <span class="hint">Hvem er personen, hvad er anledningen, og hvilke vaner, yndlingsudtryk og sjove øjeblikke skal med? Jo flere detaljer, jo mere personlig bliver sangen.</span></label>
+            <textarea id="f-razkaz" rows="6" maxlength="7500" aria-describedby="f-err" placeholder="For eksempel: Far Henrik fylder 50. Han cykler i al slags vejr, hejser flaget ved enhver lejlighed og vinterbader hver søndag …" required></textarea>
+          </div>
+          <div class="field-row">
+            <div class="field"><label for="f-za">Hvem er sangen til <span class="hint">Navnet, som det skal synges</span></label><input type="text" id="f-za" maxlength="120" placeholder="Henrik" autocomplete="off"></div>
+            <div class="field"><label for="f-data">Dato for festen <span class="hint">Valgfrit</span></label><input type="date" id="f-data"></div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label for="f-povod">Anledning</label><select id="f-povod"><option value="">Vælg …</option><option value="Рожден ден">Fødselsdag</option><option value="Юбилей">Rund fødselsdag / jubilæum</option><option value="Сватба">Bryllup</option><option value="Годишнина">Bryllupsdag / årsdag</option><option value="Кръщене">Barnedåb</option><option value="За мама">Til mor</option><option value="За татко">Til far</option><option value="Друг повод">Anden anledning</option></select></div>
+            <div class="field"><label for="f-stil">Musikstil</label><select id="f-stil"><option value="">Vælg for mig</option><option value="Датски шлагер (данстоп, с акордеон и китара)">Dansktop</option><option value="Поп">Pop</option><option value="Балада">Ballade</option><option value="Рок">Rock</option><option value="Акустична китара">Akustisk guitar</option><option value="Датска народна песен (висе, тиха, с китара и акордеон)">Vise</option><option value="Рап / Хип-хоп">Rap / hiphop</option><option value="Диско">Disco</option></select></div>
+          </div>
+          <div class="field"><label for="f-email">E-mailadresse, som vi sender sangen til *</label><input type="email" id="f-email" autocomplete="email" inputmode="email" maxlength="200" aria-describedby="f-err" placeholder="you@example.com" required></div>
+          <div class="field"><label for="f-ime">Dit navn <span class="hint">Valgfrit</span></label><input type="text" id="f-ime" autocomplete="given-name" maxlength="80"></div>
+          <label class="consent"><input type="checkbox" id="f-saglasie" aria-describedby="f-err"><span>Jeg har læst og accepterer <a href="../en/terms.html" target="_blank" rel="noopener" style="color:var(--orange);text-decoration:underline;">handelsbetingelserne</a> og <a href="../en/privacy.html" target="_blank" rel="noopener" style="color:var(--orange);text-decoration:underline;">privatlivspolitikken</a> (på engelsk) og er indforstået med, at mine oplysninger bruges til at lave sangen. Jeg beder jer om at gå i gang straks efter betalingen, og jeg ved, at jeg dermed <strong>mister min 14 dages fortrydelsesret</strong> (artikel 16, litra m), i direktiv 2011/83/EU): Sangen bliver lavet personligt til mig.</span></label>
+          <div class="form-error" id="f-err" role="alert"></div>
+          <button type="submit" class="btn btn-primary btn-lg" id="f-plati">Til betaling · 19,90 €</button>
+          <button type="button" class="btn btn-ghost btn-lg" id="f-otkas">Hør først en gratis smagsprøve</button>
+          <p class="hint">Du betaler på Stripes sikre side. Smagsprøven er omkvædet fra din sang, op til 30 sekunder, én pr. adresse, og den koster ikke noget. Skal du bruge en faktura til et firma? Skriv til os på <a href="mailto:sales@pesenta.bg" style="color:var(--orange);text-decoration:underline;">sales@pesenta.bg</a>, før du betaler.</p>
+          <p class="hint">Når du beder om smagsprøven, accepterer du, at vi bruger din historie og din e-mailadresse til at lave den og til at skrive til dig om bestillingen (<a href="../en/privacy.html" target="_blank" rel="noopener" style="color:var(--orange);text-decoration:underline;">privatlivspolitik, på engelsk</a>).</p>
+        </form>
+        <div id="f-gotovo" tabindex="-1" hidden>
+          <h2>Vi har fået din historie 🎶</h2>
+          <p>Vi sender smagsprøven på omkvædet til <strong id="f-gotovo-email"></strong>. Kommer der ingen mail, så kig også i spammappen.</p>
+          <p>Vil du ikke vente på smagsprøven? Betal nu, så har du hele sangen inden for 24 timer.</p>
+          <a class="btn btn-primary btn-lg" id="f-gotovo-kasa" href="#order">Til betaling · 19,90 €</a>
+          <p class="hint">Når du betaler, beder du os om at gå i gang med det samme, og du mister din 14 dages fortrydelsesret (<a href="../en/terms.html" target="_blank" rel="noopener" style="color:var(--orange);text-decoration:underline;">handelsbetingelser, på engelsk</a>).</p>
+        </div>
+        <script type="application/json" id="forma-tekst">{"razkaz":"Skriv et par sætninger: Hvem er sangen til, og hvad er anledningen?","email":"Tjek lige e-mailadressen: Det er den, vi sender sangen til.","saglasie":"Du skal acceptere handelsbetingelserne for at komme videre til betalingen.","mrezha":"Historien kunne ikke sendes. Din tekst står stadig i formularen. Prøv igen, eller skriv til sales@pesenta.bg.","otvaryam":"Åbner betalingen …","prashtam":"Sender …"}</script>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="primer">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-eyebrow"><span class="kicker">Eksempel</span></span>
+        <h2>Sådan lyder et omkvæd</h2>
+        <p>Henrik og hans historie er opdigtet til dette eksempel. I din sang er det dine navne og dine historier.</p>
+      </div>
+      <div class="ez-primer reveal">
+        <div><h3>Det her blev den lavet ud fra</h3><blockquote>»Far Henrik fylder 50. Han bor i Odense og cykler på arbejde i al slags vejr, også når der er modvind begge veje. Han hejser flaget ved enhver lejlighed, selv da katten havde fødselsdag. Hver søndag vinterbader han og råber, at vandet er dejligt, mens næsen er helt blå. Fredag aften falder han i søvn på sofaen, før filmen er begyndt. Men ringer en af os, kommer han med det samme – på cykel.«</blockquote></div>
+        <div><h3>Omkvæd</h3><p class="ez-stih">Henrik, Henrik, det er dagen,<br>flaget vajer højt for dig!<br>Tæl de mange lys i kagen,<br>du er stadig lige sej!</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="kak">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-eyebrow"><span class="kicker">Helt enkelt</span></span>
+        <h2>Sådan gør du</h2>
+      </div>
+      <ol class="steps-short reveal" style="margin:0 auto;">
+        <li><span class="step-num" aria-hidden="true">1</span><p><strong>Du fortæller.</strong> Navn, anledning og et par levende detaljer i formularen her på siden.</p></li>
+        <li><span class="step-num" aria-hidden="true">2</span><p><strong>Vi laver sangen.</strong> Teksten ud fra din historie, musikken i den stil, du har valgt.</p></li>
+        <li><span class="step-num" aria-hidden="true">3</span><p><strong>Du får den på e-mail</strong> senest 24 timer efter betaling: mp3, sangtekst og en side kun til sangen, med cover.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="cena">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-eyebrow"><span class="kicker">Én pris</span></span>
+        <h2>Hvad koster en personlig sang?</h2>
+      </div>
+      <div class="pricing-grid pricing-single">
+        <div class="price-card featured reveal">
+          <h3>Sang på dansk</h3>
+          <div class="price-line"><span class="amount">19,90 €</span></div>
+          <div class="price-note">Endelig pris</div>
+          <ul>
+            <li>Tekst ud fra din historie, med navne</li>
+            <li>En hel sang i den stil, du vælger</li>
+            <li>Mp3 og sangtekst på e-mail inden for 24 timer</li>
+            <li>En side kun til sangen, med cover</li>
+            <li>Én gratis rettelse</li>
+          </ul>
+          <a class="btn btn-primary" href="#order">Bestil en sang</a>
+          <p class="price-guarantee">Er sangen ikke kommet senest 24 timer efter betaling? Så får du pengene tilbage.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="vaprosi">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-eyebrow"><span class="kicker">Kort og ærligt</span></span>
+        <h2>Spørgsmål og svar</h2>
+      </div>
+      <div class="faq-list reveal">
+        <details class="faq-item"><summary>Hvad koster en personlig sang?</summary><div class="faq-body">19,90 € for hele sangen. Det er den endelige pris: tekst, musik, mp3, en side kun til sangen med cover og én gratis rettelse. Der er ikke noget abonnement.</div></details>
+        <details class="faq-item"><summary>Hvor hurtigt er sangen klar?</summary><div class="faq-body">Senest 24 timer efter betaling, ofte før. Er sangen ikke kommet inden da, får du pengene tilbage.</div></details>
+        <details class="faq-item"><summary>Kan jeg høre noget, før jeg betaler?</summary><div class="faq-body">Ja. Udfyld formularen, og klik på »Hør først en gratis smagsprøve«. Vi laver sangen og sender dig omkvædet på e-mail, op til 30 sekunder. Kan du lide det, betaler du og får hele sangen. Én smagsprøve pr. adresse.</div></details>
+        <details class="faq-item"><summary>Er det kunstig intelligens, der laver sangen?</summary><div class="faq-body">Musikken og stemmen bliver lavet af kunstig intelligens, og den hjælper os også med teksten. Det siger vi åbent. Udgangspunktet er din historie, og sangen bliver først sendt til dig, når Miro, der har startet Pesenta, har godkendt den.</div></details>
+        <details class="faq-item"><summary>Hvad nu, hvis et navn eller et tryk lyder forkert?</summary><div class="faq-body">Skriv til os inden for 7 dage, og fortæl, hvilket ord vi skal rette, så gør vi det gratis. Vi er et lille studie fra Bulgarien, og dansk er ikke vores modersmål, så den slags tilbagemeldinger hjælper os meget.</div></details>
+        <details class="faq-item"><summary>Hvordan betaler jeg?</summary><div class="faq-body">På Stripes sikre side, i euro: med kort eller en anden betalingsmåde, som bliver vist der. Lige efter betalingen får du kvitteringen på e-mail.</div></details>
+        <details class="faq-item"><summary>Kan jeg få pengene tilbage?</summary><div class="faq-body">Hvis sangen ikke er kommet senest 24 timer efter betaling, får du hele beløbet tilbage. Er arbejdet begyndt med dit samtykke, gælder den 14 dages fortrydelsesret ikke længere, fordi sangen bliver lavet personligt til dig. Til gengæld er der én gratis rettelse. Detaljerne står i <a href="../en/terms.html" target="_blank" rel="noopener" style="color:var(--orange);text-decoration:underline;">handelsbetingelserne (på engelsk)</a>.</div></details>
+        <details class="faq-item"><summary>Hvad må jeg bruge sangen til?</summary><div class="faq-body">Giv den i gave, spil den til festen, del den på sociale medier. Vil du bruge den til reklame eller andet kommercielt, så skriv til os først.</div></details>
+        <details class="faq-item"><summary>Hvem er I?</summary><div class="faq-body">Pesenta er et lille studie fra Veliko Tarnovo i Bulgarien. Det drives af Miro gennem firmaet BAUFIZIK EOOD. Skriv til os på sales@pesenta.bg – gerne på dansk.</div></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container ez-kraj reveal">
+      <h2>Hvem skal fejres?</h2>
+      <p>Fortæl os om det. Først hører du omkvædet, så beslutter du dig.</p>
+      <p><a class="btn btn-primary btn-lg" href="#order">Bestil en sang</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col" style="max-width:320px;">
+        <img src="../assets/img/logo-en.svg" alt="Pesenta" width="160" height="37" style="margin-bottom:1rem;" loading="lazy">
+        <p>Personlige sange. Din historie, vores musik.</p>
+      </div>
+      <div class="footer-col">
+        <div class="footer-links">
+          <a href="mailto:sales@pesenta.bg">sales@pesenta.bg</a>
+          <a href="../en/terms.html" hreflang="en">Handelsbetingelser (engelsk)</a>
+          <a href="../en/privacy.html" hreflang="en">Privatlivspolitik (engelsk)</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-links">
+          <a href="../" hreflang="bg" lang="bg">Български</a>
+          <a href="../en/" hreflang="en" lang="en">English</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © <span id="year">2026</span> Pesenta.bg — BAUFIZIK EOOD, ЕИК 207427793, Veliko Tarnovo, Bulgaria. Alle rettigheder forbeholdes.
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/main.js" defer></script>
+<script src="../assets/js/forma-ezik.js" defer></script>
+</body>
+</html>

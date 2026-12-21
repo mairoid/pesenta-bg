@@ -17,14 +17,30 @@ import et from "./ezici/et.js";
 import lv from "./ezici/lv.js";
 import sk from "./ezici/sk.js";
 import hr from "./ezici/hr.js";
+import ro from "./ezici/ro.js";
+import hu from "./ezici/hu.js";
+import pl from "./ezici/pl.js";
+import cs from "./ezici/cs.js";
+import sl from "./ezici/sl.js";
+import fi from "./ezici/fi.js";
+import pt from "./ezici/pt.js";
+import it from "./ezici/it.js";
+import es from "./ezici/es.js";
+import fr from "./ezici/fr.js";
+import nl from "./ezici/nl.js";
+import sv from "./ezici/sv.js";
+import da from "./ezici/da.js";
 
 /* Нови езици (20.12.2026, „повече поръчки от европейски държави“): всеки е отделен файл в ezici/
    със същите ключове като T.ru плюс kasaTekst и imena. Нов език = нов файл + ред тук + ред в
    IME_NA_EZIK; страницата му е в tools/ezici/<код>.mjs. */
-const NOVI = { de, lt, et, lv, sk, hr };
+const NOVI = { de, lt, et, lv, sk, hr,
+  /* втора вълна, 21.12.2026 */
+  ro, hu, pl, cs, sl, fi, pt, it, es, fr, nl, sv, da };
 
 export const IME_NA_EZIK = { bg: "български", ru: "руски", el: "гръцки", en: "английски",
-  de: "немски", lt: "литовски", et: "естонски", lv: "латвийски", sk: "словашки", hr: "хърватски" };
+  de: "немски", lt: "литовски", et: "естонски", lv: "латвийски", sk: "словашки", hr: "хърватски",
+  ro: "румънски", hu: "унгарски", pl: "полски", cs: "чешки", sl: "словенски", fi: "фински", pt: "португалски", it: "италиански", es: "испански", fr: "френски", nl: "нидерландски", sv: "шведски", da: "датски" };
 /* Езиците с пълен превод: страница, каса, писма, доставка. */
 export const EZICI_PREVOD = ["ru", "el", ...Object.keys(NOVI)];
 

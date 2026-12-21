@@ -32,7 +32,20 @@
     et: ["Nõustun", "Keeldun", "Meta reklaamiküpsised", "Küpsised"],
     lv: ["Piekrītu", "Noraidu", "Meta reklāmas sīkdatnes", "Sīkdatnes"],
     sk: ["Súhlasím", "Odmietam", "Reklamné cookies Meta", "Cookies"],
-    hr: ["Prihvaćam", "Odbijam", "Meta oglasni kolačići", "Kolačići"]
+    hr: ["Prihvaćam", "Odbijam", "Meta oglasni kolačići", "Kolačići"],
+    ro: ["Accept", "Refuz", "Cookie-uri de publicitate Meta", "Cookie-uri"],
+    hu: ["Elfogadom", "Elutasítom", "Meta hirdetési sütik", "Sütik"],
+    pl: ["Akceptuję", "Odrzucam", "Reklamowe pliki cookie Meta", "Pliki cookie"],
+    cs: ["Souhlasím", "Odmítám", "Reklamní cookies Meta", "Cookies"],
+    sl: ["Sprejmem", "Zavrnem", "Oglasni piškotki Meta", "Piškotki"],
+    fi: ["Hyväksyn", "Hylkään", "Metan mainosevästeet", "Evästeet"],
+    pt: ["Aceitar", "Recusar", "Cookies de publicidade da Meta", "Cookies"],
+    it: ["Accetto", "Rifiuto", "Cookie pubblicitari di Meta", "Cookie"],
+    es: ["Aceptar", "Rechazar", "Cookies publicitarias de Meta", "Cookies"],
+    fr: ["Accepter", "Refuser", "Cookies publicitaires Meta", "Cookies"],
+    nl: ["Accepteren", "Weigeren", "Advertentiecookies van Meta", "Cookies"],
+    sv: ["Godkänn", "Neka", "Metas annonskakor", "Kakor"],
+    da: ["Accepter", "Afvis", "Metas annoncecookies", "Cookies"]
   }[EZ];
   var EN = EZ === "en";
   var T = DRUGI ? {

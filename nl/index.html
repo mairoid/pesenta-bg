@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <!-- Прави се от tools/ezici-stranici.mjs — промените се правят там. -->
+  <script>document.documentElement.classList.add("js");setTimeout(function(){if(!window.__reveal)document.documentElement.classList.remove("js")},4000)</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#0b0a1a">
+  <meta name="application-name" content="Pesenta">
+  <meta name="apple-mobile-web-app-title" content="Pesenta">
+  <title>Persoonlijk lied als cadeau in het Nederlands – € 19,90, binnen 24 uur | Pesenta</title>
+  <meta name="description" content="Een persoonlijk lied in het Nederlands, gemaakt van uw verhaal: met namen, humor en herinneringen. € 19,90, klaar binnen 24 uur na betaling of geld terug. Het refrein beluistert u gratis.">
+  <link rel="canonical" href="https://pesenta.bg/nl/">
+  <!-- hreflang -->
+  <link rel="alternate" hreflang="bg" href="https://pesenta.bg/">
+  <link rel="alternate" hreflang="en" href="https://pesenta.bg/en/">
+  <link rel="alternate" hreflang="ru" href="https://pesenta.bg/ru/">
+  <link rel="alternate" hreflang="el" href="https://pesenta.bg/el/">
+  <link rel="alternate" hreflang="de" href="https://pesenta.bg/de/">
+  <link rel="alternate" hreflang="lt" href="https://pesenta.bg/lt/">
+  <link rel="alternate" hreflang="et" href="https://pesenta.bg/et/">
+  <link rel="alternate" hreflang="lv" href="https://pesenta.bg/lv/">
+  <link rel="alternate" hreflang="sk" href="https://pesenta.bg/sk/">
+  <link rel="alternate" hreflang="hr" href="https://pesenta.bg/hr/">
+  <link rel="alternate" hreflang="ro" href="https://pesenta.bg/ro/">
+  <link rel="alternate" hreflang="hu" href="https://pesenta.bg/hu/">
+  <link rel="alternate" hreflang="pl" href="https://pesenta.bg/pl/">
+  <link rel="alternate" hreflang="cs" href="https://pesenta.bg/cs/">
+  <link rel="alternate" hreflang="sl" href="https://pesenta.bg/sl/">
+  <link rel="alternate" hreflang="fi" href="https://pesenta.bg/fi/">
+  <link rel="alternate" hreflang="pt" href="https://pesenta.bg/pt/">
+  <link rel="alternate" hreflang="it" href="https://pesenta.bg/it/">
+  <link rel="alternate" hreflang="es" href="https://pesenta.bg/es/">
+  <link rel="alternate" hreflang="fr" href="https://pesenta.bg/fr/">
+  <link rel="alternate" hreflang="nl" href="https://pesenta.bg/nl/">
+  <link rel="alternate" hreflang="sv" href="https://pesenta.bg/sv/">
+  <link rel="alternate" hreflang="da" href="https://pesenta.bg/da/">
+  <link rel="alternate" hreflang="x-default" href="https://pesenta.bg/en/">
+  <!-- /hreflang -->
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="nl_NL">
+  <meta property="og:site_name" content="Pesenta">
+  <meta property="og:title" content="Persoonlijk lied als cadeau in het Nederlands – € 19,90, binnen 24 uur | Pesenta">
+  <meta property="og:description" content="Een persoonlijk lied in het Nederlands, gemaakt van uw verhaal: met namen, humor en herinneringen. € 19,90, klaar binnen 24 uur na betaling of geld terug. Het refrein beluistert u gratis.">
+  <meta property="og:url" content="https://pesenta.bg/nl/">
+  <meta property="og:image" content="https://pesenta.bg/assets/img/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="../assets/fonts/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/fonts.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <style>
+    .ez-primer { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-8); align-items: start; max-width: 900px; margin: 0 auto; }
+    .ez-primer h3 { margin: 0 0 var(--sp-3); }
+    .ez-primer blockquote { margin: 0; color: var(--muted); }
+    .ez-stih { font-size: var(--fs-xl); line-height: 1.6; margin: 0; }
+    .ez-pleyar { margin-top: var(--sp-8); max-width: 34rem; background: var(--surface-strong); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: var(--sp-4); }
+    .ez-pleyar .player { margin: 0; cursor: pointer; }
+    .ez-pleyar .play-btn { width: 56px; height: 56px; }
+    .ez-ime { flex: 1; min-width: 0; }
+    .ez-ime span { display: block; color: var(--muted); font-size: var(--fs-sm); margin: 2px 0 var(--sp-3); }
+    .ez-forma { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: var(--sp-6); scroll-margin-top: 90px; }
+    .ez-forma h2 { font-size: var(--fs-2xl); margin: 0 0 var(--sp-5); }
+    .ez-forma .btn { width: 100%; }
+    .ez-forma .btn + .btn { margin-top: var(--sp-3); }
+    .ez-forma .hint { color: var(--muted); font-size: var(--fs-sm); margin: var(--sp-3) 0 0; }
+    .hero-grid.ez { align-items: start; }
+    .ez-kraj { text-align: center; }
+    @media (max-width: 768px) { .ez-primer { grid-template-columns: 1fr; } .ez-forma { padding: var(--sp-5) var(--sp-4); } }
+    @media (max-width: 480px) { .ez-forma .field-row { grid-template-columns: 1fr; gap: 0; } }
+  </style>
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://pesenta.bg/#org",
+   "name": "Pesenta",
+   "alternateName": "Песента",
+   "url": "https://pesenta.bg/",
+   "email": "sales@pesenta.bg",
+   "logo": {
+    "@type": "ImageObject",
+    "url": "https://pesenta.bg/assets/img/favicon-512.png",
+    "width": 512,
+    "height": 512
+   },
+   "sameAs": [
+    "https://www.tiktok.com/@pesentabg",
+    "https://www.instagram.com/pesenta.bg/",
+    "https://www.facebook.com/pesenta.bg",
+    "https://www.youtube.com/@pesenta",
+    "https://www.trustpilot.com/review/pesenta.bg"
+   ]
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://pesenta.bg/nl/#page",
+   "url": "https://pesenta.bg/nl/",
+   "name": "Persoonlijk lied als cadeau in het Nederlands – € 19,90, binnen 24 uur | Pesenta",
+   "description": "Een persoonlijk lied in het Nederlands, gemaakt van uw verhaal: met namen, humor en herinneringen. € 19,90, klaar binnen 24 uur na betaling of geld terug. Het refrein beluistert u gratis.",
+   "inLanguage": "nl",
+   "publisher": {
+    "@id": "https://pesenta.bg/#org"
+   }
+  },
+  {
+   "@type": "Service",
+   "name": "Persoonlijk lied in het Nederlands",
+   "serviceType": "Persoonlijk lied in het Nederlands",
+   "provider": {
+    "@id": "https://pesenta.bg/#org"
+   },
+   "description": "Een persoonlijk lied in het Nederlands, gemaakt van het verhaal van de klant: tekst, muziek en opname. Klaar binnen 24 uur na betaling, € 19,90, één gratis correctie.",
+   "url": "https://pesenta.bg/nl/",
+   "offers": {
+    "@type": "Offer",
+    "price": "19.90",
+    "priceCurrency": "EUR",
+    "url": "https://pesenta.bg/nl/#order",
+    "availability": "https://schema.org/InStock"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "inLanguage": "nl",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Wat kost een persoonlijk lied?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "€ 19,90 voor het hele lied. Dat is de eindprijs: tekst, muziek, mp3, een eigen pagina met een hoes en één gratis correctie. Er is geen abonnement."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Hoe snel is het lied klaar?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Binnen 24 uur na betaling, vaak eerder. Is het lied er dan nog niet, dan krijgt u uw geld terug."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Kan ik luisteren voordat ik betaal?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Ja. Vul het formulier in en klik op “Eerst gratis het refrein horen”. We maken het lied en sturen u het refrein per e-mail, maximaal 30 seconden. Bevalt het, dan betaalt u en krijgt u het hele lied. Eén fragment per adres."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Wordt het lied door kunstmatige intelligentie gemaakt?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "De muziek en de stem worden door AI gemaakt, en ook bij de tekst helpt AI ons. Daar zijn we open over. De basis is uw verhaal, en het lied gaat pas naar u als Miro, de oprichter van Pesenta, het heeft goedgekeurd."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "En als een naam of een klemtoon verkeerd klinkt?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Schrijf ons binnen 7 dagen welk woord we moeten verbeteren, en we doen dat gratis. We zijn een kleine studio uit Bulgarije en Nederlands is niet onze moedertaal, dus zulke opmerkingen helpen ons enorm."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Hoe betaal ik?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Op de beveiligde pagina van Stripe, in euro: met een kaart of met een andere betaalmethode die daar wordt aangeboden. Direct na de betaling krijgt u het aankoopbewijs per e-mail."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Krijg ik mijn geld terug?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Als het lied er niet binnen 24 uur na betaling is, betalen we het hele bedrag terug. Is het werk met uw toestemming al begonnen, dan geldt het herroepingsrecht van 14 dagen niet meer, omdat het lied persoonlijk voor u wordt gemaakt. Daar staat één gratis correctie tegenover. De details staan in de algemene voorwaarden (in het Engels)."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Wat mag ik met het lied doen?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Cadeau geven, op het feest afspelen, delen op sociale media. Voor reclame en ander zakelijk gebruik vragen we u ons eerst te schrijven."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Wie zijn jullie?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Pesenta is een kleine studio uit Veliko Tarnovo in Bulgarije. Miro leidt de studio, het bedrijf erachter is BAUFIZIK EOOD. Schrijf ons op sales@pesenta.bg, gerust in het Nederlands."
+     }
+    }
+   ]
+  }
+ ]
+}
+  </script>
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon='{"token": "902a1340b733442da0ef0ebfe90903dc"}'></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Naar de inhoud</a>
+<header class="site-header">
+  <div class="container header-in">
+    <a class="logo" href="./" aria-label="Pesenta – startpagina">
+      <img src="../assets/img/logo-en.svg" alt="Pesenta" width="190" height="44">
+    </a>
+    <a class="btn btn-primary nav-cta" href="#order" aria-label="Lied bestellen">Bestellen</a>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false">☰</button>
+    <nav class="main-nav" aria-label="Hoofdnavigatie">
+      <a href="#primer">Voorbeeld</a>
+      <a href="#kak">Zo werkt het</a>
+      <a href="#cena">Prijs</a>
+      <a href="#vaprosi">Vragen</a>
+      <a class="btn btn-primary" href="#order">Lied bestellen</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="container hero-grid ez">
+      <div>
+        <span class="kicker">Het cadeau dat iedereen meezingt</span>
+        <h1>Een persoonlijk lied <span class="grad-text">in het Nederlands</span> van uw verhaal voor €&nbsp;19,90</h1>
+        <p class="lead">Vertel ons over de persoon en de gelegenheid. Wij schrijven de tekst met namen, humor en herinneringen en maken er een lied van in de stijl die u kiest. <strong class="garancia">Klaar binnen 24 uur na betaling – of u krijgt uw geld terug.</strong></p>
+        <div class="ez-pleyar">
+          <div class="player" data-src="../assets/audio/nl-henk-fiets.mp3" role="button" tabindex="0" aria-label="Fragment “Henk, nog altijd op de fiets” afspelen">
+            <button class="play-btn" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+            <div class="ez-ime"><strong>Luister naar het refrein</strong><span>Henk, nog altijd op de fiets · 50 jaar (Abraham) · meezinger met accordeon en gitaar</span>
+              <div class="progress" aria-hidden="true"><div class="progress-fill"></div></div></div>
+            <span class="time">0:16</span>
+          </div>
+        </div>
+      </div>
+      <div class="ez-forma" id="order">
+        <form id="forma-ezik" novalidate>
+          <h2>Vertel ons over het lied</h2>
+          <div class="field">
+            <label for="f-razkaz">Uw verhaal * <span class="hint">Wie is het, wat is de gelegenheid, welke gewoontes, vaste uitspraken en grappige momenten zijn er? Hoe meer details, hoe persoonlijker het lied.</span></label>
+            <textarea id="f-razkaz" rows="6" maxlength="7500" aria-describedby="f-err" placeholder="Bijvoorbeeld: papa Henk wordt 50. Hij fietst door weer en wind naar zijn werk, gaat elke zomer met de caravan naar dezelfde camping en valt bij het voetbal in slaap …" required></textarea>
+          </div>
+          <div class="field-row">
+            <div class="field"><label for="f-za">Voor wie is het lied <span class="hint">De naam zoals die gezongen moet worden</span></label><input type="text" id="f-za" maxlength="120" placeholder="Henk" autocomplete="off"></div>
+            <div class="field"><label for="f-data">Datum van het feest <span class="hint">Niet verplicht</span></label><input type="date" id="f-data"></div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label for="f-povod">Gelegenheid</label><select id="f-povod"><option value="">Kies …</option><option value="Рожден ден">Verjaardag</option><option value="Юбилей">Kroonjaar (Abraham of Sarah) / jubileum</option><option value="Сватба">Bruiloft</option><option value="Годишнина">Trouwdag / huwelijksjubileum</option><option value="За мама">Voor mama</option><option value="За татко">Voor papa</option><option value="Нова година">Oud en nieuw</option><option value="Друг повод">Andere gelegenheid</option></select></div>
+            <div class="field"><label for="f-stil">Muziekstijl</label><select id="f-stil"><option value="">Kies maar voor mij</option><option value="Нидерландски левенслид (сърдечна песен на нидерландски с акордеон)">Levenslied</option><option value="Поп">Pop</option><option value="Балада">Ballad</option><option value="Рок">Rock</option><option value="Акустична китара">Met akoestische gitaar</option><option value="Нидерландска парти музика за пеене заедно (весел поп с акордеон)">Feestmuziek / meezinger</option><option value="Рап / Хип-хоп">Rap / hiphop</option><option value="Диско">Disco</option></select></div>
+          </div>
+          <div class="field"><label for="f-email">E-mailadres waar we het lied naartoe sturen *</label><input type="email" id="f-email" autocomplete="email" inputmode="email" maxlength="200" aria-describedby="f-err" placeholder="you@example.com" required></div>
+          <div class="field"><label for="f-ime">Uw naam <span class="hint">Niet verplicht</span></label><input type="text" id="f-ime" autocomplete="given-name" maxlength="80"></div>
+          <label class="consent"><input type="checkbox" id="f-saglasie" aria-describedby="f-err"><span>Ik heb de <a href="../en/terms.html" target="_blank" rel="noopener" style="color:var(--orange);text-decoration:underline;">algemene voorwaarden</a> en de <a href="../en/privacy.html" target="_blank" rel="noopener" style="color:var(--orange);text-decoration:underline;">privacyverklaring</a> (in het Engels) gelezen en ga ermee akkoord dat mijn gegevens worden gebruikt om het lied te maken. Ik verzoek u direct na de betaling met het werk te beginnen en weet dat ik daarmee <strong>mijn herroepingsrecht van 14 dagen verlies</strong> (artikel 16, onder m), van Richtlijn 2011/83/EU): het lied wordt persoonlijk voor mij gemaakt.</span></label>
+          <div class="form-error" id="f-err" role="alert"></div>
+          <button type="submit" class="btn btn-primary btn-lg" id="f-plati">Naar de betaling · € 19,90</button>
+          <button type="button" class="btn btn-ghost btn-lg" id="f-otkas">Eerst gratis het refrein horen</button>
+          <p class="hint">U betaalt op de beveiligde pagina van Stripe. Het fragment is het refrein van uw lied, maximaal 30 seconden, één per adres; daarvoor betaalt u niets. Hebt u een factuur op naam van een bedrijf nodig? Schrijf ons vóór de betaling op <a href="mailto:sales@pesenta.bg" style="color:var(--orange);text-decoration:underline;">sales@pesenta.bg</a>.</p>
+          <p class="hint">Als u het fragment aanvraagt, gaat u ermee akkoord dat we uw verhaal en uw e-mailadres gebruiken om het te maken en u over de bestelling te schrijven (<a href="../en/privacy.html" target="_blank" rel="noopener" style="color:var(--orange);text-decoration:underline;">privacy, in het Engels</a>).</p>
+        </form>
+        <div id="f-gotovo" tabindex="-1" hidden>
+          <h2>We hebben uw verhaal ontvangen 🎶</h2>
+          <p>Het refrein sturen we naar <strong id="f-gotovo-email"></strong>. Komt er geen e-mail aan? Kijk dan ook even in de map met spam.</p>
+          <p>Wilt u niet op het fragment wachten? Betaal nu, en het hele lied is binnen 24 uur bij u.</p>
+          <a class="btn btn-primary btn-lg" id="f-gotovo-kasa" href="#order">Naar de betaling · € 19,90</a>
+          <p class="hint">Met de betaling verzoekt u ons direct te beginnen en verliest u uw herroepingsrecht van 14 dagen (<a href="../en/terms.html" target="_blank" rel="noopener" style="color:var(--orange);text-decoration:underline;">algemene voorwaarden, in het Engels</a>).</p>
+        </div>
+        <script type="application/json" id="forma-tekst">{"razkaz":"Schrijf ons een paar zinnen: voor wie is het lied en wat is de gelegenheid?","email":"Controleer het e-mailadres: daar sturen we het lied naartoe.","saglasie":"Bevestig de algemene voorwaarden om naar de betaling te gaan.","mrezha":"Het verhaal kon niet worden verzonden. Uw tekst staat nog in het formulier. Probeer het nog een keer of schrijf naar sales@pesenta.bg.","otvaryam":"De betaling wordt geopend …","prashtam":"Wordt verzonden …"}</script>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="primer">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-eyebrow"><span class="kicker">Voorbeeld</span></span>
+        <h2>Zo klinkt een refrein</h2>
+        <p>Henk en zijn verhaal zijn voor dit voorbeeld verzonnen. In uw lied staan uw namen en uw verhalen.</p>
+      </div>
+      <div class="ez-primer reveal">
+        <div><h3>Hieruit is het ontstaan</h3><blockquote>“Papa Henk wordt 50 en ziet Abraham. Hij woont in Zwolle en fietst elke dag door weer en wind naar zijn werk; de auto staat al een jaar voor de sier voor de deur. Elke zomer belooft hij dat we dit jaar ver weg gaan, en dan staat de caravan toch weer op dezelfde camping. Bij het voetbal valt hij op de bank in slaap. Maar als iemand van ons hulp nodig heeft, staat hij meteen klaar.”</blockquote></div>
+        <div><h3>Refrein</h3><p class="ez-stih">Henk, o Henk, al vijftig jaren,<br>en nog altijd op de fiets!<br>Grijzer worden wel je haren,<br>maar aan jou verandert niets!</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="kak">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-eyebrow"><span class="kicker">Heel eenvoudig</span></span>
+        <h2>Zo werkt het</h2>
+      </div>
+      <ol class="steps-short reveal" style="margin:0 auto;">
+        <li><span class="step-num" aria-hidden="true">1</span><p><strong>U vertelt.</strong> De naam, de gelegenheid en een paar levendige details in het formulier op deze pagina.</p></li>
+        <li><span class="step-num" aria-hidden="true">2</span><p><strong>Wij maken het lied.</strong> De tekst van uw verhaal, de muziek in de gekozen stijl.</p></li>
+        <li><span class="step-num" aria-hidden="true">3</span><p><strong>U krijgt het per e-mail</strong> binnen 24 uur na betaling: mp3, songtekst en een eigen pagina voor het lied met een hoes.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="cena">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-eyebrow"><span class="kicker">Eén prijs</span></span>
+        <h2>Wat kost een persoonlijk lied?</h2>
+      </div>
+      <div class="pricing-grid pricing-single">
+        <div class="price-card featured reveal">
+          <h3>Lied in het Nederlands</h3>
+          <div class="price-line"><span class="amount">19,90 €</span></div>
+          <div class="price-note">eindprijs</div>
+          <ul>
+            <li>Tekst van uw verhaal, met namen</li>
+            <li>Een heel lied in de gekozen stijl</li>
+            <li>Mp3 en songtekst per e-mail binnen 24 uur</li>
+            <li>Eigen pagina voor het lied met een hoes</li>
+            <li>Eén gratis correctie</li>
+          </ul>
+          <a class="btn btn-primary" href="#order">Lied bestellen</a>
+          <p class="price-guarantee">Niet binnen 24 uur na betaling ontvangen? Dan krijgt u uw geld terug.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="vaprosi">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-eyebrow"><span class="kicker">Kort en eerlijk</span></span>
+        <h2>Vragen en antwoorden</h2>
+      </div>
+      <div class="faq-list reveal">
+        <details class="faq-item"><summary>Wat kost een persoonlijk lied?</summary><div class="faq-body">€ 19,90 voor het hele lied. Dat is de eindprijs: tekst, muziek, mp3, een eigen pagina met een hoes en één gratis correctie. Er is geen abonnement.</div></details>
+        <details class="faq-item"><summary>Hoe snel is het lied klaar?</summary><div class="faq-body">Binnen 24 uur na betaling, vaak eerder. Is het lied er dan nog niet, dan krijgt u uw geld terug.</div></details>
+        <details class="faq-item"><summary>Kan ik luisteren voordat ik betaal?</summary><div class="faq-body">Ja. Vul het formulier in en klik op “Eerst gratis het refrein horen”. We maken het lied en sturen u het refrein per e-mail, maximaal 30 seconden. Bevalt het, dan betaalt u en krijgt u het hele lied. Eén fragment per adres.</div></details>
+        <details class="faq-item"><summary>Wordt het lied door kunstmatige intelligentie gemaakt?</summary><div class="faq-body">De muziek en de stem worden door AI gemaakt, en ook bij de tekst helpt AI ons. Daar zijn we open over. De basis is uw verhaal, en het lied gaat pas naar u als Miro, de oprichter van Pesenta, het heeft goedgekeurd.</div></details>
+        <details class="faq-item"><summary>En als een naam of een klemtoon verkeerd klinkt?</summary><div class="faq-body">Schrijf ons binnen 7 dagen welk woord we moeten verbeteren, en we doen dat gratis. We zijn een kleine studio uit Bulgarije en Nederlands is niet onze moedertaal, dus zulke opmerkingen helpen ons enorm.</div></details>
+        <details class="faq-item"><summary>Hoe betaal ik?</summary><div class="faq-body">Op de beveiligde pagina van Stripe, in euro: met een kaart of met een andere betaalmethode die daar wordt aangeboden. Direct na de betaling krijgt u het aankoopbewijs per e-mail.</div></details>
+        <details class="faq-item"><summary>Krijg ik mijn geld terug?</summary><div class="faq-body">Als het lied er niet binnen 24 uur na betaling is, betalen we het hele bedrag terug. Is het werk met uw toestemming al begonnen, dan geldt het herroepingsrecht van 14 dagen niet meer, omdat het lied persoonlijk voor u wordt gemaakt. Daar staat één gratis correctie tegenover. De details staan in de <a href="../en/terms.html" target="_blank" rel="noopener" style="color:var(--orange);text-decoration:underline;">algemene voorwaarden (in het Engels)</a>.</div></details>
+        <details class="faq-item"><summary>Wat mag ik met het lied doen?</summary><div class="faq-body">Cadeau geven, op het feest afspelen, delen op sociale media. Voor reclame en ander zakelijk gebruik vragen we u ons eerst te schrijven.</div></details>
+        <details class="faq-item"><summary>Wie zijn jullie?</summary><div class="faq-body">Pesenta is een kleine studio uit Veliko Tarnovo in Bulgarije. Miro leidt de studio, het bedrijf erachter is BAUFIZIK EOOD. Schrijf ons op sales@pesenta.bg, gerust in het Nederlands.</div></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container ez-kraj reveal">
+      <h2>Wie is er binnenkort jarig?</h2>
+      <p>Vertel het ons. Eerst hoort u het refrein, daarna beslist u.</p>
+      <p><a class="btn btn-primary btn-lg" href="#order">Lied bestellen</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col" style="max-width:320px;">
+        <img src="../assets/img/logo-en.svg" alt="Pesenta" width="160" height="37" style="margin-bottom:1rem;" loading="lazy">
+        <p>Persoonlijke liedjes. Uw verhaal, onze muziek.</p>
+      </div>
+      <div class="footer-col">
+        <div class="footer-links">
+          <a href="mailto:sales@pesenta.bg">sales@pesenta.bg</a>
+          <a href="../en/terms.html" hreflang="en">Algemene voorwaarden (Engels)</a>
+          <a href="../en/privacy.html" hreflang="en">Privacy (Engels)</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-links">
+          <a href="../" hreflang="bg" lang="bg">Български</a>
+          <a href="../en/" hreflang="en" lang="en">English</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © <span id="year">2026</span> Pesenta.bg — BAUFIZIK EOOD, ЕИК 207427793, Veliko Tarnovo, Bulgaria. Alle rechten voorbehouden.
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/main.js" defer></script>
+<script src="../assets/js/forma-ezik.js" defer></script>
+</body>
+</html>

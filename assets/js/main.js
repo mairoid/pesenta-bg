@@ -1071,7 +1071,7 @@
   if (!tesno.matches) return;
   var en = document.documentElement.lang === "en";
   /* /ru/ и /el/ (17.12.2026): цялата фраза, с числото отзад в скоби */
-  var oshte = { ru: "Ещё вопросы", el: "Περισσότερες ερωτήσεις" }[document.documentElement.lang];
+  var oshte = { ru: "Ещё вопросы", el: "Περισσότερες ερωτήσεις", de: "Weitere Fragen", lt: "Daugiau klausimų", et: "Rohkem küsimusi", lv: "Vairāk jautājumu", sk: "Ďalšie otázky", hr: "Još pitanja", ro: "Mai multe întrebări", hu: "További kérdések", pl: "Więcej pytań", cs: "Další otázky", sl: "Več vprašanj", fi: "Lisää kysymyksiä", pt: "Mais perguntas", it: "Altre domande", es: "Más preguntas", fr: "Autres questions", nl: "Meer vragen", sv: "Fler frågor", da: "Flere spørgsmål" }[document.documentElement.lang];
   [[".faq-list", "details", 5, oshte ? [oshte, oshte] : en ? ["more question", "more questions"] : ["въпрос", "въпроса"]],
    [".news-grid", ".news-card", 8, en ? ["more article", "more articles"] : ["статия", "статии"]]]
   .forEach(function (s) {

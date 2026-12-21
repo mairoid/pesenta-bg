@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="UTF-8">
+  <!-- Прави се от tools/ezici-stranici.mjs — промените се правят там. -->
+  <script>document.documentElement.classList.add("js");setTimeout(function(){if(!window.__reveal)document.documentElement.classList.remove("js")},4000)</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#0b0a1a">
+  <meta name="application-name" content="Pesenta">
+  <meta name="apple-mobile-web-app-title" content="Pesenta">
+  <title>Oma laulu lahjaksi suomeksi – 19,90 €, valmis 24 tunnissa | Pesenta</title>
+  <meta name="description" content="Henkilökohtainen laulu suomeksi teidän tarinastanne: nimet, huumori ja muistot mukana. 19,90 €, valmis 24 tunnissa maksusta tai rahat takaisin. Näyte kertosäkeestä ilmaiseksi.">
+  <link rel="canonical" href="https://pesenta.bg/fi/">
+  <!-- hreflang -->
+  <link rel="alternate" hreflang="bg" href="https://pesenta.bg/">
+  <link rel="alternate" hreflang="en" href="https://pesenta.bg/en/">
+  <link rel="alternate" hreflang="ru" href="https://pesenta.bg/ru/">
+  <link rel="alternate" hreflang="el" href="https://pesenta.bg/el/">
+  <link rel="alternate" hreflang="de" href="https://pesenta.bg/de/">
+  <link rel="alternate" hreflang="lt" href="https://pesenta.bg/lt/">
+  <link rel="alternate" hreflang="et" href="https://pesenta.bg/et/">
+  <link rel="alternate" hreflang="lv" href="https://pesenta.bg/lv/">
+  <link rel="alternate" hreflang="sk" href="https://pesenta.bg/sk/">
+  <link rel="alternate" hreflang="hr" href="https://pesenta.bg/hr/">
+  <link rel="alternate" hreflang="ro" href="https://pesenta.bg/ro/">
+  <link rel="alternate" hreflang="hu" href="https://pesenta.bg/hu/">
+  <link rel="alternate" hreflang="pl" href="https://pesenta.bg/pl/">
+  <link rel="alternate" hreflang="cs" href="https://pesenta.bg/cs/">
+  <link rel="alternate" hreflang="sl" href="https://pesenta.bg/sl/">
+  <link rel="alternate" hreflang="fi" href="https://pesenta.bg/fi/">
+  <link rel="alternate" hreflang="pt" href="https://pesenta.bg/pt/">
+  <link rel="alternate" hreflang="it" href="https://pesenta.bg/it/">
+  <link rel="alternate" hreflang="es" href="https://pesenta.bg/es/">
+  <link rel="alternate" hreflang="fr" href="https://pesenta.bg/fr/">
+  <link rel="alternate" hreflang="nl" href="https://pesenta.bg/nl/">
+  <link rel="alternate" hreflang="sv" href="https://pesenta.bg/sv/">
+  <link rel="alternate" hreflang="da" href="https://pesenta.bg/da/">
+  <link rel="alternate" hreflang="x-default" href="https://pesenta.bg/en/">
+  <!-- /hreflang -->
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fi_FI">
+  <meta property="og:site_name" content="Pesenta">
+  <meta property="og:title" content="Oma laulu lahjaksi suomeksi – 19,90 €, valmis 24 tunnissa | Pesenta">
+  <meta property="og:description" content="Henkilökohtainen laulu suomeksi teidän tarinastanne: nimet, huumori ja muistot mukana. 19,90 €, valmis 24 tunnissa maksusta tai rahat takaisin. Näyte kertosäkeestä ilmaiseksi.">
+  <meta property="og:url" content="https://pesenta.bg/fi/">
+  <meta property="og:image" content="https://pesenta.bg/assets/img/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="../assets/fonts/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/fonts.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <style>
+    .ez-primer { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-8); align-items: start; max-width: 900px; margin: 0 auto; }
+    .ez-primer h3 { margin: 0 0 var(--sp-3); }
+    .ez-primer blockquote { margin: 0; color: var(--muted); }
+    .ez-stih { font-size: var(--fs-xl); line-height: 1.6; margin: 0; }
+    .ez-pleyar { margin-top: var(--sp-8); max-width: 34rem; background: var(--surface-strong); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: var(--sp-4); }
+    .ez-pleyar .player { margin: 0; cursor: pointer; }
+    .ez-pleyar .play-btn { width: 56px; height: 56px; }
+    .ez-ime { flex: 1; min-width: 0; }
+    .ez-ime span { display: block; color: var(--muted); font-size: var(--fs-sm); margin: 2px 0 var(--sp-3); }
+    .ez-forma { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: var(--sp-6); scroll-margin-top: 90px; }
+    .ez-forma h2 { font-size: var(--fs-2xl); margin: 0 0 var(--sp-5); }
+    .ez-forma .btn { width: 100%; }
+    .ez-forma .btn + .btn { margin-top: var(--sp-3); }
+    .ez-forma .hint { color: var(--muted); font-size: var(--fs-sm); margin: var(--sp-3) 0 0; }
+    .hero-grid.ez { align-items: start; }
+    .ez-kraj { text-align: center; }
+    @media (max-width: 768px) { .ez-primer { grid-template-columns: 1fr; } .ez-forma { padding: var(--sp-5) var(--sp-4); } }
+    @media (max-width: 480px) { .ez-forma .field-row { grid-template-columns: 1fr; gap: 0; } }
+  </style>
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://pesenta.bg/#org",
+   "name": "Pesenta",
+   "alternateName": "Песента",
+   "url": "https://pesenta.bg/",
+   "email": "sales@pesenta.bg",
+   "logo": {
+    "@type": "ImageObject",
+    "url": "https://pesenta.bg/assets/img/favicon-512.png",
+    "width": 512,
+    "height": 512
+   },
+   "sameAs": [
+    "https://www.tiktok.com/@pesentabg",
+    "https://www.instagram.com/pesenta.bg/",
+    "https://www.facebook.com/pesenta.bg",
+    "https://www.youtube.com/@pesenta",
+    "https://www.trustpilot.com/review/pesenta.bg"
+   ]
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://pesenta.bg/fi/#page",
+   "url": "https://pesenta.bg/fi/",
+   "name": "Oma laulu lahjaksi suomeksi – 19,90 €, valmis 24 tunnissa | Pesenta",
+   "description": "Henkilökohtainen laulu suomeksi teidän tarinastanne: nimet, huumori ja muistot mukana. 19,90 €, valmis 24 tunnissa maksusta tai rahat takaisin. Näyte kertosäkeestä ilmaiseksi.",
+   "inLanguage": "fi",
+   "publisher": {
+    "@id": "https://pesenta.bg/#org"
+   }
+  },
+  {
+   "@type": "Service",
+   "name": "Oma laulu suomeksi",
+   "serviceType": "Oma laulu suomeksi",
+   "provider": {
+    "@id": "https://pesenta.bg/#org"
+   },
+   "description": "Henkilökohtainen laulu suomeksi asiakkaan tarinasta: sanat, musiikki ja äänite. Valmis 24 tunnissa maksusta, 19,90 €, yksi maksuton korjaus.",
+   "url": "https://pesenta.bg/fi/",
+   "offers": {
+    "@type": "Offer",
+    "price": "19.90",
+    "priceCurrency": "EUR",
+    "url": "https://pesenta.bg/fi/#order",
+    "availability": "https://schema.org/InStock"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "inLanguage": "fi",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Mitä oma laulu maksaa?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "19,90 € koko laulusta. Se on lopullinen hinta: sanat, musiikki, MP3, oma sivu kansikuvineen ja yksi maksuton korjaus. Kestotilausta ei ole."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Kuinka nopeasti laulu valmistuu?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "24 tunnissa maksusta, usein nopeammin. Jos laulu ei ole siihen mennessä perillä, saatte rahanne takaisin."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Voinko kuunnella ennen maksamista?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Kyllä. Täyttäkää lomake ja painakaa ”Kuuntelen ensin ilmaisen näytteen”. Teemme laulun ja lähetämme teille kertosäkeen sähköpostilla, enintään 30 sekuntia. Jos pidätte siitä, maksatte ja saatte koko laulun. Yksi näyte osoitetta kohti."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Tekeekö laulun tekoäly?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Musiikin ja lauluäänen tuottaa tekoäly, ja se auttaa meitä myös sanoituksessa. Kerromme sen avoimesti. Pohjana on teidän tarinanne, ja laulu lähtee teille vasta, kun Pesentan perustaja Miro on hyväksynyt sen."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Entä jos nimi tai sanan paino kuulostaa väärältä?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Kirjoittakaa meille 7 päivän kuluessa, mikä sana pitää korjata, niin korjaamme sen maksutta. Olemme pieni studio Bulgariasta, eikä suomi ole äidinkielemme, joten tällaiset huomiot auttavat meitä paljon."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Miten maksan?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Stripen suojatulla sivulla, euroissa: kortilla tai muulla siellä tarjotulla maksutavalla. Heti maksun jälkeen saatte ostokuitin sähköpostiin."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Saanko rahani takaisin?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Jos laulu ei ole perillä 24 tunnissa maksusta, palautamme koko summan. Kun työ on suostumuksellanne jo aloitettu, 14 päivän peruuttamisoikeutta ei enää ole, koska laulu tehdään henkilökohtaisesti teille. Sen sijaan saatte yhden maksuttoman korjauksen. Tarkemmat tiedot ovat käyttöehdoissa (englanniksi)."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Mitä laululla saa tehdä?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Antaa lahjaksi, soittaa juhlissa, jakaa sosiaalisessa mediassa. Jos haluatte käyttää sitä mainonnassa tai muussa kaupallisessa tarkoituksessa, kirjoittakaa meille ensin."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Keitä te olette?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Pesenta on pieni studio Veliko Tarnovosta, Bulgariasta. Sitä vetää Miro, ja toiminnasta vastaa yritys BAUFIZIK EOOD. Kirjoittakaa meille osoitteeseen sales@pesenta.bg, mielellään suomeksi."
+     }
+    }
+   ]
+  }
+ ]
+}
+  </script>
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon='{"token": "902a1340b733442da0ef0ebfe90903dc"}'></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Siirry sisältöön</a>
+<header class="site-header">
+  <div class="container header-in">
+    <a class="logo" href="./" aria-label="Pesenta – etusivu">
+      <img src="../assets/img/logo-en.svg" alt="Pesenta" width="190" height="44">
+    </a>
+    <a class="btn btn-primary nav-cta" href="#order" aria-label="Tilaa laulu">Tilaa</a>
+    <button class="nav-toggle" aria-label="Valikko" aria-expanded="false">☰</button>
+    <nav class="main-nav" aria-label="Päävalikko">
+      <a href="#primer">Esimerkki</a>
+      <a href="#kak">Näin se toimii</a>
+      <a href="#cena">Hinta</a>
+      <a href="#vaprosi">Kysymykset</a>
+      <a class="btn btn-primary" href="#order">Tilaa laulu</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="container hero-grid ez">
+      <div>
+        <span class="kicker">Lahja, jonka mukana kaikki laulavat</span>
+        <h1>Oma laulu <span class="grad-text">suomeksi</span> teidän tarinastanne hintaan 19,90&nbsp;€</h1>
+        <p class="lead">Kertokaa meille ihmisestä ja juhlasta. Kirjoitamme sanat, joissa ovat nimet, huumori ja muistot, ja teemme niistä laulun valitsemallanne tyylillä. <strong class="garancia">Valmis 24 tunnissa maksusta – tai rahat takaisin.</strong></p>
+        <div class="ez-pleyar">
+          <div class="player" data-src="../assets/audio/fi-pekka-kahvi.mp3" role="button" tabindex="0" aria-label="Toista näyte ”Pekka, onnea vaan”">
+            <button class="play-btn" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+            <div class="ez-ime"><strong>Kuunnelkaa kertosäe</strong><span>Pekka, onnea vaan · 60-vuotispäivä · iskelmä haitarilla ja kitaralla</span>
+              <div class="progress" aria-hidden="true"><div class="progress-fill"></div></div></div>
+            <span class="time">0:15</span>
+          </div>
+        </div>
+      </div>
+      <div class="ez-forma" id="order">
+        <form id="forma-ezik" novalidate>
+          <h2>Kertokaa laulusta</h2>
+          <div class="field">
+            <label for="f-razkaz">Tarinanne * <span class="hint">Kuka hän on, mikä on juhlan aihe, millaisia tapoja, lempisanontoja ja hauskoja sattumuksia hänellä on? Mitä enemmän yksityiskohtia, sitä henkilökohtaisempi laulusta tulee.</span></label>
+            <textarea id="f-razkaz" rows="6" maxlength="7500" aria-describedby="f-err" placeholder="Esimerkiksi: isä Pekka täyttää 60. Hän juo kymmenen kuppia kahvia päivässä, hakkaa mökillä halkoja täyteen liiteriin ja neuvoo jääkiekkotuomaria sohvalta …" required></textarea>
+          </div>
+          <div class="field-row">
+            <div class="field"><label for="f-za">Kenelle laulu on <span class="hint">Nimi siinä muodossa kuin se lauletaan</span></label><input type="text" id="f-za" maxlength="120" placeholder="Pekka" autocomplete="off"></div>
+            <div class="field"><label for="f-data">Juhlapäivä <span class="hint">Vapaaehtoinen</span></label><input type="date" id="f-data"></div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label for="f-povod">Juhlan aihe</label><select id="f-povod"><option value="">Valitkaa …</option><option value="Рожден ден">Syntymäpäivä</option><option value="Юбилей">Pyöreät vuodet / merkkipäivä</option><option value="Сватба">Häät</option><option value="Годишнина">Hääpäivä / vuosipäivä</option><option value="Кръщене">Ristiäiset</option><option value="За мама">Äidille</option><option value="За татко">Isälle</option><option value="Друг повод">Muu juhla</option></select></div>
+            <div class="field"><label for="f-stil">Musiikkityyli</label><select id="f-stil"><option value="">Valitkaa puolestani</option><option value="Финландски шлагер (искелма)">Iskelmä</option><option value="Поп">Pop</option><option value="Балада">Balladi</option><option value="Рок">Rock</option><option value="Акустична китара">Akustinen kitara</option><option value="Финландско танго (с акордеон)">Tango</option><option value="Рап / Хип-хоп">Räp / hiphop</option><option value="Диско">Disko</option></select></div>
+          </div>
+          <div class="field"><label for="f-email">Sähköpostiosoite, johon lähetämme laulun *</label><input type="email" id="f-email" autocomplete="email" inputmode="email" maxlength="200" aria-describedby="f-err" placeholder="you@example.com" required></div>
+          <div class="field"><label for="f-ime">Nimenne <span class="hint">Vapaaehtoinen</span></label><input type="text" id="f-ime" autocomplete="given-name" maxlength="80"></div>
+          <label class="consent"><input type="checkbox" id="f-saglasie" aria-describedby="f-err"><span>Olen lukenut <a href="../en/terms.html" target="_blank" rel="noopener" style="color:var(--orange);text-decoration:underline;">käyttöehdot</a> ja <a href="../en/privacy.html" target="_blank" rel="noopener" style="color:var(--orange);text-decoration:underline;">tietosuojaselosteen</a> (englanniksi) ja hyväksyn, että tietojani käytetään laulun tekemiseen. Pyydän, että työ aloitetaan heti maksun jälkeen, ja ymmärrän, että <strong>menetän 14 päivän peruuttamisoikeuteni</strong> (direktiivin 2011/83/EU 16 artiklan m alakohta): laulu tehdään henkilökohtaisesti minulle.</span></label>
+          <div class="form-error" id="f-err" role="alert"></div>
+          <button type="submit" class="btn btn-primary btn-lg" id="f-plati">Maksamaan · 19,90 €</button>
+          <button type="button" class="btn btn-ghost btn-lg" id="f-otkas">Kuuntelen ensin ilmaisen näytteen</button>
+          <p class="hint">Maksu tehdään Stripen suojatulla sivulla. Näyte on laulunne kertosäe, enintään 30 sekuntia, yksi näyte osoitetta kohti; siitä ette maksa mitään. Tarvitsetteko laskun yritykselle? Kirjoittakaa meille ennen maksua: <a href="mailto:sales@pesenta.bg" style="color:var(--orange);text-decoration:underline;">sales@pesenta.bg</a>.</p>
+          <p class="hint">Kun pyydätte näytteen, hyväksytte, että käytämme tarinaanne ja sähköpostiosoitettanne näytteen tekemiseen ja tilausta koskeviin viesteihin (<a href="../en/privacy.html" target="_blank" rel="noopener" style="color:var(--orange);text-decoration:underline;">tietosuoja, englanniksi</a>).</p>
+        </form>
+        <div id="f-gotovo" tabindex="-1" hidden>
+          <h2>Saimme tarinanne 🎶</h2>
+          <p>Lähetämme näytteen kertosäkeestä osoitteeseen <strong id="f-gotovo-email"></strong>. Jos viestiä ei näy, katsokaa myös roskapostikansio.</p>
+          <p>Ettekö halua odottaa näytettä? Maksakaa nyt, niin koko laulu on teillä 24 tunnissa.</p>
+          <a class="btn btn-primary btn-lg" id="f-gotovo-kasa" href="#order">Maksamaan · 19,90 €</a>
+          <p class="hint">Maksamalla pyydätte meitä aloittamaan heti ja menetätte 14 päivän peruuttamisoikeutenne (<a href="../en/terms.html" target="_blank" rel="noopener" style="color:var(--orange);text-decoration:underline;">käyttöehdot, englanniksi</a>).</p>
+        </div>
+        <script type="application/json" id="forma-tekst">{"razkaz":"Kirjoittakaa pari lausetta: kenelle laulu on ja mikä on juhlan aihe?","email":"Tarkistakaa sähköpostiosoite: lähetämme laulun sinne.","saglasie":"Hyväksykää käyttöehdot, niin pääsette maksamaan.","mrezha":"Tarinan lähettäminen ei onnistunut. Tekstinne on yhä lomakkeessa. Yrittäkää uudelleen tai kirjoittakaa osoitteeseen sales@pesenta.bg.","otvaryam":"Avataan maksusivua …","prashtam":"Lähetetään …"}</script>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="primer">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-eyebrow"><span class="kicker">Esimerkki</span></span>
+        <h2>Tältä kertosäe kuulostaa</h2>
+        <p>Pekka ja hänen tarinansa on keksitty tätä esimerkkiä varten. Teidän laulussanne ovat teidän nimenne ja teidän tarinanne.</p>
+      </div>
+      <div class="ez-primer reveal">
+        <div><h3>Tästä se syntyi</h3><blockquote>”Isä Pekka täyttää 60. Hän asuu Tampereella ja juo kahvia kymmenen kuppia päivässä. Mökillä hän hakkaa halkoja, vaikka liiteri on jo täynnä, koska talvi tulee kuitenkin. Jääkiekkoa katsoessaan hän neuvoo tuomaria sohvalta. Kun joku meistä tarvitsee apua, hän lähtee heti, ja palkaksi riittää kuppi kahvia.”</blockquote></div>
+        <div><h3>Kertosäe</h3><p class="ez-stih">Pekka, Pekka, onnea vaan,<br>kuusikymppisiä juhlitaan!<br>Kahvit keitetään ja laulu soi,<br>meille kaiken hyvän isä toi!</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="kak">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-eyebrow"><span class="kicker">Helppoa</span></span>
+        <h2>Näin se toimii</h2>
+      </div>
+      <ol class="steps-short reveal" style="margin:0 auto;">
+        <li><span class="step-num" aria-hidden="true">1</span><p><strong>Te kerrotte.</strong> Nimi, juhlan aihe ja muutama elävä yksityiskohta tämän sivun lomakkeella.</p></li>
+        <li><span class="step-num" aria-hidden="true">2</span><p><strong>Me teemme laulun.</strong> Sanat teidän tarinastanne, musiikki valitsemallanne tyylillä.</p></li>
+        <li><span class="step-num" aria-hidden="true">3</span><p><strong>Saatte sen sähköpostiin</strong> 24 tunnissa maksusta: MP3, laulun sanat ja laulun oma sivu kansikuvineen.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="cena">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-eyebrow"><span class="kicker">Yksi hinta</span></span>
+        <h2>Mitä oma laulu maksaa?</h2>
+      </div>
+      <div class="pricing-grid pricing-single">
+        <div class="price-card featured reveal">
+          <h3>Laulu suomeksi</h3>
+          <div class="price-line"><span class="amount">19,90 €</span></div>
+          <div class="price-note">Lopullinen hinta</div>
+          <ul>
+            <li>Sanat teidän tarinastanne, nimet mukana</li>
+            <li>Kokonainen laulu valitsemallanne tyylillä</li>
+            <li>MP3 ja sanat sähköpostiin 24 tunnissa</li>
+            <li>Laulun oma sivu kansikuvineen</li>
+            <li>Yksi maksuton korjaus</li>
+          </ul>
+          <a class="btn btn-primary" href="#order">Tilaa laulu</a>
+          <p class="price-guarantee">Eikö laulu tullut 24 tunnissa maksusta? Saatte rahanne takaisin.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="vaprosi">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-eyebrow"><span class="kicker">Lyhyesti ja rehellisesti</span></span>
+        <h2>Kysymyksiä ja vastauksia</h2>
+      </div>
+      <div class="faq-list reveal">
+        <details class="faq-item"><summary>Mitä oma laulu maksaa?</summary><div class="faq-body">19,90 € koko laulusta. Se on lopullinen hinta: sanat, musiikki, MP3, oma sivu kansikuvineen ja yksi maksuton korjaus. Kestotilausta ei ole.</div></details>
+        <details class="faq-item"><summary>Kuinka nopeasti laulu valmistuu?</summary><div class="faq-body">24 tunnissa maksusta, usein nopeammin. Jos laulu ei ole siihen mennessä perillä, saatte rahanne takaisin.</div></details>
+        <details class="faq-item"><summary>Voinko kuunnella ennen maksamista?</summary><div class="faq-body">Kyllä. Täyttäkää lomake ja painakaa ”Kuuntelen ensin ilmaisen näytteen”. Teemme laulun ja lähetämme teille kertosäkeen sähköpostilla, enintään 30 sekuntia. Jos pidätte siitä, maksatte ja saatte koko laulun. Yksi näyte osoitetta kohti.</div></details>
+        <details class="faq-item"><summary>Tekeekö laulun tekoäly?</summary><div class="faq-body">Musiikin ja lauluäänen tuottaa tekoäly, ja se auttaa meitä myös sanoituksessa. Kerromme sen avoimesti. Pohjana on teidän tarinanne, ja laulu lähtee teille vasta, kun Pesentan perustaja Miro on hyväksynyt sen.</div></details>
+        <details class="faq-item"><summary>Entä jos nimi tai sanan paino kuulostaa väärältä?</summary><div class="faq-body">Kirjoittakaa meille 7 päivän kuluessa, mikä sana pitää korjata, niin korjaamme sen maksutta. Olemme pieni studio Bulgariasta, eikä suomi ole äidinkielemme, joten tällaiset huomiot auttavat meitä paljon.</div></details>
+        <details class="faq-item"><summary>Miten maksan?</summary><div class="faq-body">Stripen suojatulla sivulla, euroissa: kortilla tai muulla siellä tarjotulla maksutavalla. Heti maksun jälkeen saatte ostokuitin sähköpostiin.</div></details>
+        <details class="faq-item"><summary>Saanko rahani takaisin?</summary><div class="faq-body">Jos laulu ei ole perillä 24 tunnissa maksusta, palautamme koko summan. Kun työ on suostumuksellanne jo aloitettu, 14 päivän peruuttamisoikeutta ei enää ole, koska laulu tehdään henkilökohtaisesti teille. Sen sijaan saatte yhden maksuttoman korjauksen. Tarkemmat tiedot ovat <a href="../en/terms.html" target="_blank" rel="noopener" style="color:var(--orange);text-decoration:underline;">käyttöehdoissa (englanniksi)</a>.</div></details>
+        <details class="faq-item"><summary>Mitä laululla saa tehdä?</summary><div class="faq-body">Antaa lahjaksi, soittaa juhlissa, jakaa sosiaalisessa mediassa. Jos haluatte käyttää sitä mainonnassa tai muussa kaupallisessa tarkoituksessa, kirjoittakaa meille ensin.</div></details>
+        <details class="faq-item"><summary>Keitä te olette?</summary><div class="faq-body">Pesenta on pieni studio Veliko Tarnovosta, Bulgariasta. Sitä vetää Miro, ja toiminnasta vastaa yritys BAUFIZIK EOOD. Kirjoittakaa meille osoitteeseen sales@pesenta.bg, mielellään suomeksi.</div></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container ez-kraj reveal">
+      <h2>Kenellä on pian juhlat?</h2>
+      <p>Kertokaa meille. Ensin kuulette kertosäkeen, sitten päätätte.</p>
+      <p><a class="btn btn-primary btn-lg" href="#order">Tilaa laulu</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col" style="max-width:320px;">
+        <img src="../assets/img/logo-en.svg" alt="Pesenta" width="160" height="37" style="margin-bottom:1rem;" loading="lazy">
+        <p>Omia lauluja. Teidän tarinanne, meidän musiikkimme.</p>
+      </div>
+      <div class="footer-col">
+        <div class="footer-links">
+          <a href="mailto:sales@pesenta.bg">sales@pesenta.bg</a>
+          <a href="../en/terms.html" hreflang="en">Käyttöehdot (englanniksi)</a>
+          <a href="../en/privacy.html" hreflang="en">Tietosuoja (englanniksi)</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-links">
+          <a href="../" hreflang="bg" lang="bg">Български</a>
+          <a href="../en/" hreflang="en" lang="en">English</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © <span id="year">2026</span> Pesenta.bg — BAUFIZIK EOOD, ЕИК 207427793, Veliko Tarnovo, Bulgaria. Kaikki oikeudet pidätetään.
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/main.js" defer></script>
+<script src="../assets/js/forma-ezik.js" defer></script>
+</body>
+</html>

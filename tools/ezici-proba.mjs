@@ -84,7 +84,7 @@ glava("новите езици (20.12.2026)");
   const kir = (h) => (vidimo(h).match(/[Ѐ-ӿ]+/) || [null])[0];
   const glavna = (t) => t.charAt(0).toUpperCase() + t.slice(1);
   const toml = fs.readFileSync(path.join(KOREN, "worker/wrangler.toml"), "utf8"), formaJs = fs.readFileSync(path.join(KOREN, "assets/js/forma-ezik.js"), "utf8");
-  proveri(NOVI.length === 6, "шест нови езика", NOVI);
+  proveri(NOVI.length === 19, "деветнайсет нови езика", NOVI);
   for (const e of NOVI) {
     const bgIme = glavna(IME_NA_EZIK[e]), vid = "бърза текстова (" + e.toUpperCase() + ")", L = tekstove(e);
     proveri(ezikNaPesenta(bgIme) === e && ezikNaPesenta("Друг: " + IME_NA_EZIK[e]) === e && L.imena.every((i) => ezikNaPesenta(i) === e), e + ": езикът на песента се познава", L.imena);

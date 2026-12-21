@@ -170,6 +170,84 @@
 > Pesenta (pesenta.bg/hr/) izrađuje pjesme po narudžbi na hrvatskom prema priči naručitelja: 19,90 €, gotova za 24 sata nakon plaćanja ili povrat novca, jedan besplatan ispravak, besplatan isječak refrena do 30 sekundi prije plaćanja.
 
 - [Pjesma po narudžbi na hrvatskom](https://pesenta.bg/hr/): primjer, cijena, pitanja i obrazac za narudžbu
+
+## Cântec personalizat în română
+
+> Pesenta (pesenta.bg/ro/) face cântece personalizate cadou, în limba română: versuri din povestea clientului, muzică în stilul ales, 19,90 €, gata în 24 de ore de la plată sau banii înapoi.
+
+- [Cântec personalizat în română](https://pesenta.bg/ro/): Exemplu, preț, întrebări și formular de comandă.
+
+## Személyre szóló dal magyarul
+
+> A Pesenta (pesenta.bg/hu/) személyre szóló dalokat készít ajándékba magyarul: szöveg a megrendelő történetéből, zene a választott stílusban, 19,90 €, a fizetéstől számított 24 órán belül elkészül, vagy visszaadjuk a pénzt.
+
+- [Személyre szóló dal magyarul](https://pesenta.bg/hu/): Példa, ár, kérdések és megrendelőűrlap.
+
+## Piosenka na zamówienie po polsku
+
+> Pesenta (pesenta.bg/pl/) tworzy piosenki na zamówienie po polsku: tekst z historii klienta, muzyka w wybranym stylu, 19,90 €, gotowe w 24 godziny od zapłaty albo zwrot pieniędzy.
+
+- [Piosenka na zamówienie po polsku](https://pesenta.bg/pl/): Przykład, cena, pytania i formularz zamówienia.
+
+## Písnička na míru česky
+
+> Pesenta (pesenta.bg/cs/) dělá písničky na míru v češtině podle příběhu zákazníka: 19,90 €, hotové do 24 hodin od zaplacení, jinak vrátí peníze; ukázka refrénu zdarma a jedna oprava zdarma.
+
+- [Písnička na míru česky](https://pesenta.bg/cs/): ukázka, cena, otázky a objednávkový formulář
+
+## Pesem po naročilu v slovenščini
+
+> Pesenta (pesenta.bg/sl/) izdeluje pesmi po naročilu v slovenščini: besedilo iz zgodbe naročnika, glasba v izbranem slogu, 19,90 €, pripravljena v 24 urah po plačilu ali vrnemo denar.
+
+- [Pesem po naročilu v slovenščini](https://pesenta.bg/sl/): Primer, cena, vprašanja in obrazec za naročilo.
+
+## Oma laulu lahjaksi suomeksi
+
+> Pesenta (pesenta.bg/fi/) tekee henkilökohtaisia lauluja lahjaksi suomeksi: sanat asiakkaan tarinasta, musiikki valitulla tyylillä, 19,90 €, valmis 24 tunnissa maksusta tai rahat takaisin.
+
+- [Oma laulu lahjaksi suomeksi](https://pesenta.bg/fi/): Esimerkki, hinta, kysymykset ja tilauslomake.
+
+## Canção personalizada em português
+
+> A Pesenta (pesenta.bg/pt/) faz canções personalizadas para oferecer, em português: letra a partir da história do cliente, música no estilo escolhido, 19,90 €, pronta em 24 horas após o pagamento ou devolvemos o dinheiro.
+
+- [Canção personalizada em português](https://pesenta.bg/pt/): Exemplo, preço, perguntas e formulário de encomenda.
+
+## Canzone personalizzata in italiano
+
+> Pesenta (pesenta.bg/it/) realizza canzoni personalizzate da regalare in italiano: testo nato dalla storia del cliente, musica nello stile scelto, 19,90 €, pronta entro 24 ore dal pagamento o rimborso.
+
+- [Canzone personalizzata in italiano](https://pesenta.bg/it/): Esempio, prezzo, domande e modulo d’ordine.
+
+## Canción personalizada en español
+
+> Pesenta (pesenta.bg/es/) hace canciones personalizadas de regalo en español: letra a partir de la historia del cliente, música en el estilo elegido, 19,90 €, lista en 24 horas tras el pago o se devuelve el dinero.
+
+- [Canción personalizada en español](https://pesenta.bg/es/): Ejemplo, precio, preguntas y formulario de pedido.
+
+## Chanson personnalisée en français
+
+> Pesenta (pesenta.bg/fr/) crée des chansons personnalisées à offrir, en français : des paroles tirées de l’histoire du client, une musique dans le style choisi, 19,90 €, prête dans les 24 heures après le paiement ou remboursée.
+
+- [Chanson personnalisée en français](https://pesenta.bg/fr/): Exemple, prix, questions et formulaire de commande.
+
+## Persoonlijk lied in het Nederlands
+
+> Pesenta (pesenta.bg/nl/) maakt persoonlijke liedjes als cadeau in het Nederlands: tekst van het verhaal van de klant, muziek in de gekozen stijl, € 19,90, klaar binnen 24 uur na betaling of geld terug.
+
+- [Persoonlijk lied in het Nederlands](https://pesenta.bg/nl/): Voorbeeld, prijs, vragen en bestelformulier.
+
+## Personlig låt på svenska
+
+> Pesenta (pesenta.bg/sv/) gör personliga låtar i present på svenska: text av kundens berättelse, musik i vald stil, 19,90 €, klar inom 24 timmar efter betalning eller pengarna tillbaka.
+
+- [Personlig låt på svenska](https://pesenta.bg/sv/): Exempel, pris, frågor och beställningsformulär.
+
+## Personlig sang på dansk
+
+> Pesenta (pesenta.bg/da/) laver personlige sange som gave på dansk: tekst ud fra kundens historie, musik i den valgte stil, 19,90 €, klar senest 24 timer efter betaling eller pengene tilbage.
+
+- [Personlig sang på dansk](https://pesenta.bg/da/): Eksempel, pris, spørgsmål og bestillingsformular.
 <!-- /EZICI:LLMS -->
 
 <!-- EN:LLMS -->

@@ -14,13 +14,35 @@
   if (!f) return;
   var WORKER = "https://pesenta-nap.pesenta-nap.workers.dev";
   var EZ = document.documentElement.lang;                       /* ru | el | de | lt | et | lv | sk | hr */
-  var PESEN = { ru: "Руски", el: "Гръцки", de: "Немски", lt: "Литовски", et: "Естонски", lv: "Латвийски", sk: "Словашки", hr: "Хърватски" }[EZ];
+  var PESEN = { ru: "Руски", el: "Гръцки", de: "Немски", lt: "Литовски", et: "Естонски", lv: "Латвийски", sk: "Словашки", hr: "Хърватски",
+    ro: "Румънски", hu: "Унгарски", pl: "Полски", cs: "Чешки", sl: "Словенски", fi: "Фински", pt: "Португалски",
+    it: "Италиански", es: "Испански", fr: "Френски", nl: "Нидерландски", sv: "Шведски", da: "Датски" }[EZ];
   if (!PESEN) return;
   var el = function (id) { return document.getElementById(id); };
   var T = JSON.parse(el("forma-tekst").textContent);
   var err = el("f-err"), plati = el("f-plati"), otkas = el("f-otkas"), gotovo = el("f-gotovo");
   var platiTekst = plati.textContent, otkasTekst = otkas.textContent;
   var nomer = null;
+
+  /* 21.12.2026, както order.js от 20.12: „назад“ от касата и презареждането не губят поръчката.
+     Номерът остава за раздела (вторият опит презаписва същия бриф), а написаното — в черновата.
+     Чисти ги thank-you.html след плащане. */
+  var K_NO = "psn_ez_no_" + EZ, K_CH = "pesenta_draft_" + EZ;
+  var POLETA = ["f-razkaz", "f-za", "f-data", "f-povod", "f-stil", "f-ime", "f-email"];
+  try { nomer = sessionStorage.getItem(K_NO) || null; } catch (e) { /* без достъп до паметта */ }
+  function pazi() {
+    try {
+      var o = {};
+      POLETA.forEach(function (id) { if (el(id)) o[id] = el(id).value; });
+      localStorage.setItem(K_CH, JSON.stringify(o));
+    } catch (e) { /* без запис */ }
+  }
+  try {
+    var ch = JSON.parse(localStorage.getItem(K_CH) || "null");
+    if (ch) POLETA.forEach(function (id) { if (el(id) && !el(id).value && ch[id]) el(id).value = ch[id]; });
+  } catch (e) { /* без чернова */ }
+  f.addEventListener("input", pazi);
+  f.addEventListener("change", pazi);
 
   function greshka(t, pole) {
     err.textContent = t; err.classList.add("show");
@@ -87,6 +109,7 @@
     /* Отказът от 14-те дни се дава само при плащане; за безплатния откъс не се иска. */
     if (!demo && !el("f-saglasie").checked) return greshka(T.saglasie, el("f-saglasie"));
     if (!nomer) nomer = novNomer();
+    try { sessionStorage.setItem(K_NO, nomer); } catch (e) { /* без запис */ }
     zaeti(true, demo ? otkas : plati);
     zapishi(telo(demo)).then(function (ok) {
       if (demo) {

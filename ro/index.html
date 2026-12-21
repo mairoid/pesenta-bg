@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <!-- Прави се от tools/ezici-stranici.mjs — промените се правят там. -->
+  <script>document.documentElement.classList.add("js");setTimeout(function(){if(!window.__reveal)document.documentElement.classList.remove("js")},4000)</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#0b0a1a">
+  <meta name="application-name" content="Pesenta">
+  <meta name="apple-mobile-web-app-title" content="Pesenta">
+  <title>Cântec personalizat cadou, în română – 19,90 €, gata în 24 de ore | Pesenta</title>
+  <meta name="description" content="Un cântec personalizat în limba română, făcut din povestea dumneavoastră: cu nume, umor și amintiri. 19,90 €, gata în 24 de ore de la plată sau primiți banii înapoi. Ascultați gratuit un fragment din refren.">
+  <link rel="canonical" href="https://pesenta.bg/ro/">
+  <!-- hreflang -->
+  <link rel="alternate" hreflang="bg" href="https://pesenta.bg/">
+  <link rel="alternate" hreflang="en" href="https://pesenta.bg/en/">
+  <link rel="alternate" hreflang="ru" href="https://pesenta.bg/ru/">
+  <link rel="alternate" hreflang="el" href="https://pesenta.bg/el/">
+  <link rel="alternate" hreflang="de" href="https://pesenta.bg/de/">
+  <link rel="alternate" hreflang="lt" href="https://pesenta.bg/lt/">
+  <link rel="alternate" hreflang="et" href="https://pesenta.bg/et/">
+  <link rel="alternate" hreflang="lv" href="https://pesenta.bg/lv/">
+  <link rel="alternate" hreflang="sk" href="https://pesenta.bg/sk/">
+  <link rel="alternate" hreflang="hr" href="https://pesenta.bg/hr/">
+  <link rel="alternate" hreflang="ro" href="https://pesenta.bg/ro/">
+  <link rel="alternate" hreflang="hu" href="https://pesenta.bg/hu/">
+  <link rel="alternate" hreflang="pl" href="https://pesenta.bg/pl/">
+  <link rel="alternate" hreflang="cs" href="https://pesenta.bg/cs/">
+  <link rel="alternate" hreflang="sl" href="https://pesenta.bg/sl/">
+  <link rel="alternate" hreflang="fi" href="https://pesenta.bg/fi/">
+  <link rel="alternate" hreflang="pt" href="https://pesenta.bg/pt/">
+  <link rel="alternate" hreflang="it" href="https://pesenta.bg/it/">
+  <link rel="alternate" hreflang="es" href="https://pesenta.bg/es/">
+  <link rel="alternate" hreflang="fr" href="https://pesenta.bg/fr/">
+  <link rel="alternate" hreflang="nl" href="https://pesenta.bg/nl/">
+  <link rel="alternate" hreflang="sv" href="https://pesenta.bg/sv/">
+  <link rel="alternate" hreflang="da" href="https://pesenta.bg/da/">
+  <link rel="alternate" hreflang="x-default" href="https://pesenta.bg/en/">
+  <!-- /hreflang -->
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ro_RO">
+  <meta property="og:site_name" content="Pesenta">
+  <meta property="og:title" content="Cântec personalizat cadou, în română – 19,90 €, gata în 24 de ore | Pesenta">
+  <meta property="og:description" content="Un cântec personalizat în limba română, făcut din povestea dumneavoastră: cu nume, umor și amintiri. 19,90 €, gata în 24 de ore de la plată sau primiți banii înapoi. Ascultați gratuit un fragment din refren.">
+  <meta property="og:url" content="https://pesenta.bg/ro/">
+  <meta property="og:image" content="https://pesenta.bg/assets/img/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="../assets/fonts/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/fonts.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <style>
+    .ez-primer { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-8); align-items: start; max-width: 900px; margin: 0 auto; }
+    .ez-primer h3 { margin: 0 0 var(--sp-3); }
+    .ez-primer blockquote { margin: 0; color: var(--muted); }
+    .ez-stih { font-size: var(--fs-xl); line-height: 1.6; margin: 0; }
+    .ez-pleyar { margin-top: var(--sp-8); max-width: 34rem; background: var(--surface-strong); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: var(--sp-4); }
+    .ez-pleyar .player { margin: 0; cursor: pointer; }
+    .ez-pleyar .play-btn { width: 56px; height: 56px; }
+    .ez-ime { flex: 1; min-width: 0; }
+    .ez-ime span { display: block; color: var(--muted); font-size: var(--fs-sm); margin: 2px 0 var(--sp-3); }
+    .ez-forma { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: var(--sp-6); scroll-margin-top: 90px; }
+    .ez-forma h2 { font-size: var(--fs-2xl); margin: 0 0 var(--sp-5); }
+    .ez-forma .btn { width: 100%; }
+    .ez-forma .btn + .btn { margin-top: var(--sp-3); }
+    .ez-forma .hint { color: var(--muted); font-size: var(--fs-sm); margin: var(--sp-3) 0 0; }
+    .hero-grid.ez { align-items: start; }
+    .ez-kraj { text-align: center; }
+    @media (max-width: 768px) { .ez-primer { grid-template-columns: 1fr; } .ez-forma { padding: var(--sp-5) var(--sp-4); } }
+    @media (max-width: 480px) { .ez-forma .field-row { grid-template-columns: 1fr; gap: 0; } }
+  </style>
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://pesenta.bg/#org",
+   "name": "Pesenta",
+   "alternateName": "Песента",
+   "url": "https://pesenta.bg/",
+   "email": "sales@pesenta.bg",
+   "logo": {
+    "@type": "ImageObject",
+    "url": "https://pesenta.bg/assets/img/favicon-512.png",
+    "width": 512,
+    "height": 512
+   },
+   "sameAs": [
+    "https://www.tiktok.com/@pesentabg",
+    "https://www.instagram.com/pesenta.bg/",
+    "https://www.facebook.com/pesenta.bg",
+    "https://www.youtube.com/@pesenta",
+    "https://www.trustpilot.com/review/pesenta.bg"
+   ]
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://pesenta.bg/ro/#page",
+   "url": "https://pesenta.bg/ro/",
+   "name": "Cântec personalizat cadou, în română – 19,90 €, gata în 24 de ore | Pesenta",
+   "description": "Un cântec personalizat în limba română, făcut din povestea dumneavoastră: cu nume, umor și amintiri. 19,90 €, gata în 24 de ore de la plată sau primiți banii înapoi. Ascultați gratuit un fragment din refren.",
+   "inLanguage": "ro",
+   "publisher": {
+    "@id": "https://pesenta.bg/#org"
+   }
+  },
+  {
+   "@type": "Service",
+   "name": "Cântec personalizat în română",
+   "serviceType": "Cântec personalizat în română",
+   "provider": {
+    "@id": "https://pesenta.bg/#org"
+   },
+   "description": "Un cântec personalizat în limba română, din povestea clientului: versuri, muzică și înregistrare. Gata în 24 de ore de la plată, 19,90 €, o corectură gratuită.",
+   "url": "https://pesenta.bg/ro/",
+   "offers": {
+    "@type": "Offer",
+    "price": "19.90",
+    "priceCurrency": "EUR",
+    "url": "https://pesenta.bg/ro/#order",
+    "availability": "https://schema.org/InStock"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "inLanguage": "ro",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Cât costă un cântec personalizat?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "19,90 € pentru cântecul întreg. Este prețul final: versuri, muzică, MP3, o pagină proprie cu copertă și o corectură gratuită. Nu există abonament."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Cât de repede este gata cântecul?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "În 24 de ore de la plată, adesea mai devreme. Dacă până atunci cântecul nu a ajuns, primiți banii înapoi."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Pot să ascult ceva înainte să plătesc?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Da. Completați formularul și apăsați pe „Întâi ascult gratuit un fragment”. Facem cântecul și vă trimitem refrenul pe e-mail, până la 30 de secunde. Dacă vă place, plătiți și primiți cântecul întreg. Un singur fragment pentru fiecare adresă."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Cântecul este făcut de inteligența artificială?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Muzica și vocea sunt create de inteligența artificială, care ne ajută și la versuri. O spunem deschis. La bază stă povestea dumneavoastră, iar cântecul pleacă spre dumneavoastră abia după ce l-a aprobat Miro, fondatorul Pesenta."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Și dacă un nume sau un accent sună greșit?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Scrieți-ne în termen de 7 zile ce cuvânt trebuie corectat și îl refacem gratuit. Suntem un studio mic din Bulgaria și româna nu este limba noastră maternă, de aceea astfel de observații ne ajută mult."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Cum plătesc?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Pe pagina securizată Stripe, în euro: cu cardul sau cu altă metodă de plată oferită acolo. Imediat după plată primiți bonul pe e-mail."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Îmi primesc banii înapoi?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Dacă nu primiți cântecul în 24 de ore de la plată, vă returnăm întreaga sumă. Dacă lucrul a început deja cu acordul dumneavoastră, dreptul de retragere de 14 zile nu se mai aplică, deoarece cântecul este făcut special pentru dumneavoastră. În schimb, aveți o corectură gratuită. Detaliile sunt în Termeni și condiții (în engleză)."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Ce pot face cu cântecul?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Îl puteți dărui, pune la petrecere, distribui pe rețelele de socializare. Pentru reclame și alte utilizări comerciale, scrieți-ne, vă rugăm, înainte."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Cine sunteți?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Pesenta este un studio mic din Veliko Tărnovo, Bulgaria. Îl conduce Miro, iar firma din spate este BAUFIZIK EOOD. Scrieți-ne la sales@pesenta.bg, cu plăcere și în română."
+     }
+    }
+   ]
+  }
+ ]
+}
+  </script>
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon='{"token": "902a1340b733442da0ef0ebfe90903dc"}'></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Salt la conținut</a>
+<header class="site-header">
+  <div class="container header-in">
+    <a class="logo" href="./" aria-label="Pesenta – pagina principală">
+      <img src="../assets/img/logo-en.svg" alt="Pesenta" width="190" height="44">
+    </a>
+    <a class="btn btn-primary nav-cta" href="#order" aria-label="Comandați un cântec">Comandați</a>
+    <button class="nav-toggle" aria-label="Meniu" aria-expanded="false">☰</button>
+    <nav class="main-nav" aria-label="Navigare principală">
+      <a href="#primer">Exemplu</a>
+      <a href="#kak">Cum funcționează</a>
+      <a href="#cena">Preț</a>
+      <a href="#vaprosi">Întrebări</a>
+      <a class="btn btn-primary" href="#order">Comandați un cântec</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="container hero-grid ez">
+      <div>
+        <span class="kicker">Cadoul pe care îl cântă toată lumea</span>
+        <h1>Un cântec personalizat <span class="grad-text">în română</span>, din povestea dumneavoastră, la 19,90&nbsp;€</h1>
+        <p class="lead">Povestiți-ne despre om și despre ocazie. Scriem versurile cu nume, umor și amintiri și facem din ele un cântec în stilul ales. <strong class="garancia">Gata în 24 de ore de la plată – sau primiți banii înapoi.</strong></p>
+        <div class="ez-pleyar">
+          <div class="player" data-src="../assets/audio/ro-nelu-sa-traiesti.mp3" role="button" tabindex="0" aria-label="Redați fragmentul „Nelu, să trăiești!”">
+            <button class="play-btn" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+            <div class="ez-ime"><strong>Ascultați refrenul</strong><span>Nelu, să trăiești! · 60 de ani · muzică de petrecere cu acordeon și vioară</span>
+              <div class="progress" aria-hidden="true"><div class="progress-fill"></div></div></div>
+            <span class="time">0:18</span>
+          </div>
+        </div>
+      </div>
+      <div class="ez-forma" id="order">
+        <form id="forma-ezik" novalidate>
+          <h2>Povestiți-ne despre cântec</h2>
+          <div class="field">
+            <label for="f-razkaz">Povestea dumneavoastră * <span class="hint">Cine este persoana, care este ocazia, ce obiceiuri, vorbe preferate și întâmplări haioase are? Cu cât sunt mai multe detalii, cu atât cântecul iese mai personal.</span></label>
+            <textarea id="f-razkaz" rows="6" maxlength="7500" aria-describedby="f-err" placeholder="De exemplu: Tata Nelu împlinește 60 de ani. Face cei mai buni mici de pe stradă, își repară singur Dacia veche și adoarme la știri, dar susține că nu dormea…" required></textarea>
+          </div>
+          <div class="field-row">
+            <div class="field"><label for="f-za">Pentru cine este cântecul <span class="hint">Numele, așa cum trebuie să se audă în cântec</span></label><input type="text" id="f-za" maxlength="120" placeholder="Nelu" autocomplete="off"></div>
+            <div class="field"><label for="f-data">Data sărbătorii <span class="hint">Opțional</span></label><input type="date" id="f-data"></div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label for="f-povod">Ocazia</label><select id="f-povod"><option value="">Alegeți…</option><option value="Рожден ден">Zi de naștere</option><option value="Имен ден">Onomastică (ziua numelui)</option><option value="Сватба">Nuntă</option><option value="Годишнина">Aniversarea căsătoriei</option><option value="Кръщене">Botez</option><option value="За мама">Pentru mama</option><option value="За татко">Pentru tata</option><option value="Друг повод">Altă ocazie</option></select></div>
+            <div class="field"><label for="f-stil">Stil muzical</label><select id="f-stil"><option value="">Alegeți dumneavoastră pentru mine</option><option value="Румънска музика за празненства (акордеон и цигулка)">Muzică de petrecere</option><option value="Румънска народна музика (цигулка, акордеон и цимбал)">Muzică populară</option><option value="Поп">Pop</option><option value="Балада">Baladă</option><option value="Рок">Rock</option><option value="Акустична китара">Cu chitară acustică</option><option value="Ретро / естрада">Muzică ușoară (retro)</option><option value="Рап / Хип-хоп">Rap / Hip-hop</option></select></div>
+          </div>
+          <div class="field"><label for="f-email">Adresa de e-mail la care trimitem cântecul *</label><input type="email" id="f-email" autocomplete="email" inputmode="email" maxlength="200" aria-describedby="f-err" placeholder="you@example.com" required></div>
+          <div class="field"><label for="f-ime">Numele dumneavoastră <span class="hint">Opțional</span></label><input type="text" id="f-ime" autocomplete="given-name" maxlength="80"></div>
+          <label class="consent"><input type="checkbox" id="f-saglasie" aria-describedby="f-err"><span>Am citit <a href="../en/terms.html" target="_blank" rel="noopener" style="color:var(--orange);text-decoration:underline;">Termenii și condițiile</a> și <a href="../en/privacy.html" target="_blank" rel="noopener" style="color:var(--orange);text-decoration:underline;">Politica de confidențialitate</a> (în engleză) și sunt de acord ca datele mele să fie folosite pentru realizarea cântecului. Solicit ca lucrul să înceapă imediat după plată și știu că astfel <strong>îmi pierd dreptul de retragere de 14 zile</strong> (articolul 16 litera (m) din Directiva 2011/83/UE): cântecul este făcut special pentru mine.</span></label>
+          <div class="form-error" id="f-err" role="alert"></div>
+          <button type="submit" class="btn btn-primary btn-lg" id="f-plati">Spre plată · 19,90 €</button>
+          <button type="button" class="btn btn-ghost btn-lg" id="f-otkas">Întâi ascult gratuit un fragment</button>
+          <p class="hint">Plata se face pe pagina securizată Stripe. Fragmentul este refrenul cântecului dumneavoastră, până la 30 de secunde, unul singur pentru fiecare adresă; pentru el nu plătiți nimic. Aveți nevoie de factură pe firmă? Scrieți-ne înainte de plată la <a href="mailto:sales@pesenta.bg" style="color:var(--orange);text-decoration:underline;">sales@pesenta.bg</a>.</p>
+          <p class="hint">Dacă cereți fragmentul, sunteți de acord să folosim povestea și adresa dumneavoastră de e-mail ca să îl realizăm și să vă scriem în legătură cu comanda (<a href="../en/privacy.html" target="_blank" rel="noopener" style="color:var(--orange);text-decoration:underline;">confidențialitate, în engleză</a>).</p>
+        </form>
+        <div id="f-gotovo" tabindex="-1" hidden>
+          <h2>Am primit povestea dumneavoastră 🎶</h2>
+          <p>Trimitem fragmentul din refren la <strong id="f-gotovo-email"></strong>. Dacă nu primiți niciun e-mail, verificați, vă rugăm, și dosarul Spam.</p>
+          <p>Nu vreți să așteptați fragmentul? Plătiți acum, iar cântecul întreg ajunge la dumneavoastră în 24 de ore.</p>
+          <a class="btn btn-primary btn-lg" id="f-gotovo-kasa" href="#order">Spre plată · 19,90 €</a>
+          <p class="hint">Prin plată solicitați să începem imediat și vă pierdeți dreptul de retragere de 14 zile (<a href="../en/terms.html" target="_blank" rel="noopener" style="color:var(--orange);text-decoration:underline;">Termeni și condiții, în engleză</a>).</p>
+        </div>
+        <script type="application/json" id="forma-tekst">{"razkaz":"Scrieți-ne câteva propoziții: pentru cine este cântecul și care este ocazia?","email":"Verificați, vă rugăm, adresa de e-mail: acolo trimitem cântecul.","saglasie":"Bifați, vă rugăm, acordul cu Termenii și condițiile, ca să ajungeți la plată.","mrezha":"Povestea nu a putut fi trimisă. Textul dumneavoastră a rămas în formular. Încercați, vă rugăm, din nou sau scrieți-ne la sales@pesenta.bg.","otvaryam":"Se deschide plata…","prashtam":"Se trimite…"}</script>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="primer">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-eyebrow"><span class="kicker">Exemplu</span></span>
+        <h2>Așa sună un refren</h2>
+        <p>Nelu și povestea lui sunt inventate pentru acest exemplu. În cântecul dumneavoastră vor fi numele și poveștile dumneavoastră.</p>
+      </div>
+      <div class="ez-primer reveal">
+        <div><h3>Din ce s-a născut</h3><blockquote>„Tata Nelu împlinește 60 de ani. Locuiește în Sibiu și, în fiecare sâmbătă dimineața, face cei mai buni mici de pe stradă. Are o Dacie veche pe care o repară singur și zice de fiecare dată că «merge brici». Când joacă naționala, strigă la televizor ca un antrenor, iar la știri adoarme și susține că nu dormea. Dacă unul dintre noi are nevoie de ajutor, vine imediat.”</blockquote></div>
+        <div><h3>Refren</h3><p class="ez-stih">Nelu, Nelu, să trăiești,<br>micii sunt deja pe jar!<br>Șaizeci, dar tot tânăr ești,<br>hai, ridică un pahar!</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="kak">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-eyebrow"><span class="kicker">Foarte simplu</span></span>
+        <h2>Cum funcționează</h2>
+      </div>
+      <ol class="steps-short reveal" style="margin:0 auto;">
+        <li><span class="step-num" aria-hidden="true">1</span><p><strong>Ne povestiți.</strong> Numele, ocazia și câteva detalii vii, în formularul de pe această pagină.</p></li>
+        <li><span class="step-num" aria-hidden="true">2</span><p><strong>Noi facem cântecul.</strong> Versurile din povestea dumneavoastră, muzica în stilul ales.</p></li>
+        <li><span class="step-num" aria-hidden="true">3</span><p><strong>Îl primiți pe e-mail</strong> în 24 de ore de la plată: MP3, versurile și o pagină proprie a cântecului, cu copertă.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="cena">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-eyebrow"><span class="kicker">Un singur preț</span></span>
+        <h2>Cât costă un cântec personalizat?</h2>
+      </div>
+      <div class="pricing-grid pricing-single">
+        <div class="price-card featured reveal">
+          <h3>Cântec în română</h3>
+          <div class="price-line"><span class="amount">19,90 €</span></div>
+          <div class="price-note">Preț final</div>
+          <ul>
+            <li>Versuri din povestea dumneavoastră, cu nume</li>
+            <li>Un cântec întreg în stilul ales</li>
+            <li>MP3 și versuri pe e-mail în 24 de ore</li>
+            <li>Pagină proprie a cântecului, cu copertă</li>
+            <li>O corectură gratuită</li>
+          </ul>
+          <a class="btn btn-primary" href="#order">Comandați un cântec</a>
+          <p class="price-guarantee">Nu a ajuns în 24 de ore de la plată? Primiți banii înapoi.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="vaprosi">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-eyebrow"><span class="kicker">Scurt și sincer</span></span>
+        <h2>Întrebări și răspunsuri</h2>
+      </div>
+      <div class="faq-list reveal">
+        <details class="faq-item"><summary>Cât costă un cântec personalizat?</summary><div class="faq-body">19,90 € pentru cântecul întreg. Este prețul final: versuri, muzică, MP3, o pagină proprie cu copertă și o corectură gratuită. Nu există abonament.</div></details>
+        <details class="faq-item"><summary>Cât de repede este gata cântecul?</summary><div class="faq-body">În 24 de ore de la plată, adesea mai devreme. Dacă până atunci cântecul nu a ajuns, primiți banii înapoi.</div></details>
+        <details class="faq-item"><summary>Pot să ascult ceva înainte să plătesc?</summary><div class="faq-body">Da. Completați formularul și apăsați pe „Întâi ascult gratuit un fragment”. Facem cântecul și vă trimitem refrenul pe e-mail, până la 30 de secunde. Dacă vă place, plătiți și primiți cântecul întreg. Un singur fragment pentru fiecare adresă.</div></details>
+        <details class="faq-item"><summary>Cântecul este făcut de inteligența artificială?</summary><div class="faq-body">Muzica și vocea sunt create de inteligența artificială, care ne ajută și la versuri. O spunem deschis. La bază stă povestea dumneavoastră, iar cântecul pleacă spre dumneavoastră abia după ce l-a aprobat Miro, fondatorul Pesenta.</div></details>
+        <details class="faq-item"><summary>Și dacă un nume sau un accent sună greșit?</summary><div class="faq-body">Scrieți-ne în termen de 7 zile ce cuvânt trebuie corectat și îl refacem gratuit. Suntem un studio mic din Bulgaria și româna nu este limba noastră maternă, de aceea astfel de observații ne ajută mult.</div></details>
+        <details class="faq-item"><summary>Cum plătesc?</summary><div class="faq-body">Pe pagina securizată Stripe, în euro: cu cardul sau cu altă metodă de plată oferită acolo. Imediat după plată primiți bonul pe e-mail.</div></details>
+        <details class="faq-item"><summary>Îmi primesc banii înapoi?</summary><div class="faq-body">Dacă nu primiți cântecul în 24 de ore de la plată, vă returnăm întreaga sumă. Dacă lucrul a început deja cu acordul dumneavoastră, dreptul de retragere de 14 zile nu se mai aplică, deoarece cântecul este făcut special pentru dumneavoastră. În schimb, aveți o corectură gratuită. Detaliile sunt în <a href="../en/terms.html" target="_blank" rel="noopener" style="color:var(--orange);text-decoration:underline;">Termeni și condiții (în engleză)</a>.</div></details>
+        <details class="faq-item"><summary>Ce pot face cu cântecul?</summary><div class="faq-body">Îl puteți dărui, pune la petrecere, distribui pe rețelele de socializare. Pentru reclame și alte utilizări comerciale, scrieți-ne, vă rugăm, înainte.</div></details>
+        <details class="faq-item"><summary>Cine sunteți?</summary><div class="faq-body">Pesenta este un studio mic din Veliko Tărnovo, Bulgaria. Îl conduce Miro, iar firma din spate este BAUFIZIK EOOD. Scrieți-ne la sales@pesenta.bg, cu plăcere și în română.</div></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container ez-kraj reveal">
+      <h2>Cine sărbătorește în curând?</h2>
+      <p>Povestiți-ne. Întâi ascultați refrenul, apoi hotărâți.</p>
+      <p><a class="btn btn-primary btn-lg" href="#order">Comandați un cântec</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col" style="max-width:320px;">
+        <img src="../assets/img/logo-en.svg" alt="Pesenta" width="160" height="37" style="margin-bottom:1rem;" loading="lazy">
+        <p>Cântece personalizate. Povestea dumneavoastră, muzica noastră.</p>
+      </div>
+      <div class="footer-col">
+        <div class="footer-links">
+          <a href="mailto:sales@pesenta.bg">sales@pesenta.bg</a>
+          <a href="../en/terms.html" hreflang="en">Termeni și condiții (engleză)</a>
+          <a href="../en/privacy.html" hreflang="en">Confidențialitate (engleză)</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-links">
+          <a href="../" hreflang="bg" lang="bg">Български</a>
+          <a href="../en/" hreflang="en" lang="en">English</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © <span id="year">2026</span> Pesenta.bg — BAUFIZIK EOOD, ЕИК 207427793, Veliko Tarnovo, Bulgaria. Toate drepturile rezervate.
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/main.js" defer></script>
+<script src="../assets/js/forma-ezik.js" defer></script>
+</body>
+</html>

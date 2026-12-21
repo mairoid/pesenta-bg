@@ -414,6 +414,15 @@ ${podval(z, L)}
 
 <script src="../assets/js/main.js" defer></script>
 <script>
+/* 21.12.2026: платено е — номерът и черновата на формата вече не трябват (пази ги forma-ezik.js). */
+try {
+  if (/[?&]session_id=/.test(location.search)) {
+    localStorage.removeItem("pesenta_draft_${z}");
+    sessionStorage.removeItem("psn_ez_no_${z}");
+  }
+} catch (e) { /* без достъп до паметта — нищо за чистене */ }
+</script>
+<script>
 /* Както в en/thank-you.html: webhook-ът, който издава документа, може да закъснее — питаме няколко пъти. */
 (function () {
   "use strict";
