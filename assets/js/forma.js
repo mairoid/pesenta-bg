@@ -69,6 +69,10 @@
     darbuka: '<path class="g" d="M5.600 5.400h12.800l-2.300 6.300c-.55 1.500-.9 2.500-.9 3.900v4a1 1 0 0 1-1 1H9.800a1 1 0 0 1-1-1v-4c0-1.400-.35-2.400-.9-3.900z"/><ellipse class="w" cx="12" cy="5.400" rx="6.400" ry="2.100"/><path class="d" d="M9 15.300h6"/>',
     bear: '<circle class="g" cx="6.300" cy="7" r="2.900"/><circle class="g" cx="17.700" cy="7" r="2.900"/><circle class="g" cx="12" cy="12.800" r="7.600"/><ellipse class="w" cx="12" cy="15.300" rx="3" ry="2.300"/><circle class="df" cx="9.200" cy="11.300" r=".95"/><circle class="df" cx="14.800" cy="11.300" r=".95"/><circle class="df" cx="12" cy="14.600" r=".9"/>',
     retro: '<rect class="g" x="7" y="2.600" width="10" height="11.800" rx="5"/><path class="d" d="M7.600 6.300h8.800M7.200 8.700h9.600M7.600 11.100h8.800"/><path class="t" d="M12 14.400V21M8.200 21h7.600"/>',
+    /* шапка за Country в английската форма */
+    hat: '<path class="g" d="M7.400 14.200c.2-4.600 1-8.200 2.700-8.200.8 0 1.200.9 1.900.9s1.100-.9 1.900-.9c1.700 0 2.500 3.600 2.700 8.200z"/><path class="g" d="M1.800 12.600c1.200 3.600 5.300 5.600 10.200 5.600s9-2 10.200-5.600c-2.700 1.700-6.300 2.400-10.200 2.400s-7.500-.7-10.200-2.400z"/><path class="d" d="M7.700 12.300c2.800.7 5.800.7 8.600 0"/>',
+    book: '<path class="g" d="M3.200 5.600c2.900-1 5.800-.7 8.800 1v13c-3-1.700-5.900-2-8.800-1z"/><path class="g" d="M20.800 5.600c-2.900-1-5.800-.7-8.800 1v13c3-1.700 5.900-2 8.800-1z"/><path class="d" d="M12 6.600v13"/><path class="h" d="M5.600 8.800c1.300-.2 2.600 0 3.900.5M5.600 11.800c1.300-.2 2.600 0 3.900.5"/>',
+    pram: '<path class="g" d="M4.200 11.400h15.600c0 3.700-3.200 6.300-7.800 6.300s-7.800-2.600-7.800-6.300z"/><path class="g" d="M12.600 10V3.600c3.700.3 6.500 3 7 6.400z"/><path class="t" d="M4.200 11.400L2.600 7.200"/><circle class="t" cx="8" cy="20" r="1.600"/><circle class="t" cx="16" cy="20" r="1.600"/>',
     globe: '<circle class="g" cx="12" cy="12" r="8.700"/><path class="d" d="M3.500 12h17M12 3.500c-3.400 3-3.400 14 0 17M12 3.500c3.400 3 3.400 14 0 17"/>',
     check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
     left: '<path d="M15 5l-7 7 7 7"/>',
@@ -480,6 +484,6 @@
      Първият въпрос е отговорен, затова формата продължава направо с името. Натискането
      минава през формата, тоест брои и „отворена форма“. */
   try {
-    if (new URLSearchParams(location.search).get("za") && relSelect && relSelect.value && tekushta() === 1) btnNext.click();
+    if ((new URLSearchParams(location.search).get("za") || window.PSN_ZA_OT_POVOD) && relSelect && relSelect.value && tekushta() === 1) btnNext.click();
   } catch (e) { /* стар браузър — остава на първия екран */ }
 })();

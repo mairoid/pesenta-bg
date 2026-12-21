@@ -176,6 +176,8 @@
          отрицателния margin не мести реда. */
       ".saglasie a{color:var(--orange,#ffa14d);text-decoration:underline;display:inline-block;padding:13px 0;margin:-13px 0}" +
       ".saglasie-btn{display:flex;gap:6px;flex:0 0 auto}" +
+      /* виж „psn-pishe“ най-долу: лентата стои скрита и миг след излизане от поле */
+      "html.psn-pishe .saglasie{display:none!important}" +
       ".saglasie-btn button{min-height:44px;padding:0 12px;font:inherit;font-weight:700;cursor:pointer;" +
       "color:var(--text,#f4f2ff);background:var(--surface-strong,rgba(255,255,255,.08));" +
       "border:1px solid var(--border,rgba(255,255,255,.1));border-radius:8px}" +
@@ -225,6 +227,19 @@
     prozorec = d;
   }
 
+  /* 20.12.2026: style.css крие лентата, докато се пише в поле. Натиснеш ли бутон, полето губи
+     фокуса още преди натискането да се отчете — лентата изскачаше обратно точно под пръста и
+     „Напред“ в най-долните 72 px не хващаше от първия път (poruchka.html). Затова държим
+     лентата скрита още 400 ms след излизане от полето. */
+  var pisheTm;
+  document.addEventListener("focusin", function (e) {
+    if (e.target && e.target.matches && e.target.matches("input, textarea, select")) { clearTimeout(pisheTm); document.documentElement.classList.add("psn-pishe"); }
+  });
+  document.addEventListener("focusout", function () {
+    clearTimeout(pisheTm);
+    pisheTm = setTimeout(function () { document.documentElement.classList.remove("psn-pishe"); }, 400);
+  });
+
   /* Оттеглянето трябва да е толкова лесно, колкото приемането: бутон в политиката. */
   document.addEventListener("click", function (e) {
     var t = e.target.closest && e.target.closest("[data-saglasie-promeni]");
@@ -236,9 +251,13 @@
      лента и главата и покриваше реда под заглавието. Сега излиза при първото превъртане или
      докосване, или след 6 s — до тогава нищо не се зарежда (пикселът чака съгласие). */
   if (!izbor) {
-    var izlez = function () {
+    var izlez = function (e) {
       window.removeEventListener("scroll", izlez); window.removeEventListener("pointerdown", izlez); window.removeEventListener("keydown", izlez);
-      clearTimeout(tm); pokaji();
+      clearTimeout(tm);
+      /* 20.12.2026: при докосване лентата излиза чак след самото натискане. Тя свива формата
+         за поръчка със 72 px и бутонът долу се местеше между „пръстът долу“ и „пръстът горе“ —
+         първото натискане на „Плати“ след презареждане не хващаше нищо. */
+      if (e && e.type === "pointerdown") setTimeout(pokaji, 400); else pokaji();
     };
     var tm = setTimeout(izlez, 6000);
     window.addEventListener("scroll", izlez, { passive: true }); window.addEventListener("pointerdown", izlez); window.addEventListener("keydown", izlez);

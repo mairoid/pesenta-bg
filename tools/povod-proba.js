@@ -34,7 +34,11 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     (s.match(/poruchka\.html\?[^"#]*/g) || []).forEach(u => {
       const p = new URLSearchParams(u.split("?")[1].replace(/&amp;/g, "&"));
       const pv = p.get("povod"), za = p.get("za");
-      if (pv && (!POVOD[pv] || poruchka.indexOf('data-value="' + POVOD[pv] + '"') < 0)) lipsi.push(f + " → povod=" + pv);
+      /* 20.12.2026: mama/uchitel/kumove/lovec вече не са чипове за повод — order.js (POVOD_KAM_ZA)
+         ги превръща в избор на човека, затова за тях се търси опция в „Какъв ти е този човек?“. */
+      const kamZa = { mama: "Майка / Баща", uchitel: "Учител", kumove: "Кумове", lovec: "Ловец" }[pv];
+      if (pv && kamZa) { if (poruchka.indexOf("<option>" + kamZa + "</option>") < 0) lipsi.push(f + " → povod=" + pv + " (няма опция " + kamZa + ")"); }
+      else if (pv && (!POVOD[pv] || poruchka.indexOf('data-value="' + POVOD[pv] + '"') < 0)) lipsi.push(f + " → povod=" + pv);
       if (za && (!ZA[za] || poruchka.indexOf("<option>" + ZA[za] + "</option>") < 0)) lipsi.push(f + " → za=" + za);
     });
   });
@@ -45,25 +49,32 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
      основният бутон да отваря формата (#order); ако носят повод, и той трябва да е истински чип. */
   const idx0 = fs.readFileSync(path.join(KOREN, "index.html"), "utf8");
   const barziChipove = (idx0.slice(idx0.indexOf('id="text-occasion-chips"'), idx0.indexOf('id="text-event-date"')).match(/data-value="([^"]+)"/g) || []).map(x => x.slice(12, -1));
+  /* 20.12.2026: „За мама“, „За учител“, „За кумовете“ и „За ловец“ вече не са поводи в бързата
+     форма и в poruchay.html — казват за кого е песента. Страниците им още носят ?povod=…,
+     order.js го превръща в избор на човека (POVOD_KAM_ZA). Картите на началната остават. */
+  const ZA_KOGO = ["За мама", "За учител", "За кумовете", "За ловец"];
   const loshi = [];
-  fs.readdirSync(KOREN).filter(n => /^podarak-(pesen-za|za)-.*\.html$/.test(n)).forEach(n => {
+  /* podarak-za-chovek-koyto-ima-vsichko.html е страницата с безплатния списък: единствената ѝ
+     цел е имейлът, затова нарочно няма бутон „Поръчай“ — не е страница за повод. */
+  const NE_SA_POVODI = ["podarak-za-chovek-koyto-ima-vsichko.html"];
+  fs.readdirSync(KOREN).filter(n => /^podarak-(pesen-za|za)-.*\.html$/.test(n) && NE_SA_POVODI.indexOf(n) < 0).forEach(n => {
     const s = fs.readFileSync(path.join(KOREN, n), "utf8");
     const hrefs = (s.match(/class="btn btn-primary[^"]*" href="([^"]+)"/g) || []).map(x => x.replace(/.*href="/, "").slice(0, -1).replace(/&amp;/g, "&"));
     const kamFormata = hrefs.filter(h => /^\.\/(\?[^#]*)?#order$/.test(h));
     const povodi = kamFormata.map(h => new URLSearchParams(h.split("#")[0].slice(2)).get("povod")).filter(Boolean);
     if (!kamFormata.length) loshi.push(n + " → няма бутон към #order");
     else if (/^podarak-pesen-za-/.test(n) && !povodi.length) loshi.push(n + " → без повод");
-    povodi.forEach(v => { if (barziChipove.indexOf(v) < 0) loshi.push(n + " → povod=" + v + " няма чип"); });
+    povodi.forEach(v => { if (ZA_KOGO.indexOf(v) < 0 && barziChipove.indexOf(v) < 0) loshi.push(n + " → povod=" + v + " няма чип"); });
   });
   ok("всяка страница за повод праща повод (истински чип в бързата форма), а тази за човек — поне към #order", loshi.length === 0 && barziChipove.length > 0, loshi.slice(0, 6).join(" | "));
   /* един списък на три места: картите на началната са източникът */
   const index = fs.readFileSync(path.join(KOREN, "index.html"), "utf8");
   const sek = index.slice(index.indexOf('id="povodi"'), index.indexOf("</section>", index.indexOf('id="povodi"')));
-  const karti = (sek.match(/<h3[^>]*>[^<]+/g) || []).map(x => x.replace(/<h3[^>]*>/, "").trim());
+  const karti = (sek.match(/<h3[^>]*>[^<]+/g) || []).map(x => x.replace(/<h3[^>]*>/, "").trim()).filter(v => ZA_KOGO.indexOf(v) < 0);
   const chipove = (html, otId, doId) => { const a = html.indexOf('id="' + otId + '"'), b = html.indexOf(doId, a); return (html.slice(a, b).match(/class="chip" data-value="([^"]+)"/g) || []).map(x => x.replace(/.*data-value="/, "").slice(0, -1)); };
   const barza = chipove(index, "text-occasion-chips", 'id="text-event-date"');
   const BEZ_KARTA = ["Признание в любов", "За приятел", "Коледа", "Нова година", "Свети Валентин", "Друго"];
-  const palna = chipove(poruchka, "occasion-chips", 'id="occasion-oshte"').filter(v => BEZ_KARTA.indexOf(v) < 0);
+  const palna = chipove(poruchka, "occasion-chips", 'id="occasion-oshte"').filter(v => BEZ_KARTA.indexOf(v) < 0 && ZA_KOGO.indexOf(v) < 0);
   ok("поводите съвпадат: " + karti.length + " карти = " + barza.length + " чипа в бързата форма = " + palna.length + " в пълната (без 6-те без карта), в същия ред", karti.length > 0 && karti.join("|") === barza.join("|") && karti.join("|") === palna.join("|"), barza.length + "/" + palna.length);
 
   const chrome = spawn(CHROME, ["--headless=new", "--disable-gpu", "--hide-scrollbars", "--remote-debugging-port=" + PORT, "--user-data-dir=" + path.join(__dirname, "cp-povod"), "--window-size=1366,900", "about:blank"], { stdio: "ignore" });
@@ -161,14 +172,14 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     /* поводите са в две групи (8 видими + „Покажи още поводи“) — изборът е един през двете */
     const dve = await evalJS(`(function(){var d=document.querySelector("#text-occasion-chips-more").closest("details");d.open=true;
       var vid=[].slice.call(document.querySelectorAll("#text-occasion-chips .chip")).filter(function(c){return c.offsetParent!==null;}).length;
-      document.querySelector('#text-occasion-chips-more .chip[data-value="За мама"]').click();
+      document.querySelector('#text-occasion-chips-more .chip[data-value="Годеж"]').click();
       document.querySelector('#text-occasion-chips .chip[data-value="Сватба"]').click();
       var izb=[].slice.call(document.querySelectorAll("#text-occasion-chips .chip.selected, #text-occasion-chips-more .chip.selected")).map(function(c){return c.getAttribute("data-value");});
-      document.querySelector('#text-occasion-chips-more .chip[data-value="За ловец"]').click();
+      document.querySelector('#text-occasion-chips-more .chip[data-value="Нов дом"]').click();
       var izb2=[].slice.call(document.querySelectorAll("#text-occasion-chips .chip.selected, #text-occasion-chips-more .chip.selected")).map(function(c){return c.getAttribute("data-value");});
       return {vid:vid,izb:izb.join(","),izb2:izb2.join(","),sw:document.documentElement.scrollWidth,cw:document.documentElement.clientWidth};})()`);
     await snimka("nachalna-povodi");
-    ok("бързата форма: 8 повода се виждат, изборът е един през двете групи", dve.vid === 8 && dve.izb === "Сватба" && dve.izb2 === "За ловец", "видими=" + dve.vid + " → " + dve.izb + " → " + dve.izb2);
+    ok("бързата форма: 8 повода се виждат, изборът е един през двете групи", dve.vid === 8 && dve.izb === "Сватба" && dve.izb2 === "Нов дом", "видими=" + dve.vid + " → " + dve.izb + " → " + dve.izb2);
     ok("с отворени „още поводи“ пак няма препълване", dve.sw <= dve.cw, dve.sw + "/" + dve.cw);
     const bs = await evalJS(`(function(){var d=document.getElementById("text-event-date"),r=document.getElementById("text-dostavka-red");
       var t=new Date(),iso=t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0");

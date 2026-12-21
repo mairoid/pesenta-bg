@@ -122,6 +122,21 @@ form#order-form { flex: 1; min-height: 0; display: flex; flex-direction: column;
 .plochki.chetiri { gap: 8px; }
 .plochki.chetiri .tile { min-height: 78px; padding: 9px 4px 8px; gap: 5px; }
 .plochki.chetiri .tile > svg.i { width: 28px; height: 28px; }
+/* Нисък екран (iPhone в Safari показва ~664 px, с лентата за бисквитки остават ~590):
+   четвъртият ред оставаше под бутона. По-ниски плочки и по-малко въздух над тях. */
+@media (max-height: 700px) {
+  .plochki.chetiri { gap: 7px; }
+  .plochki.chetiri .tile { min-height: 62px; padding: 6px 4px 5px; gap: 3px; border-radius: 15px; }
+  .plochki.chetiri .tile > svg.i { width: 24px; height: 24px; }
+  .wizard-step:has(.plochki.chetiri) .pod { margin-bottom: 10px; }
+  /* гласът и трите реда знамена на един екран */
+  .wizard-step .plochki.dve { gap: 8px; }
+  .wizard-step .plochki.dve .tile { min-height: 48px; padding: 4px 10px; }
+  .wizard-step:has(.znamena) .pod { margin-bottom: 10px; }
+  .wizard-step .etiket { margin-top: 10px; }
+  .wizard-step .znamena { gap: 6px; }
+  .wizard-step .zn { height: 40px; }
+}
 /* на тесен телефон „Изберете вие“ се чупеше на два реда и редът ставаше по-висок */
 @media (max-width: 374px) { .plochki.chetiri .tile .lb { font-size: .75rem; } }
 .tile {

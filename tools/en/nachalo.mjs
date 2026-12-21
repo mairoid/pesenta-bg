@@ -9,7 +9,9 @@ import { POVODI } from "./povodi.mjs";
 import { CENA, EMAIL, esc, demoRed, enUrl, DEMO_EN } from "./obshto.mjs";
 
 const CHIPS_POVOD = ["Birthday", "Wedding", "Bachelor party", "Bachelorette party", "Anniversary", "New baby", "Christening", "Milestone birthday"];
-const CHIPS_POVOD_OSHTE = ["Retirement", "Engagement", "Prom / school graduation", "18th birthday", "Company event", "Graduation", "Housewarming", "For a teacher", "For mom", "For dad", "Christmas", "New Year", "Valentine's Day", "Just for fun / surprise"];
+/* 20.12.2026: „For a teacher“, „For mom“ и „For dad“ не са поводи, а отговор на „за кого“ —
+   страниците им (povodi.mjs) вече са с chip: "" като тези за баба и брат. */
+const CHIPS_POVOD_OSHTE = ["Retirement", "Engagement", "Prom / school graduation", "18th birthday", "Company event", "Graduation", "Housewarming", "Christmas", "New Year", "Valentine's Day", "Just for fun / surprise"];
 const STILOVE = ["Pop", "Ballad", "Rock", "Rap / Hip-hop", "Acoustic guitar", "Disco / Retro", "Country", "R&B / Soul"];
 const STILOVE_OSHTE = ["EDM / Dance", "Jazz / Swing", "Latin / Reggaeton", "Balkan pop-folk", "Kyuchek (Balkan dance)", "Bulgarian folk", "Oriental", "Metal", "Children's song", "Crooner / Chanson", "Cinematic / Epic"];
 const EZITSI = ["English", "Bulgarian", "German", "French", "Italian", "Spanish", "Greek", "Serbian", "Macedonian", "Romanian", "Turkish", "Russian", "Ukrainian", "Arabic", "Mixed (a combination of languages)", "Other (tell us in your story)"];

@@ -3638,10 +3638,11 @@ h1, h2, h3, h4, p, li { overflow-wrap: break-word; }
   .nachalo ~ .hero-late { margin-top: 0; }
   .nachalo-plochki { max-width: none; }
 }
-/* На компютър: пет в ред (два реда вместо три) и по-малко въздух отгоре — на лаптоп
+/* 20.12.2026: плочките са 12 (като във формата) — на компютър шест в ред, пак два реда.
+   На компютър: пет в ред (два реда вместо три) и по-малко въздух отгоре — на лаптоп
    1366 × 768 третият ред оставаше под сгъвката. */
 @media (min-width: 961px) {
-  .nachalo-plochki { grid-template-columns: repeat(5, minmax(0, 1fr)); max-width: none; }
+  .nachalo-plochki { grid-template-columns: repeat(6, minmax(0, 1fr)); max-width: none; }
   .nachalo-plochka { min-height: 80px; font-size: var(--fs-sm); padding: 10px 2px; white-space: nowrap; }
   .hero .nachalo p.nachalo-lead { max-width: none; }
   body .hero:has(.nachalo:not([hidden])) { padding-top: var(--sp-12); }

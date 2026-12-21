@@ -369,7 +369,7 @@ export const POVODI = [
   },
   {
     key: "teacher", grupa: "occasion", file: "teacher-song.html", bg: "podarak-pesen-za-uchitel.html",
-    chip: "For a teacher", menu: "Song for a teacher", teaser: "the whole class in one song",
+    chip: "", menu: "Song for a teacher", teaser: "the whole class in one song",
     title: "Custom Song for a Teacher — Thank-You Gift from the Class",
     desc: "A personalised thank-you song for a teacher from the whole class: their sayings, the lessons and the years together. €19.90, ready in 24 hours.",
     kicker: "Thank you, teacher",
@@ -393,7 +393,7 @@ export const POVODI = [
   /* ================= ЗА КОГО ================= */
   {
     key: "mom", grupa: "person", file: "song-for-mom.html", bg: "podarak-pesen-za-mama.html",
-    chip: "For mom", menu: "Song for mom", teaser: "her story, in her children's words",
+    chip: "", menu: "Song for mom", teaser: "her story, in her children's words",
     title: "Custom Song for Mom — A Gift She'll Cry Over (€19.90)",
     desc: "A personalised song for your mother: her story, her sayings and what you never managed to tell her. For her birthday, Mother's Day or just because. €19.90.",
     kicker: "For the one who has everything",
@@ -416,7 +416,7 @@ export const POVODI = [
   },
   {
     key: "dad", grupa: "person", file: "song-for-dad.html", bg: "podarak-za-tatko.html",
-    chip: "For dad", menu: "Song for dad", teaser: "his story, not generic words",
+    chip: "", menu: "Song for dad", teaser: "his story, not generic words",
     title: "Custom Song for Dad — His Story, His Song (€19.90)",
     desc: "A personalised song for your father: his jokes, his advice, his car and his stories. For his birthday, Father's Day or retirement. €19.90, ready in 24 hours.",
     kicker: "For the man who fixes everything",
@@ -736,7 +736,7 @@ export const POVODI = [
   },
   {
     key: "mothers-day", grupa: "holiday", file: "mothers-day-song.html", bg: null,
-    chip: "For mom", menu: "Mother's Day song", teaser: "the card she'll actually keep",
+    chip: "", menu: "Mother's Day song", teaser: "the card she'll actually keep",
     title: "Custom Mother's Day Song — Personalised Gift (€19.90)",
     desc: "A personalised Mother's Day song: her story, her sayings and your thank-you, in a song she'll play for years. €19.90, ready within 24 hours.",
     kicker: "Mother's Day",
@@ -758,7 +758,7 @@ export const POVODI = [
   },
   {
     key: "fathers-day", grupa: "holiday", file: "fathers-day-song.html", bg: null,
-    chip: "For dad", menu: "Father's Day song", teaser: "better than another tie",
+    chip: "", menu: "Father's Day song", teaser: "better than another tie",
     title: "Custom Father's Day Song — Better Than a Tie (€19.90)",
     desc: "A personalised Father's Day song: his jokes, his advice and what you never told him, in his favourite style. €19.90, ready within 24 hours.",
     kicker: "Father's Day",
