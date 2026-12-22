@@ -92,6 +92,24 @@ for (const z of process.argv.slice(2).length ? process.argv.slice(2) : ["de", "e
   ok(k && b && k.url.includes(b.order_no || b.orderNo || b.nomer), "номерът в касата е същият");
   ok(!greshki.length, "без грешки в конзолата", greshki.join("\n"));
 
+  {   /* „назад“ от касата (22.12.2026): предложението за откъс, само bg и en */
+    console.log(z + ": назад от касата"); const nomer = b?.order_no;
+    await js("history.back()").catch(() => {}); await spi(2500);
+    const vizh = () => js(`(()=>{const e=document.querySelector("#sled-kasa");return !!e&&!!e.offsetParent})()`), dolu = () => js(`!!document.querySelector("#btn-otkas").offsetParent`);
+    ok(await stapka() === 9 && await js(`document.querySelector("#cust-email").value`) === "proba@example.com", "последният екран, с имейла");
+    if (drug) { ok(!(await vizh()) && await dolu(), "другите езици: старият бутон"); }
+    else {
+      ok(await vizh() && !(await dolu()), "предложението се вижда, бутонът долу е скрит"); await snimka(z + "-sled-kasa.png");
+      await js(`window.dispatchEvent(new PageTransitionEvent("pageshow",{persisted:true}))`); ok(await js(`document.querySelectorAll("#sled-kasa").length`) === 1, "от кеша на Safari: едно, не две");
+      await klik("#btn-back"); ok(!(await dolu()), "на екран 8 го няма"); await klik("#btn-next"); ok(await vizh(), "пак на 9 — вижда се");
+      if (z === "en") await js(`document.querySelector("#consent").checked=true`);
+      navan = []; await klik("#sled-kasa-btn"); await spi(1200); const o2 = brifove().at(-1);
+      ok(o2 && /иска откъс · след касата$/.test(o2.vid) && o2.order_no === nomer, "откъс със същия номер: " + o2?.vid);
+      ok(await js(`!document.querySelector("#otkas-gotovo").hidden`), "екранът „получихме“");
+      await tab(); await popalni(z, "Eine Geschichte, die bleibt."); ok(!(await vizh()) && await dolu(), "без каса: нищо ново, бутонът е долу");
+    }
+    ok(!greshki.length, "без грешки в конзолата", greshki.join("\n"));
+  }
   if (await js("1").catch(() => 0) && z !== "bg") {
     console.log(z + ": безплатен откъс"); await tab();
     await popalni(z, ""); await pishi("#cust-email", "proba@example.com"); if (!drug) await js(`(()=>{document.querySelector("#consent").checked=true;document.querySelector("#cust-name").value="Проба"})()`);

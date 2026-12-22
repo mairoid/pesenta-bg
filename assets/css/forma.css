@@ -261,6 +261,11 @@ textarea.pole { min-height: 150px; resize: none; font-weight: 500; line-height: 
 /* без отговор бутонът е тих и пише „Пропусни“ — натиска се, но не кани */
 .napred.tih { background: var(--line); color: var(--text); font-weight: 700; }
 .napred:disabled { background: var(--line); color: var(--muted); }
+/* предложението за върнал се от касата, без да плати (22.12.2026, order.js) */
+.sled-kasa { margin: 0 0 20px; padding: 16px; border-radius: 18px; border: 1.5px solid var(--pink); background: rgba(255, 77, 141, .08); }
+.sled-kasa[hidden] { display: none; }
+.sled-kasa p { margin: 0 0 12px; line-height: 1.5; color: var(--text); }
+.sled-kasa strong { display: block; font-size: 1.0625rem; margin-bottom: 4px; }
 .cena { text-align: center; font-size: .8125rem; color: var(--muted); margin-top: 8px; }
 .cena b { color: var(--text); }
 

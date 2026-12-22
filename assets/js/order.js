@@ -413,6 +413,7 @@
     btnNext.textContent = step === TOTAL_STEPS ? posledenNadpis() : t2("Напред →", "Next →");
     var bo = document.getElementById("btn-otkas");
     if (bo) bo.hidden = step !== TOTAL_STEPS;
+    pokazhiSledKasa();
     if (step === TOTAL_STEPS && razkazKraj) { razkazKraj.hidden = !bezRazkaz(); storyKraj.value = document.getElementById("story").value; }
     clearError();
     if (step === TOTAL_STEPS) {
@@ -987,6 +988,39 @@
      beacon), защото после обещаваме писмо. Автоматът прави откъса за всеки неплатен бриф
      с имейл. Снимките и писмото до нас тръгват във фон. Пътят към касата не е пипан. */
   var btnOtkas = document.getElementById("btn-otkas"), otkasGotovo = document.getElementById("otkas-gotovo");
+  /* ---------- Върнал се от касата, без да плати (22.12.2026) ----------
+     Последният екран му предлага откъса на видно място, а сивият бутон долу се скрива, за да
+     не са два. Който още не е ходил до касата, не вижда нищо ново. Познава се без нов запис:
+     номерът в раздела вече стои в „Моите заявки“ (onSuccess), а след плащане или поискан откъс
+     номерът се трие. Само на български и английски; другите езици пазят стария бутон. */
+  function vurnalSe() {
+    if (DRUG || !btnOtkas) return false;
+    try {
+      var no = sessionStorage.getItem(K_NOMER);
+      return !!no && JSON.parse(localStorage.getItem("pesenta_orders") || "[]").some(function (o) { return o && o.no === no; });
+    } catch (e) { return false; }
+  }
+  var sledKasa = null;
+  function pokazhiSledKasa() {
+    var da = state.step === TOTAL_STEPS && vurnalSe();
+    if (da && !sledKasa) {
+      sledKasa = document.createElement("div");
+      sledKasa.className = "sled-kasa";
+      sledKasa.id = "sled-kasa";
+      sledKasa.innerHTML = "<p><strong>" + (EN ? "Not sure yet? Hear the chorus first." : "Не си сигурен? Първо чуй припева.") + "</strong> " +
+        (EN ? "We'll make the song from your story and email you up to 30 seconds of it, free. Pay only if you like it."
+            : "Правим песента по твоята история и ти пращаме до 30 секунди от нея на имейла, безплатно. Плащаш само ако ти хареса.") + "</p>";
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "napred tih"; b.id = "sled-kasa-btn"; b.textContent = btnOtkas.textContent;
+      b.addEventListener("click", function () { btnOtkas.click(); });
+      sledKasa.appendChild(b);
+      var ekran = document.querySelector('.wizard-step[data-step="' + TOTAL_STEPS + '"]');
+      ekran.insertBefore(sledKasa, ekran.firstChild);
+      funiya("Order Step", "върна се от касата");
+    }
+    if (sledKasa) sledKasa.hidden = !da;
+    if (btnOtkas) btnOtkas.hidden = da || state.step !== TOTAL_STEPS;
+  }
   function otkasIzprati() {
     var d = collectData(), t = calcTotal();
     var orderNo = rannoNo || genOrderNo();
@@ -994,11 +1028,13 @@
     var etiket = btnOtkas.textContent;
     btnNext.disabled = true; btnOtkas.disabled = true;
     btnOtkas.textContent = t2("Изпращане…", "Sending…");
+    var otKasa = vurnalSe(), sb = document.getElementById("sled-kasa-btn");
+    if (sb) { sb.disabled = true; sb.textContent = btnOtkas.textContent; }
     var chas = null, ac = window.AbortController ? new AbortController() : null;
     if (ac) chas = setTimeout(function () { ac.abort(); }, 15000);
     fetch(BRIEF_ENDPOINT, {
       method: "POST", headers: { "Content-Type": "text/plain;charset=UTF-8" },
-      body: JSON.stringify(brifTyalo(d, orderNo, VID + " · иска откъс", brief)),
+      body: JSON.stringify(brifTyalo(d, orderNo, VID + " · иска откъс" + (otKasa ? " · след касата" : ""), brief)),
       signal: ac ? ac.signal : undefined
     }).then(function (r) { clearTimeout(chas); if (!r.ok) throw new Error("HTTP " + r.status); })
       .then(function () {
@@ -1037,6 +1073,7 @@
       .catch(function () {
         clearTimeout(chas);
         btnNext.disabled = false; btnOtkas.disabled = false; btnOtkas.textContent = etiket;
+        if (sb) { sb.disabled = false; sb.textContent = etiket; }
         showError(t2("Не успяхме да изпратим заявката. Опитай пак след малко или ни пиши на " + ORDER_EMAIL + ".", "We couldn't send your request. Please try again in a moment, or email " + ORDER_EMAIL + "."));
       });
   }
@@ -1571,6 +1608,7 @@
     btnNext.textContent = state.step === TOTAL_STEPS ? posledenNadpis() : t2("Напред →", "Next →");
     var bo2 = document.getElementById("btn-otkas");
     if (bo2) bo2.disabled = false;
+    pokazhiSledKasa();
     form.dispatchEvent(new Event("input", { bubbles: true }));   /* forma.js пише своя надпис */
   });
 
