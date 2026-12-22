@@ -1008,10 +1008,10 @@
       sledKasa.className = "sled-kasa";
       sledKasa.id = "sled-kasa";
       sledKasa.innerHTML = "<p><strong>" + (EN ? "Not sure yet? Hear the chorus first." : "Не си сигурен? Първо чуй припева.") + "</strong> " +
-        (EN ? "We'll make the song from your story and email you up to 30 seconds of it, free. Pay only if you like it."
-            : "Правим песента по твоята история и ти пращаме до 30 секунди от нея на имейла, безплатно. Плащаш само ако ти хареса.") + "</p>";
+        (EN ? "We’ll email you up to 30 seconds of your song, free. Pay only if you like it."
+            : "Пращаме ти до 30 секунди от твоята песен на имейла, безплатно. Плащаш само ако ти хареса.") + "</p>";
       var b = document.createElement("button");
-      b.type = "button"; b.className = "napred tih"; b.id = "sled-kasa-btn"; b.textContent = btnOtkas.textContent;
+      b.type = "button"; b.className = "napred tih"; b.id = "sled-kasa-btn"; b.textContent = EN ? "Send me a free sample" : "Искам безплатен откъс";
       b.addEventListener("click", function () { btnOtkas.click(); });
       sledKasa.appendChild(b);
       var ekran = document.querySelector('.wizard-step[data-step="' + TOTAL_STEPS + '"]');
@@ -1073,7 +1073,7 @@
       .catch(function () {
         clearTimeout(chas);
         btnNext.disabled = false; btnOtkas.disabled = false; btnOtkas.textContent = etiket;
-        if (sb) { sb.disabled = false; sb.textContent = etiket; }
+        if (sb) { sb.disabled = false; sb.textContent = EN ? "Send me a free sample" : "Искам безплатен откъс"; }
         showError(t2("Не успяхме да изпратим заявката. Опитай пак след малко или ни пиши на " + ORDER_EMAIL + ".", "We couldn't send your request. Please try again in a moment, or email " + ORDER_EMAIL + "."));
       });
   }
