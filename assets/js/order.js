@@ -112,6 +112,12 @@
     "PRIYATELI20": 20,
     "KOLEDA50": 50
   };
+  /* Кодовете, които важат и за песен с видео (22.12.2026): купонът на PRIYATELI20 в Stripe
+     вече не е вързан за продукт. Копие на promosVideo в payments.js. */
+  var PROMOS_VIDEO = ["PRIYATELI20"];
+  function promoVazhi() {
+    return !!state.promoPct && (state.plan === "pesen" || PROMOS_VIDEO.indexOf(state.promoCode) !== -1);
+  }
 
   /* ============ Състояние ============ */
 
@@ -368,9 +374,9 @@
   function calcTotal() {
     var base = PLANS[state.plan].price;
     var sub = base;
-    /* Купоните в Stripe са вързани само за „Песен по поръчка“ (проверено на касата на
-       04.12.2026: с видеото не се прилагат) — затова с видео отстъпка не се смята. */
-    var discount = state.plan === "pesen" ? sub * (state.promoPct / 100) : 0;
+    /* PESEN10 в Stripe е само за „Песен по поръчка“ — с видео отстъпка не се смята.
+       PRIYATELI20 важи за всичко (PROMOS_VIDEO). */
+    var discount = promoVazhi() ? sub * (state.promoPct / 100) : 0;
     return { base: base, sub: sub, discount: discount, total: sub - discount };
   }
 
@@ -382,7 +388,7 @@
     if (t.discount > 0) {
       html += '<div class="row discount"><span>' + t2("Промо код ", "Promo code ") + state.promoCode + " (−" + state.promoPct + "%)</span><span>−" + eur(t.discount) + "</span></div>";
     }
-    if (state.promoPct && state.plan !== "pesen") {
+    if (state.promoPct && !promoVazhi()) {
       html += '<div class="row" style="font-size:0.85rem;"><span>' + t2("Код " + state.promoCode + " важи само за песента без видео", "Code " + state.promoCode + " applies to the song without video only") + "</span><span></span></div>";
     }
     html += '<div class="row total"><span>' + t2("Общо", "Total") + "</span><span>" + eur(t.total) + "</span></div>";
@@ -1019,7 +1025,7 @@
           if (DRUG) ka.href = kasaDrug(orderNo, d.email);
           else if (link) ka.href = link + (link.indexOf("?") === -1 ? "?" : "&") + "client_reference_id=" + encodeURIComponent(orderNo) +
             (d.email ? "&prefilled_email=" + encodeURIComponent(d.email) : "") +
-            (state.promoCode && (EN || (state.promoPct && state.plan === "pesen")) ? "&prefilled_promo_code=" + encodeURIComponent(state.promoCode) : "") +
+            (state.promoCode && (EN || promoVazhi()) ? "&prefilled_promo_code=" + encodeURIComponent(state.promoCode) : "") +
             "&locale=" + (EN ? "auto" : "bg");
           else ka.hidden = true;
         }
@@ -1317,8 +1323,8 @@
        затова с промо код клиентът оставаше без каса („we'll email you a payment link“).
        На английски и с код — пак право на касата, кодът тръгва като prefilled_promo_code
        (както в text-order.js); отстъпката я прави Stripe. Българският път не е пипан. */
-    /* 20.12.2026: същото и на български. С видео кодът не важи (calcTotal) — не го подаваме. */
-    var kasaKod = state.promoCode && (EN || (state.promoPct && state.plan === "pesen")) ? state.promoCode : "";
+    /* 20.12.2026: същото и на български. Код, който не важи за плана (promoVazhi), не се подава. */
+    var kasaKod = state.promoCode && (EN || promoVazhi()) ? state.promoCode : "";
     var kasaLink = NAPRAVO_KASA && kasaCfg && kasaCfg.enabled && kasaCfg.paymentLinks &&
                    (state.plan === "pesenVideo" ? kasaCfg.paymentLinks.pesenVideo
                      : ((EN && kasaCfg.paymentLinks.pesenEn) || kasaCfg.paymentLinks.pesen));

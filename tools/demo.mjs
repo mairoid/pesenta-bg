@@ -69,9 +69,7 @@ export function demoReshenie(r, segaMs, k) {
 export function demoCena(plan, links, pct) {
   const video = String(plan || "") === "pesenVideo" && !!links.video;
   /* 20 % (решение на Мирослав, 12.12.2026: „дай опция за 20 % отстъпка с демо“) — втори бутон
-     в Telegram. PRIYATELI20 е проверен на касата на песента (19,90 → 15,92). За песен с видео
-     код за 20 % в Stripe няма (PESENVIDEO20 е „невалиден“, PRIYATELI20 не важи за видеото),
-     затова там 20 % не се предлага (null), докато не се направи такъв код. */
+     в Telegram. От 22.12.2026 PRIYATELI20 важи и за песен с видео (24,90 → 19,92). */
   // Без отстъпка (12.12.2026: „бота да има опция за писмо без отстъпка“): пълна цена, без код.
   if (pct !== undefined && pct !== null && Number(pct) === 0) {
     return video
@@ -79,7 +77,9 @@ export function demoCena(plan, links, pct) {
       : { video: false, pct: 0, kod: "", stara: "19,90 €", nova: "19,90 €", link: links.pesen };
   }
   if (Number(pct) === 20) {
-    return video ? null : { video: false, pct: 20, kod: "PRIYATELI20", stara: "19,90 €", nova: "15,92 €", link: links.pesen };
+    return video
+      ? { video: true, pct: 20, kod: "PRIYATELI20", stara: "24,90 €", nova: "19,92 €", link: links.video }
+      : { video: false, pct: 20, kod: "PRIYATELI20", stara: "19,90 €", nova: "15,92 €", link: links.pesen };
   }
   return video
     ? { video: true, pct: 10, kod: "PESENVIDEO10", stara: "24,90 €", nova: "22,41 €", link: links.video }
@@ -148,7 +148,7 @@ export async function demoPismo(d) {
     '<span style="' + SERIF + 'font-size:30px;line-height:1.1;color:#F4F2FF;">' + nb(c.nova) + "</span>&nbsp;&nbsp;" +
     '<s style="' + F + 'font-size:15px;line-height:1;color:#6E6A90;">' + nb(c.stara) + "</s></p>" +
     /* PESEN10 важи и за следващи поръчки (Stripe, 22.12.2026: без срок, не само за първа поръчка). */
-    kodKupon({ kod: c.kod, pct: c.pct, tamen: true, belezhka: D ? "" : c.kod === "PESEN10" ? "Вече е приложен за тази песен. Важи и за други песни." : "Вече е приложен за тази песен." });
+    kodKupon({ kod: c.kod, pct: c.pct, belezhka: D ? "" : c.kod === "PESEN10" ? "Вече е приложен за тази песен. Важи и за други песни." : "Вече е приложен за тази песен." });
 
   const buton = '<table ' + TBL + ' width="100%" style="margin:0 0 16px 0;"><tr>' +
     '<td align="center" bgcolor="#FF6F6E" style="background-color:#FF6F6E;' + PREL + 'border-radius:14px;">' +

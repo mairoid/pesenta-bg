@@ -32,10 +32,11 @@ const PLANOVE = {
   pesen:      { cena: "KASA_PRICE_PESEN",      uspeh: "KASA_USPEH_PESEN",      kodove: true,  rezerva: "KASA_REZERVA_PESEN" },
   pesenEn:    { cena: "KASA_PRICE_PESEN_EN",   uspeh: "KASA_USPEH_PESEN_EN",   kodove: true,  danak: true,  rezerva: "KASA_REZERVA_PESEN_EN" },
   pesenVideo: { cena: "KASA_PRICE_VIDEO",      uspeh: "KASA_USPEH_VIDEO",      kodove: true,  rezerva: "KASA_REZERVA_VIDEO" },
-  /* Ваучерът е подарък на пълна цена: без промо кодове (както Payment Link-ът). */
-  vaucher:    { cena: "KASA_PRICE_VAUCHER",    uspeh: "KASA_USPEH_VAUCHER",    kodove: false, rezerva: "KASA_REZERVA_VAUCHER" },
+  /* 22.12.2026: и ваучерът, и доплатеното видео приемат кодове — PRIYATELI20 важи за всички
+     услуги. PESEN10 и PESENVIDEO10 в Stripe остават само за своя продукт. */
+  vaucher:    { cena: "KASA_PRICE_VAUCHER",    uspeh: "KASA_USPEH_VAUCHER",    kodove: true,  rezerva: "KASA_REZERVA_VAUCHER" },
   /* Видео, доплатено към готова песен (5 €, marketing/PISMO-VRACHVANE.md). */
-  video:      { cena: "KASA_PRICE_VIDEO_DOPL", uspeh: "KASA_USPEH_VIDEO_DOPL", kodove: false,  rezerva: "KASA_REZERVA_VIDEO_DOPL" }
+  video:      { cena: "KASA_PRICE_VIDEO_DOPL", uspeh: "KASA_USPEH_VIDEO_DOPL", kodove: true,  rezerva: "KASA_REZERVA_VIDEO_DOPL" }
 };
 
 const KASA_RE = /^\/kasa\/([A-Za-z]+)\/?$/;
