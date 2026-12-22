@@ -329,7 +329,7 @@ const forma = (L, p = {}) => `      <div class="ez-forma" id="order">
             <div class="field"><label for="f-data">${L.data} <span class="hint">${L.dataHint}</span></label><input type="date" id="f-data"></div>
           </div>
           <div class="field-row">
-            <div class="field"><label for="f-povod">${L.povod}</label><select id="f-povod">${opcii(L, L.povodi, p.povod)}</select></div>
+            <div class="field"><label for="f-povod">${L.povod}</label><select id="f-povod">${opcii(L, p.povodIme ? [[p.povod, p.povodIme], ...L.povodi] : L.povodi, p.povod)}</select></div>
             <div class="field"><label for="f-stil">${L.stil}</label><select id="f-stil">${opcii({ izberi: L.neznam }, L.stilove)}</select></div>
           </div>
           <div class="field"><label for="f-email">${L.email}</label><input type="email" id="f-email" autocomplete="email" inputmode="email" maxlength="200" aria-describedby="f-err" placeholder="you@example.com" required></div>
@@ -571,7 +571,7 @@ for (const [z, L] of Object.entries(EZICI)) {
   fs.writeFileSync(path.join(R, z, "index.html"), naglasiEzik(nachalna(z, L), z));
   fs.writeFileSync(path.join(R, z, "thank-you.html"), naglasiEzik(blagodarim(z, L), z));
   for (const p of POVODI[z] || []) {
-    if (!L.povodi.some(([v]) => v === p.povod)) throw new Error(z + ": няма повод " + p.povod);
+    if (!p.povodIme && !L.povodi.some(([v]) => v === p.povod)) throw new Error(z + ": няма повод " + p.povod);
     if (p.title.length > 60 || p.opis.length > 155) throw new Error(`${z}/${p.fail}: ${p.title.length}/60, ${p.opis.length}/155`);
     fs.writeFileSync(path.join(R, z, p.fail), naglasiEzik(povodna(z, L, p), z));
   }
