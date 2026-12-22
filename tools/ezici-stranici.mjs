@@ -8,9 +8,11 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { NOVI, hreflangRedove } from "./ezici/spisak.mjs";
+import { NOVI, hreflangRedove, ezikoviVrazki, povodHreflang, POVODI, POVODI_EN } from "./ezici/spisak.mjs";
+import { ZAGLAVIYA } from "./ezici/zaglaviya.mjs";
 
 const R = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const KARTA = new Map(JSON.parse(fs.readFileSync(path.join(R, "tools/en/karta.json"), "utf8")).map((x) => [x.en, x.bg]));
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const bezTagove = (s) => s.replace(/<[^>]+>/g, "").replace(/&nbsp;/g, " ");
 const MEIL = '<a href="mailto:sales@pesenta.bg" style="color:var(--orange);text-decoration:underline;">sales@pesenta.bg</a>';
@@ -140,7 +142,7 @@ const EZICI = {
 };
 
 const IGRAY = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
-const HREFLANG = `  <!-- hreflang -->
+const HREFLANG_NACHALO = `  <!-- hreflang -->
   <link rel="alternate" hreflang="bg" href="https://pesenta.bg/">
   <link rel="alternate" hreflang="en" href="https://pesenta.bg/en/">
 ${hreflangRedove().join("\n")}
@@ -152,6 +154,10 @@ for (const k of NOVI) {
   const f = path.join(R, "tools/ezici", k + ".mjs");
   const L = (await import(pathToFileURL(f).href)).default({ MEIL, VR });
   EZICI[k] = { shrift: ["unbounded-latin", "manrope-latin"], ...L };
+}
+for (const [k, [title, opis]] of Object.entries(ZAGLAVIYA)) {
+  if (title.length > 60 || opis.length > 155) throw new Error(`zaglaviya.mjs ${k}: ${title.length}/60, ${opis.length}/155`);
+  Object.assign(EZICI[k], { title, opis });
 }
 
 const glava = (z, L, o) => `<!DOCTYPE html>
@@ -167,7 +173,7 @@ const glava = (z, L, o) => `<!DOCTYPE html>
   <title>${esc(o.title)}</title>
   <meta name="description" content="${esc(o.opis)}">
   <link rel="canonical" href="https://pesenta.bg/${z}/${o.fail}">
-${o.noindex ? '  <meta name="robots" content="noindex">' : HREFLANG}
+${o.noindex ? '  <meta name="robots" content="noindex">' : o.hreflang || HREFLANG_NACHALO}
   <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
   <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
@@ -219,15 +225,23 @@ const podval = (z, L) => `<footer class="site-footer">
         <div class="footer-links">
           <a href="../" hreflang="bg" lang="bg">Български</a>
           <a href="../en/" hreflang="en" lang="en">English</a>
+          <a href="./">${L.nachalo}</a>
         </div>
       </div>
     </div>
     <div class="footer-bottom">
       © <span id="year">2026</span> Pesenta.bg — BAUFIZIK EOOD, ЕИК 207427793, Veliko Tarnovo, Bulgaria. ${L.prava}
     </div>
+    <div class="footer-bottom footer-ezici">${ezikoviVrazki(z)}</div>
   </div>
 </footer>`;
 
+/* В кои държави се търси на този език; availableLanguage е на какво пишем и отговаряме. */
+const DARZHAVI = { ru: ["BG", "DE", "EE", "LV", "LT", "CY"], el: ["GR", "CY"], de: ["DE", "AT", "CH", "LI", "LU"], lt: ["LT"], et: ["EE"], lv: ["LV"], sk: ["SK"], hr: ["HR"],
+  ro: ["RO", "MD"], hu: ["HU"], pl: ["PL"], cs: ["CZ"], sl: ["SI"], fi: ["FI"], pt: ["PT"], it: ["IT", "CH", "SM"], es: ["ES"], fr: ["FR", "BE", "CH", "LU"], nl: ["NL", "BE"], sv: ["SE", "FI"], da: ["DK"] };
+const usluga = (z, L) => ({ "@type": "Service", "@id": `https://pesenta.bg/${z}/#service`, name: L.usluga, serviceType: L.usluga, provider: { "@id": "https://pesenta.bg/#org" }, description: L.uslugaOpis, url: `https://pesenta.bg/${z}/`,
+      areaServed: DARZHAVI[z].map((name) => ({ "@type": "Country", name })), availableLanguage: z,
+      offers: { "@type": "Offer", price: "19.90", priceCurrency: "EUR", url: `https://pesenta.bg/${z}/#order`, availability: "https://schema.org/InStock" } });
 const jsonld = (z, L) => JSON.stringify({
   "@context": "https://schema.org",
   "@graph": [
@@ -235,13 +249,14 @@ const jsonld = (z, L) => JSON.stringify({
       logo: { "@type": "ImageObject", url: "https://pesenta.bg/assets/img/favicon-512.png", width: 512, height: 512 },
       sameAs: ["https://www.tiktok.com/@pesentabg", "https://www.instagram.com/pesenta.bg/", "https://www.facebook.com/pesenta.bg", "https://www.youtube.com/@pesenta", "https://www.trustpilot.com/review/pesenta.bg"] },
     { "@type": "WebPage", "@id": `https://pesenta.bg/${z}/#page`, url: `https://pesenta.bg/${z}/`, name: L.title, description: L.opis, inLanguage: z, publisher: { "@id": "https://pesenta.bg/#org" } },
-    { "@type": "Service", name: L.usluga, serviceType: L.usluga, provider: { "@id": "https://pesenta.bg/#org" }, description: L.uslugaOpis, url: `https://pesenta.bg/${z}/`,
-      offers: { "@type": "Offer", price: "19.90", priceCurrency: "EUR", url: `https://pesenta.bg/${z}/#order`, availability: "https://schema.org/InStock" } },
+    usluga(z, L),
+    { "@type": "AudioObject", "@id": `https://pesenta.bg/${z}/#primer`, name: L.pesenIme, description: L.pesenPod, contentUrl: `https://pesenta.bg/assets/audio/${L.audio}`, encodingFormat: "audio/mpeg",
+      duration: "PT" + L.pesenVreme.split(":").map((n, i) => Number(n) + "MS"[i]).join(""), inLanguage: z, creator: { "@id": "https://pesenta.bg/#org" } },
     { "@type": "FAQPage", inLanguage: z, mainEntity: L.vaprosi.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: bezTagove(a) } })) }
   ]
 }, null, 1).replace(/</g, "\\u003c");
 
-const opcii = (L, sp) => [`<option value="">${L.izberi}</option>`, ...sp.map(([v, t]) => `<option value="${esc(v)}">${esc(t)}</option>`)].join("");
+const opcii = (L, sp, izbran) => [`<option value="">${L.izberi}</option>`, ...sp.map(([v, t]) => `<option value="${esc(v)}"${v === izbran ? " selected" : ""}>${esc(t)}</option>`)].join("");
 const sekciya = (id, kicker, h2, p) => `<section class="section" id="${id}">
     <div class="container">
       <div class="section-head reveal">
@@ -273,45 +288,39 @@ const STIL = `  <style>
     .ez-forma .hint { color: var(--muted); font-size: var(--fs-sm); margin: var(--sp-3) 0 0; }
     .hero-grid.ez { align-items: start; }
     .ez-kraj { text-align: center; }
+    .ez-povodi { display: flex; flex-wrap: wrap; gap: var(--sp-3); justify-content: center; margin: var(--sp-5) 0 0; }
+    .ez-tekst { max-width: 760px; }
+    .ez-tekst h2 { margin: 0 0 var(--sp-4); }
+    .ez-tekst p, .ez-tekst ul { margin: 0 0 var(--sp-4); }
+    .ez-tekst ul { padding-left: 1.25em; }
+    .ez-tekst li + li { margin-top: var(--sp-2); }
+    .ez-tekst .ez-stih { margin: 0 0 var(--sp-3); }
     @media (max-width: 768px) { .ez-primer { grid-template-columns: 1fr; } .ez-forma { padding: var(--sp-5) var(--sp-4); } }
     @media (max-width: 480px) { .ez-forma .field-row { grid-template-columns: 1fr; gap: 0; } }
   </style>
 `;
 
-function nachalna(z, L) {
-  return `${glava(z, L, { title: L.title, opis: L.opis, fail: "", dop: STIL + `  <script type="application/ld+json">\n${jsonld(z, L)}\n  </script>\n` })}
-<body>
-${zaglavka(L, "", L.navv)}
-
-<main id="main">
-  <section class="hero">
-    <div class="container hero-grid ez">
-      <div>
-        <span class="kicker">${L.kicker}</span>
-        <h1>${L.h1}</h1>
-        <p class="lead">${L.lead}</p>
-        <div class="ez-pleyar">
+const pleyar = (L) => `        <div class="ez-pleyar">
           <div class="player" data-src="../assets/audio/${L.audio}" role="button" tabindex="0" aria-label="${esc(L.pusni)}">
             <button class="play-btn" tabindex="-1" aria-hidden="true">${IGRAY}</button>
             <div class="ez-ime"><strong>${L.probaStrong}</strong><span>${L.pesenIme} · ${L.pesenPod}</span>
               <div class="progress" aria-hidden="true"><div class="progress-fill"></div></div></div>
             <span class="time">${L.pesenVreme}</span>
           </div>
-        </div>
-      </div>
-      <div class="ez-forma" id="order">
+        </div>`;
+const forma = (L, p = {}) => `      <div class="ez-forma" id="order">
         <form id="forma-ezik" novalidate>
           <h2>${L.formaZag}</h2>
           <div class="field">
             <label for="f-razkaz">${L.razkaz} <span class="hint">${L.razkazHint}</span></label>
-            <textarea id="f-razkaz" rows="6" maxlength="7500" aria-describedby="f-err" placeholder="${esc(L.razkazPh)}" required></textarea>
+            <textarea id="f-razkaz" rows="6" maxlength="7500" aria-describedby="f-err" placeholder="${esc(p.razkazPh || L.razkazPh)}" required></textarea>
           </div>
           <div class="field-row">
-            <div class="field"><label for="f-za">${L.za} <span class="hint">${L.zaHint}</span></label><input type="text" id="f-za" maxlength="120" placeholder="${L.zaPh}" autocomplete="off"></div>
+            <div class="field"><label for="f-za">${L.za} <span class="hint">${L.zaHint}</span></label><input type="text" id="f-za" maxlength="120" placeholder="${esc(p.zaPh || L.zaPh)}" autocomplete="off"></div>
             <div class="field"><label for="f-data">${L.data} <span class="hint">${L.dataHint}</span></label><input type="date" id="f-data"></div>
           </div>
           <div class="field-row">
-            <div class="field"><label for="f-povod">${L.povod}</label><select id="f-povod">${opcii(L, L.povodi)}</select></div>
+            <div class="field"><label for="f-povod">${L.povod}</label><select id="f-povod">${opcii(L, L.povodi, p.povod)}</select></div>
             <div class="field"><label for="f-stil">${L.stil}</label><select id="f-stil">${opcii({ izberi: L.neznam }, L.stilove)}</select></div>
           </div>
           <div class="field"><label for="f-email">${L.email}</label><input type="email" id="f-email" autocomplete="email" inputmode="email" maxlength="200" aria-describedby="f-err" placeholder="you@example.com" required></div>
@@ -331,7 +340,34 @@ ${zaglavka(L, "", L.navv)}
           <p class="hint">${L.gotovoPravo}</p>
         </div>
         <script type="application/json" id="forma-tekst">${JSON.stringify(L.js).replace(/</g, "\\u003c")}</script>
+      </div>`;
+
+/* Връзките към страниците по повод: на началната на езика и под всяка от тях. */
+const POVODI_ZAG = { pl: "Piosenka na konkretną okazję", it: "Una canzone per ogni occasione", es: "Una canción para cada ocasión", de: "Ein Lied für jeden Anlass" };
+const povodiVrazki = (z, bez) => !POVODI[z] ? "" : `
+  <section class="section">
+    <div class="container ez-kraj reveal">
+      <h2>${POVODI_ZAG[z]}</h2>
+      <p class="ez-povodi">${POVODI[z].filter((p) => p.key !== bez).map((p) => `<a class="btn btn-ghost" href="${p.fail}">${p.ime}</a>`).join("\n      ")}</p>
+    </div>
+  </section>
+`;
+
+function nachalna(z, L) {
+  return `${glava(z, L, { title: L.title, opis: L.opis, fail: "", dop: STIL + `  <script type="application/ld+json">\n${jsonld(z, L)}\n  </script>\n` })}
+<body>
+${zaglavka(L, "", L.navv)}
+
+<main id="main">
+  <section class="hero">
+    <div class="container hero-grid ez">
+      <div>
+        <span class="kicker">${L.kicker}</span>
+        <h1>${L.h1}</h1>
+        <p class="lead">${L.lead}</p>
+${pleyar(L)}
       </div>
+${forma(L)}
     </div>
   </section>
 
@@ -373,10 +409,76 @@ ${L.vaprosi.map(([q, a]) => `        <details class="faq-item"><summary>${q}</su
     </div>
   </section>
 
+${povodiVrazki(z)}
   <section class="section">
     <div class="container ez-kraj reveal">
       <h2>${L.krajH2}</h2>
       <p>${L.krajP}</p>
+      <p><a class="btn btn-primary btn-lg" href="#order">${L.poruchay}</a></p>
+    </div>
+  </section>
+</main>
+
+${podval(z, L)}
+
+<script src="../assets/js/main.js" defer></script>
+<script src="../assets/js/forma-ezik.js" defer></script>
+</body>
+</html>
+`;
+}
+
+/* Страница за един повод (22.12.2026): същата форма с избран повод, собствен текст. */
+function povodna(z, L, p) {
+  const adres = `https://pesenta.bg/${z}/${p.fail}`, en = POVODI_EN[p.key];
+  const ld = JSON.stringify({ "@context": "https://schema.org", "@graph": [
+    { "@type": "WebPage", "@id": adres + "#page", url: adres, name: p.title, description: p.opis, inLanguage: z, publisher: { "@id": "https://pesenta.bg/#org" }, about: { "@id": `https://pesenta.bg/${z}/#service` } },
+    usluga(z, L),
+    { "@type": "BreadcrumbList", itemListElement: [
+      { "@type": "ListItem", position: 1, name: L.usluga, item: `https://pesenta.bg/${z}/` },
+      { "@type": "ListItem", position: 2, name: p.ime, item: adres }] },
+    { "@type": "FAQPage", inLanguage: z, mainEntity: p.vaprosi.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: bezTagove(a) } })) }
+  ] }, null, 1).replace(/</g, "\\u003c");
+  const hreflang = ["  <!-- hreflang -->", `  <link rel="alternate" hreflang="bg" href="https://pesenta.bg/${KARTA.get(en)}">`, `  <link rel="alternate" hreflang="en" href="https://pesenta.bg/en/${en}">`,
+    ...povodHreflang(en), `  <link rel="alternate" hreflang="x-default" href="https://pesenta.bg/en/${en}">`, "  <!-- /hreflang -->"].join("\n");
+  const chast = (h2, vatre) => `
+  <section class="section">
+    <div class="container ez-tekst reveal">
+      <h2>${h2}</h2>
+${vatre}
+    </div>
+  </section>
+`;
+  const ps = (sp) => sp.map((t) => `      <p>${t}</p>`).join("\n");
+  const ul = (sp) => `      <ul>\n${sp.map((t) => `        <li>${t}</li>`).join("\n")}\n      </ul>`;
+  return `${glava(z, L, { title: p.title, opis: p.opis, fail: p.fail, hreflang, dop: STIL + `  <script type="application/ld+json">\n${ld}\n  </script>\n` })}
+<body>
+${zaglavka(L, "", L.navv.map(([h, t]) => ["./" + h, t]))}
+
+<main id="main">
+  <section class="hero">
+    <div class="container hero-grid ez">
+      <div>
+        <span class="kicker">${p.ime}</span>
+        <h1>${p.h1}</h1>
+        <p class="lead">${p.lead}</p>
+${pleyar(L)}
+      </div>
+${forma(L, p)}
+    </div>
+  </section>
+${chast(p.uvod.h2, ps(p.uvod.p))}${chast(p.kakvo.h2, ul(p.kakvo.tochki))}${chast(p.stihove.h2, `      <p class="ez-stih">${p.stihove.red.join("<br>")}</p>\n      <p class="hint">${p.stihove.belezhka}</p>`)}${chast(p.stil.h2, ul(p.stil.tochki.map(([s, t]) => `<strong>${s}</strong>: ${t}`)))}${chast(p.koga.h2, ps(p.koga.p))}
+  ${sekciya("vaprosi", L.vaprosiKicker, L.vaprosiH2)}
+      <div class="faq-list reveal">
+${p.vaprosi.map(([q, a]) => `        <details class="faq-item"><summary>${q}</summary><div class="faq-body">${a}</div></details>`).join("\n")}
+      </div>
+    </div>
+  </section>
+${povodiVrazki(z, p.key)}
+  <section class="section">
+    <div class="container ez-kraj reveal">
+      <h2>${p.krajH2}</h2>
+      <p>${p.krajP}</p>
       <p><a class="btn btn-primary btn-lg" href="#order">${L.poruchay}</a></p>
     </div>
   </section>
@@ -459,7 +561,12 @@ for (const [z, L] of Object.entries(EZICI)) {
   fs.mkdirSync(path.join(R, z), { recursive: true });
   fs.writeFileSync(path.join(R, z, "index.html"), nachalna(z, L));
   fs.writeFileSync(path.join(R, z, "thank-you.html"), blagodarim(z, L));
-  console.log(`${z}/index.html, ${z}/thank-you.html`);
+  for (const p of POVODI[z] || []) {
+    if (!L.povodi.some(([v]) => v === p.povod)) throw new Error(z + ": няма повод " + p.povod);
+    if (p.title.length > 60 || p.opis.length > 155) throw new Error(`${z}/${p.fail}: ${p.title.length}/60, ${p.opis.length}/155`);
+    fs.writeFileSync(path.join(R, z, p.fail), povodna(z, L, p));
+  }
+  console.log(`${z}/: начална, благодарим, поводи ${(POVODI[z] || []).length}`);
 }
 
 /* sitemap.xml и llms.txt: блок за новите езици между маркери EZICI:… (руски и гръцки са вписани
@@ -473,7 +580,11 @@ for (const [z, L] of Object.entries(EZICI)) {
   const smeneni = new Set(String(process.env.SMENENI || "").split(",").filter(Boolean));
   const url = (k) => ["  <url>", "    <loc>https://pesenta.bg/" + k + "/</loc>", "    <lastmod>" + (smeneni.has(k) || !stari[k] ? dnes : stari[k]) + "</lastmod>",
     "    <changefreq>monthly</changefreq>", "    <priority>0.8</priority>", "  </url>"].join(nl);
-  const blok = "  <!-- EZICI:SITEMAP — пише го tools/ezici-stranici.mjs; не пипай на ръка -->" + nl + NOVI.map(url).join(nl) + nl + "  <!-- /EZICI:SITEMAP -->" + nl;
+  /* страниците по повод: датата е от първото им качване; при промяна — SMENENI=<код> */
+  const starP = Object.fromEntries([...sm.matchAll(/<loc>https:\/\/pesenta\.bg\/([a-z]{2}\/[^<]+\.html)<\/loc>\s*<lastmod>([0-9-]+)<\/lastmod>/g)].map((m) => [m[1], m[2]]));
+  const urlP = Object.entries(POVODI).flatMap(([k, sp]) => sp.map((p) => ["  <url>", `    <loc>https://pesenta.bg/${k}/${p.fail}</loc>`,
+    "    <lastmod>" + (smeneni.has(k) ? dnes : starP[k + "/" + p.fail] || dnes) + "</lastmod>", "    <changefreq>monthly</changefreq>", "    <priority>0.7</priority>", "  </url>"].join(nl)));
+  const blok = "  <!-- EZICI:SITEMAP — пише го tools/ezici-stranici.mjs; не пипай на ръка -->" + nl + [...NOVI.map(url), ...urlP].join(nl) + nl + "  <!-- /EZICI:SITEMAP -->" + nl;
   sm = sm.replace(/  <!-- EZICI:SITEMAP[\s\S]*?<!-- \/EZICI:SITEMAP -->\r?\n/, "");
   const kotva = "  <!-- EN:SITEMAP";
   if (!sm.includes(kotva)) throw new Error("sitemap.xml: няма маркер EN:SITEMAP");
@@ -482,7 +593,7 @@ for (const [z, L] of Object.entries(EZICI)) {
   const llPat = path.join(R, "llms.txt");
   let ll = fs.readFileSync(llPat, "utf8");
   const n2 = ll.includes("\r\n") ? "\r\n" : "\n";
-  const razdel = NOVI.map((k) => { const L = EZICI[k]; return ["## " + L.llmsVrazka, "", "> " + L.llmsOpis, "", "- [" + L.llmsVrazka + "](https://pesenta.bg/" + k + "/): " + L.llmsPod].join(n2); }).join(n2 + n2);
+  const razdel = NOVI.map((k) => { const L = EZICI[k]; return ["## " + L.llmsVrazka, "", "> " + L.llmsOpis, "", "- [" + L.llmsVrazka + "](https://pesenta.bg/" + k + "/): " + L.llmsPod, ...(POVODI[k] || []).map((p) => `- [${p.ime}](https://pesenta.bg/${k}/${p.fail}): ${p.opis}`)].join(n2); }).join(n2 + n2);
   const lblok = "<!-- EZICI:LLMS -->" + n2 + razdel + n2 + "<!-- /EZICI:LLMS -->" + n2 + n2;
   ll = ll.replace(/<!-- EZICI:LLMS -->[\s\S]*?<!-- \/EZICI:LLMS -->(\r?\n)*/, "");
   if (!ll.includes("<!-- EN:LLMS -->")) throw new Error("llms.txt: няма маркер EN:LLMS");

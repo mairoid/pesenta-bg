@@ -8,8 +8,8 @@
   <meta name="theme-color" content="#0b0a1a">
   <meta name="application-name" content="Pesenta">
   <meta name="apple-mobile-web-app-title" content="Pesenta">
-  <title>Pieseň na mieru ako darček, po slovensky – 19,90 €, do 24 hodín | Pesenta</title>
-  <meta name="description" content="Osobná pieseň v slovenčine podľa vášho príbehu: s menom, vtipmi a spomienkami. 19,90 €, hotová do 24 hodín od zaplatenia, inak vrátime peniaze. Úryvok refrénu zadarmo.">
+  <title>Pieseň na mieru ako darček, 19,90 € | Pesenta</title>
+  <meta name="description" content="Pieseň v slovenčine podľa vášho príbehu: s menom, vtipmi a spomienkami. Hotová do 24 hodín od zaplatenia. Úryvok refrénu zadarmo.">
   <link rel="canonical" href="https://pesenta.bg/sk/">
   <!-- hreflang -->
   <link rel="alternate" hreflang="bg" href="https://pesenta.bg/">
@@ -43,8 +43,8 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="sk_SK">
   <meta property="og:site_name" content="Pesenta">
-  <meta property="og:title" content="Pieseň na mieru ako darček, po slovensky – 19,90 €, do 24 hodín | Pesenta">
-  <meta property="og:description" content="Osobná pieseň v slovenčine podľa vášho príbehu: s menom, vtipmi a spomienkami. 19,90 €, hotová do 24 hodín od zaplatenia, inak vrátime peniaze. Úryvok refrénu zadarmo.">
+  <meta property="og:title" content="Pieseň na mieru ako darček, 19,90 € | Pesenta">
+  <meta property="og:description" content="Pieseň v slovenčine podľa vášho príbehu: s menom, vtipmi a spomienkami. Hotová do 24 hodín od zaplatenia. Úryvok refrénu zadarmo.">
   <meta property="og:url" content="https://pesenta.bg/sk/">
   <meta property="og:image" content="https://pesenta.bg/assets/img/og-image.jpg">
   <meta name="twitter:card" content="summary_large_image">
@@ -69,6 +69,13 @@
     .ez-forma .hint { color: var(--muted); font-size: var(--fs-sm); margin: var(--sp-3) 0 0; }
     .hero-grid.ez { align-items: start; }
     .ez-kraj { text-align: center; }
+    .ez-povodi { display: flex; flex-wrap: wrap; gap: var(--sp-3); justify-content: center; margin: var(--sp-5) 0 0; }
+    .ez-tekst { max-width: 760px; }
+    .ez-tekst h2 { margin: 0 0 var(--sp-4); }
+    .ez-tekst p, .ez-tekst ul { margin: 0 0 var(--sp-4); }
+    .ez-tekst ul { padding-left: 1.25em; }
+    .ez-tekst li + li { margin-top: var(--sp-2); }
+    .ez-tekst .ez-stih { margin: 0 0 var(--sp-3); }
     @media (max-width: 768px) { .ez-primer { grid-template-columns: 1fr; } .ez-forma { padding: var(--sp-5) var(--sp-4); } }
     @media (max-width: 480px) { .ez-forma .field-row { grid-template-columns: 1fr; gap: 0; } }
   </style>
@@ -101,8 +108,8 @@
    "@type": "WebPage",
    "@id": "https://pesenta.bg/sk/#page",
    "url": "https://pesenta.bg/sk/",
-   "name": "Pieseň na mieru ako darček, po slovensky – 19,90 €, do 24 hodín | Pesenta",
-   "description": "Osobná pieseň v slovenčine podľa vášho príbehu: s menom, vtipmi a spomienkami. 19,90 €, hotová do 24 hodín od zaplatenia, inak vrátime peniaze. Úryvok refrénu zadarmo.",
+   "name": "Pieseň na mieru ako darček, 19,90 € | Pesenta",
+   "description": "Pieseň v slovenčine podľa vášho príbehu: s menom, vtipmi a spomienkami. Hotová do 24 hodín od zaplatenia. Úryvok refrénu zadarmo.",
    "inLanguage": "sk",
    "publisher": {
     "@id": "https://pesenta.bg/#org"
@@ -110,6 +117,7 @@
   },
   {
    "@type": "Service",
+   "@id": "https://pesenta.bg/sk/#service",
    "name": "Pieseň na mieru v slovenčine",
    "serviceType": "Pieseň na mieru v slovenčine",
    "provider": {
@@ -117,12 +125,32 @@
    },
    "description": "Osobná pieseň v slovenčine podľa príbehu zákazníka: text, hudba a nahrávka. Hotová do 24 hodín od zaplatenia, 19,90 €, jedna oprava zadarmo.",
    "url": "https://pesenta.bg/sk/",
+   "areaServed": [
+    {
+     "@type": "Country",
+     "name": "SK"
+    }
+   ],
+   "availableLanguage": "sk",
    "offers": {
     "@type": "Offer",
     "price": "19.90",
     "priceCurrency": "EUR",
     "url": "https://pesenta.bg/sk/#order",
     "availability": "https://schema.org/InStock"
+   }
+  },
+  {
+   "@type": "AudioObject",
+   "@id": "https://pesenta.bg/sk/#primer",
+   "name": "Fero, ešte vydržíš",
+   "description": "60. narodeniny · pop s akordeónom a gitarou",
+   "contentUrl": "https://pesenta.bg/assets/audio/sk-fero-este-vydrzis.mp3",
+   "encodingFormat": "audio/mpeg",
+   "duration": "PT0M16S",
+   "inLanguage": "sk",
+   "creator": {
+    "@id": "https://pesenta.bg/#org"
    }
   },
   {
@@ -353,6 +381,7 @@
     </div>
   </section>
 
+
   <section class="section">
     <div class="container ez-kraj reveal">
       <h2>Kto bude čoskoro oslavovať?</h2>
@@ -380,12 +409,14 @@
         <div class="footer-links">
           <a href="../" hreflang="bg" lang="bg">Български</a>
           <a href="../en/" hreflang="en" lang="en">English</a>
+          <a href="./">Pesenta – úvod</a>
         </div>
       </div>
     </div>
     <div class="footer-bottom">
       © <span id="year">2026</span> Pesenta.bg — BAUFIZIK EOOD, ЕИК 207427793, Veliko Tarnovo, Bulgaria. Všetky práva vyhradené.
     </div>
+    <div class="footer-bottom footer-ezici"><a href="/" hreflang="bg" lang="bg">Български</a> <a href="/en/" hreflang="en" lang="en">English</a> <a href="/ru/" hreflang="ru" lang="ru">Русский</a> <a href="/el/" hreflang="el" lang="el">Ελληνικά</a> <a href="/de/" hreflang="de" lang="de">Deutsch</a> <a href="/fr/" hreflang="fr" lang="fr">Français</a> <a href="/it/" hreflang="it" lang="it">Italiano</a> <a href="/es/" hreflang="es" lang="es">Español</a> <a href="/pt/" hreflang="pt" lang="pt">Português</a> <a href="/nl/" hreflang="nl" lang="nl">Nederlands</a> <a href="/pl/" hreflang="pl" lang="pl">Polski</a> <a href="/cs/" hreflang="cs" lang="cs">Čeština</a> <a href="/hu/" hreflang="hu" lang="hu">Magyar</a> <a href="/ro/" hreflang="ro" lang="ro">Română</a> <a href="/hr/" hreflang="hr" lang="hr">Hrvatski</a> <a href="/sl/" hreflang="sl" lang="sl">Slovenščina</a> <a href="/lt/" hreflang="lt" lang="lt">Lietuvių</a> <a href="/lv/" hreflang="lv" lang="lv">Latviešu</a> <a href="/et/" hreflang="et" lang="et">Eesti</a> <a href="/fi/" hreflang="fi" lang="fi">Suomi</a> <a href="/sv/" hreflang="sv" lang="sv">Svenska</a> <a href="/da/" hreflang="da" lang="da">Dansk</a></div>
   </div>
 </footer>
 

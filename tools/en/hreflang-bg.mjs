@@ -11,7 +11,7 @@
    Пуска се след build.mjs (той пише karta.json):  node tools/en/hreflang-bg.mjs
    Повторно пускане не дублира нищо — блокът е между маркери и се подменя. */
 import fs from "node:fs";
-import { hreflangRedove } from "../ezici/spisak.mjs";
+import { hreflangRedove, povodHreflang, ezikoviVrazki } from "../ezici/spisak.mjs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -39,7 +39,7 @@ for (const f of fs.readdirSync(KOREN).filter((x) => x.endsWith(".html"))) {
       `  <link rel="alternate" hreflang="bg" href="${url("/", f)}">`,
       `  <link rel="alternate" hreflang="en" href="${url("/en/", en)}">`,
       /* само началната има руска и гръцка страница (17.12.2026, tools/ezici-stranici.mjs) */
-      ...(f === "index.html" ? hreflangRedove() : []),
+      ...(f === "index.html" ? hreflangRedove() : povodHreflang(en)),
       `  <link rel="alternate" hreflang="x-default" href="${url("/en/", en)}">`,
       "  <!-- /hreflang -->"
     ].join(nl) + nl;
@@ -59,6 +59,12 @@ for (const f of fs.readdirSync(KOREN).filter((x) => x.endsWith(".html"))) {
       s = s.replace(nav[0], novNav);
       sSwitch++;
     }
+  }
+  /* редът с езиците в подвала на началната */
+  if (f === "index.html") {
+    const red = `    <div class="footer-bottom footer-ezici">${ezikoviVrazki("bg")}</div>`;
+    if (!/<div class="footer-bottom footer-ezici">/.test(s)) throw new Error("index.html: няма ред footer-ezici");
+    s = s.replace(/[ \t]*<div class="footer-bottom footer-ezici">[\s\S]*?<\/div>/, () => red);
   }
   fs.writeFileSync(p, s);
 }

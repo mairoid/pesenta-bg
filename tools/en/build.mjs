@@ -16,7 +16,7 @@
    Цената, имейлът и телефонът са константи тук — смени ли се цената, сменя се
    на едно място и за 40-те страници. */
 import fs from "node:fs";
-import { hreflangRedove } from "../ezici/spisak.mjs";
+import { hreflangRedove, povodHreflang, ezikoviVrazki } from "../ezici/spisak.mjs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { POVODI, GRUPI } from "./povodi.mjs";
@@ -36,7 +36,7 @@ function glava(p) {
   const alt = p.bg
     ? `  <link rel="alternate" hreflang="en" href="${en}">
   <link rel="alternate" hreflang="bg" href="${bgUrl(p.bg)}">${p.file === "index.html" ? `
-${hreflangRedove().join("\n")}` : ""}
+${hreflangRedove().join("\n")}` : povodHreflang(p.file).map((x) => "\n" + x).join("")}
   <link rel="alternate" hreflang="x-default" href="${en}">`
     : `  <link rel="alternate" hreflang="en" href="${en}">`;
   const ld = (p.ld || []).map((o) => `  <script type="application/ld+json">\n${JSON.stringify(o, null, 2)}\n  </script>`).join("\n");
@@ -136,7 +136,7 @@ function hedar(p) {
 /* ---------- Подвал ---------- */
 const SOCIAL = fs.readFileSync(path.join(TUK, "social.html"), "utf8").trim();
 
-function podval() {
+function podval(p) {
   const kolona = (ime, grupa) => {
     const spisak = POVODI.filter((x) => x.grupa === grupa);
     return `      <div class="footer-col">
@@ -186,7 +186,8 @@ ${GRUPI.map((g) => kolona(g.ime, g.kod)).join("\n")}
     </div>
     <div class="footer-bottom">
       © <span id="year">2026</span> Pesenta.bg — BAUFIZIK EOOD („БАУФИЗИК“ ЕООД), company no. 207427793, Veliko Tarnovo, Bulgaria. All rights reserved. <a href="/en/privacy.html#cookies">Cookies</a>
-    </div>
+    </div>${p.file === "index.html" ? `
+    <div class="footer-bottom footer-ezici">${ezikoviVrazki("en")}</div>` : ""}
   </div>
 </footer>
 `;
@@ -210,7 +211,7 @@ function v(ime) {
 function stranica(p) {
   const skriptove = (p.scripts || ["main.js"]).map((s) => `<script src="../assets/js/${s}?v=${v(s)}" defer></script>`).join("\n");
   return glava(p) + hedar(p) + `\n<main id="main"${p.mainClass ? ` class="${p.mainClass}"` : ""}>\n${p.body}\n</main>\n\n` +
-    podval() + "\n" + skriptove + "\n" + (p.inline || "") + PLAVASHT + "\n</body>\n</html>\n";
+    podval(p) + "\n" + skriptove + "\n" + (p.inline || "") + PLAVASHT + "\n</body>\n</html>\n";
 }
 
 /* ---------- Страница за повод ---------- */

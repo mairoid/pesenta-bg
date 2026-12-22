@@ -1,6 +1,6 @@
 # Песента (Pesenta.bg)
 
-> Pesenta.bg прави персонализирани песни по поръчка на български и още 13 езика: авторски текст и музика по историята на клиента, за 19,90 €, готови до 24 часа. Работи в България; за клиенти от чужбина има английска версия на https://pesenta.bg/en/, руска на https://pesenta.bg/ru/ и гръцка на https://pesenta.bg/el/.
+> Pesenta.bg прави персонализирани песни по поръчка на български и още над 20 езика: авторски текст и музика по историята на клиента, за 19,90 €, готови до 24 часа. Работи в България; за клиенти от чужбина има английска версия на https://pesenta.bg/en/, руска на https://pesenta.bg/ru/, гръцка на https://pesenta.bg/el/ и по една страница на още 19 европейски езика (списъкът е по-долу).
 
 Песента е онлайн услуга за песни-подаръци. Клиентът разказва за човека и повода (кратка форма на сайта, около 5 минути), избира стил и език и плаща 19,90 € с карта. До 24 часа получава песента по имейл като MP3 с текста и линк към лична страница с илюстрация, текста и бутон за сваляне. Една корекция е безплатна, ако нещо не е точно. Фактура се издава при поискване.
 
@@ -114,7 +114,7 @@
 - [Музикални новини](https://pesenta.bg/novini/): Ежедневни музикални новини, написани със свои думи по публични източници.
 - [Общи условия](https://pesenta.bg/usloviya.html): Поръчка, плащане, право на отказ, авторски права.
 - [Политика за поверителност](https://pesenta.bg/poveritelnost.html): Обработка на личните данни по GDPR.
-
+
 
 ## Русская версия
 
@@ -140,6 +140,11 @@
 > Pesenta (pesenta.bg/de/) macht persönliche Lieder als Geschenk auf Deutsch: Text aus der Geschichte des Kunden, Musik im gewählten Stil, 19,90 €, fertig in 24 Stunden nach Zahlung oder Geld zurück.
 
 - [Persönliches Lied auf Deutsch](https://pesenta.bg/de/): Beispiel, Preis, Fragen und Bestellformular.
+- [Lied zum Geburtstag](https://pesenta.bg/de/geburtstagslied-mit-namen.html): Ein Geburtstagslied mit Namen, Macken und Erinnerungen, auf Deutsch und im Stil Ihrer Wahl. 19,90 €, fertig in 24 Stunden nach Zahlung.
+- [Lied zur Hochzeit](https://pesenta.bg/de/persoenliches-hochzeitslied.html): Ein Hochzeitslied mit den Namen des Brautpaars und der Geschichte ihres Kennenlernens. 19,90 €, in 24 Stunden nach Zahlung fertig.
+- [Lied zum Hochzeitstag](https://pesenta.bg/de/lied-zum-hochzeitstag.html): Persönliches Lied zum Hochzeitstag, zur Silberhochzeit oder goldenen Hochzeit: mit Namen und gemeinsamen Jahren. 19,90 €, in 24 Stunden.
+- [Lied für Mama](https://pesenta.bg/de/lied-fuer-mama.html): Ein persönliches Lied für Mama mit ihren Sprüchen und Ihren Erinnerungen. Zum Muttertag oder einfach so. 19,90 €, in 24 Stunden nach Zahlung.
+- [Lied für Papa](https://pesenta.bg/de/lied-fuer-papa.html): Ein persönliches Lied für Papa: seine Werkstatt, seine Sprüche, Ihre Geschichten. Zum Vatertag oder Geburtstag, 19,90 €, in 24 Stunden.
 
 ## Daina pagal užsakymą lietuviškai
 
@@ -188,6 +193,11 @@
 > Pesenta (pesenta.bg/pl/) tworzy piosenki na zamówienie po polsku: tekst z historii klienta, muzyka w wybranym stylu, 19,90 €, gotowe w 24 godziny od zapłaty albo zwrot pieniędzy.
 
 - [Piosenka na zamówienie po polsku](https://pesenta.bg/pl/): Przykład, cena, pytania i formularz zamówienia.
+- [Piosenka na urodziny](https://pesenta.bg/pl/piosenka-urodzinowa-na-zamowienie.html): Piosenka urodzinowa z imieniem i historiami jubilata: na osiemnastkę, pięćdziesiątkę i każde inne urodziny. 19,90 €, gotowa w 24 godziny od zapłaty.
+- [Piosenka na wesele](https://pesenta.bg/pl/piosenka-na-slub-i-wesele.html): Piosenka na wesele z historii pary młodej: dla gości, na oczepiny albo jako podziękowanie dla rodziców. 19,90 €, w 24 godziny od zapłaty.
+- [Piosenka na rocznicę ślubu](https://pesenta.bg/pl/piosenka-na-rocznice-slubu.html): Piosenka na rocznicę ślubu: srebrne i złote gody albo pierwszy wspólny rok, opowiedziane w refrenie. 19,90 €, gotowa w 24 godziny od zapłaty.
+- [Piosenka dla mamy](https://pesenta.bg/pl/piosenka-dla-mamy.html): Piosenka dla mamy na Dzień Matki, urodziny lub bez okazji: o jej słoikach, powiedzonkach i telefonach. 19,90 €, w 24 godziny od zapłaty.
+- [Piosenka dla taty](https://pesenta.bg/pl/piosenka-dla-taty.html): Piosenka dla taty na Dzień Ojca lub urodziny: garaż, działka, jego żarty i dobre rady. 19,90 €, gotowa w 24 godziny od zapłaty albo zwrot pieniędzy.
 
 ## Písnička na míru česky
 
@@ -218,12 +228,22 @@
 > Pesenta (pesenta.bg/it/) realizza canzoni personalizzate da regalare in italiano: testo nato dalla storia del cliente, musica nello stile scelto, 19,90 €, pronta entro 24 ore dal pagamento o rimborso.
 
 - [Canzone personalizzata in italiano](https://pesenta.bg/it/): Esempio, prezzo, domande e modulo d’ordine.
+- [Canzone di compleanno](https://pesenta.bg/it/canzone-compleanno-personalizzata.html): Una canzone di compleanno con il suo nome e le sue storie, dal diciottesimo ai novant’anni. 19,90 €, pronta entro 24 ore dal pagamento o rimborso.
+- [Canzone per matrimonio](https://pesenta.bg/it/canzone-matrimonio-personalizzata.html): Una canzone per gli sposi, nata da come si sono conosciuti. Per il taglio della torta o la serenata. 19,90 €, entro 24 ore dal pagamento o rimborso.
+- [Canzone per anniversario](https://pesenta.bg/it/canzone-anniversario-matrimonio.html): Nozze d’argento, nozze d’oro o i primi dieci anni insieme: una canzone con i vostri ricordi. 19,90 €, entro 24 ore dal pagamento o rimborso.
+- [Canzone per la mamma](https://pesenta.bg/it/canzone-per-la-mamma.html): Una canzone per la mamma con le sue frasi e i suoi ricordi, per la festa della mamma o il compleanno. 19,90 €, entro 24 ore dal pagamento o rimborso.
+- [Canzone per il papà](https://pesenta.bg/it/canzone-festa-del-papa.html): Una canzone per il papà con le sue manie e le sue frasi, per il 19 marzo o il compleanno. 19,90 €, pronta entro 24 ore dal pagamento o rimborso.
 
 ## Canción personalizada en español
 
 > Pesenta (pesenta.bg/es/) hace canciones personalizadas de regalo en español: letra a partir de la historia del cliente, música en el estilo elegido, 19,90 €, lista en 24 horas tras el pago o se devuelve el dinero.
 
 - [Canción personalizada en español](https://pesenta.bg/es/): Ejemplo, precio, preguntas y formulario de pedido.
+- [Canción de cumpleaños](https://pesenta.bg/es/cancion-cumpleanos-personalizada.html): Una canción de cumpleaños con su nombre, sus manías y sus anécdotas. 19,90 €, lista en 24 horas tras el pago. Antes puede escuchar gratis el estribillo.
+- [Canción de boda](https://pesenta.bg/es/cancion-boda-personalizada.html): Una canción de boda con la historia de los novios, para el banquete, la tarta o el primer baile. 19,90 €, lista en 24 horas tras el pago.
+- [Canción de aniversario](https://pesenta.bg/es/cancion-aniversario-boda.html): Una canción para su aniversario, sus bodas de plata o las de oro de sus padres, con nombres y recuerdos. 19,90 €, lista en 24 horas tras el pago.
+- [Canción para mamá](https://pesenta.bg/es/cancion-para-mama.html): Una canción para mamá con su nombre, sus frases y lo que hace por todos. Para el Día de la Madre o su cumpleaños. 19,90 €, en 24 horas tras el pago.
+- [Canción para papá](https://pesenta.bg/es/cancion-para-papa.html): Una canción para papá con sus manías, sus frases y sus arreglos caseros. Para el 19 de marzo o su cumpleaños. 19,90 €, en 24 horas tras el pago.
 
 ## Chanson personnalisée en français
 
