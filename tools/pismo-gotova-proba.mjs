@@ -11,7 +11,7 @@ const t = (ime, u) => { if (u) ok++; else { ne++; console.log("  ✗ " + ime); }
 const hv = (f) => { try { f(); return ""; } catch (e) { return e.message; } };
 const izh = process.argv[2], zap = (f, h) => { if (izh) fs.writeFileSync(path.join(izh, f), h); };
 const broi = (h, s) => h.split(s).length - 1;
-const LOSHO = /undefined|\[object|NaN|Коледа|#D2577F|реакци/;
+const LOSHO = /undefined|\[object|NaN|Коледа|#FBF1E1|#F3ECE1|#FFFBF4|#A8202A|#B8893B|#E8C27A|реакци/;
 
 const P = { zaglavie: "Мързелива и красива", slug: "proba-edna", sek: 187, kartinka: "mail-koleda-elen-2.jpg" };
 const D = { ime: "Борис", zaKogo: "Ая", lichno: "Вътре са морето, изгорелите палачинки и онзи дъжд в Созопол.", pesni: [P], savet: { ime: "Ая", na: "ѝ" }, pozhelanie: "Честит празник на двама ви! 💛" };

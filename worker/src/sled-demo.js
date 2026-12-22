@@ -27,7 +27,7 @@ const KASA = /^https:\/\/(buy\.stripe\.com\/|pesenta-nap\.pesenta-nap\.workers\.
 const BEZ_PISMA = "mailto:sales@pesenta.bg?subject=";
 const mss = (sek) => { const n = Math.round(Number(sek)); return n > 0 ? Math.floor(n / 60) + ":" + String(n % 60).padStart(2, "0") : ""; };
 
-/* Видът е топлият от pismo-toplo.js: плейър с припева, после офертата, после поканата за случка. */
+/* Видът е общият тъмен от pismo-toplo.js: плейър с припева, после офертата, после поканата за случка. */
 export function sledDemoPismo(d) {
   const en = d.ezik === "en";
   const za = String(d.zaKogo || "").trim(), zaH = esc(za), ime = d.ime ? esc(d.ime) : "", kod = d.kod ? esc(d.kod) : "";
@@ -40,7 +40,7 @@ export function sledDemoPismo(d) {
     belezhka: "Already applied to this song, and it works for other songs too.",
     nastr: "See or change the song settings",
     dolu: "With you within 24 hours, or you get your money back.",
-    sluchka: '<b style="color:#2B211C;">Want to add something?</b> Reply with a sentence or two: a funny moment, a favourite saying, something only the two of you know. We\'ll put it in the verses.',
+    sluchka: '<b style="color:#F4F2FF;">Want to add something?</b> Reply with a sentence or two: a funny moment, a favourite saying, something only the two of you know. We\'ll put it in the verses.',
     zashto: "We're writing because you started a song with us. This is the last email about this order. Don't want emails like this? " + toploVrazka(BEZ_PISMA + "No%20emails", "Tell us") + " and we'll stop."
   } : {
     subject: za ? "Да довършим ли песента за " + za + "?" : "Да довършим ли песента ти?",
@@ -51,12 +51,12 @@ export function sledDemoPismo(d) {
     belezhka: "Вече е приложен за тази песен." + (d.video ? "" : " Важи и за други песни."),
     nastr: "Виж или промени настройките на песента",
     dolu: "При теб до 24 часа след плащането — или ти връщаме парите.",
-    sluchka: '<b style="color:#2B211C;">Искаш да добавиш нещо?</b> Отговори с едно-две изречения: смешна случка, любима дума, нещо, което само вие си знаете. Ще го сложим в куплетите.',
+    sluchka: '<b style="color:#F4F2FF;">Искаш да добавиш нещо?</b> Отговори с едно-две изречения: смешна случка, любима дума, нещо, което само вие си знаете. Ще го сложим в куплетите.',
     zashto: "Пишем ти, защото започна поръчка на песен при нас. Това е последното писмо за нея. Не искаш такива писма? " + toploVrazka(BEZ_PISMA + encodeURIComponent("Без писма"), "Кажи ни") + " и спираме."
   };
   return { subject: T.subject, html: toploPismo({
     lang: en ? "en" : "bg", subject: T.subject, nadzaglavie: T.nad, zaglavie: esc(T.subject), zashto: T.zashto,
-    gore: malakPleyar({ url: d.stranica, zaglavie: T.pleyar, pripev: T.pripev, dalzh: mss(d.sek), pusni: T.pusni }),
+    gore: malakPleyar({ url: d.stranica, zaglavie: T.pleyar, pripev: T.pripev, dalzh: mss(d.sek), pusni: T.pusni, tih: true }),
     redove: [A(T.zdravey), A(T.uvod),
       toploOferta({ nadpis: T.nadpis, pct: d.pct, stara: d.stara, nova: d.cena, kod: d.kod, belezhka: T.belezhka, url: d.plashtane, buton: T.buton, dolu: T.dolu }),
       ...(d.nastroyki ? [A(toploVrazka(d.nastroyki, T.nastr))] : []),
