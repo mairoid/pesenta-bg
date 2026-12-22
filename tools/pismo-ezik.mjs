@@ -29,7 +29,7 @@ export function pismoEzik(d) {
       A(L.zdravey(esc(d.ime))),
       A(mn ? D.gotoviMn(esc(d.zaKogo)) : D.gotova(esc(d.zaKogo), B(kav(prva.zaglavie)))),
       d.lichno ? A(esc(d.lichno)) : "",
-      d.kartinka ? kolazh("", d.kartinka, D.alt(prva.zaglavie)) : "",
+      d.kartinka ? kolazh(prva.page_url, d.kartinka, D.alt(prva.zaglavie)) : "",
       ...pesni.map((p) => toploButon(p.page_url, mn ? D.butonMn(esc(p.zaglavie)) : D.buton)),
       A(mn ? D.prikachenoMn : D.prikacheno),
       A(D.korekciya), A(D.tp), trustpilot(D.tpButon)

@@ -8,7 +8,7 @@
 //               "nadpis": "Версия 1" (по желание), "lichno": "…" (по желание, при две и повече) }],
 //   "dopalnitelno": ["още един абзац"]          по желание, преди изречението за MP3
 //   "pozhelanie": "Весели празници! 💛" }
-// Песента се пуска от ЕДНО място: бутонът. Без плейър горе, картинката не е връзка, без съвета
+// Песента се отваря от картинката и от бутона (Мирослав: „По-добре е“). Без плейър горе и без съвета
 // „Просто слушай“ (Мирослав, 22.12.2026). Старо поле savet се пренебрегва.
 // Картинката стои веднъж, под първата песен; друга се показва само ако е различна.
 // Клиент от чужда страница → tools/pismo-ezik.mjs; песен с видео → tools/video-pismo.mjs (същият вид).
@@ -20,10 +20,9 @@ export const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => (
 export const B = (t) => '<b style="color:#F4F2FF;">' + t + "</b>";
 const TBL = 'role="presentation" cellpadding="0" cellspacing="0" border="0"', F = "font-family:'Segoe UI',Arial,sans-serif;";
 
-/* url се подава само за видеото: там на картинката има ▶ и докосването трябва да пуска. */
 export const kolazh = (url, src, alt) => {
   const img = '<img src="' + esc(src) + '" width="510" alt="' + esc(alt) + '" style="display:block;width:100%;max-width:510px;height:auto;border:0;border-radius:14px;">';
-  return '<table ' + TBL + ' width="100%" style="margin:6px 0 22px 0;"><tr><td>' + (url ? '<a href="' + url + '" style="text-decoration:none;">' + img + "</a>" : img) + "</td></tr></table>";
+  return '<table ' + TBL + ' width="100%" style="margin:6px 0 22px 0;"><tr><td>' + '<a href="' + url + '" style="text-decoration:none;">' + img + "</a>" + "</td></tr></table>";
 };
 
 export function trustpilot(tekst) {
@@ -54,7 +53,7 @@ export function gotovaPismo(d) {
   const pesen = (p) => {
     const nova = p.k && p.k !== predna; if (p.k) predna = p.k;
     return (mn && p.lichno ? A(B(kav(p)) + " — " + esc(p.lichno)) : "") +
-      (nova ? kolazh("", "https://pesenta.bg/assets/img/" + p.k, "„" + p.zaglavie + "“" + za) : "") + toploButon(p.url, chuy(p));
+      (nova ? kolazh(p.url, "https://pesenta.bg/assets/img/" + p.k, "„" + p.zaglavie + "“" + za) : "") + toploButon(p.url, chuy(p));
   };
   const html = toploPismo({
     lang: "bg", subject: tema, nadzaglavie: edna ? "Песен по поръчка" : "Песни по поръчка", zaglavie: edna ? "Песента" + esc(za) + " е готова" : "Песните" + esc(za) + " са готови",

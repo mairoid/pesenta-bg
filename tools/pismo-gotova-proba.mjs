@@ -17,7 +17,7 @@ const P = { zaglavie: "Мързелива и красива", slug: "proba-edna"
 const D = { ime: "Борис", zaKogo: "Ая", lichno: "Вътре са морето, изгорелите палачинки и онзи дъжд в Созопол.", pesni: [P], savet: { ime: "Ая", na: "ѝ" }, pozhelanie: "Честит празник на двама ви! 💛" };
 const e1 = gotovaPismo(D), u1 = "https://pesenta.bg/pesni/proba-edna.html";
 t("темата", e1.tema === "Песента за Ая е готова — „Мързелива и красива“");
-t("само бутонът пуска песента", broi(e1.html, 'href="' + u1 + '"') === 1 && !e1.html.includes("mail-play.png"));
+t("картинката и бутонът отварят песента, без плейър горе", broi(e1.html, 'href="' + u1 + '"') === 2 && !e1.html.includes("mail-play.png"));
 t("MP3, Trustpilot, пожелание", ["като MP3", "trustpilot.com/evaluate", "Честит празник"].every((x) => e1.html.includes(x)));
 t("нищо счупено", !LOSHO.test(e1.html));
 t("старо поле savet не вкарва съвета", !e1.html.includes("Просто слушай"));
@@ -41,7 +41,7 @@ zap("nova-video.html", vi.replaceAll("mail-dvechkite.jpg", "mail-dvechkite-klip.
 
 for (const e of EZICI_PREVOD) {
   const L = tekstove(e), d = pismoEzik({ ezik: e, ime: "Anna", zaKogo: "Zzq", savet: true, pesni: [{ zaglavie: "Qqz", page_url: u1, sek: 187 }], kartinka: "https://pesenta.bg/assets/img/mail-za-odnim-stolom.jpg" });
-  t(e + ": подпис, поздрав, съвет, корекция, връзки", [L.podpis, L.dostavka.buton].every((x) => d.html.includes(x)) && !d.html.includes(L.dostavka.savet4) && broi(d.html, 'href="' + u1 + '"') === 1 && !LOSHO.test(d.html) && (e === "uk" || e === "ru" || !/Поздрави|Миро/.test(d.html)));
+  t(e + ": подпис, поздрав, съвет, корекция, връзки", [L.podpis, L.dostavka.buton].every((x) => d.html.includes(x)) && !d.html.includes(L.dostavka.savet4) && broi(d.html, 'href="' + u1 + '"') === 2 && !LOSHO.test(d.html) && (e === "uk" || e === "ru" || !/Поздрави|Миро/.test(d.html)));
   if (["de", "ru", "ar"].includes(e)) zap("nova-" + e + ".html", d.html);
 }
 console.log(ok + " минаха, " + ne + " паднаха"); process.exit(ne ? 1 : 0);
