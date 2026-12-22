@@ -135,7 +135,7 @@ ok('име: имейл не', napomnyaneIme({ ime: 'a@b.bg' }) === '');
 const pi = napomnyanePismo(env, red, { ime: 'Петя Иванова', recipient: 'Мария' }, 'a@b.bg', s('18 12:17'), 1);
 ok('обръщение с име', pi.html.includes('Здравей, Петя,'));
 ok('без име: само Здравей', p0.html.includes('>Здравей,</p>'));
-ok('шаблонът: лого, тъмен фон, бутон', pi.html.includes('logo-mail-v1.png') && pi.html.includes('#12101F') && pi.html.includes('Плащам и започвате') && pi.html.startsWith('<!DOCTYPE html>'));
+ok('шаблонът: лого, тъмен фон, бутон', pi.html.includes('logo-mail-v1-podpis.png') && pi.html.includes('#12101F') && pi.html.includes('#E8C27A') && pi.html.includes('Плащам и започвате') && pi.html.startsWith('<!DOCTYPE html>'));
 ok('второто също е в шаблона и с име', napomnyanePismo(env, red, { ime: 'Петя' }, 'a@b.bg', s('19 12:17'), 2).html.includes('Здравей, Петя,'));
 // --- Известието до нас за нов разказ
 const iz = brifIzvestieHtml({ order_no: 'PSN-261118-0001', vid: 'бърза текстова', povod: 'Юбилей', razkaz: 'Ред 1 <b>x</b>', email: 'k@example.com', phone: '0888', snimki: 1 });

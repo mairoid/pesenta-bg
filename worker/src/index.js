@@ -41,6 +41,7 @@ import {
 } from "./brif.js";
 import { handleSnimki, handleSnimkiPregled } from "./snimki.js";
 import { handleOtkaz, otkazCron } from "./otkaz.js";
+import { toploPismo, toploAbzac, toploButon } from "./pismo-toplo.js";
 import { sledDemoCron } from "./sled-demo.js";
 import { handleMagnit } from "./magnit.js";
 import { handleTelegram, handleGotova, handlePesenFail, handlePismoPregled } from "./telegram.js";
@@ -400,6 +401,17 @@ export function pismoPodpis(lang) {
     "</td></tr></table></td></tr>";
 }
 
+/* Видът на двете напомняния (22.12.2026, Мирослав: „Направи и двете напомняния в златния вид“): като
+   писмото с откъса. Заглавието е темата без нотичката и без номера; текстът не е пипан. */
+function napomnyaneVid(tema, zdr, redove, lang) {
+  return toploPismo({
+    lang: lang || "bg", subject: tema,
+    nadzaglavie: lang === "en" ? "A song made for you" : imaPrevod(lang) ? tekstove(lang).podzaglavie : "Песен по поръчка",
+    zaglavie: xmlEscape(tema.replace(/\s*🎶\s*$/u, "").replace(/\s*[—–-]\s*PSN-[\d-]+\s*$/, "")),
+    redove: [toploAbzac(zdr), ...redove]
+  });
+}
+
 export function napomnyanePismo(env, r, p, email, sega, koe) {
   const klient = ezikOtVid(r.vid);
   const en = klient === "en";
@@ -416,9 +428,9 @@ export function napomnyanePismo(env, r, p, email, sega, koe) {
     "&prefilled_email=" + encodeURIComponent(email) + "&locale=" + (en ? "auto" : klient);
   const zaKogo = napomnyaneZaKogo(p);
   const ime = napomnyaneIme(p);
-  const nomer = xmlEscape(r.order_no);
+  const nomer = '<span style="white-space:nowrap;">' + xmlEscape(r.order_no) + "</span>";
   const tel = '<span style="white-space:nowrap;color:#F4F2FF;">' + NAP_TELEFON + "</span>";
-  const A = pismoAbzac;
+  const A = toploAbzac;
   /* Датата на повода — само ако още не е минала; тогава казва, че има време. */
   const d = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(p.event_date || ""));
   const predi = d && p.event_date > sofiaParts(sega).date;
@@ -428,24 +440,24 @@ export function napomnyanePismo(env, r, p, email, sega, koe) {
     const hi = "Hi" + (ime ? " " + xmlEscape(ime) : "") + ",";
     if (vtoro) {
       const subject = "Shall we start your song? — " + r.order_no;
-      return { subject, url, html: brandPismo(subject, hi, [
+      return { subject, url, html: napomnyaneVid(subject, hi, [
         A("One last note about order <strong>" + nomer + "</strong>: your story" + (zaKogo ? " for " + xmlEscape(zaKogo) : "") +
           " is still with us and only the payment is missing."),
-        pismoButon(url, "Pay and start my song"),
+        toploButon(url, "Pay and start my song"),
         A("€19.90. The song is with you within 24 hours after payment — or you get your money back."),
         A("If something stopped you at checkout, reply to this email or call us any time on " + tel + "."),
-        A("If you've changed your mind, you don't need to do anything — we won't write about this order again.", "font-size:13px;color:#A9A4C9;")
+        A("If you've changed your mind, you don't need to do anything — we won't write about this order again.", "font-size:13px;color:#8F8AB0;")
       ], "en") };
     }
     const subject = (zaKogo ? "The song for " + zaKogo : "Your song") + " is still waiting 🎶";
-    return { subject, url, html: brandPismo(subject, hi, [
+    return { subject, url, html: napomnyaneVid(subject, hi, [
       A("We read your story and we're already smiling: " + (zaKogo ? "the song for " + xmlEscape(zaKogo) : "your song") +
         " is going to be a good one. 🙂"),
       A("Order <strong>" + nomer + "</strong> hasn't been paid yet, so we haven't started."),
       A("Did something go wrong at checkout? If the card didn't go through, the page didn't open or something wasn't clear, " +
         "reply to this email with one line and we'll fix it. For a technical problem you can also call us any time on " + tel + "."),
       A("If all is fine, you can pay here — €19.90:"),
-      pismoButon(url, "Pay and start my song"),
+      toploButon(url, "Pay and start my song"),
       (predi ? A("The occasion is on " + d[3] + "." + d[2] + "." + d[1] + " — pay today and it arrives in time.") : ""),
       A("The song is with you within 24 hours after payment — or you get your money back.")
     ], "en") };
@@ -456,24 +468,24 @@ export function napomnyanePismo(env, r, p, email, sega, koe) {
   const zdr = "Здравей" + (ime ? ", " + xmlEscape(ime) : "") + ",";
   if (vtoro) {
     const subject = "Да започваме ли песента" + (zaKogo ? " за " + zaKogo : "") + "? — " + r.order_no;
-    return { subject, url, html: brandPismo(subject, zdr, [
+    return { subject, url, html: napomnyaneVid(subject, zdr, [
       A("Пишем ти за последно за поръчка <strong>" + nomer + "</strong>: историята ти" + (zaKogo ? " за " + xmlEscape(zaKogo) : "") +
         " още стои при нас и чака само плащането."),
-      pismoButon(url, "Плащам и започвате"),
+      toploButon(url, "Плащам и започвате"),
       A(cena + ". " + gotova + " — или ти връщаме парите."),
       A("Ако нещо те спря на плащането, отговори на това писмо или ни звънни по всяко време на " + tel + "."),
-      A("Ако си се отказал, не е нужно да правиш нищо — повече няма да ти пишем за тази поръчка.", "font-size:13px;color:#A9A4C9;")
+      A("Ако си се отказал, не е нужно да правиш нищо — повече няма да ти пишем за тази поръчка.", "font-size:13px;color:#8F8AB0;")
     ]) };
   }
   const subject = (zaKogo ? "Песента за " + zaKogo : "Песента ти") + " още чака 🎶";
-  return { subject, url, html: brandPismo(subject, zdr, [
+  return { subject, url, html: napomnyaneVid(subject, zdr, [
     A("Прочетохме историята ти и вече се усмихваме: " + (zaKogo ? "песента за " + xmlEscape(zaKogo) : "песента ти") +
       " ще стане много добра. 🙂"),
     A("Поръчката <strong>" + nomer + "</strong> още не е платена, затова не сме започнали."),
     A("Имаше ли проблем на плащането? Ако картата не мина, страницата не се отвори или нещо не беше ясно, " +
       "отговори на това писмо с един ред и ще го оправим. При технически проблем можеш и да ни звъннеш по всяко време на " + tel + "."),
     A("Ако всичко е наред, плащането е тук — " + cena + (video ? " за песента и видеото" : "") + ":"),
-    pismoButon(url, "Плащам и започвате"),
+    toploButon(url, "Плащам и започвате"),
     (predi ? A("Поводът е на " + d[3] + "." + d[2] + "." + d[1] + " — платиш ли днес, песента е при теб навреме.") : ""),
     A(gotova + " — или ти връщаме парите.")
   ]) };
@@ -481,17 +493,17 @@ export function napomnyanePismo(env, r, p, email, sega, koe) {
 
 /* Същите две писма на руски и гръцки (17.12.2026). Без името на получателя — виж ezici.js. */
 function napomnyaneNaEzik(klient, n) {
-  const L = tekstove(klient), A = pismoAbzac, nomer = xmlEscape(n.r.order_no);
+  const L = tekstove(klient), A = toploAbzac, nomer = '<span style="white-space:nowrap;">' + xmlEscape(n.r.order_no) + "</span>";
   const zdr = L.zdravey(n.ime ? xmlEscape(n.ime) : "");
-  const buton = pismoButon(n.url, L.butonPlati);
+  const buton = toploButon(n.url, L.butonPlati);
   if (n.vtoro) {
     const subject = L.nap2Tema(n.r.order_no);
-    return { subject, url: n.url, html: brandPismo(subject, zdr, [
+    return { subject, url: n.url, html: napomnyaneVid(subject, zdr, [
       A(L.nap2(nomer)), buton, A(n.cena + ". " + L.garanciya), A(L.nap2Pomosht(n.tel)),
-      A(L.nap2Kraj, "font-size:13px;color:#A9A4C9;")
+      A(L.nap2Kraj, "font-size:13px;color:#8F8AB0;")
     ], klient) };
   }
-  return { subject: L.nap1Tema, url: n.url, html: brandPismo(L.nap1Tema, zdr, [
+  return { subject: L.nap1Tema, url: n.url, html: napomnyaneVid(L.nap1Tema, zdr, [
     ...L.nap1(nomer, n.tel).map((t) => A(t)), A(L.nap1Kasa(n.cena)), buton,
     (n.data ? A(L.nap1Data(n.data)) : ""), A(L.garanciya)
   ], klient) };
