@@ -41,10 +41,11 @@ t("трите писма са с един ключ", p20.meta.klyuch === K);
 const en = await demoPismo({ orderNo: N, token: TOK, slug: "pesen", zaglavie: "М", sek: 25, plan: "pesen", email: "a@example.test", links: { pesen: "https://buy.stripe.com/x" }, base: "https://w.test", ezik: "en" });
 t("на друг език няма връзка", !en.meta.klyuch && !en.html.includes("?k="));
 let h = await stranica("");
-t("без ключ: плейър, но не и разказ", h.includes("Мързелива и красива") && !h.includes("Запознахме") && !h.includes("Твоите избори"));
+t("без ключ: плейър, но не и разказ", h.includes("Мързелива и красива") && !h.includes("Запознахме") && !h.includes("Настройките на песента"));
 t("чужд ключ: също", !(await stranica("?k=" + "a".repeat(24))).includes("Запознахме"));
 h = await stranica();
-t("с ключ: всички избори", ["Твоите избори", "Ая", "Коледа", "Весело", "Женски глас", "Кючек", "Български", "Половинка", "Запознахме се\nна морето."].every((x) => h.includes(x)));
+t("с ключ: всички избори", ["Настройките на песента", "Ая", "Коледа", "Весело", "Женски глас", "Кючек", "Български", "Половинка", "Запознахме се\nна морето."].every((x) => h.includes(x)));
+t("всичко е свито, докато не поиска", (h.match(/<details class="rd" name="n">/g) || []).length === 8 && !/<details class="rd"[^>]* open/.test(h));
 t("без имейл и телефон", !/taen|0888123456/.test(h));
 const preg = await (await iska("/demo/" + TOK + "/pismo")).text();
 t("прегледът на писмото не издава ключа", preg.includes("НЕПЛАТЕНА") && !preg.includes(K));
@@ -91,7 +92,7 @@ db.exec("ALTER TABLE skrita RENAME TO brif_istoriya");
 t("GET на адреса за запис връща към страницата", (await iska("/demo/" + TOK + "/nastroyki", { redirect: "manual" })).status === 302);
 if (process.argv[2]) {
   nachalo(); fs.writeFileSync(process.argv[2] + "/stranica-nastroyki.html", (await stranica()).replaceAll('src="/demo', 'src="x'));
-  fs.writeFileSync(process.argv[2] + "/stranica-otvorena.html", (await stranica()).replace('<details class="pr2">', '<details class="pr2" open>'));
+  fs.writeFileSync(process.argv[2] + "/stranica-otvorena.html", (await stranica()).replace(/(<details class="rd" name="n")(?=><summary>(?:(?!<\/summary>).)*<small>Повод)/s, "$1 open"));
   fs.writeFileSync(process.argv[2] + "/pismo-otkas.html", p.html);
 }
 console.log(ok + " минаха, " + padna + " паднаха"); process.exit(padna ? 1 : 0);
