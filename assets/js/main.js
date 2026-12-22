@@ -1059,6 +1059,7 @@
     if (img.decode) img.decode().then(gotova, function () { img.onload = gotova; });
     else img.onload = gotova;
   }
+  if (document.documentElement.classList.contains("toplo")) return;   /* 22.12.2026: топла светлина вместо студиото (style.css, html.toplo) */
   if (document.readyState === "complete") saitFon();
   else window.addEventListener("load", saitFon, { once: true });
 })();
