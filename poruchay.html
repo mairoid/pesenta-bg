@@ -72,7 +72,16 @@
       <!-- 1: ЗА КОГО -->
       <section class="wizard-step current" data-step="1">
         <h1 class="step-title" tabindex="-1" id="relation-etiket">За кого е песента?</h1>
-        <p class="pod">Избери едно и продължаваме.</p>
+        <p class="pod">Преди да платиш, можеш да чуеш безплатен откъс от нея.</p>
+        <!-- 22.12.2026: от 1994 идвания на страницата (повечето от реклами) 547 минаха първия въпрос,
+             а на него никъде не се чуваше песен и не пишеше за безплатния откъс. Плейърът е от
+             main.js; файлът е отделно изрязан (15 s, около 180 KB), за да не тегли цялата песен. -->
+        <div class="primer player" data-src="assets/audio/primer-krasi.mp3" role="button" tabindex="0" aria-label="Чуй 15 секунди от песен за рожден ден">
+          <button type="button" class="play-btn" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+          <span class="tx"><b>Чуй как звучи</b><small>Песен за рождения ден на Краси</small></span>
+          <span class="progress" aria-hidden="true"><span class="progress-fill"></span></span>
+          <span class="time">0:15</span>
+        </div>
         <!-- Не е в CHIP_GROUPS на order.js: стойността се пази в #relation отдолу. -->
         <div class="chips plochki chetiri" id="relation-chips" data-single data-auto aria-labelledby="relation-etiket">
           <button type="button" class="chip tile" data-i="heart" data-value="Половинка / Партньор"><span class="lb">Половинка</span></button>
@@ -299,6 +308,13 @@
           <p><strong>На имейла ти до 24 часа — или ти връщаме парите.</strong> Не е точно? Една корекция е безплатна.</p>
         </div>
 
+        <!-- 22.12.2026: 52 от 98 заявки дойдоха почти без разказ и нито една не беше платена.
+             Показва го order.js, когато на екрана с разказа е останало празно; пише в #story. -->
+        <div id="razkaz-kraj" hidden>
+          <label class="razkaz-kraj-etiket" for="story-kraj">Само още едно: за какво да се пее?</label>
+          <textarea class="pole" id="story-kraj" rows="3" placeholder="Едно-две изречения стигат. Напр.: Мама обича да готви и винаги закъснява…"></textarea>
+        </div>
+
         <label class="sr" for="cust-email">Имейл</label>
         <input class="pole" type="email" id="cust-email" name="email" autocomplete="email" inputmode="email" enterkeyhint="next" placeholder="Имейл">
         <!-- 10.12.2026: order.js (ranoZapishi) записва започнатата поръчка само ако този ред е тук. -->
@@ -349,9 +365,20 @@
 
     <div class="dolu">
       <button type="button" class="napred" id="btn-next">Напред</button>
+      <!-- Само на последния екран (order.js, goTo): началната обещава откъс преди плащане. -->
+      <button type="button" class="napred tih" id="btn-otkas" hidden>Първо ми пратете безплатен откъс</button>
       <p class="cena" id="cena"><b>19,90 €</b> · готова до 24 часа или ти връщаме парите</p>
     </div>
   </form>
+
+  <!-- Безплатен откъс без каса (22.12.2026): показва го order.js след #btn-otkas. -->
+  <div class="success-box" id="otkas-gotovo" tabindex="-1" hidden>
+    <h2>Получихме историята ти</h2>
+    <p>Правим песента и ти пращаме припева, до 30 секунди, на <strong id="otkas-email"></strong>. Не го ли намираш, виж и в „Спам“.</p>
+    <p>Не ти се чака? Плати сега и цялата песен е при теб до 24 часа.</p>
+    <p style="margin-top:1.2rem;"><a class="btn btn-primary" id="otkas-kasa" href="index.html">Плати сега</a></p>
+    <p class="hint" style="margin-top:1rem;">Откъсът е безплатен, по един на имейл адрес. Въпроси: <a href="mailto:sales@pesenta.bg">sales@pesenta.bg</a></p>
+  </div>
 
   <!-- УСПЕХ: вижда се само ако касата не може да се отвори направо (промо код или
        изключени плащания) — тогава важи старият път през plati.html. -->

@@ -380,6 +380,7 @@
     btnNext.textContent = step === TOTAL_STEPS ? posledenNadpis() : t2("Напред →", "Next →");
     var bo = document.getElementById("btn-otkas");
     if (bo) bo.hidden = step !== TOTAL_STEPS;
+    if (step === TOTAL_STEPS && razkazKraj) { razkazKraj.hidden = !bezRazkaz(); storyKraj.value = document.getElementById("story").value; }
     clearError();
     if (step === TOTAL_STEPS) {
       renderSummary();
@@ -399,6 +400,29 @@
   /* Задължителни са само име, имейл и съгласие — всичко останало е по желание.
      Връща { msg, field } вместо голо съобщение, за да знае showError кое поле
      да маркира и фокусира. */
+  /* 22.12.2026 (само poruchay.html): разказът се иска и на последния екран, ако е останал празен.
+     За откъса е задължителен — без него няма какво да изпеем. Плащането само го напомня веднъж:
+     второ натискане минава, за да не спираме човек, който ще ни пише разказа после. */
+  var razkazKraj = document.getElementById("razkaz-kraj"), storyKraj = document.getElementById("story-kraj");
+  var razkazNapomnen = false;
+  function bezRazkaz() { return !!razkazKraj && val("story").length < 20 && !voiceBlob; }
+  if (storyKraj) {
+    storyKraj.addEventListener("input", function () {
+      var s = document.getElementById("story");
+      s.value = storyKraj.value;
+      s.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+  }
+  function razkazGreshka(zaOtkas) {
+    /* само глас без текст стига за поръчка (слушаме го), но не и за откъса — него го прави автоматът */
+    var lipsva = zaOtkas ? !!razkazKraj && val("story").length < 20 : bezRazkaz() && !razkazNapomnen;
+    if (!lipsva) return null;
+    if (!zaOtkas) razkazNapomnen = true;
+    razkazKraj.hidden = false;
+    return { msg: zaOtkas ? "Напиши поне едно изречение за човека, за да има какво да изпеем."
+                          : "Напиши поне едно изречение за човека. Ако предпочиташ да ни го пратиш после, натисни пак „Плати“.", field: "story-kraj" };
+  }
+
   function validateStep(step) {
     if (step === TOTAL_STEPS) {
       /* 10.12.2026: името е по желание. Документът за продажбата взима името от касата
@@ -427,7 +451,7 @@
        името, но то остава aria-invalid="true" и четецът продължава да го
        обявява за грешно. clearError() иначе се вика само при смяна на стъпка. */
     clearError();
-    var err = validateStep(state.step);
+    var err = validateStep(state.step) || (state.step === TOTAL_STEPS ? razkazGreshka(false) : null);
     if (err) { funiya("Order Step", "спира: " + err.field); showError(err.msg, err.field); return; }
     if (state.step < TOTAL_STEPS) {
       funiya("Order Step", "стъпка " + (state.step + 1));
@@ -923,7 +947,7 @@
   }
 
   /* ---------- Безплатен откъс без каса (18.12.2026) ----------
-     Вторият бутон на последния екран (#btn-otkas, само в en/order.html). Същите проверки
+     Вторият бутон на последния екран (#btn-otkas, en/order.html, от 22.12 и poruchay.html). Същите проверки
      като за плащане; брифът отива в /brief с „· иска откъс“ и чакаме отговора (fetch, не
      beacon), защото после обещаваме писмо. Автоматът прави откъса за всеки неплатен бриф
      с имейл. Снимките и писмото до нас тръгват във фон. Пътят към касата не е пипан. */
@@ -964,7 +988,9 @@
         if (em) em.textContent = d.email || "";
         if (ka) {
           if (link) ka.href = link + (link.indexOf("?") === -1 ? "?" : "&") + "client_reference_id=" + encodeURIComponent(orderNo) +
-            (d.email ? "&prefilled_email=" + encodeURIComponent(d.email) : "") + "&locale=" + (EN ? "auto" : "bg");
+            (d.email ? "&prefilled_email=" + encodeURIComponent(d.email) : "") +
+            (state.promoCode && (EN || (state.promoPct && state.plan === "pesen")) ? "&prefilled_promo_code=" + encodeURIComponent(state.promoCode) : "") +
+            "&locale=" + (EN ? "auto" : "bg");
           else ka.hidden = true;
         }
         form.hidden = true;
@@ -980,7 +1006,7 @@
   }
   if (btnOtkas && otkasGotovo) btnOtkas.addEventListener("click", function () {
     clearError();
-    var err = validateStep(TOTAL_STEPS);
+    var err = validateStep(TOTAL_STEPS) || razkazGreshka(true);
     if (err) { funiya("Order Step", "откъс спира: " + err.field); showError(err.msg, err.field); return; }
     otkasIzprati();
   });

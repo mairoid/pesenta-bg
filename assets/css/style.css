@@ -1501,6 +1501,11 @@ h3 { font-size: var(--fs-xl); font-weight: 600; }
 /* „Откажете се от договора тук“ (чл. 52а ЗЗП, 03.11.2026) — трябва да се вижда, че е връзка */
 .footer-bottom a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
 
+/* Редът с езиците (22.12.2026): 22 връзки; на телефон са на пипане от 24 px и повече. */
+.site-footer .footer-ezici { display: flex; flex-direction: row; flex-wrap: wrap; gap: 0 var(--sp-4); border-top: 0; padding-top: var(--sp-4); }
+.site-footer .footer-ezici a { white-space: nowrap; margin: 0; padding: 5px 0; text-decoration: none; color: var(--muted); }
+.site-footer .footer-ezici a:hover { color: var(--text); text-decoration: underline; }
+
 /* ---------- Плаващ бутон за връзка (Viber/имейл) ----------
    Два отделни <a>, показва се само единият — избор чрез CSS media query по
    pointer/hover, без JS. bottom:96px, не 20px, защото на index.html точно
@@ -3643,10 +3648,12 @@ h1, h2, h3, h4, p, li { overflow-wrap: break-word; }
    1366 × 768 третият ред оставаше под сгъвката. */
 @media (min-width: 961px) {
   .nachalo-plochki { grid-template-columns: repeat(6, minmax(0, 1fr)); max-width: none; }
-  .nachalo-plochka { min-height: 80px; font-size: var(--fs-sm); padding: 10px 2px; white-space: nowrap; }
+  /* 22.12.2026: без nowrap — „Брат / Сестра“ е 104 px, а плочката 77 px на 1024 и 94 px на 1366. */
+  .nachalo-plochka { min-height: 84px; font-size: var(--fs-sm); padding: 8px 4px; }
   .hero .nachalo p.nachalo-lead { max-width: none; }
   body .hero:has(.nachalo:not([hidden])) { padding-top: var(--sp-12); }
 }
+@media (min-width: 961px) and (max-width: 1199px) { .nachalo-plochka { font-size: 0.8125rem; } }
 /* На телефон третият ред плочки трябва да е над долната лента на браузъра. */
 @media (max-width: 560px) {
   body .hero:has(.nachalo:not([hidden])) { padding-top: var(--sp-8); }
