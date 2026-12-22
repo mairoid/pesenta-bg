@@ -3,7 +3,7 @@
 export default {
   key: "valentin",
   fail: "piesen-na-valentina.html",
-  title: "Pieseň na Valentína pre vašu lásku, 19,90 € | Pesenta",
+  title: "Pieseň na Valentína pre vašu lásku, 19,90 € | {MARKA}",
   opis: "Pieseň na Valentína s menom vašej lásky a príbehom, ktorý poznáte len vy dvaja. 19,90 €, hotová do 24 hodín od zaplatenia, úryvok zadarmo.",
   ime: "Pieseň na Valentína",
   povodIme: "Valentín",

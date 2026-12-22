@@ -6,9 +6,9 @@ export default {
   /* по-къси надписи за плочките; клиентът вижда пълните в списъка от tools/ezici/es.mjs */
   kusi: { "Акустична китара": "Guitarra acústica", "Ретро / естрада": "Melódica, años 60 y 70" },
   t: {
-    "Order a song | Pesenta": "Encargar una canción | Pesenta",
+    "Order a song | Pesenta": "Encargar una canción | {MARKA}",
     "A few short questions and your song is ordered: €19.90, ready within 24 hours or your money back.": "Unas pocas preguntas y su canción queda encargada: 19,90 €, lista en 24 horas tras el pago o le devolvemos el dinero.",
-    "Skip to content": "Ir al contenido", "Hear samples": "Escuchar un ejemplo", "Pesenta — home": "Pesenta – inicio",
+    "Skip to content": "Ir al contenido", "Hear samples": "Escuchar un ejemplo", "Pesenta — home": "{MARKA} – inicio",
     "Back to the home page": "Volver al inicio", "Back": "Atrás", "Progress": "Progreso", "1 of 9": "1 de 9", "of": "de",
     "Ready within 24 hours — or your money back": "Lista en 24 horas tras el pago, o le devolvemos el dinero",
     "One revision is free": "Una corrección es gratuita",

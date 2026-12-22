@@ -4,7 +4,7 @@
 export default {
   key: "valentin",
   fail: "qingrenjie-qingge.html",
-  title: "情人節禮物：客製化情歌，19.90 歐元 | Pesenta",
+  title: "情人節禮物：客製化情歌，19.90 歐元 | {MARKA}",
   opis: "把你們的相遇和只有兩人懂的笑話，寫成送給另一半的情歌。19.90 歐元，付款後 24 小時內完成，付款前可免費試聽副歌，附 MP3 和歌詞。",
   ime: "情人節情歌",
   povodIme: "情人節",

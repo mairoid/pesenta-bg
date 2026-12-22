@@ -3,7 +3,7 @@
 export default {
   key: "valentin",
   fail: "lat-till-alla-hjartans-dag.html",
-  title: "Personlig låt till alla hjärtans dag, 19,90 € | Pesenta",
+  title: "Personlig låt till alla hjärtans dag, 19,90 € | {MARKA}",
   opis: "En kärlekslåt med namn och er egen historia till alla hjärtans dag. 19,90 €, klar inom 24 timmar efter betalning. Lyssna gratis på refrängen först.",
   ime: "Låt till alla hjärtans dag",
   povodIme: "Alla hjärtans dag",

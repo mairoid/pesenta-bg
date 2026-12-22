@@ -3,9 +3,9 @@
 // Обръщението е на „vy“. Кавичките са словашките „ “.
 export default ({ MEIL, VR }) => ({
   locale: "sk_SK",
-  title: "Pieseň na mieru ako darček, po slovensky – 19,90 €, do 24 hodín | Pesenta",
+  title: "Pieseň na mieru ako darček, po slovensky – 19,90 €, do 24 hodín | {MARKA}",
   opis: "Osobná pieseň v slovenčine podľa vášho príbehu: s menom, vtipmi a spomienkami. 19,90 €, hotová do 24 hodín od zaplatenia, inak vrátime peniaze. Úryvok refrénu zadarmo.",
-  kamSadarjanie: "Preskočiť na obsah", nachalo: "Pesenta – úvod", menu: "Menu", nav: "Hlavná navigácia",
+  kamSadarjanie: "Preskočiť na obsah", nachalo: "{MARKA} – úvod", menu: "Menu", nav: "Hlavná navigácia",
   navv: [["#primer", "Ukážka"], ["#kak", "Ako to funguje"], ["#cena", "Cena"], ["#vaprosi", "Otázky"]],
   poruchay: "Objednať pieseň", poruchayKus: "Objednať",
   kicker: "Darček, ktorý si zaspieva celá rodina",
@@ -46,17 +46,17 @@ export default ({ MEIL, VR }) => ({
     ["Koľko stojí pieseň na mieru?", "19,90 € za celú pieseň. Je to konečná cena: text, hudba, MP3, vlastná stránka s obalom a jedna oprava zadarmo. Žiadne predplatné."],
     ["Ako rýchlo bude pieseň hotová?", "Do 24 hodín od zaplatenia, často aj skôr. Ak dovtedy nepríde, vrátime vám peniaze."],
     ["Môžem si niečo vypočuť ešte pred platbou?", "Áno. Vyplňte formulár a kliknite na „Najprv si chcem zadarmo vypočuť úryvok“. Urobíme pieseň a e-mailom vám pošleme refrén, najviac 30 sekúnd. Ak sa vám bude páčiť, zaplatíte a dostanete ju celú. Jeden úryvok na e-mailovú adresu."],
-    ["Robí pieseň umelá inteligencia?", "Hudbu a hlas vytvára umelá inteligencia a pomáha nám aj pri texte. Hovoríme to otvorene. Základom je váš príbeh a pieseň k vám odíde až vtedy, keď ju schváli Miro, zakladateľ Pesenty."],
+    ["Robí pieseň umelá inteligencia?", "Hudbu a hlas vytvára umelá inteligencia a pomáha nám aj pri texte. Hovoríme to otvorene. Základom je váš príbeh a pieseň k vám odíde až vtedy, keď ju schváli Miro, zakladateľ pesenta.bg."],
     ["Čo ak meno alebo niektoré slovo zaznie nesprávne?", "Napíšte nám do 7 dní, ktoré slovo treba opraviť, a opravíme ho zadarmo. Sme malé štúdio z Bulharska a slovenčina nie je náš materinský jazyk, preto nám takéto pripomienky veľmi pomáhajú."],
     ["Ako zaplatím?", "Na zabezpečenej stránke Stripe, v eurách: kartou alebo iným spôsobom, ktorý vám ponúkne (napríklad PayPal). Hneď po platbe vám e-mailom príde doklad o predaji."],
     ["Môžem dostať peniaze späť?", `Ak pieseň nepríde do 24 hodín od zaplatenia, vrátime vám celú sumu. Keď sa práca s vaším súhlasom už začala, právo na odstúpenie od zmluvy do 14 dní neplatí, lebo pieseň sa robí osobne pre vás. Namiesto toho máte jednu opravu zadarmo. Podrobnosti nájdete v ${VR("../en/terms.html", "podmienkach (v angličtine)")}.`],
     ["Čo môžem s piesňou robiť?", "Darovať ju, pustiť na oslave, zdieľať na sociálnych sieťach. Ak ju chcete použiť v reklame alebo inak komerčne, najprv nám napíšte."],
-    ["Kto ste?", "Pesenta je malé štúdio z mesta Veliko Tarnovo v Bulharsku. Vedie ho Miro a funguje pod firmou BAUFIZIK EOOD. Napíšte nám na sales@pesenta.bg, pokojne po slovensky."]
+    ["Kto ste?", "{MARKA} (pesenta.bg) je malé štúdio z mesta Veliko Tarnovo v Bulharsku. Vedie ho Miro a funguje pod firmou BAUFIZIK EOOD. Napíšte nám na sales@pesenta.bg, pokojne po slovensky."]
   ],
   krajH2: "Kto bude čoskoro oslavovať?", krajP: "Napíšte nám o ňom. Najprv si vypočujete refrén, rozhodnete sa až potom.",
   fut: "Piesne na mieru. Váš príbeh, naša hudba.", usloviya: "Podmienky (anglicky)", poveritelnost: "Ochrana údajov (anglicky)", prava: "Všetky práva vyhradené.",
   usluga: "Pieseň na mieru v slovenčine", uslugaOpis: "Osobná pieseň v slovenčine podľa príbehu zákazníka: text, hudba a nahrávka. Hotová do 24 hodín od zaplatenia, 19,90 €, jedna oprava zadarmo.",
-  blagoTitle: "Ďakujeme – Pesenta", blagoOpis: "Vašu objednávku sme prijali.", blagoH: "Objednávku sme prijali! 🎶", blagoP: "Ďakujeme! Pieseň vám príde e-mailom do 24 hodín od zaplatenia: MP3 a text.",
+  blagoTitle: "Ďakujeme – {MARKA}", blagoOpis: "Vašu objednávku sme prijali.", blagoH: "Objednávku sme prijali! 🎶", blagoP: "Ďakujeme! Pieseň vám príde e-mailom do 24 hodín od zaplatenia: MP3 a text.",
   blagoHok: "Platba prebehla! 🎶", blagoPok: "Ďakujeme! Platbu sme prijali a púšťame sa do práce. Doklad o predaji je už na ceste na váš e-mail. Pieseň príde do 24 hodín: MP3 a text.",
   dokCh: "Vystavujeme doklad o predaji…", dokB: "Otvoriť doklad o predaji", dokH: "Je to bulharský fiškálny doklad, preto je v bulharčine.", dokK: `Doklad príde na váš e-mail. Ak ho nenájdete, napíšte nám na ${MEIL}.`, nazad: "← Na úvod",
   pishi: "Napíšte nám",

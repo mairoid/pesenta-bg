@@ -6,9 +6,9 @@ export default {
   /* по-къси надписи за плочките; клиентът вижда пълните в списъка от tools/ezici/hr.mjs */
   kusi: { "Далматинска песен (клапа, мандолина)": "Dalmatinska", "Хърватска народна (с акордеон)": "Narodna", "Детска песен": "Dječja" },
   t: {
-    "Order a song | Pesenta": "Naručite pjesmu | Pesenta",
+    "Order a song | Pesenta": "Naručite pjesmu | {MARKA}",
     "A few short questions and your song is ordered: €19.90, ready within 24 hours or your money back.": "Nekoliko kratkih pitanja i pjesma je naručena: 19,90 €, gotova za 24 sata nakon plaćanja ili vraćamo novac.",
-    "Skip to content": "Na sadržaj", "Hear samples": "Poslušajte primjer", "Pesenta — home": "Pesenta – početna",
+    "Skip to content": "Na sadržaj", "Hear samples": "Poslušajte primjer", "Pesenta — home": "{MARKA} – početna",
     "Back to the home page": "Natrag na početnu", "Back": "Natrag", "Progress": "Napredak", "1 of 9": "1 od 9", "of": "od",
     "Ready within 24 hours — or your money back": "Gotova za 24 sata nakon plaćanja ili vraćamo novac",
     "One revision is free": "Jedan ispravak je besplatan",

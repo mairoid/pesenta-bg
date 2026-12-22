@@ -4,7 +4,7 @@ export default {
   key: "valentin",
   povodIme: "Ystävänpäivä",
   fail: "ystavanpaivalahja-oma-laulu.html",
-  title: "Ystävänpäivälaulu ystävälle tai kullalle, 19,90 € | Pesenta",
+  title: "Ystävänpäivälaulu ystävälle tai kullalle, 19,90 € | {MARKA}",
   opis: "Laulu ystävänpäiväksi nimellä ja yhteisellä tarinallanne. 19,90 €, valmis 24 tunnissa maksusta tai rahat takaisin. Näyte kertosäkeestä ilmaiseksi.",
   ime: "Ystävänpäivälaulu",
   h1: 'Ystävänpäivälaulu <span class="grad-text">ystävälle tai omalle kullalle</span>',

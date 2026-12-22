@@ -3,9 +3,9 @@
 // Същите ключове като EZICI.ru в tools/ezici-stranici.mjs, без shrift. Примерът (Lasse от Borås) е измислен.
 export default ({ MEIL, VR }) => ({
   locale: "sv_SE",
-  title: "Personlig låt i present på svenska – 19,90 €, klar på 24 timmar | Pesenta",
+  title: "Personlig låt i present på svenska – 19,90 €, klar på 24 timmar | {MARKA}",
   opis: "En personlig låt på svenska av din berättelse: med namn, humor och minnen. 19,90 €, klar inom 24 timmar efter betalning eller pengarna tillbaka. Smakprov av refrängen gratis.",
-  kamSadarjanie: "Till innehållet", nachalo: "Pesenta – startsida", menu: "Meny", nav: "Huvudmeny",
+  kamSadarjanie: "Till innehållet", nachalo: "{MARKA} – startsida", menu: "Meny", nav: "Huvudmeny",
   navv: [["#primer", "Exempel"], ["#kak", "Så går det till"], ["#cena", "Pris"], ["#vaprosi", "Frågor"]],
   poruchay: "Beställ en låt", poruchayKus: "Beställ",
   kicker: "Presenten som alla sjunger med i",
@@ -46,17 +46,17 @@ export default ({ MEIL, VR }) => ({
     ["Vad kostar en personlig låt?", "19,90 € för hela låten. Det är slutpriset: text, musik, MP3, en egen sida med omslag och en kostnadsfri rättning. Det finns ingen prenumeration."],
     ["Hur snabbt blir låten klar?", "Inom 24 timmar efter betalning, ofta tidigare. Har låten inte kommit då får du pengarna tillbaka."],
     ["Kan jag lyssna innan jag betalar?", "Ja. Fyll i formuläret och klicka på ”Lyssna på ett gratis smakprov först”. Vi gör låten och skickar refrängen till dig med e-post, upp till 30 sekunder. Gillar du den betalar du och får hela låten. Ett smakprov per adress."],
-    ["Är det en artificiell intelligens som gör låten?", "Musiken och rösten skapas av en AI, och den hjälper oss också med texten. Det säger vi öppet. Grunden är din berättelse, och låten skickas inte till dig förrän Miro, som har grundat Pesenta, har godkänt den."],
+    ["Är det en artificiell intelligens som gör låten?", "Musiken och rösten skapas av en AI, och den hjälper oss också med texten. Det säger vi öppet. Grunden är din berättelse, och låten skickas inte till dig förrän Miro, som har grundat pesenta.bg, har godkänt den."],
     ["Och om ett namn eller en betoning låter fel?", "Skriv till oss inom 7 dagar och berätta vilket ord vi ska rätta, så gör vi det utan kostnad. Vi är en liten studio i Bulgarien och svenska är inte vårt modersmål, så sådana påpekanden hjälper oss mycket."],
     ["Hur betalar jag?", "På Stripes säkra sida, i euro: med kort eller ett annat betalsätt som erbjuds där. Direkt efter betalningen får du kvittot med e-post."],
     ["Får jag pengarna tillbaka?", `Om låten inte har kommit inom 24 timmar efter betalning betalar vi tillbaka hela beloppet. Har arbetet redan börjat med ditt samtycke gäller inte längre ångerrätten på 14 dagar, eftersom låten görs personligen för dig. I stället ingår en kostnadsfri rättning. Detaljerna står i ${VR("../en/terms.html", "villkoren (på engelska)")}.`],
     ["Vad får jag göra med låten?", "Ge bort den, spela den på festen, dela den i sociala medier. Skriv till oss först om du vill använda den i reklam eller på annat kommersiellt sätt."],
-    ["Vilka är ni?", "Pesenta är en liten studio i Veliko Tarnovo i Bulgarien. Den drivs av Miro, genom företaget BAUFIZIK EOOD. Skriv till oss på sales@pesenta.bg, gärna på svenska."]
+    ["Vilka är ni?", "{MARKA} (pesenta.bg) är en liten studio i Veliko Tarnovo i Bulgarien. Den drivs av Miro, genom företaget BAUFIZIK EOOD. Skriv till oss på sales@pesenta.bg, gärna på svenska."]
   ],
   krajH2: "Vem ska firas snart?", krajP: "Berätta för oss. Först lyssnar du på refrängen, sedan bestämmer du dig.",
   fut: "Personliga låtar. Din berättelse, vår musik.", usloviya: "Villkor (engelska)", poveritelnost: "Integritetspolicy (engelska)", prava: "Alla rättigheter förbehållna.",
   usluga: "Personlig låt på svenska", uslugaOpis: "En personlig låt på svenska av kundens berättelse: text, musik och inspelning. Klar inom 24 timmar efter betalning, 19,90 €, en kostnadsfri rättning.",
-  blagoTitle: "Tack – Pesenta", blagoOpis: "Vi har tagit emot din beställning.", blagoH: "Beställningen är mottagen! 🎶", blagoP: "Stort tack! Låten kommer med e-post inom 24 timmar efter betalning: MP3 och låttext.",
+  blagoTitle: "Tack – {MARKA}", blagoOpis: "Vi har tagit emot din beställning.", blagoH: "Beställningen är mottagen! 🎶", blagoP: "Stort tack! Låten kommer med e-post inom 24 timmar efter betalning: MP3 och låttext.",
   blagoHok: "Betalningen är mottagen! 🎶", blagoPok: "Stort tack! Vi har fått din betalning och sätter i gång. Kvittot är redan på väg till din e-postadress. Låten kommer inom 24 timmar: MP3 och låttext.",
   dokCh: "Kvittot skapas …", dokB: "Öppna kvittot", dokH: "Det är ett bulgariskt kassakvitto, därför är det på bulgariska.", dokK: `Kvittot kommer med e-post. Om det inte kommer fram, skriv till ${MEIL}.`, nazad: "← Till startsidan",
   pishi: "Skriv till oss",

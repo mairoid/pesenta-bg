@@ -11,6 +11,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { NOVI, hreflangRedove, ezikoviVrazki, povodHreflang, POVODI, POVODI_EN } from "./ezici/spisak.mjs";
 import { langKod, naglasiEzik } from "../worker/src/ezik-html.js";
 import { ZAGLAVIYA } from "./ezici/zaglaviya.mjs";
+import { MARKA, OT_PESENTA } from "../worker/src/marka.js";
 import { FORMI, forma as formaPlochki, nachalo } from "./ezici/forma.mjs";
 
 const R = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -23,9 +24,9 @@ const VR = (href, t) => `<a href="${href}" target="_blank" rel="noopener" style=
 const EZICI = {
   ru: {
     locale: "ru_RU", shrift: ["unbounded-cyrillic", "manrope-cyrillic"],
-    title: "Песня на заказ в подарок на русском — 19,90 €, за 24 часа | Pesenta",
+    title: "Песня на заказ в подарок на русском — 19,90 €, за 24 часа | {MARKA}",
     opis: "Персональная песня на русском по вашей истории: с именем, шутками и воспоминаниями. 19,90 €, готова за 24 часа после оплаты или вернём деньги. Отрывок припева бесплатно.",
-    kamSadarjanie: "К содержанию", nachalo: "Pesenta — главная", menu: "Меню", nav: "Основная навигация",
+    kamSadarjanie: "К содержанию", nachalo: "{MARKA} — главная", menu: "Меню", nav: "Основная навигация",
     navv: [["#primer", "Пример"], ["#kak", "Как это работает"], ["#cena", "Цена"], ["#vaprosi", "Вопросы"]],
     poruchay: "Заказать песню", poruchayKus: "Заказать",
     kicker: "Подарок, который поют за столом",
@@ -66,26 +67,26 @@ const EZICI = {
       ["Сколько стоит песня на заказ?", "19,90 € за целую песню. Это окончательная цена: слова, музыка, MP3, личная страница с обложкой и одна бесплатная правка. Подписки нет."],
       ["Как быстро будет готова песня?", "За 24 часа после оплаты, часто раньше. Если за это время песни нет, вернём деньги."],
       ["Можно послушать до оплаты?", "Да. Заполните форму и нажмите «Сначала послушать отрывок бесплатно». Мы сделаем песню и пришлём на email припев, до 30 секунд. Понравится — оплатите и получите её целиком. Один отрывок на адрес."],
-      ["Песню делает искусственный интеллект?", "Музыку и голос создаёт ИИ, при написании слов он нам тоже помогает. Говорим об этом прямо. Основа — ваша история, а песня уходит к вам только после того, как её одобрит Миро, основатель Pesenta."],
+      ["Песню делает искусственный интеллект?", "Музыку и голос создаёт ИИ, при написании слов он нам тоже помогает. Говорим об этом прямо. Основа — ваша история, а песня уходит к вам только после того, как её одобрит Миро, основатель pesenta.bg."],
       ["А если ударение или имя прозвучит неверно?", "Напишите нам в течение 7 дней, какое слово исправить, и мы сделаем правку бесплатно. Мы небольшая студия из Болгарии, русский для нас не родной, поэтому такие замечания нам очень помогают."],
       ["Как оплатить?", "На защищённой странице Stripe, в евро: картой или другим способом, который она предложит (например, PayPal). Сразу после оплаты на email придёт документ о продаже. Карты, выпущенные российскими банками, Stripe не принимает."],
       ["Можно вернуть деньги?", `Если песня не пришла за 24 часа после оплаты, вернём всю сумму. Когда работа уже началась с вашего согласия, право на отказ в течение 14 дней не действует, потому что песня делается лично для вас. Вместо этого есть бесплатная правка. Подробности — в ${VR("../en/terms.html", "условиях (на английском)")}.`],
       ["Что можно делать с песней?", "Дарить, включать на празднике, выкладывать в соцсети. Для рекламы и другого коммерческого использования сначала напишите нам."],
-      ["Кто вы?", "Pesenta — маленькая студия из Велико-Тырново, Болгария. Её ведёт Миро, а работает она через фирму BAUFIZIK EOOD. Пишите на sales@pesenta.bg, можно по-русски."]
+      ["Кто вы?", "{MARKA} (pesenta.bg) — маленькая студия из Велико-Тырново, Болгария. Её ведёт Миро, а работает она через фирму BAUFIZIK EOOD. Пишите на sales@pesenta.bg, можно по-русски."]
     ],
     krajH2: "У кого скоро праздник?", krajP: "Расскажите о нём. Сначала пришлём припев, а решите потом.",
     fut: "Песни на заказ. Ваша история, наша музыка.", usloviya: "Условия (англ.)", poveritelnost: "Конфиденциальность (англ.)", prava: "Все права защищены.",
     usluga: "Песня на заказ на русском языке", uslugaOpis: "Персональная песня на русском по истории клиента: слова, музыка и запись. Готова за 24 часа после оплаты, 19,90 €, одна бесплатная правка.",
-    blagoTitle: "Спасибо — Pesenta", blagoOpis: "Ваш заказ получен.", blagoH: "Заказ получен! 🎶", blagoP: "Спасибо! Песня придёт на ваш email за 24 часа после оплаты: MP3 и слова.",
+    blagoTitle: "Спасибо — {MARKA}", blagoOpis: "Ваш заказ получен.", blagoH: "Заказ получен! 🎶", blagoP: "Спасибо! Песня придёт на ваш email за 24 часа после оплаты: MP3 и слова.",
     blagoHok: "Оплата прошла! 🎶", blagoPok: "Спасибо! Мы получили оплату и начинаем работу. Документ о продаже уже идёт на ваш email. Песня придёт в течение 24 часов: MP3 и слова.",
     dokCh: "Оформляем документ о продаже…", dokB: "Открыть документ о продаже", dokH: "Это болгарский фискальный документ, поэтому он на болгарском языке.", dokK: `Документ придёт на ваш email. Если его нет, напишите на ${MEIL}.`, nazad: "← На главную",
     pishi: "Написать нам"
   },
   el: {
     locale: "el_GR", shrift: [],
-    title: "Τραγούδι κατά παραγγελία για δώρο στα ελληνικά — 19,90 €, σε 24 ώρες | Pesenta",
+    title: "Τραγούδι κατά παραγγελία για δώρο στα ελληνικά — 19,90 €, σε 24 ώρες | {MARKA}",
     opis: "Προσωπικό τραγούδι στα ελληνικά από τη δική σας ιστορία, με το όνομα και τα αστεία σας. 19,90 €, έτοιμο σε 24 ώρες από την πληρωμή ή επιστροφή χρημάτων. Δωρεάν απόσπασμα.",
-    kamSadarjanie: "Στο περιεχόμενο", nachalo: "Pesenta — αρχική", menu: "Μενού", nav: "Κύρια πλοήγηση",
+    kamSadarjanie: "Στο περιεχόμενο", nachalo: "{MARKA} — αρχική", menu: "Μενού", nav: "Κύρια πλοήγηση",
     navv: [["#primer", "Παράδειγμα"], ["#kak", "Πώς γίνεται"], ["#cena", "Τιμή"], ["#vaprosi", "Ερωτήσεις"]],
     poruchay: "Παραγγείλτε τραγούδι", poruchayKus: "Παραγγελία",
     kicker: "Το δώρο που τραγουδάει όλη η παρέα",
@@ -126,17 +127,17 @@ const EZICI = {
       ["Πόσο κοστίζει ένα τραγούδι κατά παραγγελία;", "19,90 € για ολόκληρο το τραγούδι. Είναι η τελική τιμή: στίχοι, μουσική, MP3, προσωπική σελίδα με εξώφυλλο και μία δωρεάν διόρθωση. Δεν υπάρχει συνδρομή."],
       ["Σε πόση ώρα είναι έτοιμο;", "Σε 24 ώρες από την πληρωμή, συχνά νωρίτερα. Αν δεν έχει έρθει ως τότε, σας επιστρέφουμε τα χρήματα."],
       ["Μπορώ να ακούσω κάτι πριν πληρώσω;", "Ναι. Συμπληρώστε τη φόρμα και πατήστε «Θέλω πρώτα ένα δωρεάν απόσπασμα». Φτιάχνουμε το τραγούδι και σας στέλνουμε με email το ρεφρέν, έως 30 δευτερόλεπτα. Αν σας αρέσει, πληρώνετε και παίρνετε ολόκληρο το τραγούδι. Ένα απόσπασμα ανά διεύθυνση."],
-      ["Το φτιάχνει τεχνητή νοημοσύνη;", "Τη μουσική και τη φωνή τις δημιουργεί τεχνητή νοημοσύνη, και μας βοηθά και στους στίχους. Το λέμε ανοιχτά. Η βάση είναι η δική σας ιστορία, και το τραγούδι φεύγει μόνο αφού το εγκρίνει ο Μίρο, ο ιδρυτής της Pesenta."],
+      ["Το φτιάχνει τεχνητή νοημοσύνη;", "Τη μουσική και τη φωνή τις δημιουργεί τεχνητή νοημοσύνη, και μας βοηθά και στους στίχους. Το λέμε ανοιχτά. Η βάση είναι η δική σας ιστορία, και το τραγούδι φεύγει μόνο αφού το εγκρίνει ο Μίρο, ο ιδρυτής του pesenta.bg."],
       ["Κι αν ένα όνομα ή ένας τόνος ακουστεί λάθος;", "Γράψτε μας μέσα σε 7 ημέρες ποια λέξη να διορθώσουμε και το κάνουμε δωρεάν. Είμαστε μικρό στούντιο από τη Βουλγαρία και τα ελληνικά δεν είναι η μητρική μας γλώσσα, γι’ αυτό τέτοιες παρατηρήσεις μας βοηθούν πολύ."],
       ["Πώς πληρώνω;", "Στην ασφαλή σελίδα της Stripe, σε ευρώ: με κάρτα ή με άλλον τρόπο που θα σας προτείνει (π.χ. PayPal). Αμέσως μετά λαμβάνετε με email το παραστατικό πώλησης."],
       ["Μπορώ να πάρω πίσω τα χρήματά μου;", `Αν το τραγούδι δεν έρθει σε 24 ώρες από την πληρωμή, σας επιστρέφουμε όλο το ποσό. Όταν η δουλειά έχει ξεκινήσει με τη συγκατάθεσή σας, το δικαίωμα υπαναχώρησης των 14 ημερών δεν ισχύει, γιατί το τραγούδι φτιάχνεται προσωπικά για εσάς. Έχετε όμως δωρεάν διόρθωση. Λεπτομέρειες στους ${VR("../en/terms.html", "όρους (στα αγγλικά)")}.`],
       ["Τι μπορώ να κάνω με το τραγούδι;", "Να το χαρίσετε, να το παίξετε στη γιορτή, να το ανεβάσετε στα social. Για διαφήμιση ή άλλη εμπορική χρήση, γράψτε μας πρώτα."],
-      ["Ποιοι είστε;", "Η Pesenta είναι ένα μικρό στούντιο από το Βελίκο Τάρνοβο της Βουλγαρίας. Το τρέχει ο Μίρο, μέσω της εταιρείας BAUFIZIK EOOD. Γράψτε μας στο sales@pesenta.bg, και στα ελληνικά."]
+      ["Ποιοι είστε;", "{MARKA} (pesenta.bg) είναι ένα μικρό στούντιο από το Βελίκο Τάρνοβο της Βουλγαρίας. Το τρέχει ο Μίρο, μέσω της εταιρείας BAUFIZIK EOOD. Γράψτε μας στο sales@pesenta.bg, και στα ελληνικά."]
     ],
     krajH2: "Ποιος γιορτάζει σύντομα;", krajP: "Πείτε μας γι’ αυτόν. Πρώτα ακούτε το ρεφρέν, μετά αποφασίζετε.",
     fut: "Τραγούδια κατά παραγγελία. Η ιστορία σας, η μουσική μας.", usloviya: "Όροι (αγγλικά)", poveritelnost: "Απόρρητο (αγγλικά)", prava: "Με επιφύλαξη παντός δικαιώματος.",
     usluga: "Τραγούδι κατά παραγγελία στα ελληνικά", uslugaOpis: "Προσωπικό τραγούδι στα ελληνικά από την ιστορία του πελάτη: στίχοι, μουσική και ηχογράφηση. Έτοιμο σε 24 ώρες από την πληρωμή, 19,90 €, μία δωρεάν διόρθωση.",
-    blagoTitle: "Ευχαριστούμε — Pesenta", blagoOpis: "Λάβαμε την παραγγελία σας.", blagoH: "Λάβαμε την παραγγελία σας! 🎶", blagoP: "Ευχαριστούμε! Το τραγούδι θα έρθει στο email σας σε 24 ώρες από την πληρωμή: MP3 και στίχοι.",
+    blagoTitle: "Ευχαριστούμε — {MARKA}", blagoOpis: "Λάβαμε την παραγγελία σας.", blagoH: "Λάβαμε την παραγγελία σας! 🎶", blagoP: "Ευχαριστούμε! Το τραγούδι θα έρθει στο email σας σε 24 ώρες από την πληρωμή: MP3 και στίχοι.",
     blagoHok: "Η πληρωμή ολοκληρώθηκε! 🎶", blagoPok: "Ευχαριστούμε! Λάβαμε την πληρωμή και ξεκινάμε. Το παραστατικό πώλησης έρχεται στο email σας. Το τραγούδι θα το έχετε μέσα σε 24 ώρες: MP3 και στίχοι.",
     dokCh: "Εκδίδουμε το παραστατικό…", dokB: "Άνοιγμα παραστατικού", dokH: "Είναι βουλγαρικό φορολογικό έγγραφο, γι’ αυτό είναι στα βουλγαρικά.", dokK: `Το παραστατικό θα έρθει στο email σας. Αν δεν έρθει, γράψτε μας στο ${MEIL}.`, nazad: "← Αρχική σελίδα",
     pishi: "Γράψτε μας"
@@ -170,8 +171,8 @@ const glava = (z, L, o) => `<!DOCTYPE html>
   <script>document.documentElement.classList.add("js");setTimeout(function(){if(!window.__reveal)document.documentElement.classList.remove("js")},4000)</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content">
   <meta name="theme-color" content="#0b0a1a">
-  <meta name="application-name" content="Pesenta">
-  <meta name="apple-mobile-web-app-title" content="Pesenta">
+  <meta name="application-name" content="${MARKA[z]}">
+  <meta name="apple-mobile-web-app-title" content="${MARKA[z]}">
   <title>${esc(o.title)}</title>
   <meta name="description" content="${esc(o.opis)}">
   <link rel="canonical" href="https://pesenta.bg/${z}/${o.fail}">
@@ -181,7 +182,7 @@ ${o.noindex ? '  <meta name="robots" content="noindex">' : o.hreflang || HREFLAN
   <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="${L.locale}">
-  <meta property="og:site_name" content="Pesenta">
+  <meta property="og:site_name" content="${MARKA[z]}">
   <meta property="og:title" content="${esc(o.title)}">
   <meta property="og:description" content="${esc(o.opis)}">
   <meta property="og:url" content="https://pesenta.bg/${z}/${o.fail}">
@@ -194,11 +195,12 @@ ${z === "el" ? SHRIFT_EL : z === "zh" ? SHRIFT_ZH : z === "ar" ? `  <link rel="s
           data-cf-beacon='{"token": "902a1340b733442da0ef0ebfe90903dc"}'></script>
 </head>`;
 
-const zaglavka = (L, kam, vrazki) => `<a class="skip-link" href="#main">${L.kamSadarjanie}</a>
+const SHIRINA = JSON.parse(fs.readFileSync(path.join(R, "tools/ezici/logo-shirini.json"), "utf8"));
+const zaglavka = (z, L, kam, vrazki) => `<a class="skip-link" href="#main">${L.kamSadarjanie}</a>
 <header class="site-header">
   <div class="container header-in">
     <a class="logo" href="./" aria-label="${L.nachalo}">
-      <img src="../assets/img/logo-en.svg" alt="Pesenta" width="190" height="44">
+      <img src="../assets/img/logo-${z}.svg" alt="${MARKA[z]}" width="${SHIRINA[z]}" height="44">
     </a>
     <a class="btn btn-primary nav-cta" href="${kam}#order" aria-label="${L.poruchay}">${L.poruchayKus}</a>
     <button class="nav-toggle" aria-label="${L.menu}" aria-expanded="false">☰</button>
@@ -213,7 +215,8 @@ const podval = (z, L) => `<footer class="site-footer">
   <div class="container">
     <div class="footer-grid">
       <div class="footer-col" style="max-width:320px;">
-        <img src="../assets/img/logo-en.svg" alt="Pesenta" width="160" height="37" style="margin-bottom:1rem;" loading="lazy">
+        <img src="../assets/img/logo-${z}.svg" alt="${MARKA[z]}" width="${Math.round(SHIRINA[z] * 37 / 44)}" height="37" loading="lazy">
+        <p class="ot-pesenta"><a href="../${z}/" dir="auto">${OT_PESENTA[z]}</a></p>
         <p>${L.fut}</p>
       </div>
       <div class="footer-col">
@@ -248,7 +251,7 @@ const usluga = (z, L) => ({ "@type": "Service", "@id": `https://pesenta.bg/${z}/
 const jsonld = (z, L) => JSON.stringify({
   "@context": "https://schema.org",
   "@graph": [
-    { "@type": "Organization", "@id": "https://pesenta.bg/#org", name: "Pesenta", alternateName: "Песента", url: "https://pesenta.bg/", email: "sales@pesenta.bg",
+    { "@type": "Organization", "@id": "https://pesenta.bg/#org", name: "Pesenta", alternateName: ["Песента", MARKA[z]], url: "https://pesenta.bg/", email: "sales@pesenta.bg",
       logo: { "@type": "ImageObject", url: "https://pesenta.bg/assets/img/favicon-512.png", width: 512, height: 512 },
       sameAs: ["https://www.tiktok.com/@pesentabg", "https://www.instagram.com/pesenta.bg/", "https://www.facebook.com/pesenta.bg", "https://www.youtube.com/@pesenta", "https://www.trustpilot.com/review/pesenta.bg"] },
     { "@type": "WebPage", "@id": `https://pesenta.bg/${z}/#page`, url: `https://pesenta.bg/${z}/`, name: L.title, description: L.opis, inLanguage: langKod(z), publisher: { "@id": "https://pesenta.bg/#org" } },
@@ -372,7 +375,7 @@ const povodiVrazki = (z, bez) => !POVODI[z] || !POVODI[z].some((p) => p.key !== 
 function nachalna(z, L) {
   return `${glava(z, L, { title: L.title, opis: L.opis, fail: "", dop: STIL + `  <script type="application/ld+json">\n${jsonld(z, L)}\n  </script>\n` })}
 <body>
-${zaglavka(L, "", L.navv)}
+${zaglavka(z, L, "", L.navv)}
 
 <main id="main">
   <section class="hero">
@@ -468,7 +471,7 @@ ${vatre}
   const ul = (sp) => `      <ul>\n${sp.map((t) => `        <li>${t}</li>`).join("\n")}\n      </ul>`;
   return `${glava(z, L, { title: p.title, opis: p.opis, fail: p.fail, hreflang, dop: STIL + `  <script type="application/ld+json">\n${ld}\n  </script>\n` })}
 <body>
-${zaglavka(L, "", L.navv.map(([h, t]) => ["./" + h, t]))}
+${zaglavka(z, L, "", L.navv.map(([h, t]) => ["./" + h, t]))}
 
 <main id="main">
   <section class="hero">
@@ -510,7 +513,7 @@ ${FORMI[z] ? "" : `<script src="../assets/js/forma-ezik.js" defer></script>\n`}<
 function blagodarim(z, L) {
   return `${glava(z, L, { title: L.blagoTitle, opis: L.blagoOpis, fail: "thank-you.html", noindex: true })}
 <body>
-${zaglavka(L, "./", L.navv)}
+${zaglavka(z, L, "./", L.navv)}
 
 <main id="main" class="container order-wrap">
   <div class="success-box">
@@ -568,23 +571,26 @@ try {
 `;
 }
 
+/* {MARKA} в текстовете е името на сайта на този език (worker/src/marka.js). */
+const slozhi = (h, z) => naglasiEzik(h.replaceAll("{MARKA}", MARKA[z]), z);
+
 /* BEZ_AUDIO=1 само за локален преглед, преди пробната песен да е готова. */
 for (const [z, L] of Object.entries(EZICI)) {
   const mp3 = path.join(R, "assets/audio", L.audio);
   if (!fs.existsSync(mp3) && process.env.BEZ_AUDIO !== "1") throw new Error("липсва " + mp3);
   fs.mkdirSync(path.join(R, z), { recursive: true });
-  fs.writeFileSync(path.join(R, z, "index.html"), naglasiEzik(nachalna(z, L), z));
-  fs.writeFileSync(path.join(R, z, "thank-you.html"), naglasiEzik(blagodarim(z, L), z));
+  fs.writeFileSync(path.join(R, z, "index.html"), slozhi(nachalna(z, L), z));
+  fs.writeFileSync(path.join(R, z, "thank-you.html"), slozhi(blagodarim(z, L), z));
   if (FORMI[z]) {
     const lipsvat = new Set();
     const h = formaPlochki(z, L, FORMI[z], z === "el" ? SHRIFT_EL : z === "zh" ? SHRIFT_ZH : z === "ar" ? `  <link rel="stylesheet" href="../assets/css/rtl.css">\n` : "", lipsvat);
     if (lipsvat.size) throw new Error(`tools/ezici/forma/${z}.mjs: няма превод за:\n` + [...lipsvat].join("\n"));
-    fs.writeFileSync(path.join(R, z, "order.html"), naglasiEzik(h, z));
+    fs.writeFileSync(path.join(R, z, "order.html"), slozhi(h, z));
   }
   for (const p of POVODI[z] || []) {
     if (!p.povodIme && !L.povodi.some(([v]) => v === p.povod)) throw new Error(z + ": няма повод " + p.povod);
-    if (p.title.length > 60 || p.opis.length > 155) throw new Error(`${z}/${p.fail}: ${p.title.length}/60, ${p.opis.length}/155`);
-    fs.writeFileSync(path.join(R, z, p.fail), naglasiEzik(povodna(z, L, p), z));
+    if (p.title.replace("{MARKA}", MARKA[z]).length > 64 || p.opis.length > 155) throw new Error(`${z}/${p.fail}: ${p.title.length}/60, ${p.opis.length}/155`);
+    fs.writeFileSync(path.join(R, z, p.fail), slozhi(povodna(z, L, p), z));
   }
   console.log(`${z}/: начална, благодарим, поводи ${(POVODI[z] || []).length}`);
 }

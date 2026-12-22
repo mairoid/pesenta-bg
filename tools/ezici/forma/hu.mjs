@@ -4,9 +4,9 @@
 export default {
   ezik: "Унгарски", locale: "hu-HU", cena: "# €",
   t: {
-    "Order a song | Pesenta": "Dal rendelése | Pesenta",
+    "Order a song | Pesenta": "Dal rendelése | {MARKA}",
     "A few short questions and your song is ordered: €19.90, ready within 24 hours or your money back.": "Néhány rövid kérdés, és meg is rendelte a dalt: 19,90 €, a fizetéstől számított 24 órán belül elkészül, vagy visszaadjuk a pénzét.",
-    "Skip to content": "Ugrás a tartalomhoz", "Hear samples": "Példa meghallgatása", "Pesenta — home": "Pesenta – főoldal",
+    "Skip to content": "Ugrás a tartalomhoz", "Hear samples": "Példa meghallgatása", "Pesenta — home": "{MARKA} – főoldal",
     "Back to the home page": "Vissza a főoldalra", "Back": "Vissza", "Progress": "Előrehaladás", "1 of 9": "1 / 9", "of": "/",
     "Ready within 24 hours — or your money back": "Kész a fizetéstől számított 24 órán belül, vagy visszaadjuk a pénzét",
     "One revision is free": "Egy javítás ingyenes",

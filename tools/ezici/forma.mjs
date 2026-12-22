@@ -59,6 +59,7 @@ const ikona = (v) => (IKONI.find(([r]) => r.test(v)) || [0, "note"])[1];
 const IKONA_POVOD = { "Имен ден": "gift", "Кръщене": "pram", "Годеж": "ring", "Предложение за брак": "ring", "Къна (вечерта преди сватбата)": "flower",
   "Бебе": "pram", "Бебе на един месец (мануюе)": "pram", "15-и рожден ден на момиче (бал)": "gem", "Ден на влюбените": "cupid" };
 
+const SHIRINA = JSON.parse(cheti("tools/ezici/logo-shirini.json"));
 /* z, L — кодът и текстовете на езика; F — FORMI[z]; glava — допълнителен CSS в <head> за езика. */
 export function forma(z, L, F, glava, lipsvat = new Set(), polzvani = new Set()) {
   const pazeni = [];
@@ -77,7 +78,10 @@ export function forma(z, L, F, glava, lipsvat = new Set(), polzvani = new Set())
   smeni('<html lang="en">', `<html lang="${langKod(z)}">\n<!-- Прави се от tools/ezici/forma.mjs (en/order.html + tools/ezici/forma/${z}.mjs) — промените се правят там. -->`);
   smeni('href="https://pesenta.bg/en/"', `href="https://pesenta.bg/${z}/"`);
   smeni("./#demo", "./#primer");
-  smeni('alt="Pesenta — custom songs"', 'alt="Pesenta"');
+  /* Името на сайта на този език (worker/src/marka.js); {MARKA} в превода се слага от ezici-stranici.mjs. */
+  smeni('<img src="../assets/img/logo-en.svg" alt="Pesenta — custom songs" width="190" height="44">', `<img src="../assets/img/logo-${z}.svg" alt="{MARKA}" width="${SHIRINA[z]}" height="44">`);
+  smeni('name="application-name" content="Pesenta"', 'name="application-name" content="{MARKA}"');
+  smeni('web-app-title" content="Pesenta"', 'web-app-title" content="{MARKA}"');
   if (L.shrift) smeni(/(  <link rel="preload"[^\n]*\n)+/, L.shrift.map((s) => `  <link rel="preload" href="../assets/fonts/${s}.woff2" as="font" type="font/woff2" crossorigin>\n`).join(""));
   if (glava) smeni('  <link rel="stylesheet" href="../assets/css/forma.css">\n', () => '  <link rel="stylesheet" href="../assets/css/forma.css">\n' + glava);
 

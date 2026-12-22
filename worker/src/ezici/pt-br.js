@@ -4,14 +4,15 @@
    imena: САМО имена с „Бразилия“. Голото „português“ / „португалски“ е на pt.js и не се слага тук. */
 const golyama = (s) => { const t = String(s || ""); return t.charAt(0).toUpperCase() + t.slice(1); };
 
+import { MARKA, podatelMarka } from "../marka.js";
 export default {
   imena: ["португалски (бразилия)", "бразилски португалски", "português (brasil)", "português do brasil", "portugues do brasil", "português brasileiro"],
-  kasaTekst: "Você está pagando uma música personalizada da Pesenta (no pedido aparece em búlgaro: «Песен по поръчка»). A música chega por e-mail em até 24 horas, ou devolvemos o seu dinheiro. Uma correção é grátis.",
+  kasaTekst: "Você está pagando uma música personalizada do pesenta.bg (no pedido aparece em búlgaro: «Песен по поръчка»). A música chega por e-mail em até 24 horas, ou devolvemos o seu dinheiro. Uma correção é grátis.",
 
-  podatel: "Pesenta",
+  podatel: podatelMarka("pt-br"),
   podzaglavie: "A sua música personalizada",
   /* Подписът е на екипа, без име на човек (задание 11 от 22.12.2026). */
-  pozdrav: "Um abraço,", podpis: "Equipe Pesenta",
+  pozdrav: "Um abraço,", podpis: "Equipe pesenta.bg",
   zdravey: (ime) => ime ? "Oi, " + ime + "!" : "Oi!",
 
   nap1Tema: "A sua música está esperando você 🎶",
@@ -28,13 +29,13 @@ export default {
   butonPlati: "Pagar e começar a música",
   garanciya: "A música chega em até 24 horas após o pagamento, ou devolvemos o seu dinheiro.",
 
-  dokTema: (doc) => "Comprovante " + doc + " – Pesenta",
+  dokTema: (doc) => "Comprovante " + doc + " – " + MARKA["pt-br"],
   dok1: (doc, nomer) => "Recebemos o seu pagamento. Aqui está o comprovante <strong>" + doc + "</strong> do pedido <strong>" + nomer + "</strong>:",
   dokButon: "Abrir o comprovante",
   dok2: "É um comprovante de venda búlgaro, por isso está em búlgaro.",
   dok3: "A música chega neste e-mail em até 24 horas, junto com a letra.",
 
-  vrTema: (nomer, cyala) => (cyala ? "Devolvemos o seu pagamento" : "Devolvemos uma parte do seu pagamento") + " – pedido " + nomer + " – Pesenta",
+  vrTema: (nomer, cyala) => (cyala ? "Devolvemos o seu pagamento" : "Devolvemos uma parte do seu pagamento") + " – pedido " + nomer + " – " + MARKA["pt-br"],
   vr1: (nomer, cyala) => cyala
     ? "O pagamento do pedido <strong>" + nomer + "</strong> foi devolvido por inteiro."
     : "Uma parte do pagamento do pedido <strong>" + nomer + "</strong> foi devolvida.",
@@ -79,10 +80,10 @@ export default {
   },
 
   stranica: {
-    lang: "pt-BR", locale: "pt_BR", marka: "Pesenta",
+    lang: "pt-BR", locale: "pt_BR", marka: MARKA["pt-br"],
     /* za: както горе. ot: с член или притежателно — „os filhos“, „a Júlia“, „seus netos“. */
     za: (za) => "Para " + za, ot: (ot) => "Com carinho: " + golyama(ot),
     opisanie: "Uma música feita de presente. Ouça, leia a letra e baixe.",
-    pusni: (zag) => "Tocar “" + zag + "”", svali: "Baixar", znak: "Música personalizada · pesenta.bg", znakAria: "Pesenta – música personalizada", uslt: "por"
+    pusni: (zag) => "Tocar “" + zag + "”", svali: "Baixar", znak: "Música personalizada · pesenta.bg", znakAria: MARKA["pt-br"] + " – música personalizada", uslt: "por"
   }
 };

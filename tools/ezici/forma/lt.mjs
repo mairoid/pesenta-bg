@@ -7,9 +7,9 @@ export default {
   /* по-къси надписи за плочките; клиентът вижда пълните в списъка от tools/ezici/lt.mjs */
   kusi: { "Литовска танцова песен за празник (фолк-диско с акордеон)": "Šokių muzika" },
   t: {
-    "Order a song | Pesenta": "Užsakyti dainą | Pesenta",
+    "Order a song | Pesenta": "Užsakyti dainą | {MARKA}",
     "A few short questions and your song is ordered: €19.90, ready within 24 hours or your money back.": "Keli trumpi klausimai, ir daina užsakyta: 19,90 €, paruošiame per 24 valandas nuo apmokėjimo arba grąžiname pinigus.",
-    "Skip to content": "Pereiti prie turinio", "Hear samples": "Paklausyti pavyzdžio", "Pesenta — home": "Pesenta – pradžia",
+    "Skip to content": "Pereiti prie turinio", "Hear samples": "Paklausyti pavyzdžio", "Pesenta — home": "{MARKA} – pradžia",
     "Back to the home page": "Į pradžią", "Back": "Atgal", "Progress": "Užsakymo eiga", "1 of 9": "1 iš 9", "of": "iš",
     "Ready within 24 hours — or your money back": "Paruošime per 24 valandas nuo apmokėjimo arba grąžinsime pinigus",
     "One revision is free": "Vienas pataisymas nemokamai",

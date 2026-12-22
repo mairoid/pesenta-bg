@@ -5,7 +5,7 @@ export default [
   {
     key: "rozhden",
     fail: "geburtstagslied-mit-namen.html",
-    title: "Geburtstagslied mit Namen für 19,90 € | Pesenta",
+    title: "Geburtstagslied mit Namen für 19,90 € | {MARKA}",
     opis: "Ein Geburtstagslied mit Namen, Macken und Erinnerungen, auf Deutsch und im Stil Ihrer Wahl. 19,90 €, fertig in 24 Stunden nach Zahlung.",
     ime: "Lied zum Geburtstag",
     h1: 'Ein Geburtstagslied <span class="grad-text">mit Namen</span> und eigener Geschichte',
@@ -73,7 +73,7 @@ export default [
   {
     key: "svatba",
     fail: "persoenliches-hochzeitslied.html",
-    title: "Persönliches Hochzeitslied für das Brautpaar | Pesenta",
+    title: "Persönliches Hochzeitslied für das Brautpaar | {MARKA}",
     opis: "Ein Hochzeitslied mit den Namen des Brautpaars und der Geschichte ihres Kennenlernens. 19,90 €, in 24 Stunden nach Zahlung fertig.",
     ime: "Lied zur Hochzeit",
     h1: 'Ein Hochzeitslied, das <span class="grad-text">nur diesem Paar</span> gehört',
@@ -142,7 +142,7 @@ export default [
   {
     key: "godishnina",
     fail: "lied-zum-hochzeitstag.html",
-    title: "Lied zum Hochzeitstag, silbern bis golden | Pesenta",
+    title: "Lied zum Hochzeitstag, silbern bis golden | {MARKA}",
     opis: "Persönliches Lied zum Hochzeitstag, zur Silberhochzeit oder goldenen Hochzeit: mit Namen und gemeinsamen Jahren. 19,90 €, in 24 Stunden.",
     ime: "Lied zum Hochzeitstag",
     h1: 'Ein Lied zum Hochzeitstag über <span class="grad-text">Ihre gemeinsamen Jahre</span>',
@@ -207,7 +207,7 @@ export default [
   {
     key: "mama",
     fail: "lied-fuer-mama.html",
-    title: "Lied für Mama zum Muttertag oder Geburtstag | Pesenta",
+    title: "Lied für Mama zum Muttertag oder Geburtstag | {MARKA}",
     opis: "Ein persönliches Lied für Mama mit ihren Sprüchen und Ihren Erinnerungen. Zum Muttertag oder einfach so. 19,90 €, in 24 Stunden nach Zahlung.",
     ime: "Lied für Mama",
     h1: 'Ein Lied für Mama, in dem <span class="grad-text">sie sich wiedererkennt</span>',
@@ -272,7 +272,7 @@ export default [
   {
     key: "tatko",
     fail: "lied-fuer-papa.html",
-    title: "Lied für Papa zum Vatertag oder Geburtstag | Pesenta",
+    title: "Lied für Papa zum Vatertag oder Geburtstag | {MARKA}",
     opis: "Ein persönliches Lied für Papa: seine Werkstatt, seine Sprüche, Ihre Geschichten. Zum Vatertag oder Geburtstag, 19,90 €, in 24 Stunden.",
     ime: "Lied für Papa",
     h1: 'Ein Lied für Papa statt <span class="grad-text">noch einem Paar Socken</span>',

@@ -2,9 +2,9 @@
 // без „shrift“. Първият елемент в povodi/stilove е на български: чете го българският автомат.
 export default ({ MEIL, VR }) => ({
   locale: "lv_LV",
-  title: "Dziesma pēc pasūtījuma dāvanai latviešu valodā — 19,90 €, 24 stundās | Pesenta",
+  title: "Dziesma pēc pasūtījuma dāvanai latviešu valodā — 19,90 €, 24 stundās | {MARKA}",
   opis: "Personīga dziesma latviešu valodā pēc jūsu stāsta: ar vārdu, jokiem un atmiņām. 19,90 €, gatava 24 stundu laikā pēc apmaksas vai atmaksāsim naudu. Piedziedājuma fragments bez maksas.",
-  kamSadarjanie: "Uz saturu", nachalo: "Pesenta — sākumlapa", menu: "Izvēlne", nav: "Galvenā navigācija",
+  kamSadarjanie: "Uz saturu", nachalo: "{MARKA} — sākumlapa", menu: "Izvēlne", nav: "Galvenā navigācija",
   navv: [["#primer", "Piemērs"], ["#kak", "Kā tas notiek"], ["#cena", "Cena"], ["#vaprosi", "Jautājumi"]],
   poruchay: "Pasūtīt dziesmu", poruchayKus: "Pasūtīt",
   kicker: "Dāvana, ko dzied pie svētku galda",
@@ -45,17 +45,17 @@ export default ({ MEIL, VR }) => ({
     ["Cik maksā dziesma pēc pasūtījuma?", "19,90 € par veselu dziesmu. Tā ir galīgā cena: vārdi, mūzika, MP3, personīgā lapa ar vāciņu un viens labojums bez maksas. Abonementa nav."],
     ["Cik ātri dziesma būs gatava?", "24 stundu laikā pēc apmaksas, bieži ātrāk. Ja šajā laikā dziesmas nav, atmaksāsim naudu."],
     ["Vai var noklausīties pirms apmaksas?", "Jā. Aizpildiet formu un nospiediet „Vispirms noklausīties fragmentu bez maksas”. Mēs izveidosim dziesmu un nosūtīsim uz e-pastu piedziedājumu, līdz 30 sekundēm. Ja patiks, apmaksājiet un saņemiet visu dziesmu. Viens fragments uz vienu adresi."],
-    ["Vai dziesmu veido mākslīgais intelekts?", "Mūziku un balsi rada mākslīgais intelekts, un tas mums palīdz arī ar vārdiem. Par to runājam atklāti. Pamatā ir jūsu stāsts, un dziesma pie jums aiziet tikai tad, kad to ir apstiprinājis Miro, Pesenta dibinātājs."],
+    ["Vai dziesmu veido mākslīgais intelekts?", "Mūziku un balsi rada mākslīgais intelekts, un tas mums palīdz arī ar vārdiem. Par to runājam atklāti. Pamatā ir jūsu stāsts, un dziesma pie jums aiziet tikai tad, kad to ir apstiprinājis Miro, pesenta.bg dibinātājs."],
     ["Ja nu kāds vārds vai uzsvars izskan nepareizi?", "Septiņu dienu laikā uzrakstiet mums, kurš vārds jālabo, un mēs to izlabosim bez maksas. Esam neliela studija no Bulgārijas, un latviešu valoda nav mūsu dzimtā, tāpēc šādas piezīmes mums ļoti palīdz."],
     ["Kā apmaksāt?", "Drošā Stripe lapā, eiro: ar karti vai citā veidā, ko tā piedāvās (piemēram, PayPal). Uzreiz pēc apmaksas e-pastā saņemsiet pirkuma dokumentu."],
     ["Vai var atgūt naudu?", `Ja dziesma nav atnākusi 24 stundu laikā pēc apmaksas, atmaksāsim visu summu. Kad darbs ar jūsu piekrišanu jau ir sākts, 14 dienu atteikuma tiesības nav spēkā, jo dziesma tiek veidota personīgi jums. Tā vietā ir labojums bez maksas. Sīkāk — ${VR("../en/terms.html", "noteikumos (angļu valodā)")}.`],
     ["Ko drīkst darīt ar dziesmu?", "Dāvināt, atskaņot svētkos, publicēt sociālajos tīklos. Par reklāmu un citu komerciālu izmantošanu vispirms uzrakstiet mums."],
-    ["Kas jūs esat?", "Pesenta ir neliela studija Veliko Tirnovā, Bulgārijā. To vada Miro, un tā strādā ar uzņēmuma BAUFIZIK EOOD starpniecību. Rakstiet uz sales@pesenta.bg, var arī latviski."]
+    ["Kas jūs esat?", "{MARKA} (pesenta.bg) ir neliela studija Veliko Tirnovā, Bulgārijā. To vada Miro, un tā strādā ar uzņēmuma BAUFIZIK EOOD starpniecību. Rakstiet uz sales@pesenta.bg, var arī latviski."]
   ],
   krajH2: "Kam drīz svētki?", krajP: "Pastāstiet par viņu. Vispirms atsūtīsim piedziedājumu, bet izlemsiet pēc tam.",
   fut: "Dziesmas pēc pasūtījuma. Jūsu stāsts, mūsu mūzika.", usloviya: "Noteikumi (angliski)", poveritelnost: "Privātums (angliski)", prava: "Visas tiesības aizsargātas.",
   usluga: "Dziesma pēc pasūtījuma latviešu valodā", uslugaOpis: "Personīga dziesma latviešu valodā pēc klienta stāsta: vārdi, mūzika un ieraksts. Gatava 24 stundu laikā pēc apmaksas, 19,90 €, viens labojums bez maksas.",
-  blagoTitle: "Paldies — Pesenta", blagoOpis: "Jūsu pasūtījums ir saņemts.", blagoH: "Pasūtījums saņemts! 🎶", blagoP: "Paldies! Dziesma atnāks uz jūsu e-pastu 24 stundu laikā pēc apmaksas: MP3 un vārdi.",
+  blagoTitle: "Paldies — {MARKA}", blagoOpis: "Jūsu pasūtījums ir saņemts.", blagoH: "Pasūtījums saņemts! 🎶", blagoP: "Paldies! Dziesma atnāks uz jūsu e-pastu 24 stundu laikā pēc apmaksas: MP3 un vārdi.",
   blagoHok: "Apmaksa ir saņemta! 🎶", blagoPok: "Paldies! Esam saņēmuši apmaksu un sākam darbu. Pirkuma dokuments jau ir ceļā uz jūsu e-pastu. Dziesma atnāks 24 stundu laikā: MP3 un vārdi.",
   dokCh: "Sagatavojam pirkuma dokumentu…", dokB: "Atvērt pirkuma dokumentu", dokH: "Tas ir Bulgārijas fiskālais dokuments, tāpēc tas ir bulgāru valodā.", dokK: `Dokuments atnāks uz jūsu e-pastu. Ja tā nav, rakstiet uz ${MEIL}.`, nazad: "← Uz sākumlapu",
   pishi: "Rakstiet mums",

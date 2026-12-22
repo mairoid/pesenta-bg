@@ -2,9 +2,9 @@
 // Същите ключове като EZICI.ru в tools/ezici-stranici.mjs, без shrift. Примерът (Marek от Olsztyn) е измислен.
 export default ({ MEIL, VR }) => ({
   locale: "pl_PL",
-  title: "Piosenka na zamówienie po polsku – 19,90 €, w 24 godziny | Pesenta",
+  title: "Piosenka na zamówienie po polsku – 19,90 €, w 24 godziny | {MARKA}",
   opis: "Piosenka na prezent po polsku, napisana z Państwa historii: z imionami, humorem i wspomnieniami. 19,90 €, gotowa w 24 godziny od zapłaty albo zwrot pieniędzy. Fragment refrenu za darmo.",
-  kamSadarjanie: "Przejdź do treści", nachalo: "Pesenta – strona główna", menu: "Menu", nav: "Nawigacja główna",
+  kamSadarjanie: "Przejdź do treści", nachalo: "{MARKA} – strona główna", menu: "Menu", nav: "Nawigacja główna",
   navv: [["#primer", "Przykład"], ["#kak", "Jak to działa"], ["#cena", "Cena"], ["#vaprosi", "Pytania"]],
   poruchay: "Zamów piosenkę", poruchayKus: "Zamów",
   kicker: "Prezent, przy którym śpiewają wszyscy",
@@ -45,17 +45,17 @@ export default ({ MEIL, VR }) => ({
     ["Ile kosztuje piosenka na zamówienie?", "19,90 € za całą piosenkę. To cena końcowa: tekst, muzyka, MP3, osobna strona z okładką i jedna bezpłatna poprawka. Nie ma żadnego abonamentu."],
     ["Jak szybko piosenka będzie gotowa?", "W 24 godziny od zapłaty, często szybciej. Jeśli do tego czasu piosenka nie dotrze, zwracamy pieniądze."],
     ["Czy mogę posłuchać przed zapłatą?", "Tak. Proszę wypełnić formularz i kliknąć „Najpierw posłucham fragmentu za darmo”. Zrobimy piosenkę i wyślemy e-mailem refren, do 30 sekund. Jeśli się spodoba, płacą Państwo i dostają całą piosenkę. Jeden fragment na adres."],
-    ["Czy piosenkę tworzy sztuczna inteligencja?", "Muzykę i głos generuje sztuczna inteligencja, pomaga nam też przy tekście. Mówimy o tym otwarcie. Podstawą jest Państwa historia, a piosenka trafia do Państwa dopiero wtedy, gdy zatwierdzi ją Miro, założyciel Pesenty."],
+    ["Czy piosenkę tworzy sztuczna inteligencja?", "Muzykę i głos generuje sztuczna inteligencja, pomaga nam też przy tekście. Mówimy o tym otwarcie. Podstawą jest Państwa historia, a piosenka trafia do Państwa dopiero wtedy, gdy zatwierdzi ją Miro, założyciel pesenta.bg."],
     ["A jeśli imię albo akcent zabrzmi źle?", "Proszę napisać do nas w ciągu 7 dni, które słowo poprawić, a zrobimy to bezpłatnie. Jesteśmy małym studiem z Bułgarii i polski nie jest naszym językiem ojczystym, dlatego takie uwagi bardzo nam pomagają."],
     ["Jak mogę zapłacić?", "Na bezpiecznej stronie Stripe, w euro: kartą albo inną metodą płatności, która jest tam dostępna. Zaraz po zapłacie dostaną Państwo e-mailem dowód zakupu."],
     ["Czy dostanę zwrot pieniędzy?", `Jeśli piosenka nie dotrze w 24 godziny od zapłaty, zwracamy całą kwotę. Gdy praca zaczęła się już za Państwa zgodą, 14-dniowe prawo odstąpienia od umowy nie przysługuje, bo piosenka powstaje specjalnie dla Państwa. W zamian jest jedna bezpłatna poprawka. Szczegóły są w ${VR("../en/terms.html", "regulaminie (po angielsku)")}.`],
     ["Co mogę zrobić z piosenką?", "Podarować, puścić na przyjęciu, udostępnić w mediach społecznościowych. W sprawie reklamy i innego komercyjnego wykorzystania proszę najpierw do nas napisać."],
-    ["Kim jesteście?", "Pesenta to małe studio z Wielkiego Tyrnowa w Bułgarii. Prowadzi je Miro, a działa ono w ramach firmy BAUFIZIK EOOD. Proszę pisać na sales@pesenta.bg, śmiało po polsku."]
+    ["Kim jesteście?", "{MARKA} (pesenta.bg) to małe studio z Wielkiego Tyrnowa w Bułgarii. Prowadzi je Miro, a działa ono w ramach firmy BAUFIZIK EOOD. Proszę pisać na sales@pesenta.bg, śmiało po polsku."]
   ],
   krajH2: "Kto niedługo świętuje?", krajP: "Proszę nam o tym opowiedzieć. Najpierw refren, potem decyzja.",
   fut: "Piosenki na zamówienie. Państwa historia, nasza muzyka.", usloviya: "Regulamin (po angielsku)", poveritelnost: "Polityka prywatności (po angielsku)", prava: "Wszelkie prawa zastrzeżone.",
   usluga: "Piosenka na zamówienie po polsku", uslugaOpis: "Piosenka na zamówienie po polsku z historii klienta: tekst, muzyka i nagranie. Gotowa w 24 godziny od zapłaty, 19,90 €, jedna bezpłatna poprawka.",
-  blagoTitle: "Dziękujemy – Pesenta", blagoOpis: "Zamówienie zostało przyjęte.", blagoH: "Zamówienie przyjęte! 🎶", blagoP: "Dziękujemy! Piosenka przyjdzie e-mailem w 24 godziny od zapłaty: MP3 i tekst.",
+  blagoTitle: "Dziękujemy – {MARKA}", blagoOpis: "Zamówienie zostało przyjęte.", blagoH: "Zamówienie przyjęte! 🎶", blagoP: "Dziękujemy! Piosenka przyjdzie e-mailem w 24 godziny od zapłaty: MP3 i tekst.",
   blagoHok: "Płatność otrzymana! 🎶", blagoPok: "Dziękujemy! Otrzymaliśmy płatność i bierzemy się do pracy. Dowód zakupu jest już w drodze na Państwa adres e-mail. Piosenka przyjdzie w ciągu 24 godzin: MP3 i tekst.",
   dokCh: "Przygotowujemy dowód zakupu…", dokB: "Otwórz dowód zakupu", dokH: "To bułgarski paragon fiskalny, dlatego jest po bułgarsku.", dokK: `Dowód zakupu przyjdzie e-mailem. Jeśli nie dotrze, proszę napisać na ${MEIL}.`, nazad: "← Strona główna",
   pishi: "Proszę do nas napisać",

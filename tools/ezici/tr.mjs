@@ -4,9 +4,9 @@
 // Няма въпрос за изкуствен интелект (по заданието); вместо него пише честно, че гласът не е запис на певец.
 export default ({ MEIL, VR }) => ({
   locale: "tr_TR",
-  title: "Kişiye özel şarkı hediyesi, 19,90 € | Pesenta",
+  title: "Kişiye özel şarkı hediyesi, 19,90 € | {MARKA}",
   opis: "Sizin hikâyenizden Türkçe bir şarkı: ismiyle, esprisiyle, anılarıyla. Ödemeden sonra 24 saat içinde hazır. Nakarattan kısa bir bölüm ücretsiz.",
-  kamSadarjanie: "İçeriğe geç", nachalo: "Pesenta – Ana sayfa", menu: "Menü", nav: "Ana menü",
+  kamSadarjanie: "İçeriğe geç", nachalo: "{MARKA} – Ana sayfa", menu: "Menü", nav: "Ana menü",
   navv: [["#primer", "Örnek"], ["#kak", "Nasıl yapılır?"], ["#cena", "Fiyat"], ["#vaprosi", "Sorular"]],
   poruchay: "Şarkı siparişi ver", poruchayKus: "Sipariş ver",
   kicker: "Herkesin birlikte söylediği hediye",
@@ -52,12 +52,12 @@ export default ({ MEIL, VR }) => ({
     ["Nasıl öderim?", "Stripe’ın güvenli sayfasında, euro ile: kartla veya o sayfada size sunulan başka bir yöntemle. Kartınız Türkiye’dense yurt dışı internet alışverişine açık olması gerekebilir; bunu bankanızın uygulamasından kontrol edebilirsiniz. Satış belgesi ödemeden sonra e-postayla gelir."],
     ["Paramı geri alabilir miyim?", `Şarkı ödemeden sonra 24 saat içinde gelmezse tutarın tamamını iade ederiz. Onayınızla çalışmaya başladıktan sonra 14 günlük cayma hakkı geçerli olmaz, çünkü şarkı size özel hazırlanır. Buna karşılık bir düzeltme ücretsizdir. Ayrıntılar ${VR("../en/terms.html", "kullanım koşullarında (İngilizce)")}.`],
     ["Şarkıyla neler yapabilirim?", "Hediye edebilir, kutlamada çalabilir, sosyal medyada paylaşabilirsiniz. Reklam ve başka ticari kullanımlar için lütfen önce bize yazın."],
-    ["Siz kimsiniz?", "Pesenta, Bulgaristan’ın Veliko Tırnovo şehrinde küçük bir stüdyodur. Şirketimiz BAUFIZIK EOOD. Bize sales@pesenta.bg adresinden Türkçe yazabilirsiniz."]
+    ["Siz kimsiniz?", "{MARKA} (pesenta.bg), Bulgaristan’ın Veliko Tırnovo şehrinde küçük bir stüdyodur. Şirketimiz BAUFIZIK EOOD. Bize sales@pesenta.bg adresinden Türkçe yazabilirsiniz."]
   ],
   krajH2: "Yakında kimin özel günü var?", krajP: "Bize onu anlatın. Önce nakaratı dinleyin, sonra karar verin.",
   fut: "Kişiye özel şarkılar. Hikâye sizden, müzik bizden.", usloviya: "Kullanım koşulları (İngilizce)", poveritelnost: "Gizlilik politikası (İngilizce)", prava: "Tüm hakları saklıdır.",
   usluga: "Kişiye özel Türkçe şarkı", uslugaOpis: "Müşterinin hikâyesinden kişiye özel Türkçe şarkı: söz, müzik ve kayıt. Ödemeden sonra 24 saat içinde hazır, 19,90 €, bir düzeltme ücretsiz.",
-  blagoTitle: "Teşekkürler – Pesenta", blagoOpis: "Siparişiniz alındı.", blagoH: "Siparişiniz alındı! 🎶", blagoP: "Teşekkür ederiz! Şarkı, ödemeden sonra 24 saat içinde e-postayla gelir: MP3 ve şarkı sözleri.",
+  blagoTitle: "Teşekkürler – {MARKA}", blagoOpis: "Siparişiniz alındı.", blagoH: "Siparişiniz alındı! 🎶", blagoP: "Teşekkür ederiz! Şarkı, ödemeden sonra 24 saat içinde e-postayla gelir: MP3 ve şarkı sözleri.",
   blagoHok: "Ödemeniz alındı! 🎶", blagoPok: "Teşekkür ederiz! Ödemeniz bize ulaştı, çalışmaya başlıyoruz. Satış belgesi e-posta adresinize doğru yola çıktı. Şarkı 24 saat içinde gelir: MP3 ve şarkı sözleri.",
   dokCh: "Satış belgesi hazırlanıyor…", dokB: "Satış belgesini aç", dokH: "Bu bir Bulgar satış belgesidir, bu yüzden Bulgarcadır.", dokK: `Satış belgesi e-postayla gelir. Gelmezse şu adrese yazın: ${MEIL}.`, nazad: "← Ana sayfaya dön",
   pishi: "Bize yazın",

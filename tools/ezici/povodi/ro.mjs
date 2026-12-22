@@ -4,7 +4,7 @@ export default [
   {
     key: "rozhden",
     fail: "cantec-personalizat-zi-de-nastere.html",
-    title: "Cântec personalizat de ziua de naștere, 19,90 € | Pesenta",
+    title: "Cântec personalizat de ziua de naștere, 19,90 € | {MARKA}",
     opis: "Un cântec de ziua de naștere cu numele și poveștile sărbătoritului. 19,90 €, gata în 24 de ore de la plată. Ascultați întâi gratuit un fragment din refren.",
     ime: "Cântec de ziua de naștere",
     zagPovodi: "Un cântec pentru fiecare ocazie",

@@ -6,9 +6,9 @@ export default {
   /* по-къси надписи за плочките; клиентът вижда пълните в списъка от tools/ezici-stranici.mjs */
   kusi: { "Гръцко лаико (бузуки)": "Λαϊκό", "Гръцка народна музика (кларино и лауто)": "Παραδοσιακό", "Детска песен": "Παιδικό" },
   t: {
-    "Order a song | Pesenta": "Παραγγελία τραγουδιού | Pesenta",
+    "Order a song | Pesenta": "Παραγγελία τραγουδιού | {MARKA}",
     "A few short questions and your song is ordered: €19.90, ready within 24 hours or your money back.": "Λίγες σύντομες ερωτήσεις και το τραγούδι σας παραγγέλθηκε: 19,90 €, έτοιμο σε 24 ώρες από την πληρωμή ή επιστροφή χρημάτων.",
-    "Skip to content": "Στο περιεχόμενο", "Hear samples": "Ακούστε ένα δείγμα", "Pesenta — home": "Pesenta – αρχική",
+    "Skip to content": "Στο περιεχόμενο", "Hear samples": "Ακούστε ένα δείγμα", "Pesenta — home": "{MARKA} – αρχική",
     "Back to the home page": "Αρχική σελίδα", "Back": "Πίσω", "Progress": "Πρόοδος", "1 of 9": "1 από 9", "of": "από",
     "Ready within 24 hours — or your money back": "Έτοιμο σε 24 ώρες από την πληρωμή, αλλιώς επιστροφή χρημάτων",
     "One revision is free": "Μία διόρθωση δωρεάν",

@@ -2,9 +2,9 @@
 // Същите ключове като EZICI.ru в tools/ezici-stranici.mjs, без shrift. Примерът (Nelu от Sibiu) е измислен.
 export default ({ MEIL, VR }) => ({
   locale: "ro_RO",
-  title: "Cântec personalizat cadou, în română – 19,90 €, gata în 24 de ore | Pesenta",
+  title: "Cântec personalizat cadou, în română – 19,90 €, gata în 24 de ore | {MARKA}",
   opis: "Un cântec personalizat în limba română, făcut din povestea dumneavoastră: cu nume, umor și amintiri. 19,90 €, gata în 24 de ore de la plată sau primiți banii înapoi. Ascultați gratuit un fragment din refren.",
-  kamSadarjanie: "Salt la conținut", nachalo: "Pesenta – pagina principală", menu: "Meniu", nav: "Navigare principală",
+  kamSadarjanie: "Salt la conținut", nachalo: "{MARKA} – pagina principală", menu: "Meniu", nav: "Navigare principală",
   navv: [["#primer", "Exemplu"], ["#kak", "Cum funcționează"], ["#cena", "Preț"], ["#vaprosi", "Întrebări"]],
   poruchay: "Comandați un cântec", poruchayKus: "Comandați",
   kicker: "Cadoul pe care îl cântă toată lumea",
@@ -45,17 +45,17 @@ export default ({ MEIL, VR }) => ({
     ["Cât costă un cântec personalizat?", "19,90 € pentru cântecul întreg. Este prețul final: versuri, muzică, MP3, o pagină proprie cu copertă și o corectură gratuită. Nu există abonament."],
     ["Cât de repede este gata cântecul?", "În 24 de ore de la plată, adesea mai devreme. Dacă până atunci cântecul nu a ajuns, primiți banii înapoi."],
     ["Pot să ascult ceva înainte să plătesc?", "Da. Completați formularul și apăsați pe „Întâi ascult gratuit un fragment”. Facem cântecul și vă trimitem refrenul pe e-mail, până la 30 de secunde. Dacă vă place, plătiți și primiți cântecul întreg. Un singur fragment pentru fiecare adresă."],
-    ["Cântecul este făcut de inteligența artificială?", "Muzica și vocea sunt create de inteligența artificială, care ne ajută și la versuri. O spunem deschis. La bază stă povestea dumneavoastră, iar cântecul pleacă spre dumneavoastră abia după ce l-a aprobat Miro, fondatorul Pesenta."],
+    ["Cântecul este făcut de inteligența artificială?", "Muzica și vocea sunt create de inteligența artificială, care ne ajută și la versuri. O spunem deschis. La bază stă povestea dumneavoastră, iar cântecul pleacă spre dumneavoastră abia după ce l-a aprobat Miro, fondatorul pesenta.bg."],
     ["Și dacă un nume sau un accent sună greșit?", "Scrieți-ne în termen de 7 zile ce cuvânt trebuie corectat și îl refacem gratuit. Suntem un studio mic din Bulgaria și româna nu este limba noastră maternă, de aceea astfel de observații ne ajută mult."],
     ["Cum plătesc?", "Pe pagina securizată Stripe, în euro: cu cardul sau cu altă metodă de plată oferită acolo. Imediat după plată primiți bonul pe e-mail."],
     ["Îmi primesc banii înapoi?", `Dacă nu primiți cântecul în 24 de ore de la plată, vă returnăm întreaga sumă. Dacă lucrul a început deja cu acordul dumneavoastră, dreptul de retragere de 14 zile nu se mai aplică, deoarece cântecul este făcut special pentru dumneavoastră. În schimb, aveți o corectură gratuită. Detaliile sunt în ${VR("../en/terms.html", "Termeni și condiții (în engleză)")}.`],
     ["Ce pot face cu cântecul?", "Îl puteți dărui, pune la petrecere, distribui pe rețelele de socializare. Pentru reclame și alte utilizări comerciale, scrieți-ne, vă rugăm, înainte."],
-    ["Cine sunteți?", "Pesenta este un studio mic din Veliko Tărnovo, Bulgaria. Îl conduce Miro, iar firma din spate este BAUFIZIK EOOD. Scrieți-ne la sales@pesenta.bg, cu plăcere și în română."]
+    ["Cine sunteți?", "{MARKA} (pesenta.bg) este un studio mic din Veliko Tărnovo, Bulgaria. Îl conduce Miro, iar firma din spate este BAUFIZIK EOOD. Scrieți-ne la sales@pesenta.bg, cu plăcere și în română."]
   ],
   krajH2: "Cine sărbătorește în curând?", krajP: "Povestiți-ne. Întâi ascultați refrenul, apoi hotărâți.",
   fut: "Cântece personalizate. Povestea dumneavoastră, muzica noastră.", usloviya: "Termeni și condiții (engleză)", poveritelnost: "Confidențialitate (engleză)", prava: "Toate drepturile rezervate.",
   usluga: "Cântec personalizat în română", uslugaOpis: "Un cântec personalizat în limba română, din povestea clientului: versuri, muzică și înregistrare. Gata în 24 de ore de la plată, 19,90 €, o corectură gratuită.",
-  blagoTitle: "Vă mulțumim – Pesenta", blagoOpis: "Comanda dumneavoastră a fost primită.", blagoH: "Comanda a fost primită! 🎶", blagoP: "Vă mulțumim! Cântecul vine pe e-mail în 24 de ore de la plată: MP3 și versuri.",
+  blagoTitle: "Vă mulțumim – {MARKA}", blagoOpis: "Comanda dumneavoastră a fost primită.", blagoH: "Comanda a fost primită! 🎶", blagoP: "Vă mulțumim! Cântecul vine pe e-mail în 24 de ore de la plată: MP3 și versuri.",
   blagoHok: "Plata a fost primită! 🎶", blagoPok: "Vă mulțumim! Am primit plata și ne apucăm de lucru. Bonul este deja în drum spre adresa dumneavoastră de e-mail. Cântecul vine în cel mult 24 de ore: MP3 și versuri.",
   dokCh: "Se pregătește bonul…", dokB: "Deschideți bonul", dokH: "Este un bon fiscal bulgăresc, de aceea este în limba bulgară.", dokK: `Bonul vine pe e-mail. Dacă nu ajunge, scrieți-ne la ${MEIL}.`, nazad: "← La pagina principală",
   pishi: "Scrieți-ne",

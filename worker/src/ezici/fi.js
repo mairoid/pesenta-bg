@@ -6,11 +6,12 @@
    Но „за кого“ се скланя с редуване на съгласните (Pekka → Pekalle, Matti → Matille, äiti → äidille)
    и не се познава от именителния без грешки — затова „za“ идва вече склонено от автомата
    (виж над dostavka). Кавичките са финските ”…” (един и същ знак отпред и отзад). */
+import { MARKA, podatelMarka } from "../marka.js";
 export default {
   imena: ["фински", "suomi", "suomeksi", "suomen kieli"],
-  kasaTekst: "Maksatte Pesentalta tilaamanne laulun (tilauksessa se lukee bulgariaksi: «Песен по поръчка»). Laulu tulee sähköpostiinne 24 tunnin kuluessa, tai saatte rahanne takaisin. Yksi korjaus on maksuton.",
+  kasaTekst: "Maksatte pesenta.bg:ltä tilaamanne laulun (tilauksessa se lukee bulgariaksi: «Песен по поръчка»). Laulu tulee sähköpostiinne 24 tunnin kuluessa, tai saatte rahanne takaisin. Yksi korjaus on maksuton.",
 
-  podatel: "Pesenta",
+  podatel: podatelMarka("fi"),
   podzaglavie: "Oma laulunne",
   pozdrav: "Ystävällisin terveisin", podpis: "Miro",
   zdravey: (ime) => ime ? "Hei " + ime + "!" : "Hei!",
@@ -29,13 +30,13 @@ export default {
   butonPlati: "Maksan, ja laulu lähtee tekoon",
   garanciya: "Laulu on teillä 24 tunnin kuluessa maksusta – tai saatte rahanne takaisin.",
 
-  dokTema: (doc) => "Ostokuitti " + doc + " – Pesenta",
+  dokTema: (doc) => "Ostokuitti " + doc + " – " + MARKA.fi,
   dok1: (doc, nomer) => "Saimme maksunne. Tässä on ostokuitti <strong>" + doc + "</strong> tilaukseen <strong>" + nomer + "</strong>:",
   dokButon: "Avaa kuitti",
   dok2: "Kuitti on bulgarialainen kassakuitti, siksi se on bulgariaksi.",
   dok3: "Laulu tulee tähän osoitteeseen 24 tunnin kuluessa, sanojen kanssa.",
 
-  vrTema: (nomer, cyala) => (cyala ? "Palautimme maksunne" : "Palautimme osan maksustanne") + " – tilaus " + nomer + " – Pesenta",
+  vrTema: (nomer, cyala) => (cyala ? "Palautimme maksunne" : "Palautimme osan maksustanne") + " – tilaus " + nomer + " – " + MARKA.fi,
   vr1: (nomer, cyala) => cyala
     ? "Tilauksen <strong>" + nomer + "</strong> maksu on palautettu kokonaan."
     : "Osa tilauksen <strong>" + nomer + "</strong> maksusta on palautettu.",
@@ -83,11 +84,11 @@ export default {
   },
 
   stranica: {
-    lang: "fi", locale: "fi_FI", marka: "Pesenta",
+    lang: "fi", locale: "fi_FI", marka: MARKA.fi,
     /* za: алатив („Pekalle“, „äidille“ → „Äidille“). ot: името на подарителя в именителен; „от Х“ на
        фински иска падеж (Liisalta), затова е „Terveisin Liisa“ — върви и за няколко души („Terveisin lapset“). */
     za: (za) => String(za).charAt(0).toUpperCase() + String(za).slice(1), ot: (ot) => "Terveisin " + ot,
     opisanie: "Laulu lahjaksi. Kuunnelkaa se, lukekaa sanat ja ladatkaa se itsellenne.",
-    pusni: (zag) => "Toista ”" + zag + "”", svali: "Lataa", znak: "Oma laulu · pesenta.bg", znakAria: "Pesenta – oma laulu", uslt: "fin"
+    pusni: (zag) => "Toista ”" + zag + "”", svali: "Lataa", znak: "Oma laulu · pesenta.bg", znakAria: MARKA.fi + " – oma laulu", uslt: "fin"
   }
 };

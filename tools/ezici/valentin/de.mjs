@@ -3,7 +3,7 @@
 export default {
   key: "valentin",
   fail: "lied-zum-valentinstag.html",
-  title: "Lied zum Valentinstag mit Namen, 19,90 € | Pesenta",
+  title: "Lied zum Valentinstag mit Namen, 19,90 € | {MARKA}",
   opis: "Ein Liebeslied zum Valentinstag, mit Namen und Ihrer eigenen Geschichte. 19,90 €, fertig in 24 Stunden nach Zahlung. Den Refrain hören Sie vorher gratis.",
   ime: "Lied zum Valentinstag",
   povodIme: "Valentinstag",

@@ -2,11 +2,12 @@
    Същите ключове като T.ru в worker/src/ezici.js, плюс kasaTekst и imena. Чисти данни, без мрежа.
    Обръщението е на „Sie“. Немският не скланя собствените имена след „für“ и при поздрав,
    затова zdravey ползва името, както го дава формата (именителен падеж). */
+import { MARKA, podatelMarka } from "../marka.js";
 export default {
   imena: ["немски", "deutsch"],
-  kasaTekst: "Sie bezahlen ein persönliches Lied von Pesenta (in der Bestellung steht es auf Bulgarisch: «Песен по поръчка»). Das Lied kommt innerhalb von 24 Stunden per E-Mail, sonst bekommen Sie Ihr Geld zurück. Eine Korrektur ist kostenlos.",
+  kasaTekst: "Sie bezahlen ein persönliches Lied von pesenta.bg (in der Bestellung steht es auf Bulgarisch: «Песен по поръчка»). Das Lied kommt innerhalb von 24 Stunden per E-Mail, sonst bekommen Sie Ihr Geld zurück. Eine Korrektur ist kostenlos.",
 
-  podatel: "Pesenta",
+  podatel: podatelMarka("de"),
   podzaglavie: "Ihr persönliches Lied",
   /* В немско писмо след поздрава накрая няма запетая. */
   pozdrav: "Herzliche Grüße", podpis: "Miro",
@@ -26,13 +27,13 @@ export default {
   butonPlati: "Bezahlen und Lied starten",
   garanciya: "Das Lied ist innerhalb von 24 Stunden nach Zahlung bei Ihnen – oder Sie bekommen Ihr Geld zurück.",
 
-  dokTema: (doc) => "Kaufbeleg " + doc + " – Pesenta",
+  dokTema: (doc) => "Kaufbeleg " + doc + " – " + MARKA.de,
   dok1: (doc, nomer) => "Wir haben Ihre Zahlung erhalten. Hier ist der Kaufbeleg <strong>" + doc + "</strong> zur Bestellung <strong>" + nomer + "</strong>:",
   dokButon: "Kaufbeleg öffnen",
   dok2: "Das ist ein bulgarischer Kassenbeleg, deshalb ist er auf Bulgarisch.",
   dok3: "Das Lied kommt innerhalb von 24 Stunden an diese Adresse, zusammen mit dem Liedtext.",
 
-  vrTema: (nomer, cyala) => (cyala ? "Wir haben Ihre Zahlung erstattet" : "Wir haben einen Teil Ihrer Zahlung erstattet") + " – Bestellung " + nomer + " – Pesenta",
+  vrTema: (nomer, cyala) => (cyala ? "Wir haben Ihre Zahlung erstattet" : "Wir haben einen Teil Ihrer Zahlung erstattet") + " – Bestellung " + nomer + " – " + MARKA.de,
   vr1: (nomer, cyala) => cyala
     ? "Die Zahlung zur Bestellung <strong>" + nomer + "</strong> wurde vollständig erstattet."
     : "Ein Teil der Zahlung zur Bestellung <strong>" + nomer + "</strong> wurde erstattet.",
@@ -79,10 +80,10 @@ export default {
   },
 
   stranica: {
-    lang: "de", locale: "de_DE", marka: "Pesenta",
+    lang: "de", locale: "de_DE", marka: MARKA.de,
     /* za: винителен падеж без предлог („Für meinen Mann“, „Für Jürgen“). ot: дателен след „von“; името не се променя. */
     za: (za) => "Für " + za, ot: (ot) => "von " + ot,
     opisanie: "Ein Lied als Geschenk. Hören Sie es an, lesen Sie den Text und laden Sie es herunter.",
-    pusni: (zag) => "„" + zag + "“ abspielen", svali: "Herunterladen", znak: "Persönliches Lied · pesenta.bg", znakAria: "Pesenta – persönliches Lied", uslt: "deu"
+    pusni: (zag) => "„" + zag + "“ abspielen", svali: "Herunterladen", znak: "Persönliches Lied · pesenta.bg", znakAria: MARKA.de + " – persönliches Lied", uslt: "deu"
   }
 };

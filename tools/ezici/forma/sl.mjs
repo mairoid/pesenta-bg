@@ -6,9 +6,9 @@ export default {
   /* по-къси надписи за плочките; клиентът вижда пълните в списъка от tools/ezici/sl.mjs */
   kusi: { "Словенска народно-забавна музика (алпийска полка с диатонична хармоника, кларинет и тромпет)": "Narodno-zabavna", "Акустична китара": "Ob kitari", "Далматинска песен (клапа, мандолина)": "Dalmatinska", "Детска песен": "Otroška" },
   t: {
-    "Order a song | Pesenta": "Naročite pesem | Pesenta",
+    "Order a song | Pesenta": "Naročite pesem | {MARKA}",
     "A few short questions and your song is ordered: €19.90, ready within 24 hours or your money back.": "Nekaj kratkih vprašanj in pesem je naročena: 19,90 €, pripravljena v 24 urah po plačilu ali vam vrnemo denar.",
-    "Skip to content": "Na vsebino", "Hear samples": "Poslušajte primer", "Pesenta — home": "Pesenta – domača stran",
+    "Skip to content": "Na vsebino", "Hear samples": "Poslušajte primer", "Pesenta — home": "{MARKA} – domača stran",
     "Back to the home page": "Nazaj na domačo stran", "Back": "Nazaj", "Progress": "Napredek", "1 of 9": "1 od 9", "of": "od",
     "Ready within 24 hours — or your money back": "Pripravljena v 24 urah po plačilu ali vam vrnemo denar",
     "One revision is free": "En popravek je brezplačen",

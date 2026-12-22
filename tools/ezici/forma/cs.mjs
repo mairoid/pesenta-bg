@@ -6,9 +6,9 @@ export default {
   /* по-къси надписи за плочките; клиентът вижда пълните в списъка от tools/ezici/cs.mjs */
   kusi: { "Детска песен": "Dětská" },
   t: {
-    "Order a song | Pesenta": "Objednat písničku | Pesenta",
+    "Order a song | Pesenta": "Objednat písničku | {MARKA}",
     "A few short questions and your song is ordered: €19.90, ready within 24 hours or your money back.": "Pár krátkých otázek a písnička je objednaná: 19,90 €, hotová do 24 hodin od zaplacení, jinak vrátíme peníze.",
-    "Skip to content": "Přeskočit na obsah", "Hear samples": "Poslechnout ukázku", "Pesenta — home": "Pesenta – úvod",
+    "Skip to content": "Přeskočit na obsah", "Hear samples": "Poslechnout ukázku", "Pesenta — home": "{MARKA} – úvod",
     "Back to the home page": "Zpět na úvod", "Back": "Zpět", "Progress": "Průběh", "1 of 9": "1 z 9", "of": "z",
     "Ready within 24 hours — or your money back": "Hotová do 24 hodin od zaplacení, jinak vrátíme peníze",
     "One revision is free": "Jedna oprava je zdarma",

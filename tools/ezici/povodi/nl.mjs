@@ -4,7 +4,7 @@ export default [
   {
     key: "rozhden",
     fail: "verjaardagslied-laten-maken.html",
-    title: "Verjaardagslied laten maken met naam, € 19,90 | Pesenta",
+    title: "Verjaardagslied laten maken met naam, € 19,90 | {MARKA}",
     opis: "Een eigen verjaardagslied met de naam, de grapjes en de verhalen van de jarige. € 19,90, klaar binnen 24 uur na betaling. Het refrein hoort u eerst gratis.",
     ime: "Verjaardagslied",
     zagPovodi: "Een lied voor elke gelegenheid",

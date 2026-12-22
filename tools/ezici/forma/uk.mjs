@@ -7,9 +7,9 @@ export default {
   /* по-къси надписи за плочките; клиентът вижда пълните в списъка от tools/ezici/uk.mjs */
   kusi: { "Акустична китара": "Під гітару", "Украинска народна музика (троисти музики: цигулка, цимбали и бубон)": "Народна" },
   t: {
-    "Order a song | Pesenta": "Замовити пісню | Pesenta",
+    "Order a song | Pesenta": "Замовити пісню | {MARKA}",
     "A few short questions and your song is ordered: €19.90, ready within 24 hours or your money back.": "Кілька коротких запитань, і пісню замовлено: 19,90 €, готова за 24 години після оплати або повернемо гроші.",
-    "Skip to content": "До змісту", "Hear samples": "Послухати приклад", "Pesenta — home": "Pesenta – головна",
+    "Skip to content": "До змісту", "Hear samples": "Послухати приклад", "Pesenta — home": "{MARKA} – головна",
     "Back to the home page": "На головну", "Back": "Назад", "Progress": "Хід замовлення", "1 of 9": "1 з 9", "of": "з",
     "Ready within 24 hours — or your money back": "Готова за 24 години після оплати, інакше повернемо гроші",
     "One revision is free": "Одне виправлення безкоштовно",

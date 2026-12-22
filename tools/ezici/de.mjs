@@ -2,9 +2,9 @@
 // Същите ключове като EZICI.ru в tools/ezici-stranici.mjs, без shrift. Примерът (Jürgen от Münster) е измислен.
 export default ({ MEIL, VR }) => ({
   locale: "de_DE",
-  title: "Persönliches Lied als Geschenk auf Deutsch – 19,90 €, in 24 Stunden | Pesenta",
+  title: "Persönliches Lied als Geschenk auf Deutsch – 19,90 €, in 24 Stunden | {MARKA}",
   opis: "Ein persönliches Lied auf Deutsch aus Ihrer Geschichte: mit Namen, Witz und Erinnerungen. 19,90 €, fertig in 24 Stunden nach Zahlung oder Geld zurück. Hörprobe vom Refrain gratis.",
-  kamSadarjanie: "Zum Inhalt", nachalo: "Pesenta – Startseite", menu: "Menü", nav: "Hauptnavigation",
+  kamSadarjanie: "Zum Inhalt", nachalo: "{MARKA} – Startseite", menu: "Menü", nav: "Hauptnavigation",
   navv: [["#primer", "Beispiel"], ["#kak", "So geht’s"], ["#cena", "Preis"], ["#vaprosi", "Fragen"]],
   poruchay: "Lied bestellen", poruchayKus: "Bestellen",
   kicker: "Das Geschenk, bei dem alle mitsingen",
@@ -45,17 +45,17 @@ export default ({ MEIL, VR }) => ({
     ["Was kostet ein persönliches Lied?", "19,90 € für das ganze Lied. Das ist der Endpreis: Text, Musik, MP3, eine eigene Seite mit Cover und eine kostenlose Korrektur. Es gibt kein Abo."],
     ["Wie schnell ist das Lied fertig?", "In 24 Stunden nach Zahlung, oft früher. Ist das Lied bis dahin nicht da, bekommen Sie Ihr Geld zurück."],
     ["Kann ich vor dem Bezahlen reinhören?", "Ja. Füllen Sie das Formular aus und klicken Sie auf „Erst gratis eine Hörprobe hören“. Wir machen das Lied und schicken Ihnen den Refrain per E-Mail, bis zu 30 Sekunden. Gefällt er Ihnen, bezahlen Sie und bekommen das ganze Lied. Eine Hörprobe pro Adresse."],
-    ["Macht das Lied eine künstliche Intelligenz?", "Musik und Stimme erzeugt eine KI, und auch beim Text hilft sie uns. Das sagen wir offen. Die Grundlage ist Ihre Geschichte, und das Lied geht erst zu Ihnen, wenn Miro, der Gründer von Pesenta, es freigegeben hat."],
+    ["Macht das Lied eine künstliche Intelligenz?", "Musik und Stimme erzeugt eine KI, und auch beim Text hilft sie uns. Das sagen wir offen. Die Grundlage ist Ihre Geschichte, und das Lied geht erst zu Ihnen, wenn Miro, der Gründer von pesenta.bg, es freigegeben hat."],
     ["Und wenn ein Name oder eine Betonung falsch klingt?", "Schreiben Sie uns innerhalb von 7 Tagen, welches Wort wir korrigieren sollen, und wir machen das kostenlos. Wir sind ein kleines Studio aus Bulgarien und Deutsch ist nicht unsere Muttersprache, deshalb helfen uns solche Hinweise sehr."],
     ["Wie bezahle ich?", "Auf der sicheren Seite von Stripe, in Euro: mit Karte oder einer anderen Zahlungsart, die dort angeboten wird (zum Beispiel PayPal). Gleich nach der Zahlung bekommen Sie den Kaufbeleg per E-Mail."],
     ["Bekomme ich mein Geld zurück?", `Wenn das Lied nicht in 24 Stunden nach Zahlung da ist, erstatten wir den ganzen Betrag. Hat die Arbeit mit Ihrer Zustimmung schon begonnen, gilt das 14-tägige Widerrufsrecht nicht mehr, weil das Lied persönlich für Sie gemacht wird. Dafür gibt es eine kostenlose Korrektur. Einzelheiten stehen in den ${VR("../en/terms.html", "AGB (auf Englisch)")}.`],
     ["Was darf ich mit dem Lied machen?", "Verschenken, auf der Feier abspielen, in sozialen Netzwerken teilen. Für Werbung und andere gewerbliche Nutzung schreiben Sie uns bitte vorher."],
-    ["Wer sind Sie?", "Pesenta ist ein kleines Studio aus Weliko Tarnowo in Bulgarien. Geführt wird es von Miro, betrieben über die Firma BAUFIZIK EOOD. Schreiben Sie uns an sales@pesenta.bg, gern auf Deutsch."]
+    ["Wer sind Sie?", "{MARKA} (pesenta.bg) ist ein kleines Studio aus Weliko Tarnowo in Bulgarien. Geführt wird es von Miro, betrieben über die Firma BAUFIZIK EOOD. Schreiben Sie uns an sales@pesenta.bg, gern auf Deutsch."]
   ],
   krajH2: "Wer feiert bald?", krajP: "Erzählen Sie uns davon. Erst hören Sie den Refrain, dann entscheiden Sie.",
   fut: "Persönliche Lieder. Ihre Geschichte, unsere Musik.", usloviya: "AGB (Englisch)", poveritelnost: "Datenschutz (Englisch)", prava: "Alle Rechte vorbehalten.",
   usluga: "Persönliches Lied auf Deutsch", uslugaOpis: "Ein persönliches Lied auf Deutsch aus der Geschichte des Kunden: Text, Musik und Aufnahme. Fertig in 24 Stunden nach Zahlung, 19,90 €, eine kostenlose Korrektur.",
-  blagoTitle: "Danke – Pesenta", blagoOpis: "Ihre Bestellung ist eingegangen.", blagoH: "Bestellung eingegangen! 🎶", blagoP: "Vielen Dank! Das Lied kommt in 24 Stunden nach Zahlung per E-Mail: MP3 und Liedtext.",
+  blagoTitle: "Danke – {MARKA}", blagoOpis: "Ihre Bestellung ist eingegangen.", blagoH: "Bestellung eingegangen! 🎶", blagoP: "Vielen Dank! Das Lied kommt in 24 Stunden nach Zahlung per E-Mail: MP3 und Liedtext.",
   blagoHok: "Zahlung erhalten! 🎶", blagoPok: "Vielen Dank! Wir haben Ihre Zahlung erhalten und legen los. Der Kaufbeleg ist schon unterwegs zu Ihrer E-Mail-Adresse. Das Lied kommt innerhalb von 24 Stunden: MP3 und Liedtext.",
   dokCh: "Der Kaufbeleg wird erstellt …", dokB: "Kaufbeleg öffnen", dokH: "Das ist ein bulgarischer Kassenbeleg, deshalb ist er auf Bulgarisch.", dokK: `Der Kaufbeleg kommt per E-Mail. Falls er nicht ankommt, schreiben Sie an ${MEIL}.`, nazad: "← Zur Startseite",
   pishi: "Schreiben Sie uns",

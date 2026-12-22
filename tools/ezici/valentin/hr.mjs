@@ -4,7 +4,7 @@ export default {
   key: "valentin",
   povodIme: "Valentinovo",
   fail: "pjesma-za-valentinovo.html",
-  title: "Pjesma za Valentinovo po narudžbi, 19,90 € | Pesenta",
+  title: "Pjesma za Valentinovo po narudžbi, 19,90 € | {MARKA}",
   opis: "Pjesma za Valentinovo s imenom voljene osobe i vašom zgodom. 19,90 €, gotova za 24 sata nakon plaćanja. Isječak refrena čujete besplatno.",
   ime: "Pjesma za Valentinovo",
   h1: 'Pjesma za Valentinovo <span class="grad-text">o vama dvoje</span>, s imenom i pravom zgodom',

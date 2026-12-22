@@ -3,7 +3,7 @@ export default [
   {
     key: "rozhden",
     fail: "kisiye-ozel-dogum-gunu-sarkisi.html",
-    title: "Kişiye özel doğum günü şarkısı, 19,90 € | Pesenta",
+    title: "Kişiye özel doğum günü şarkısı, 19,90 € | {MARKA}",
     opis: "İsmiyle, huylarıyla ve anılarınızla bir doğum günü şarkısı. 19,90 €, ödemeden sonra 24 saat içinde hazır. Nakarattan kısa bir bölüm ücretsiz.",
     ime: "Doğum günü şarkısı",
     zagPovodi: "Her özel güne bir şarkı",

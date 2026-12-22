@@ -4,9 +4,9 @@
 export default {
   ezik: "Турски", locale: "tr-TR", cena: "# €",
   t: {
-    "Order a song | Pesenta": "Şarkı siparişi ver | Pesenta",
+    "Order a song | Pesenta": "Şarkı siparişi ver | {MARKA}",
     "A few short questions and your song is ordered: €19.90, ready within 24 hours or your money back.": "Birkaç kısa soruyu yanıtlayın, şarkınızın siparişi tamam: 19,90 €, ödemeden sonra 24 saat içinde hazır, yoksa paranız iade.",
-    "Skip to content": "İçeriğe geç", "Hear samples": "Örnek dinle", "Pesenta — home": "Pesenta – Ana sayfa",
+    "Skip to content": "İçeriğe geç", "Hear samples": "Örnek dinle", "Pesenta — home": "{MARKA} – Ana sayfa",
     "Back to the home page": "Ana sayfaya dön", "Back": "Geri", "Progress": "İlerleme", "1 of 9": "1 / 9", "of": "/",
     "Ready within 24 hours — or your money back": "Ödemeden sonra 24 saat içinde hazır, yoksa paranız iade",
     "One revision is free": "Bir düzeltme ücretsiz",

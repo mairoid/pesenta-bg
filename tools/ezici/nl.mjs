@@ -2,9 +2,9 @@
 // Същите ключове като EZICI.ru в tools/ezici-stranici.mjs, без shrift. Примерът (Henk от Zwolle) е измислен.
 export default ({ MEIL, VR }) => ({
   locale: "nl_NL",
-  title: "Persoonlijk lied als cadeau in het Nederlands – € 19,90, binnen 24 uur | Pesenta",
+  title: "Persoonlijk lied als cadeau in het Nederlands – € 19,90, binnen 24 uur | {MARKA}",
   opis: "Een persoonlijk lied in het Nederlands, gemaakt van uw verhaal: met namen, humor en herinneringen. € 19,90, klaar binnen 24 uur na betaling of geld terug. Het refrein beluistert u gratis.",
-  kamSadarjanie: "Naar de inhoud", nachalo: "Pesenta – startpagina", menu: "Menu", nav: "Hoofdnavigatie",
+  kamSadarjanie: "Naar de inhoud", nachalo: "{MARKA} – startpagina", menu: "Menu", nav: "Hoofdnavigatie",
   navv: [["#primer", "Voorbeeld"], ["#kak", "Zo werkt het"], ["#cena", "Prijs"], ["#vaprosi", "Vragen"]],
   poruchay: "Lied bestellen", poruchayKus: "Bestellen",
   kicker: "Het cadeau dat iedereen meezingt",
@@ -45,17 +45,17 @@ export default ({ MEIL, VR }) => ({
     ["Wat kost een persoonlijk lied?", "€ 19,90 voor het hele lied. Dat is de eindprijs: tekst, muziek, mp3, een eigen pagina met een hoes en één gratis correctie. Er is geen abonnement."],
     ["Hoe snel is het lied klaar?", "Binnen 24 uur na betaling, vaak eerder. Is het lied er dan nog niet, dan krijgt u uw geld terug."],
     ["Kan ik luisteren voordat ik betaal?", "Ja. Vul het formulier in en klik op “Eerst gratis het refrein horen”. We maken het lied en sturen u het refrein per e-mail, maximaal 30 seconden. Bevalt het, dan betaalt u en krijgt u het hele lied. Eén fragment per adres."],
-    ["Wordt het lied door kunstmatige intelligentie gemaakt?", "De muziek en de stem worden door AI gemaakt, en ook bij de tekst helpt AI ons. Daar zijn we open over. De basis is uw verhaal, en het lied gaat pas naar u als Miro, de oprichter van Pesenta, het heeft goedgekeurd."],
+    ["Wordt het lied door kunstmatige intelligentie gemaakt?", "De muziek en de stem worden door AI gemaakt, en ook bij de tekst helpt AI ons. Daar zijn we open over. De basis is uw verhaal, en het lied gaat pas naar u als Miro, de oprichter van pesenta.bg, het heeft goedgekeurd."],
     ["En als een naam of een klemtoon verkeerd klinkt?", "Schrijf ons binnen 7 dagen welk woord we moeten verbeteren, en we doen dat gratis. We zijn een kleine studio uit Bulgarije en Nederlands is niet onze moedertaal, dus zulke opmerkingen helpen ons enorm."],
     ["Hoe betaal ik?", "Op de beveiligde pagina van Stripe, in euro: met een kaart of met een andere betaalmethode die daar wordt aangeboden. Direct na de betaling krijgt u het aankoopbewijs per e-mail."],
     ["Krijg ik mijn geld terug?", `Als het lied er niet binnen 24 uur na betaling is, betalen we het hele bedrag terug. Is het werk met uw toestemming al begonnen, dan geldt het herroepingsrecht van 14 dagen niet meer, omdat het lied persoonlijk voor u wordt gemaakt. Daar staat één gratis correctie tegenover. De details staan in de ${VR("../en/terms.html", "algemene voorwaarden (in het Engels)")}.`],
     ["Wat mag ik met het lied doen?", "Cadeau geven, op het feest afspelen, delen op sociale media. Voor reclame en ander zakelijk gebruik vragen we u ons eerst te schrijven."],
-    ["Wie zijn jullie?", "Pesenta is een kleine studio uit Veliko Tarnovo in Bulgarije. Miro leidt de studio, het bedrijf erachter is BAUFIZIK EOOD. Schrijf ons op sales@pesenta.bg, gerust in het Nederlands."]
+    ["Wie zijn jullie?", "{MARKA} (pesenta.bg) is een kleine studio uit Veliko Tarnovo in Bulgarije. Miro leidt de studio, het bedrijf erachter is BAUFIZIK EOOD. Schrijf ons op sales@pesenta.bg, gerust in het Nederlands."]
   ],
   krajH2: "Wie is er binnenkort jarig?", krajP: "Vertel het ons. Eerst hoort u het refrein, daarna beslist u.",
   fut: "Persoonlijke liedjes. Uw verhaal, onze muziek.", usloviya: "Algemene voorwaarden (Engels)", poveritelnost: "Privacy (Engels)", prava: "Alle rechten voorbehouden.",
   usluga: "Persoonlijk lied in het Nederlands", uslugaOpis: "Een persoonlijk lied in het Nederlands, gemaakt van het verhaal van de klant: tekst, muziek en opname. Klaar binnen 24 uur na betaling, € 19,90, één gratis correctie.",
-  blagoTitle: "Bedankt – Pesenta", blagoOpis: "Uw bestelling is ontvangen.", blagoH: "Bestelling ontvangen! 🎶", blagoP: "Hartelijk dank! Het lied komt binnen 24 uur na betaling per e-mail: mp3 en songtekst.",
+  blagoTitle: "Bedankt – {MARKA}", blagoOpis: "Uw bestelling is ontvangen.", blagoH: "Bestelling ontvangen! 🎶", blagoP: "Hartelijk dank! Het lied komt binnen 24 uur na betaling per e-mail: mp3 en songtekst.",
   blagoHok: "Betaling ontvangen! 🎶", blagoPok: "Hartelijk dank! We hebben uw betaling ontvangen en gaan aan de slag. Het aankoopbewijs is al onderweg naar uw e-mailadres. Het lied komt binnen 24 uur: mp3 en songtekst.",
   dokCh: "Het aankoopbewijs wordt gemaakt …", dokB: "Aankoopbewijs openen", dokH: "Dit is een Bulgaarse kassabon, daarom is hij in het Bulgaars.", dokK: `Het aankoopbewijs komt per e-mail. Komt het niet aan, schrijf dan naar ${MEIL}.`, nazad: "← Naar de startpagina",
   pishi: "Schrijf ons",

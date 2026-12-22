@@ -2,9 +2,9 @@
 // Същите ключове като EZICI.ru в tools/ezici-stranici.mjs, без shrift. Примерът (Henrik от Odense) е измислен.
 export default ({ MEIL, VR }) => ({
   locale: "da_DK",
-  title: "Personlig sang på dansk som gave – 19,90 €, klar på 24 timer | Pesenta",
+  title: "Personlig sang på dansk som gave – 19,90 €, klar på 24 timer | {MARKA}",
   opis: "En personlig sang på dansk ud fra din historie: med navne, humor og minder. 19,90 €, klar senest 24 timer efter betaling – ellers får du pengene tilbage. Gratis smagsprøve på omkvædet.",
-  kamSadarjanie: "Gå til indhold", nachalo: "Pesenta – forside", menu: "Menu", nav: "Hovednavigation",
+  kamSadarjanie: "Gå til indhold", nachalo: "{MARKA} – forside", menu: "Menu", nav: "Hovednavigation",
   navv: [["#primer", "Eksempel"], ["#kak", "Sådan gør du"], ["#cena", "Pris"], ["#vaprosi", "Spørgsmål"]],
   poruchay: "Bestil en sang", poruchayKus: "Bestil",
   kicker: "Gaven, hvor alle synger med",
@@ -45,17 +45,17 @@ export default ({ MEIL, VR }) => ({
     ["Hvad koster en personlig sang?", "19,90 € for hele sangen. Det er den endelige pris: tekst, musik, mp3, en side kun til sangen med cover og én gratis rettelse. Der er ikke noget abonnement."],
     ["Hvor hurtigt er sangen klar?", "Senest 24 timer efter betaling, ofte før. Er sangen ikke kommet inden da, får du pengene tilbage."],
     ["Kan jeg høre noget, før jeg betaler?", "Ja. Udfyld formularen, og klik på »Hør først en gratis smagsprøve«. Vi laver sangen og sender dig omkvædet på e-mail, op til 30 sekunder. Kan du lide det, betaler du og får hele sangen. Én smagsprøve pr. adresse."],
-    ["Er det kunstig intelligens, der laver sangen?", "Musikken og stemmen bliver lavet af kunstig intelligens, og den hjælper os også med teksten. Det siger vi åbent. Udgangspunktet er din historie, og sangen bliver først sendt til dig, når Miro, der har startet Pesenta, har godkendt den."],
+    ["Er det kunstig intelligens, der laver sangen?", "Musikken og stemmen bliver lavet af kunstig intelligens, og den hjælper os også med teksten. Det siger vi åbent. Udgangspunktet er din historie, og sangen bliver først sendt til dig, når Miro, der har startet pesenta.bg, har godkendt den."],
     ["Hvad nu, hvis et navn eller et tryk lyder forkert?", "Skriv til os inden for 7 dage, og fortæl, hvilket ord vi skal rette, så gør vi det gratis. Vi er et lille studie fra Bulgarien, og dansk er ikke vores modersmål, så den slags tilbagemeldinger hjælper os meget."],
     ["Hvordan betaler jeg?", "På Stripes sikre side, i euro: med kort eller en anden betalingsmåde, som bliver vist der. Lige efter betalingen får du kvitteringen på e-mail."],
     ["Kan jeg få pengene tilbage?", `Hvis sangen ikke er kommet senest 24 timer efter betaling, får du hele beløbet tilbage. Er arbejdet begyndt med dit samtykke, gælder den 14 dages fortrydelsesret ikke længere, fordi sangen bliver lavet personligt til dig. Til gengæld er der én gratis rettelse. Detaljerne står i ${VR("../en/terms.html", "handelsbetingelserne (på engelsk)")}.`],
     ["Hvad må jeg bruge sangen til?", "Giv den i gave, spil den til festen, del den på sociale medier. Vil du bruge den til reklame eller andet kommercielt, så skriv til os først."],
-    ["Hvem er I?", "Pesenta er et lille studie fra Veliko Tarnovo i Bulgarien. Det drives af Miro gennem firmaet BAUFIZIK EOOD. Skriv til os på sales@pesenta.bg – gerne på dansk."]
+    ["Hvem er I?", "{MARKA} (pesenta.bg) er et lille studie fra Veliko Tarnovo i Bulgarien. Det drives af Miro gennem firmaet BAUFIZIK EOOD. Skriv til os på sales@pesenta.bg – gerne på dansk."]
   ],
   krajH2: "Hvem skal fejres?", krajP: "Fortæl os om det. Først hører du omkvædet, så beslutter du dig.",
   fut: "Personlige sange. Din historie, vores musik.", usloviya: "Handelsbetingelser (engelsk)", poveritelnost: "Privatlivspolitik (engelsk)", prava: "Alle rettigheder forbeholdes.",
   usluga: "Personlig sang på dansk", uslugaOpis: "En personlig sang på dansk ud fra kundens historie: tekst, musik og indspilning. Klar senest 24 timer efter betaling, 19,90 €, én gratis rettelse.",
-  blagoTitle: "Tak – Pesenta", blagoOpis: "Vi har modtaget din bestilling.", blagoH: "Bestillingen er modtaget! 🎶", blagoP: "Mange tak! Sangen kommer på e-mail senest 24 timer efter betaling: mp3 og sangtekst.",
+  blagoTitle: "Tak – {MARKA}", blagoOpis: "Vi har modtaget din bestilling.", blagoH: "Bestillingen er modtaget! 🎶", blagoP: "Mange tak! Sangen kommer på e-mail senest 24 timer efter betaling: mp3 og sangtekst.",
   blagoHok: "Betalingen er modtaget! 🎶", blagoPok: "Mange tak! Vi har modtaget din betaling og går i gang. Kvitteringen er allerede på vej til din e-mailadresse. Sangen kommer inden for 24 timer: mp3 og sangtekst.",
   dokCh: "Kvitteringen bliver lavet …", dokB: "Åbn kvitteringen", dokH: "Det er en bulgarsk kassebon, og derfor er den på bulgarsk.", dokK: `Kvitteringen kommer på e-mail. Hvis den ikke dukker op, så skriv til ${MEIL}.`, nazad: "← Til forsiden",
   pishi: "Skriv til os",

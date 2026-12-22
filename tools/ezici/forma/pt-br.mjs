@@ -6,9 +6,9 @@ export default {
   /* по-къси надписи за плочките; клиентът вижда пълните в списъка от tools/ezici/pt-br.mjs */
   kusi: { "Рап / Хип-хоп": "Rap" },
   t: {
-    "Order a song | Pesenta": "Encomendar uma música | Pesenta",
+    "Order a song | Pesenta": "Encomendar uma música | {MARKA}",
     "A few short questions and your song is ordered: €19.90, ready within 24 hours or your money back.": "Umas perguntas rápidas e sua música está encomendada: 19,90 €, pronta em até 24 horas após o pagamento ou devolvemos o seu dinheiro.",
-    "Skip to content": "Ir para o conteúdo", "Hear samples": "Ouvir um exemplo", "Pesenta — home": "Pesenta – página inicial",
+    "Skip to content": "Ir para o conteúdo", "Hear samples": "Ouvir um exemplo", "Pesenta — home": "{MARKA} – página inicial",
     "Back to the home page": "Voltar para o início", "Back": "Voltar", "Progress": "Progresso", "1 of 9": "1 de 9", "of": "de",
     "Ready within 24 hours — or your money back": "Pronta em até 24 horas após o pagamento, ou devolvemos o seu dinheiro",
     "One revision is free": "Uma correção é grátis",

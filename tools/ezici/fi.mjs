@@ -3,9 +3,9 @@
 // Кавичките са финските: ”…” (един и същ знак отпред и отзад).
 export default ({ MEIL, VR }) => ({
   locale: "fi_FI",
-  title: "Oma laulu lahjaksi suomeksi – 19,90 €, valmis 24 tunnissa | Pesenta",
+  title: "Oma laulu lahjaksi suomeksi – 19,90 €, valmis 24 tunnissa | {MARKA}",
   opis: "Henkilökohtainen laulu suomeksi teidän tarinastanne: nimet, huumori ja muistot mukana. 19,90 €, valmis 24 tunnissa maksusta tai rahat takaisin. Näyte kertosäkeestä ilmaiseksi.",
-  kamSadarjanie: "Siirry sisältöön", nachalo: "Pesenta – etusivu", menu: "Valikko", nav: "Päävalikko",
+  kamSadarjanie: "Siirry sisältöön", nachalo: "{MARKA} – etusivu", menu: "Valikko", nav: "Päävalikko",
   navv: [["#primer", "Esimerkki"], ["#kak", "Näin se toimii"], ["#cena", "Hinta"], ["#vaprosi", "Kysymykset"]],
   poruchay: "Tilaa laulu", poruchayKus: "Tilaa",
   kicker: "Lahja, jonka mukana kaikki laulavat",
@@ -46,17 +46,17 @@ export default ({ MEIL, VR }) => ({
     ["Mitä oma laulu maksaa?", "19,90 € koko laulusta. Se on lopullinen hinta: sanat, musiikki, MP3, oma sivu kansikuvineen ja yksi maksuton korjaus. Kestotilausta ei ole."],
     ["Kuinka nopeasti laulu valmistuu?", "24 tunnissa maksusta, usein nopeammin. Jos laulu ei ole siihen mennessä perillä, saatte rahanne takaisin."],
     ["Voinko kuunnella ennen maksamista?", "Kyllä. Täyttäkää lomake ja painakaa ”Kuuntelen ensin ilmaisen näytteen”. Teemme laulun ja lähetämme teille kertosäkeen sähköpostilla, enintään 30 sekuntia. Jos pidätte siitä, maksatte ja saatte koko laulun. Yksi näyte osoitetta kohti."],
-    ["Tekeekö laulun tekoäly?", "Musiikin ja lauluäänen tuottaa tekoäly, ja se auttaa meitä myös sanoituksessa. Kerromme sen avoimesti. Pohjana on teidän tarinanne, ja laulu lähtee teille vasta, kun Pesentan perustaja Miro on hyväksynyt sen."],
+    ["Tekeekö laulun tekoäly?", "Musiikin ja lauluäänen tuottaa tekoäly, ja se auttaa meitä myös sanoituksessa. Kerromme sen avoimesti. Pohjana on teidän tarinanne, ja laulu lähtee teille vasta, kun pesenta.bg:n perustaja Miro on hyväksynyt sen."],
     ["Entä jos nimi tai sanan paino kuulostaa väärältä?", "Kirjoittakaa meille 7 päivän kuluessa, mikä sana pitää korjata, niin korjaamme sen maksutta. Olemme pieni studio Bulgariasta, eikä suomi ole äidinkielemme, joten tällaiset huomiot auttavat meitä paljon."],
     ["Miten maksan?", "Stripen suojatulla sivulla, euroissa: kortilla tai muulla siellä tarjotulla maksutavalla. Heti maksun jälkeen saatte ostokuitin sähköpostiin."],
     ["Saanko rahani takaisin?", `Jos laulu ei ole perillä 24 tunnissa maksusta, palautamme koko summan. Kun työ on suostumuksellanne jo aloitettu, 14 päivän peruuttamisoikeutta ei enää ole, koska laulu tehdään henkilökohtaisesti teille. Sen sijaan saatte yhden maksuttoman korjauksen. Tarkemmat tiedot ovat ${VR("../en/terms.html", "käyttöehdoissa (englanniksi)")}.`],
     ["Mitä laululla saa tehdä?", "Antaa lahjaksi, soittaa juhlissa, jakaa sosiaalisessa mediassa. Jos haluatte käyttää sitä mainonnassa tai muussa kaupallisessa tarkoituksessa, kirjoittakaa meille ensin."],
-    ["Keitä te olette?", "Pesenta on pieni studio Veliko Tarnovosta, Bulgariasta. Sitä vetää Miro, ja toiminnasta vastaa yritys BAUFIZIK EOOD. Kirjoittakaa meille osoitteeseen sales@pesenta.bg, mielellään suomeksi."]
+    ["Keitä te olette?", "{MARKA} (pesenta.bg) on pieni studio Veliko Tarnovosta, Bulgariasta. Sitä vetää Miro, ja toiminnasta vastaa yritys BAUFIZIK EOOD. Kirjoittakaa meille osoitteeseen sales@pesenta.bg, mielellään suomeksi."]
   ],
   krajH2: "Kenellä on pian juhlat?", krajP: "Kertokaa meille. Ensin kuulette kertosäkeen, sitten päätätte.",
   fut: "Omia lauluja. Teidän tarinanne, meidän musiikkimme.", usloviya: "Käyttöehdot (englanniksi)", poveritelnost: "Tietosuoja (englanniksi)", prava: "Kaikki oikeudet pidätetään.",
   usluga: "Oma laulu suomeksi", uslugaOpis: "Henkilökohtainen laulu suomeksi asiakkaan tarinasta: sanat, musiikki ja äänite. Valmis 24 tunnissa maksusta, 19,90 €, yksi maksuton korjaus.",
-  blagoTitle: "Kiitos – Pesenta", blagoOpis: "Tilauksenne on vastaanotettu.", blagoH: "Tilaus vastaanotettu! 🎶", blagoP: "Kiitos! Laulu tulee sähköpostiin 24 tunnissa maksusta: MP3 ja sanat.",
+  blagoTitle: "Kiitos – {MARKA}", blagoOpis: "Tilauksenne on vastaanotettu.", blagoH: "Tilaus vastaanotettu! 🎶", blagoP: "Kiitos! Laulu tulee sähköpostiin 24 tunnissa maksusta: MP3 ja sanat.",
   blagoHok: "Maksu vastaanotettu! 🎶", blagoPok: "Kiitos! Saimme maksunne ja aloitamme työn. Ostokuitti on jo matkalla sähköpostiinne. Laulu tulee 24 tunnin kuluessa: MP3 ja sanat.",
   dokCh: "Kuittia laaditaan …", dokB: "Avaa kuitti", dokH: "Kuitti on bulgarialainen kassakuitti, siksi se on bulgariaksi.", dokK: `Kuitti tulee sähköpostiin. Jos se ei tule perille, kirjoittakaa osoitteeseen ${MEIL}.`, nazad: "← Etusivulle",
   pishi: "Kirjoittakaa meille",

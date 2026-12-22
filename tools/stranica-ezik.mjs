@@ -62,7 +62,7 @@ export function stranicaEzik(d, obrazec) {
     '\n\n  </div>\n\n  <div class="podarak-kraj">' + (d.kraj ? '\n    <p class="podarak-red-kraj">' + esc(d.kraj) + "</p>" : "") +
     "\n  </div>");
   smeni(/aria-label="Песента — песен по поръчка"/, 'aria-label="' + S.znakAria + '"');
-  smeni(/src="\.\.\/assets\/img\/logo\.svg(\?v=\w+)?"/, 'src="../assets/img/logo-en.svg"');
+  smeni(/src="\.\.\/assets\/img\/logo\.svg(\?v=\w+)?"/, 'src="../assets/img/logo-' + d.ezik + '.svg"');
   smeni(/alt="Песента" width="120"/, 'alt="' + S.marka + '" width="120"');
   smeni(/>Песен по поръчка · pesenta\.bg</, ">" + S.znak + "<");
   for (const ostatak of ["za-odnim-stolom", "Настя", "Свитлана"]) if (!JSON.stringify(d).includes(ostatak) && h.includes(ostatak)) throw new Error("остана от образеца: " + ostatak);

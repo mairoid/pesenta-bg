@@ -3,9 +3,9 @@
 // Пред « » ! ? : ; и € стои непрекъсваем интервал (U+00A0), както е прието във френския набор.
 export default ({ MEIL, VR }) => ({
   locale: "fr_FR",
-  title: "Chanson personnalisée en français à offrir – 19,90 €, prête en 24 h | Pesenta",
+  title: "Chanson personnalisée en français à offrir – 19,90 €, prête en 24 h | {MARKA}",
   opis: "Une chanson personnalisée en français, écrite à partir de votre histoire : prénoms, humour et souvenirs. 19,90 €, prête dans les 24 heures après le paiement ou remboursée. Extrait du refrain gratuit.",
-  kamSadarjanie: "Aller au contenu", nachalo: "Pesenta – accueil", menu: "Menu", nav: "Navigation principale",
+  kamSadarjanie: "Aller au contenu", nachalo: "{MARKA} – accueil", menu: "Menu", nav: "Navigation principale",
   navv: [["#primer", "Exemple"], ["#kak", "Comment ça marche"], ["#cena", "Prix"], ["#vaprosi", "Questions"]],
   poruchay: "Commander une chanson", poruchayKus: "Commander",
   kicker: "Le cadeau que tout le monde reprend en chœur",
@@ -46,17 +46,17 @@ export default ({ MEIL, VR }) => ({
     ["Combien coûte une chanson personnalisée ?", "19,90 € pour la chanson entière. C’est le prix final : les paroles, la musique, le MP3, une page dédiée avec la pochette et une correction gratuite. Il n’y a pas d’abonnement."],
     ["En combien de temps la chanson est-elle prête ?", "Dans les 24 heures après le paiement, souvent plus tôt. Si la chanson n’est pas arrivée dans ce délai, nous vous remboursons."],
     ["Puis-je écouter avant de payer ?", "Oui. Remplissez le formulaire et cliquez sur « Écouter d’abord un extrait gratuit ». Nous créons la chanson et nous vous envoyons le refrain par e-mail, jusqu’à 30 secondes. S’il vous plaît, vous payez et vous recevez la chanson entière. Un extrait par adresse."],
-    ["La chanson est-elle créée par une intelligence artificielle ?", "La musique et la voix sont générées par une IA, et elle nous aide aussi pour les paroles. Nous le disons ouvertement. Tout part de votre histoire, et la chanson ne vous est envoyée qu’après avoir été validée par Miro, le fondateur de Pesenta."],
+    ["La chanson est-elle créée par une intelligence artificielle ?", "La musique et la voix sont générées par une IA, et elle nous aide aussi pour les paroles. Nous le disons ouvertement. Tout part de votre histoire, et la chanson ne vous est envoyée qu’après avoir été validée par Miro, le fondateur de pesenta.bg."],
     ["Et si un prénom ou un mot est mal prononcé ?", "Écrivez-nous dans les 7 jours en indiquant le mot à corriger, et nous le ferons gratuitement. Nous sommes un petit studio bulgare et le français n’est pas notre langue maternelle : ce genre de remarque nous aide beaucoup."],
     ["Comment payer ?", "Sur la page sécurisée de Stripe, en euros : par carte ou avec un autre moyen de paiement proposé sur cette page (par exemple PayPal). Juste après le paiement, vous recevez le justificatif d’achat par e-mail."],
     ["Puis-je être remboursé ?", `Si la chanson n’est pas arrivée dans les 24 heures après le paiement, nous remboursons la totalité. Une fois le travail commencé avec votre accord, le droit de rétractation de 14 jours ne s’applique plus, car la chanson est créée spécialement pour vous. En contrepartie, une correction est gratuite. Les détails figurent dans les ${VR("../en/terms.html", "conditions générales (en anglais)")}.`],
     ["Que puis-je faire de la chanson ?", "L’offrir, la passer pendant la fête, la partager sur les réseaux sociaux. Pour une publicité ou un autre usage commercial, écrivez-nous avant."],
-    ["Qui êtes-vous ?", "Pesenta est un petit studio de Veliko Tarnovo, en Bulgarie. Il est dirigé par Miro et exploité par la société BAUFIZIK EOOD. Écrivez-nous à sales@pesenta.bg, en français si vous le souhaitez."]
+    ["Qui êtes-vous ?", "{MARKA} (pesenta.bg) est un petit studio de Veliko Tarnovo, en Bulgarie. Il est dirigé par Miro et exploité par la société BAUFIZIK EOOD. Écrivez-nous à sales@pesenta.bg, en français si vous le souhaitez."]
   ],
   krajH2: "Qui fête bientôt quelque chose ?", krajP: "Racontez-nous. Vous écoutez d’abord le refrain, vous décidez ensuite.",
   fut: "Chansons personnalisées. Votre histoire, notre musique.", usloviya: "Conditions générales (en anglais)", poveritelnost: "Confidentialité (en anglais)", prava: "Tous droits réservés.",
   usluga: "Chanson personnalisée en français", uslugaOpis: "Une chanson personnalisée en français, tirée de l’histoire du client : paroles, musique et enregistrement. Prête dans les 24 heures après le paiement, 19,90 €, une correction gratuite.",
-  blagoTitle: "Merci – Pesenta", blagoOpis: "Votre commande est bien enregistrée.", blagoH: "Commande enregistrée ! 🎶", blagoP: "Merci beaucoup ! La chanson arrivera par e-mail dans les 24 heures après le paiement : le MP3 et les paroles.",
+  blagoTitle: "Merci – {MARKA}", blagoOpis: "Votre commande est bien enregistrée.", blagoH: "Commande enregistrée ! 🎶", blagoP: "Merci beaucoup ! La chanson arrivera par e-mail dans les 24 heures après le paiement : le MP3 et les paroles.",
   blagoHok: "Paiement reçu ! 🎶", blagoPok: "Merci beaucoup ! Nous avons reçu votre paiement et nous nous mettons au travail. Le justificatif d’achat est déjà en route vers votre adresse e-mail. La chanson arrivera dans les 24 heures : le MP3 et les paroles.",
   dokCh: "Le justificatif d’achat est en cours de création…", dokB: "Ouvrir le justificatif d’achat", dokH: "C’est un ticket de caisse bulgare, il est donc en bulgare.", dokK: `Le justificatif d’achat arrive par e-mail. S’il n’arrive pas, écrivez-nous à ${MEIL}.`, nazad: "← Retour à l’accueil",
   pishi: "Écrivez-nous",

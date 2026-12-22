@@ -6,13 +6,14 @@
 /* „24.12.2026“ → „2026 年 12 月 24 日“; друг запис остава, какъвто е. */
 const data = (d) => String(d).replace(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/, (_, den, mes, god) => god + " 年 " + Number(mes) + " 月 " + Number(den) + " 日");
 
+import { MARKA, podatelMarka } from "../marka.js";
 export default {
   imena: ["китайски", "中文", "國語", "繁體中文"],
-  kasaTekst: "您購買的是 Pesenta 客製化歌曲（訂單上以保加利亞文顯示為「Песен по поръчка」）。歌曲會在 24 小時內寄到您的信箱，否則全額退款。可免費修改一次。",
+  kasaTekst: "您購買的是 pesenta.bg 客製化歌曲（訂單上以保加利亞文顯示為「Песен по поръчка」）。歌曲會在 24 小時內寄到您的信箱，否則全額退款。可免費修改一次。",
 
-  podatel: "Pesenta",
+  podatel: podatelMarka("zh"),
   podzaglavie: "您的專屬歌曲",
-  pozdrav: "祝您順心", podpis: "Pesenta 敬上",
+  pozdrav: "祝您順心", podpis: "pesenta.bg 敬上",
   zdravey: (ime) => ime ? ime + "，您好！" : "您好！",
 
   nap1Tema: "您的歌還在等您 🎶",
@@ -29,13 +30,13 @@ export default {
   butonPlati: "付款並開始製作",
   garanciya: "付款後 24 小時內，歌就會送到您手上，否則全額退款。",
 
-  dokTema: (doc) => "付款憑證 " + doc + " – Pesenta",
+  dokTema: (doc) => "付款憑證 " + doc + " – " + MARKA.zh,
   dok1: (doc, nomer) => "我們已收到您的付款。這是訂單 <strong>" + nomer + "</strong> 的付款憑證 <strong>" + doc + "</strong>：",
   dokButon: "開啟付款憑證",
   dok2: "這是保加利亞的稅務憑證，所以內容是保加利亞文。",
   dok3: "歌曲和歌詞會在 24 小時內寄到這個信箱。",
 
-  vrTema: (nomer, cyala) => (cyala ? "您的款項已全額退還" : "您的部分款項已退還") + " – 訂單 " + nomer + " – Pesenta",
+  vrTema: (nomer, cyala) => (cyala ? "您的款項已全額退還" : "您的部分款項已退還") + " – 訂單 " + nomer + " – " + MARKA.zh,
   vr1: (nomer, cyala) => cyala
     ? "訂單 <strong>" + nomer + "</strong> 的款項已全額退還。"
     : "訂單 <strong>" + nomer + "</strong> 的部分款項已退還。",
@@ -77,9 +78,9 @@ export default {
   },
 
   stranica: {
-    lang: "zh-Hant", locale: "zh_TW", marka: "Pesenta",
+    lang: "zh-Hant", locale: "zh_TW", marka: MARKA.zh,
     za: (za) => "送給" + za, ot: (ot) => ot + " 敬贈",
     opisanie: "一首當作禮物的歌。歡迎聆聽、閱讀歌詞並下載。",
-    pusni: (zag) => "播放〈" + zag + "〉", svali: "下載", znak: "專屬歌曲 · pesenta.bg", znakAria: "Pesenta 專屬歌曲", uslt: "chi"
+    pusni: (zag) => "播放〈" + zag + "〉", svali: "下載", znak: "專屬歌曲 · pesenta.bg", znakAria: MARKA.zh + " 專屬歌曲", uslt: "chi"
   }
 };

@@ -17,7 +17,8 @@
    Тайна: STRIPE_API_KEY (restricted: Checkout Sessions Write, Promotion
    Codes Read). Настройки: KASA_* в wrangler.toml. */
 
-import { EZICI_PREVOD, kasaTekstNa } from "./ezici.js";
+import { EZICI_PREVOD, kasaTekstNa, tekstove } from "./ezici.js";
+import { MARKA } from "./marka.js";
 import { klyuchEzik, stripeEzik } from "./ezik-html.js";
 
 const STRIPE = "https://api.stripe.com/v1";
@@ -67,12 +68,21 @@ export function kasaVhod(searchParams) {
    на своя език какво купува (17.12.2026). Отделен продукт на тези езици би спрял PESEN10 — кодът е
    вързан за сегашния продукт. Само за песен: видеото има друг срок и друга цена. */
 const TEKST_KASA = {
-  ru: "Вы оплачиваете песню на заказ от Pesenta (в заказе она указана по-болгарски: «Песен по поръчка»). Песня придёт на ваш email в течение 24 часов, или мы вернём деньги. Одна правка бесплатно.",
-  el: "Πληρώνετε ένα τραγούδι κατά παραγγελία από την Pesenta (στην παραγγελία γράφεται στα βουλγαρικά: «Песен по поръчка»). Θα έρθει στο email σας σε 24 ώρες, αλλιώς σας επιστρέφουμε τα χρήματα. Μία διόρθωση δωρεάν."
+  ru: "Вы оплачиваете песню на заказ от pesenta.bg (в заказе она указана по-болгарски: «Песен по поръчка»). Песня придёт на ваш email в течение 24 часов, или мы вернём деньги. Одна правка бесплатно.",
+  el: "Πληρώνετε ένα τραγούδι κατά παραγγελία από το pesenta.bg (στην παραγγελία γράφεται στα βουλγαρικά: «Песен по поръчка»). Θα έρθει στο email σας σε 24 ώρες, αλλιώς σας επιστρέφουμε τα χρήματα. Μία διόρθωση δωρεάν."
 };
 
+/* Касата на езика на клиента (22.12.2026, Мирослав): преведено име, само знакът без „Песента“, а
+   продуктът и описанието са от текстовете на същия език. Така бележката „в поръчката пише
+   „Песен по поръчка“ на български“ отпада. Сумата е KASA_SUMA_PESEN; без нея остава старият продукт.
+   PESEN10 важи само за стария продукт: с такъв код handleKasa отваря него (prevod = false).
+   Сметките не се променят: документът взима името от ART_NAME, а сумата — от плащането. */
+const ZNAK = SAYT + "/assets/img/znak-kasa.png", IKONA = SAYT + "/assets/img/favicon-512.png";
+const bezBelezhka = (t) => t.replace(/\s*[(（][^()（）]*Песен по поръчка[^()（）]*[)）]/, "");
+const imaPrevedena = (env, plan, vhod) => plan === "pesen" && !!MARKA[vhod.locale] && /^[1-9]\d{2,5}$/.test(String(env.KASA_SUMA_PESEN || ""));
+
 /* Параметрите на сесията — отделно, за да се проверяват без мрежа. */
-export function kasaParametri(env, plan, vhod, promoId) {
+export function kasaParametri(env, plan, vhod, promoId, prevod = true) {
   const p = PLANOVE[plan];
   const cena = String(env[p.cena] || "");
   if (!/^price_[A-Za-z0-9]+$/.test(cena)) throw new Error("няма цена за " + plan + " (" + p.cena + ")");
@@ -82,7 +92,22 @@ export function kasaParametri(env, plan, vhod, promoId) {
 
   const b = new URLSearchParams();
   b.set("mode", "payment");
-  b.set("line_items[0][price]", cena);
+  const preveden = prevod && imaPrevedena(env, plan, vhod);
+  if (preveden) {
+    const L = tekstove(vhod.locale), pd = "line_items[0][price_data]";
+    b.set(pd + "[currency]", "eur");
+    b.set(pd + "[unit_amount]", String(env.KASA_SUMA_PESEN));
+    b.set(pd + "[product_data][name]", L.stranica.znak.replace(" · pesenta.bg", ""));
+    b.set(pd + "[product_data][description]", L.garanciya);
+  } else b.set("line_items[0][price]", cena);
+  /* Английската каса пази името „Pesenta“, но и там логото е без кирилица. */
+  if (env.KASA_ZNAK === "da" && (MARKA[vhod.locale] || plan === "pesenEn")) {
+    b.set("branding_settings[display_name]", MARKA[vhod.locale] || "Pesenta");
+    b.set("branding_settings[logo][type]", "url");
+    b.set("branding_settings[logo][url]", ZNAK);
+    b.set("branding_settings[icon][type]", "url");
+    b.set("branding_settings[icon][url]", IKONA);
+  }
   b.set("line_items[0][quantity]", "1");
   /* Това е цялата промяна: само евро, без избор на валута. */
   b.set("adaptive_pricing[enabled]", "false");
@@ -90,7 +115,7 @@ export function kasaParametri(env, plan, vhod, promoId) {
   b.set("success_url", uspeh + (uspeh.includes("?") ? "&" : "?") + "session_id={CHECKOUT_SESSION_ID}");
   b.set("metadata[pesenta_plan]", plan);
   const tk = TEKST_KASA[vhod.locale] || kasaTekstNa(vhod.locale);
-  if (plan === "pesen" && tk) b.set("custom_text[submit][message]", tk);
+  if (plan === "pesen" && tk) b.set("custom_text[submit][message]", preveden ? bezBelezhka(tk) : tk);
   if (vhod.ref) b.set("client_reference_id", vhod.ref);
   if (vhod.email) b.set("customer_email", vhod.email);
   /* Пълното име влиза в е-бележката (customer_details.name), както при Payment Link-а. */
@@ -172,7 +197,14 @@ export async function handleKasa(request, env, plan, ctx) {
     let s;
     try {
       s = await stripe(env, "POST", "/checkout/sessions", kasaParametri(env, plan, vhod, promoId));
-    } catch (e) {
+    } catch (e0) {
+      let e = e0;
+      /* Преведеният вид не мина (код само за стария продукт или отказан параметър): старият вид. */
+      if (MARKA[vhod.locale] || plan === "pesenEn") {
+        console.log("kasa: " + plan + " " + (vhod.ref || "-") + " без преведения вид: " + (e && e.message || e));
+        s = await stripe(env, "POST", "/checkout/sessions", kasaParametri({ ...env, KASA_ZNAK: "" }, plan, vhod, promoId, false)).catch((x) => { e = x; });
+        if (s && s.url) return nanyakade(s.url);
+      }
       /* Код, който не важи за този продукт (PESEN10 при видео или английска песен): Stripe отказва
          цялата сесия. Отваряме я без него, пак само в евро, на пълна цена и с поле за код. */
       if (!promoId) throw e;

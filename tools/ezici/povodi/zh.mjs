@@ -4,7 +4,7 @@ export default [
   {
     key: "rozhden",
     fail: "shengri-ge.html",
-    title: "客製化生日歌：唱出壽星的名字，19.90 歐元 | Pesenta",
+    title: "客製化生日歌：唱出壽星的名字，19.90 歐元 | {MARKA}",
     opis: "把壽星的名字、口頭禪和糗事寫成一首國語生日歌。19.90 歐元，付款後 24 小時內完成，付款前可免費試聽副歌，附 MP3 和歌詞。",
     ime: "客製化生日歌",
     zagPovodi: "每個重要日子，都有一首歌",

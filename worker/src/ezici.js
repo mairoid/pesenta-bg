@@ -11,6 +11,7 @@
    на получателя, а в демото и доставката „zaKogo“ се подава вече в правилния падеж.
    Обръщението е на „вы“ / „εσείς“. */
 
+import { MARKA, podatelMarka } from "./marka.js";
 import de from "./ezici/de.js";
 import lt from "./ezici/lt.js";
 import et from "./ezici/et.js";
@@ -103,7 +104,7 @@ const T = {
   },
 
   ru: {
-    podatel: "Pesenta",
+    podatel: podatelMarka("ru"),
     podzaglavie: "Песня на заказ",
     pozdrav: "С уважением,", podpis: "Миро",
     zdravey: (ime) => "Здравствуйте" + (ime ? ", " + ime : "") + "!",
@@ -122,13 +123,13 @@ const T = {
     butonPlati: "Оплатить и начать песню",
     garanciya: "Песня будет у вас в течение 24 часов после оплаты — или мы вернём деньги.",
 
-    dokTema: (doc) => "Документ о продаже " + doc + " — Pesenta",
+    dokTema: (doc) => "Документ о продаже " + doc + " — " + MARKA.ru,
     dok1: (doc, nomer) => "Мы получили оплату. Вот документ о продаже <strong>" + doc + "</strong> по заказу <strong>" + nomer + "</strong>:",
     dokButon: "Открыть документ",
     dok2: "Это болгарский фискальный документ, поэтому он на болгарском языке.",
     dok3: "Песня придёт на этот адрес в течение 24 часов вместе с текстом.",
 
-    vrTema: (nomer, cyala) => (cyala ? "Мы вернули оплату" : "Мы вернули часть оплаты") + " по заказу " + nomer + " — Pesenta",
+    vrTema: (nomer, cyala) => (cyala ? "Мы вернули оплату" : "Мы вернули часть оплаты") + " по заказу " + nomer + " — " + MARKA.ru,
     vr1: (nomer, cyala) => cyala
       ? "Оплата по заказу <strong>" + nomer + "</strong> возвращена полностью."
       : "Часть оплаты по заказу <strong>" + nomer + "</strong> возвращена.",
@@ -168,15 +169,15 @@ const T = {
     },
 
     stranica: {
-      lang: "ru", locale: "ru_RU", marka: "Pesenta",
+      lang: "ru", locale: "ru_RU", marka: MARKA.ru,
       za: (za) => "Для " + za, ot: (ot) => "от " + ot,
       opisanie: "Песня в подарок. Послушайте её, прочитайте текст и скачайте.",
-      pusni: (zag) => "Включить «" + zag + "»", svali: "Скачать", znak: "Песня на заказ · pesenta.bg", znakAria: "Pesenta — песня на заказ", uslt: "rus"
+      pusni: (zag) => "Включить «" + zag + "»", svali: "Скачать", znak: "Песня на заказ · pesenta.bg", znakAria: MARKA.ru + " — песня на заказ", uslt: "rus"
     }
   },
 
   el: {
-    podatel: "Pesenta",
+    podatel: podatelMarka("el"),
     podzaglavie: "Τραγούδι κατά παραγγελία",
     pozdrav: "Με εκτίμηση,", podpis: "Miro",
     /* Без името: звателният падеж („Νίκο“) не се познава от „Νίκος“ без грешки. */
@@ -196,13 +197,13 @@ const T = {
     butonPlati: "Πληρωμή και ξεκινάμε",
     garanciya: "Το τραγούδι θα είναι στα χέρια σας μέσα σε 24 ώρες από την πληρωμή — αλλιώς σας επιστρέφουμε τα χρήματα.",
 
-    dokTema: (doc) => "Απόδειξη πώλησης " + doc + " — Pesenta",
+    dokTema: (doc) => "Απόδειξη πώλησης " + doc + " — " + MARKA.el,
     dok1: (doc, nomer) => "Λάβαμε την πληρωμή σας. Εδώ είναι η απόδειξη πώλησης <strong>" + doc + "</strong> για την παραγγελία <strong>" + nomer + "</strong>:",
     dokButon: "Άνοιγμα απόδειξης",
     dok2: "Είναι βουλγαρικό φορολογικό έγγραφο, γι’ αυτό είναι στα βουλγαρικά.",
     dok3: "Το τραγούδι θα έρθει σε αυτό το email μέσα σε 24 ώρες, μαζί με τους στίχους.",
 
-    vrTema: (nomer, cyala) => (cyala ? "Σας επιστρέψαμε τα χρήματα" : "Σας επιστρέψαμε μέρος των χρημάτων") + " για την παραγγελία " + nomer + " — Pesenta",
+    vrTema: (nomer, cyala) => (cyala ? "Σας επιστρέψαμε τα χρήματα" : "Σας επιστρέψαμε μέρος των χρημάτων") + " για την παραγγελία " + nomer + " — " + MARKA.el,
     vr1: (nomer, cyala) => cyala
       ? "Η πληρωμή για την παραγγελία <strong>" + nomer + "</strong> επιστράφηκε ολόκληρη."
       : "Μέρος της πληρωμής για την παραγγελία <strong>" + nomer + "</strong> επιστράφηκε.",
@@ -242,10 +243,10 @@ const T = {
     },
 
     stranica: {
-      lang: "el", locale: "el_GR", marka: "Pesenta",
+      lang: "el", locale: "el_GR", marka: MARKA.el,
       za: (za) => "Για " + za, ot: (ot) => "από " + ot,
       opisanie: "Ένα τραγούδι για δώρο. Ακούστε το, διαβάστε τους στίχους και κατεβάστε το.",
-      pusni: (zag) => "Αναπαραγωγή «" + zag + "»", svali: "Λήψη", znak: "Τραγούδι κατά παραγγελία · pesenta.bg", znakAria: "Pesenta — τραγούδι κατά παραγγελία", uslt: "gre"
+      pusni: (zag) => "Αναπαραγωγή «" + zag + "»", svali: "Λήψη", znak: "Τραγούδι κατά παραγγελία · pesenta.bg", znakAria: MARKA.el + " — τραγούδι κατά παραγγελία", uslt: "gre"
     }
   }
 };

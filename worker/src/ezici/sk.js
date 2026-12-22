@@ -2,11 +2,12 @@
    worker/src/ezici.js, плюс kasaTekst и imena. Чисти данни и функции, без мрежа.
    Обръщението е на „vy“. Словашкият няма жив звателен падеж: при поздрав името стои в
    именителен („Dobrý deň, Jana!“), затова zdravey ползва името така, както го дава формата. */
+import { MARKA, podatelMarka } from "../marka.js";
 export default {
   imena: ["словашки", "slovenčina", "slovensky", "slovenský", "po slovensky"],
-  kasaTekst: "Platíte za pieseň na mieru od Pesenty (v objednávke je uvedená po bulharsky: «Песен по поръчка»). Pieseň príde na váš e-mail do 24 hodín, inak vám vrátime peniaze. Jedna oprava zadarmo.",
+  kasaTekst: "Platíte za pieseň na mieru od pesenta.bg (v objednávke je uvedená po bulharsky: «Песен по поръчка»). Pieseň príde na váš e-mail do 24 hodín, inak vám vrátime peniaze. Jedna oprava zadarmo.",
 
-  podatel: "Pesenta",
+  podatel: podatelMarka("sk"),
   podzaglavie: "Pieseň na mieru",
   pozdrav: "S pozdravom", podpis: "Miro",
   zdravey: (ime) => "Dobrý deň" + (ime ? ", " + ime : "") + "!",
@@ -25,13 +26,13 @@ export default {
   butonPlati: "Zaplatiť a začať pieseň",
   garanciya: "Pieseň budete mať do 24 hodín od zaplatenia – inak vám vrátime peniaze.",
 
-  dokTema: (doc) => "Doklad o predaji " + doc + " – Pesenta",
+  dokTema: (doc) => "Doklad o predaji " + doc + " – " + MARKA.sk,
   dok1: (doc, nomer) => "Platbu sme prijali. Tu je doklad o predaji <strong>" + doc + "</strong> k objednávke <strong>" + nomer + "</strong>:",
   dokButon: "Otvoriť doklad",
   dok2: "Je to bulharský fiškálny doklad, preto je v bulharčine.",
   dok3: "Pieseň príde na túto adresu do 24 hodín, spolu s textom.",
 
-  vrTema: (nomer, cyala) => (cyala ? "Vrátili sme vám platbu" : "Vrátili sme vám časť platby") + " za objednávku " + nomer + " – Pesenta",
+  vrTema: (nomer, cyala) => (cyala ? "Vrátili sme vám platbu" : "Vrátili sme vám časť platby") + " za objednávku " + nomer + " – " + MARKA.sk,
   vr1: (nomer, cyala) => cyala
     ? "Platbu za objednávku <strong>" + nomer + "</strong> sme vrátili v plnej výške."
     : "Časť platby za objednávku <strong>" + nomer + "</strong> sme vrátili.",
@@ -82,10 +83,10 @@ export default {
   },
 
   stranica: {
-    lang: "sk", locale: "sk_SK", marka: "Pesenta",
+    lang: "sk", locale: "sk_SK", marka: MARKA.sk,
     /* ot: името идва в именителен, затова без предлог „od“ (той иска родителен: „od Petra“). */
     za: (za) => "Pre " + za, ot: (ot) => "S láskou, " + ot,
     opisanie: "Pieseň ako darček. Vypočujte si ju, prečítajte si text a stiahnite si ju.",
-    pusni: (zag) => "Prehrať „" + zag + "“", svali: "Stiahnuť", znak: "Pieseň na mieru · pesenta.bg", znakAria: "Pesenta – pieseň na mieru", uslt: "slk"
+    pusni: (zag) => "Prehrať „" + zag + "“", svali: "Stiahnuť", znak: "Pieseň na mieru · pesenta.bg", znakAria: MARKA.sk + " – pieseň na mieru", uslt: "slk"
   }
 };

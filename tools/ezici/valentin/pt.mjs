@@ -4,7 +4,7 @@
 export default {
   key: "valentin",
   fail: "musica-dia-dos-namorados.html",
-  title: "Música para o Dia dos Namorados, 19,90 € | Pesenta",
+  title: "Música para o Dia dos Namorados, 19,90 € | {MARKA}",
   opis: "Uma canção de amor com o nome e a história dos dois, para o 14 de fevereiro. 19,90 €, pronta em 24 horas após o pagamento. Amostra grátis do refrão.",
   ime: "Música para o Dia dos Namorados",
   povodIme: "Dia dos Namorados",

@@ -4,7 +4,7 @@ export default [
   {
     key: "rozhden",
     fail: "pisnicka-k-narozeninam-na-miru.html",
-    title: "Písnička k narozeninám na míru, 19,90 € | Pesenta",
+    title: "Písnička k narozeninám na míru, 19,90 € | {MARKA}",
     opis: "Písnička k narozeninám se jménem oslavence a historkami, které zná jen rodina. 19,90 €, do 24 hodin od zaplacení, ukázka refrénu zdarma.",
     ime: "Písnička k narozeninám",
     zagPovodi: "Písnička pro každou příležitost",

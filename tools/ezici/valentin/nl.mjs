@@ -3,7 +3,7 @@
 export default {
   key: "valentin",
   fail: "valentijnslied-laten-maken.html",
-  title: "Valentijnslied laten maken met naam, € 19,90 | Pesenta",
+  title: "Valentijnslied laten maken met naam, € 19,90 | {MARKA}",
   opis: "Een liefdesliedje voor Valentijnsdag, met de naam en uw eigen verhaal. € 19,90, klaar binnen 24 uur na betaling. Het refrein hoort u eerst gratis.",
   ime: "Valentijnslied",
   povodIme: "Valentijnsdag",

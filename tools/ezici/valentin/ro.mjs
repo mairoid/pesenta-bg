@@ -4,7 +4,7 @@ export default {
   key: "valentin",
   povodIme: "Valentine's Day / Dragobete",
   fail: "cantec-valentines-day-dragobete.html",
-  title: "Cântec de Valentine's Day pentru iubit, 19,90 € | Pesenta",
+  title: "Cântec de Valentine's Day pentru iubit, 19,90 € | {MARKA}",
   opis: "Cântec pentru iubit sau iubită, de Valentine's Day ori de Dragobete, cu povestea dumneavoastră. 19,90 €, gata în 24 de ore de la plată. Fragment gratuit.",
   ime: "Cântec de Valentine's Day și Dragobete",
   h1: 'Cântec de Valentine\'s Day sau de Dragobete, <span class="grad-text">cu povestea dumneavoastră</span>',

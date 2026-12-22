@@ -4,13 +4,14 @@
    числата: телефон, цена, сума и дата са в <span dir="ltr">, защото в ред отдясно наляво
    „19,90 €“ става „€ 19,90“, а групите на телефона се обръщат. В темите няма цена и телефон. */
 const LTR = (t) => '<span dir="ltr">' + t + "</span>";
+import { MARKA, podatelMarka } from "../marka.js";
 export default {
   imena: ["арабски", "العربية", "عربي", "arabic"],
-  kasaTekst: "تدفعون مقابل أغنية خاصة من Pesenta (تظهر في الطلب بالبلغارية: «Песен по поръчка»). تصلكم الأغنية بالبريد الإلكتروني خلال 24 ساعة، وإلا نعيد إليكم المبلغ. تصحيح واحد مجاني.",
+  kasaTekst: "تدفعون مقابل أغنية خاصة من pesenta.bg (تظهر في الطلب بالبلغارية: «Песен по поръчка»). تصلكم الأغنية بالبريد الإلكتروني خلال 24 ساعة، وإلا نعيد إليكم المبلغ. تصحيح واحد مجاني.",
 
-  podatel: "Pesenta",
+  podatel: podatelMarka("ar"),
   podzaglavie: "أغنيتكم الخاصة",
-  pozdrav: "مع أطيب التحيات،", podpis: "فريق Pesenta",
+  pozdrav: "مع أطيب التحيات،", podpis: "فريق pesenta.bg",
   zdravey: (ime) => ime ? "مرحبًا " + ime + "،" : "مرحبًا،",
 
   nap1Tema: "أغنيتكم ما زالت في الانتظار 🎶",
@@ -27,13 +28,13 @@ export default {
   butonPlati: "الدفع وبدء الأغنية",
   garanciya: "تصلكم الأغنية خلال 24 ساعة من الدفع، أو نعيد إليكم المبلغ.",
 
-  dokTema: (doc) => "إيصال الشراء " + doc + " – Pesenta",
+  dokTema: (doc) => "إيصال الشراء " + doc + " – " + MARKA.ar,
   dok1: (doc, nomer) => "وصلنا المبلغ. هذا إيصال الشراء <strong>" + LTR(doc) + "</strong> الخاص بالطلب <strong>" + LTR(nomer) + "</strong>:",
   dokButon: "فتح الإيصال",
   dok2: "هذا إيصال ضريبي بلغاري، ولذلك فهو باللغة البلغارية.",
   dok3: "تصلكم الأغنية على هذا العنوان خلال 24 ساعة، ومعها الكلمات.",
 
-  vrTema: (nomer, cyala) => (cyala ? "أعدنا إليكم المبلغ" : "أعدنا إليكم جزءًا من المبلغ") + " – الطلب " + nomer + " – Pesenta",
+  vrTema: (nomer, cyala) => (cyala ? "أعدنا إليكم المبلغ" : "أعدنا إليكم جزءًا من المبلغ") + " – الطلب " + nomer + " – " + MARKA.ar,
   vr1: (nomer, cyala) => cyala
     ? "أعدنا إليكم كامل المبلغ المدفوع عن الطلب <strong>" + LTR(nomer) + "</strong>."
     : "أعدنا إليكم جزءًا من المبلغ المدفوع عن الطلب <strong>" + LTR(nomer) + "</strong>.",
@@ -80,10 +81,10 @@ export default {
   },
 
   stranica: {
-    lang: "ar", locale: "ar_AR", marka: "Pesenta",
+    lang: "ar", locale: "ar_AR", marka: MARKA.ar,
     /* za: както горе, след „إلى“ („إلى أخي كريم“). ot: след „من“ („من أبنائك“, „من سلمى“). */
     za: (za) => "إلى " + za, ot: (ot) => "من " + ot,
     opisanie: "أغنية هدية. استمعوا إليها واقرؤوا كلماتها ونزّلوها.",
-    pusni: (zag) => "تشغيل «" + zag + "»", svali: "تنزيل", znak: "أغنية خاصة · pesenta.bg", znakAria: "Pesenta – أغنية خاصة", uslt: "ara"
+    pusni: (zag) => "تشغيل «" + zag + "»", svali: "تنزيل", znak: "أغنية خاصة · pesenta.bg", znakAria: MARKA.ar + " – أغنية خاصة", uslt: "ara"
   }
 };

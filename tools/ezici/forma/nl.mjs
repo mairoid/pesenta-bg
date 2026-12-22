@@ -5,9 +5,9 @@ export default {
   /* по-къси надписи за плочките; пълните са в tools/ezici/nl.mjs */
   kusi: {"Поп":"Pop","Нидерландска парти музика за пеене заедно (весел поп с акордеон)":"Meezinger","Акустична китара":"Akoestisch","Нидерландска песен с разказ (клейнкунст, пиано и китара)":"Luisterlied"},
   t: {
-    "Order a song | Pesenta": "Lied bestellen | Pesenta",
+    "Order a song | Pesenta": "Lied bestellen | {MARKA}",
     "A few short questions and your song is ordered: €19.90, ready within 24 hours or your money back.": "Een paar korte vragen en uw lied is besteld: € 19,90, klaar binnen 24 uur na betaling of geld terug.",
-    "Skip to content": "Naar de inhoud", "Hear samples": "Voorbeeld horen", "Pesenta — home": "Pesenta – startpagina",
+    "Skip to content": "Naar de inhoud", "Hear samples": "Voorbeeld horen", "Pesenta — home": "{MARKA} – startpagina",
     "Back to the home page": "Terug naar de startpagina", "Back": "Terug", "Progress": "Voortgang", "1 of 9": "1 van 9", "of": "van",
     "Ready within 24 hours — or your money back": "Klaar binnen 24 uur na betaling, anders geld terug",
     "One revision is free": "Eén correctie is gratis",

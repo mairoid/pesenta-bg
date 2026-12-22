@@ -2,9 +2,9 @@
 // Същите ключове като EZICI.ru в tools/ezici-stranici.mjs, без shrift. Примерът (Franco от Bologna) е измислен.
 export default ({ MEIL, VR }) => ({
   locale: "it_IT",
-  title: "Canzone personalizzata in italiano da regalare – 19,90 €, in 24 ore | Pesenta",
+  title: "Canzone personalizzata in italiano da regalare – 19,90 €, in 24 ore | {MARKA}",
   opis: "Una canzone personalizzata in italiano, nata dalla sua storia: con nomi, battute e ricordi. 19,90 €, pronta entro 24 ore dal pagamento o rimborso. Anteprima del ritornello gratis.",
-  kamSadarjanie: "Vai al contenuto", nachalo: "Pesenta – pagina iniziale", menu: "Menu", nav: "Navigazione principale",
+  kamSadarjanie: "Vai al contenuto", nachalo: "{MARKA} – pagina iniziale", menu: "Menu", nav: "Navigazione principale",
   navv: [["#primer", "Esempio"], ["#kak", "Come funziona"], ["#cena", "Prezzo"], ["#vaprosi", "Domande"]],
   poruchay: "Ordina la canzone", poruchayKus: "Ordina",
   kicker: "Il regalo che tutti cantano in coro",
@@ -45,17 +45,17 @@ export default ({ MEIL, VR }) => ({
     ["Quanto costa una canzone personalizzata?", "19,90 € per la canzone completa. È il prezzo finale: testo, musica, MP3, una pagina dedicata con copertina e una correzione gratuita. Non c’è nessun abbonamento."],
     ["In quanto tempo è pronta la canzone?", "Entro 24 ore dal pagamento, spesso prima. Se per allora la canzone non è arrivata, le restituiamo i soldi."],
     ["Posso ascoltare qualcosa prima di pagare?", "Sì. Compili il modulo e prema «Prima ascolti un’anteprima gratis». Facciamo la canzone e le inviamo il ritornello via e-mail, fino a 30 secondi. Se le piace, paga e riceve la canzone completa. Un’anteprima per indirizzo."],
-    ["La canzone la fa un’intelligenza artificiale?", "La musica e la voce sono generate da un’IA, che ci aiuta anche con il testo. Lo diciamo apertamente. La base è la sua storia, e la canzone parte solo dopo che Miro, il fondatore di Pesenta, l’ha approvata."],
+    ["La canzone la fa un’intelligenza artificiale?", "La musica e la voce sono generate da un’IA, che ci aiuta anche con il testo. Lo diciamo apertamente. La base è la sua storia, e la canzone parte solo dopo che Miro, il fondatore di pesenta.bg, l’ha approvata."],
     ["E se un nome o un accento suona sbagliato?", "Ci scriva entro 7 giorni quale parola dobbiamo correggere e lo facciamo gratis. Siamo un piccolo studio bulgaro e l’italiano non è la nostra lingua madre, per questo segnalazioni così ci aiutano molto."],
     ["Come si paga?", "Sulla pagina sicura di Stripe, in euro: con carta o con un altro metodo di pagamento disponibile lì. Subito dopo il pagamento riceve la ricevuta via e-mail."],
     ["Posso riavere i soldi?", `Se la canzone non arriva entro 24 ore dal pagamento, rimborsiamo l’intero importo. Se il lavoro è già iniziato con il suo consenso, il diritto di recesso di 14 giorni non si applica più, perché la canzone viene realizzata su misura per lei. In compenso c’è una correzione gratuita. I dettagli sono nei ${VR("../en/terms.html", "Termini e condizioni (in inglese)")}.`],
     ["Che cosa posso fare con la canzone?", "Regalarla, farla ascoltare alla festa, condividerla sui social. Per la pubblicità e per altri usi commerciali ci scriva prima."],
-    ["Chi siete?", "Pesenta è un piccolo studio di Veliko Tarnovo, in Bulgaria. Lo guida Miro, e la società è BAUFIZIK EOOD. Ci scriva a sales@pesenta.bg, anche in italiano."]
+    ["Chi siete?", "{MARKA} (pesenta.bg) è un piccolo studio di Veliko Tarnovo, in Bulgaria. Lo guida Miro, e la società è BAUFIZIK EOOD. Ci scriva a sales@pesenta.bg, anche in italiano."]
   ],
   krajH2: "Chi festeggia tra poco?", krajP: "Ce lo racconti. Prima ascolta il ritornello, poi decide.",
   fut: "Canzoni personalizzate. La sua storia, la nostra musica.", usloviya: "Termini e condizioni (inglese)", poveritelnost: "Privacy (inglese)", prava: "Tutti i diritti riservati.",
   usluga: "Canzone personalizzata in italiano", uslugaOpis: "Una canzone personalizzata in italiano, nata dalla storia del cliente: testo, musica e registrazione. Pronta entro 24 ore dal pagamento, 19,90 €, una correzione gratuita.",
-  blagoTitle: "Grazie – Pesenta", blagoOpis: "Abbiamo ricevuto il suo ordine.", blagoH: "Ordine ricevuto! 🎶", blagoP: "Grazie! La canzone arriverà via e-mail entro 24 ore dal pagamento: MP3 e testo.",
+  blagoTitle: "Grazie – {MARKA}", blagoOpis: "Abbiamo ricevuto il suo ordine.", blagoH: "Ordine ricevuto! 🎶", blagoP: "Grazie! La canzone arriverà via e-mail entro 24 ore dal pagamento: MP3 e testo.",
   blagoHok: "Pagamento ricevuto! 🎶", blagoPok: "Grazie! Abbiamo ricevuto il suo pagamento e ci mettiamo al lavoro. La ricevuta è già in viaggio verso il suo indirizzo e-mail. La canzone arriverà entro 24 ore: MP3 e testo.",
   dokCh: "Stiamo preparando la ricevuta …", dokB: "Apri la ricevuta", dokH: "È uno scontrino fiscale bulgaro, per questo è in bulgaro.", dokK: `La ricevuta arriva via e-mail. Se non arriva, scriva a ${MEIL}.`, nazad: "← Alla pagina iniziale",
   pishi: "Ci scriva",

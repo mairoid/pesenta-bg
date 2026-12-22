@@ -5,7 +5,7 @@ export default [
   {
     key: "rozhden",
     fail: "cancion-cumpleanos-personalizada.html",
-    title: "Canción de cumpleaños personalizada, 19,90 € | Pesenta",
+    title: "Canción de cumpleaños personalizada, 19,90 € | {MARKA}",
     opis: "Una canción de cumpleaños con su nombre, sus manías y sus anécdotas. 19,90 €, lista en 24 horas tras el pago. Antes puede escuchar gratis el estribillo.",
     ime: "Canción de cumpleaños",
     h1: 'Una <span class="grad-text">canción de cumpleaños</span> con su nombre y sus anécdotas',
@@ -73,7 +73,7 @@ export default [
   {
     key: "svatba",
     fail: "cancion-boda-personalizada.html",
-    title: "Canción de boda personalizada para los novios | Pesenta",
+    title: "Canción de boda personalizada para los novios | {MARKA}",
     opis: "Una canción de boda con la historia de los novios, para el banquete, la tarta o el primer baile. 19,90 €, lista en 24 horas tras el pago.",
     ime: "Canción de boda",
     h1: 'Una <span class="grad-text">canción de boda</span> que cuenta cómo empezó todo',
@@ -142,7 +142,7 @@ export default [
   {
     key: "godishnina",
     fail: "cancion-aniversario-boda.html",
-    title: "Canción de aniversario, bodas de plata y oro | Pesenta",
+    title: "Canción de aniversario, bodas de plata y oro | {MARKA}",
     opis: "Una canción para su aniversario, sus bodas de plata o las de oro de sus padres, con nombres y recuerdos. 19,90 €, lista en 24 horas tras el pago.",
     ime: "Canción de aniversario",
     h1: 'Una canción de aniversario, también para <span class="grad-text">bodas de plata y de oro</span>',
@@ -211,7 +211,7 @@ export default [
   {
     key: "mama",
     fail: "cancion-para-mama.html",
-    title: "Canción para mamá, regalo Día de la Madre | Pesenta",
+    title: "Canción para mamá, regalo Día de la Madre | {MARKA}",
     opis: "Una canción para mamá con su nombre, sus frases y lo que hace por todos. Para el Día de la Madre o su cumpleaños. 19,90 €, en 24 horas tras el pago.",
     ime: "Canción para mamá",
     h1: 'Una <span class="grad-text">canción para mamá</span> con las cosas que solo dice ella',
@@ -279,7 +279,7 @@ export default [
   {
     key: "tatko",
     fail: "cancion-para-papa.html",
-    title: "Canción para papá, regalo Día del Padre | Pesenta",
+    title: "Canción para papá, regalo Día del Padre | {MARKA}",
     opis: "Una canción para papá con sus manías, sus frases y sus arreglos caseros. Para el 19 de marzo o su cumpleaños. 19,90 €, en 24 horas tras el pago.",
     ime: "Canción para papá",
     h1: 'Una <span class="grad-text">canción para papá</span>, el que nunca sabe qué pedir',

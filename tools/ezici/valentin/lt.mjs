@@ -4,7 +4,7 @@ export default {
   key: "valentin",
   povodIme: "Valentino diena",
   fail: "daina-valentino-dienai.html",
-  title: "Daina Valentino dienai mylimam žmogui, 19,90 € | Pesenta",
+  title: "Daina Valentino dienai mylimam žmogui, 19,90 € | {MARKA}",
   opis: "Daina antrajai pusei su vardu ir judviejų istorija. 19,90 €, paruošiame per 24 valandas nuo apmokėjimo arba grąžiname pinigus. Ištrauka nemokama.",
   ime: "Daina Valentino dienai",
   h1: 'Daina Valentino dienai <span class="grad-text">apie judviejų istoriją</span>',

@@ -3,11 +3,12 @@
    Обръщението е на „du“: в днешния датски това е учтивата форма към клиент; „De“ е остаряло
    и звучи студено и странно. Датският няма падежи при имената, затова zdravey ползва името,
    както го дава формата. */
+import { MARKA, podatelMarka } from "../marka.js";
 export default {
   imena: ["датски", "dansk"],
-  kasaTekst: "Du betaler for en personlig sang fra Pesenta (i ordren står den på bulgarsk: «Песен по поръчка»). Sangen kommer på e-mail inden for 24 timer, ellers får du pengene tilbage. Én rettelse er gratis.",
+  kasaTekst: "Du betaler for en personlig sang fra pesenta.bg (i ordren står den på bulgarsk: «Песен по поръчка»). Sangen kommer på e-mail inden for 24 timer, ellers får du pengene tilbage. Én rettelse er gratis.",
 
-  podatel: "Pesenta",
+  podatel: podatelMarka("da"),
   podzaglavie: "Din personlige sang",
   pozdrav: "Mange hilsner", podpis: "Miro",
   zdravey: (ime) => ime ? "Hej " + ime + "!" : "Hej!",
@@ -26,13 +27,13 @@ export default {
   butonPlati: "Betal og sæt sangen i gang",
   garanciya: "Du har sangen senest 24 timer efter betaling – ellers får du pengene tilbage.",
 
-  dokTema: (doc) => "Kvittering " + doc + " – Pesenta",
+  dokTema: (doc) => "Kvittering " + doc + " – " + MARKA.da,
   dok1: (doc, nomer) => "Vi har modtaget din betaling. Her er kvitteringen <strong>" + doc + "</strong> for bestillingen <strong>" + nomer + "</strong>:",
   dokButon: "Åbn kvitteringen",
   dok2: "Det er en bulgarsk kassebon, og derfor er den på bulgarsk.",
   dok3: "Sangen kommer til denne adresse inden for 24 timer, sammen med sangteksten.",
 
-  vrTema: (nomer, cyala) => (cyala ? "Vi har refunderet din betaling" : "Vi har refunderet en del af din betaling") + " – bestilling " + nomer + " – Pesenta",
+  vrTema: (nomer, cyala) => (cyala ? "Vi har refunderet din betaling" : "Vi har refunderet en del af din betaling") + " – bestilling " + nomer + " – " + MARKA.da,
   vr1: (nomer, cyala) => cyala
     ? "Betalingen for bestillingen <strong>" + nomer + "</strong> er refunderet fuldt ud."
     : "En del af betalingen for bestillingen <strong>" + nomer + "</strong> er refunderet.",
@@ -80,10 +81,10 @@ export default {
   },
 
   stranica: {
-    lang: "da", locale: "da_DK", marka: "Pesenta",
+    lang: "da", locale: "da_DK", marka: MARKA.da,
     /* za: основна форма без предлог („Til min mand“, „Til Henrik“). ot: след „fra“; името не се променя. */
     za: (za) => "Til " + za, ot: (ot) => "fra " + ot,
     opisanie: "En sang i gave. Hør den, læs teksten, og hent den.",
-    pusni: (zag) => "Afspil »" + zag + "«", svali: "Hent", znak: "Personlig sang · pesenta.bg", znakAria: "Pesenta – personlig sang", uslt: "dan"
+    pusni: (zag) => "Afspil »" + zag + "«", svali: "Hent", znak: "Personlig sang · pesenta.bg", znakAria: MARKA.da + " – personlig sang", uslt: "dan"
   }
 };

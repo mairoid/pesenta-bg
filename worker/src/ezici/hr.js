@@ -1,12 +1,13 @@
 /* Хърватски (20.12.2026): какво пише сайтът на клиент от /hr/. Същите ключове като T.ru в
    worker/src/ezici.js, плюс kasaTekst и imena. Чисти данни и функции, без мрежа.
    Обръщението е на учтива форма („Vi“, с главна буква в писмата). */
+import { MARKA, podatelMarka } from "../marka.js";
 export default {
   /* По тези имена познаваме езика в брифа (с малки букви). */
   imena: ["хърватски", "hrvatski"],
-  kasaTekst: "Plaćate pjesmu po narudžbi od Pesente (u narudžbi je navedena na bugarskom: «Песен по поръчка»). Pjesma stiže na Vaš e-mail u roku od 24 sata ili vraćamo novac. Jedan ispravak je besplatan.",
+  kasaTekst: "Plaćate pjesmu po narudžbi od pesenta.bg (u narudžbi je navedena na bugarskom: «Песен по поръчка»). Pjesma stiže na Vaš e-mail u roku od 24 sata ili vraćamo novac. Jedan ispravak je besplatan.",
 
-  podatel: "Pesenta",
+  podatel: podatelMarka("hr"),
   podzaglavie: "Pjesma po narudžbi",
   pozdrav: "Srdačan pozdrav,", podpis: "Miro",
   /* Без името: хърватският има звателен падеж („Ivane“, „Marko“, „Ano“), който не се познава
@@ -27,13 +28,13 @@ export default {
   butonPlati: "Plati i krećemo s pjesmom",
   garanciya: "Pjesma će biti kod Vas u roku od 24 sata nakon plaćanja — ili vraćamo novac.",
 
-  dokTema: (doc) => "Račun " + doc + " — Pesenta",
+  dokTema: (doc) => "Račun " + doc + " — " + MARKA.hr,
   dok1: (doc, nomer) => "Primili smo Vašu uplatu. Ovdje je račun <strong>" + doc + "</strong> za narudžbu <strong>" + nomer + "</strong>:",
   dokButon: "Otvori račun",
   dok2: "To je bugarski fiskalni račun, zato je na bugarskom jeziku.",
   dok3: "Pjesma stiže na ovu adresu u roku od 24 sata, zajedno sa stihovima.",
 
-  vrTema: (nomer, cyala) => (cyala ? "Vratili smo Vam uplatu" : "Vratili smo Vam dio uplate") + " za narudžbu " + nomer + " — Pesenta",
+  vrTema: (nomer, cyala) => (cyala ? "Vratili smo Vam uplatu" : "Vratili smo Vam dio uplate") + " za narudžbu " + nomer + " — " + MARKA.hr,
   vr1: (nomer, cyala) => cyala
     ? "Uplata za narudžbu <strong>" + nomer + "</strong> vraćena je u cijelosti."
     : "Dio uplate za narudžbu <strong>" + nomer + "</strong> je vraćen.",
@@ -79,10 +80,10 @@ export default {
   },
 
   stranica: {
-    lang: "hr", locale: "hr_HR", marka: "Pesenta",
+    lang: "hr", locale: "hr_HR", marka: MARKA.hr,
     /* ot идва в именителен падеж; „od“ иска родителен („od Marka“), затова подписът е без предлог. */
     za: (za) => "Za " + za, ot: (ot) => "S ljubavlju, " + ot,
     opisanie: "Pjesma na dar. Poslušajte je, pročitajte stihove i preuzmite je.",
-    pusni: (zag) => "Pusti „" + zag + "”", svali: "Preuzmi", znak: "Pjesma po narudžbi · pesenta.bg", znakAria: "Pesenta — pjesma po narudžbi", uslt: "hrv"
+    pusni: (zag) => "Pusti „" + zag + "”", svali: "Preuzmi", znak: "Pjesma po narudžbi · pesenta.bg", znakAria: MARKA.hr + " — pjesma po narudžbi", uslt: "hrv"
   }
 };

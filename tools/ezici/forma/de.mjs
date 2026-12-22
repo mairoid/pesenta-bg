@@ -6,9 +6,9 @@ export default {
   /* по-къси надписи за плочките; клиентът вижда пълните в списъка от tools/ezici/de.mjs */
   kusi: { "Акустична китара": "Akustisch", "Немски парти шлагер (Балерман, за купон)": "Partyschlager", "Немска народна музика (духов оркестър и акордеон)": "Volksmusik", "Денс / Диско (танцувална поп музика)": "Dance / Disco", "Рап / Хип-хоп": "Rap" },
   t: {
-    "Order a song | Pesenta": "Lied bestellen | Pesenta",
+    "Order a song | Pesenta": "Lied bestellen | {MARKA}",
     "A few short questions and your song is ordered: €19.90, ready within 24 hours or your money back.": "Ein paar kurze Fragen und Ihr Lied ist bestellt: 19,90 €, fertig in 24 Stunden nach Zahlung oder Geld zurück.",
-    "Skip to content": "Zum Inhalt", "Hear samples": "Beispiel hören", "Pesenta — home": "Pesenta – Startseite",
+    "Skip to content": "Zum Inhalt", "Hear samples": "Beispiel hören", "Pesenta — home": "{MARKA} – Startseite",
     "Back to the home page": "Zurück zur Startseite", "Back": "Zurück", "Progress": "Fortschritt", "1 of 9": "1 von 9", "of": "von",
     "Ready within 24 hours — or your money back": "Fertig in 24 Stunden nach Zahlung, sonst Geld zurück",
     "One revision is free": "Eine Korrektur ist kostenlos",

@@ -3,7 +3,7 @@
 export default {
   key: "valentin",
   fail: "sang-til-valentinsdag.html",
-  title: "Personlig sang til valentinsdag, 19,90 € | Pesenta",
+  title: "Personlig sang til valentinsdag, 19,90 € | {MARKA}",
   opis: "En kærlighedssang med navn og jeres egen historie til valentinsdag. 19,90 €, klar senest 24 timer efter betaling. Hør omkvædet gratis først.",
   ime: "Sang til valentinsdag",
   povodIme: "Valentinsdag",

@@ -7,9 +7,9 @@ export default {
   /* по-къси надписи за плочките; клиентът вижда пълните в списъка от tools/ezici/fr.mjs */
   kusi: { "Рап / Хип-хоп": "Rap" },
   t: {
-    "Order a song | Pesenta": "Commander une chanson | Pesenta",
+    "Order a song | Pesenta": "Commander une chanson | {MARKA}",
     "A few short questions and your song is ordered: €19.90, ready within 24 hours or your money back.": "Quelques questions rapides et votre chanson est commandée : 19,90 €, prête dans les 24 heures après le paiement ou remboursée.",
-    "Skip to content": "Aller au contenu", "Hear samples": "Écouter un exemple", "Pesenta — home": "Pesenta – accueil",
+    "Skip to content": "Aller au contenu", "Hear samples": "Écouter un exemple", "Pesenta — home": "{MARKA} – accueil",
     "Back to the home page": "Retour à l’accueil", "Back": "Retour", "Progress": "Progression", "1 of 9": "1 sur 9", "of": "sur",
     "Ready within 24 hours — or your money back": "Prête dans les 24 heures après le paiement, ou remboursée",
     "One revision is free": "Une correction est gratuite",

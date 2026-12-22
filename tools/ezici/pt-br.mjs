@@ -4,9 +4,9 @@
 // Няма въпрос за изкуствен интелект (по заданието); вместо него пише честно, че гласът не е запис на певец.
 export default ({ MEIL, VR }) => ({
   locale: "pt_BR",
-  title: "Música personalizada de presente, 19,90 € | Pesenta",
+  title: "Música personalizada de presente, 19,90 € | {MARKA}",
   opis: "Uma música feita da sua história, com nome, humor e lembranças. Pronta em até 24 horas após o pagamento. Ouça antes um trecho grátis do refrão.",
-  kamSadarjanie: "Ir para o conteúdo", nachalo: "Pesenta – página inicial", menu: "Menu", nav: "Menu principal",
+  kamSadarjanie: "Ir para o conteúdo", nachalo: "{MARKA} – página inicial", menu: "Menu", nav: "Menu principal",
   navv: [["#primer", "Exemplo"], ["#kak", "Como funciona"], ["#cena", "Preço"], ["#vaprosi", "Dúvidas"]],
   poruchay: "Encomendar música", poruchayKus: "Encomendar",
   kicker: "O presente que todo mundo canta junto",
@@ -52,12 +52,12 @@ export default ({ MEIL, VR }) => ({
     ["Como eu pago? Posso pagar do Brasil?", "O pagamento é em euros, na página segura da Stripe: com cartão ou com outra forma que aparecer ali para você. Se o seu cartão é do Brasil, ele precisa estar liberado para compras internacionais. O banco converte o valor para reais pela cotação dele e cobra o IOF, por isso o total aparece na fatura, não aqui. O comprovante chega por e-mail."],
     ["Posso receber meu dinheiro de volta?", `Se a música não chegar em até 24 horas após o pagamento, devolvemos o valor inteiro. Depois que começamos a trabalhar com a sua autorização, o direito de arrependimento de 14 dias deixa de valer, porque a música é feita sob medida. Em compensação, uma correção é grátis. Os detalhes estão nos ${VR("../en/terms.html", "Termos de uso (em inglês)")}.`],
     ["O que posso fazer com a música?", "Dar de presente, tocar na festa, mandar no grupo da família, postar nas redes sociais. Para propaganda e outros usos comerciais, fale com a gente antes."],
-    ["Quem são vocês?", "A Pesenta é um pequeno estúdio de Veliko Tarnovo, na Bulgária. A empresa se chama BAUFIZIK EOOD. Pode escrever em português para sales@pesenta.bg."]
+    ["Quem são vocês?", "{MARKA} (pesenta.bg) é um pequeno estúdio de Veliko Tarnovo, na Bulgária. A empresa se chama BAUFIZIK EOOD. Pode escrever em português para sales@pesenta.bg."]
   ],
   krajH2: "Quem está para fazer festa?", krajP: "Conte pra gente. Primeiro você ouve o refrão, depois decide.",
   fut: "Músicas personalizadas. A história é sua, a música é com a gente.", usloviya: "Termos de uso (em inglês)", poveritelnost: "Política de privacidade (em inglês)", prava: "Todos os direitos reservados.",
   usluga: "Música personalizada em português", uslugaOpis: "Música personalizada em português do Brasil, feita da história do cliente: letra, música e gravação. Pronta em até 24 horas após o pagamento, 19,90 €, uma correção grátis.",
-  blagoTitle: "Obrigado – Pesenta", blagoOpis: "Recebemos o seu pedido.", blagoH: "Pedido recebido! 🎶", blagoP: "Muito obrigado! A música chega por e-mail em até 24 horas após o pagamento: MP3 e letra.",
+  blagoTitle: "Obrigado – {MARKA}", blagoOpis: "Recebemos o seu pedido.", blagoH: "Pedido recebido! 🎶", blagoP: "Muito obrigado! A música chega por e-mail em até 24 horas após o pagamento: MP3 e letra.",
   blagoHok: "Pagamento recebido! 🎶", blagoPok: "Muito obrigado! O seu pagamento chegou e já vamos começar. O comprovante está a caminho do seu e-mail. A música chega em até 24 horas: MP3 e letra.",
   dokCh: "Preparando o comprovante…", dokB: "Abrir o comprovante", dokH: "É um comprovante de venda búlgaro, por isso está em búlgaro.", dokK: `O comprovante chega por e-mail. Se não chegar, escreva para ${MEIL}.`, nazad: "← Voltar para o início",
   pishi: "Fale com a gente",

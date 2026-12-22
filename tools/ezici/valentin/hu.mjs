@@ -3,7 +3,7 @@
 export default {
   key: "valentin",
   fail: "valentin-napi-dal-rendelesre.html",
-  title: "Valentin-napi dal a párjának, névre szólóan | Pesenta",
+  title: "Valentin-napi dal a párjának, névre szólóan | {MARKA}",
   opis: "Valentin-napi dal a párja nevével és a közös történetükkel. 19,90 €, a fizetéstől számított 24 órán belül elkészül, a refrénrészlet ingyenes.",
   ime: "Valentin-napi dal",
   povodIme: "Valentin-nap",

@@ -5,9 +5,9 @@ export default {
   /* по-къси надписи за плочките; пълните са в tools/ezici/fi.mjs */
   kusi: {},
   t: {
-    "Order a song | Pesenta": "Tilaa laulu | Pesenta",
+    "Order a song | Pesenta": "Tilaa laulu | {MARKA}",
     "A few short questions and your song is ordered: €19.90, ready within 24 hours or your money back.": "Muutama lyhyt kysymys, ja laulunne on tilattu: 19,90 €, valmis 24 tunnissa maksusta tai rahat takaisin.",
-    "Skip to content": "Siirry sisältöön", "Hear samples": "Kuunnelkaa esimerkki", "Pesenta — home": "Pesenta – etusivu",
+    "Skip to content": "Siirry sisältöön", "Hear samples": "Kuunnelkaa esimerkki", "Pesenta — home": "{MARKA} – etusivu",
     "Back to the home page": "Takaisin etusivulle", "Back": "Takaisin", "Progress": "Eteneminen", "1 of 9": "1 / 9", "of": "/",
     "Ready within 24 hours — or your money back": "Valmis 24 tunnissa maksusta, muuten rahat takaisin",
     "One revision is free": "Yksi korjaus on maksuton",

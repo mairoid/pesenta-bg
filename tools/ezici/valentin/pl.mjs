@@ -3,7 +3,7 @@
 export default {
   key: "valentin",
   fail: "piosenka-na-walentynki.html",
-  title: "Piosenka na walentynki dla ukochanej osoby | Pesenta",
+  title: "Piosenka na walentynki dla ukochanej osoby | {MARKA}",
   opis: "Piosenka na walentynki z imieniem i historią, którą znają tylko dwie osoby. 19,90 €, gotowa w 24 godziny od zapłaty, fragment refrenu za darmo.",
   ime: "Piosenka na walentynki",
   povodIme: "Walentynki",

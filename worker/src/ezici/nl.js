@@ -2,11 +2,12 @@
    Същите ключове като T.ru в worker/src/ezici.js, плюс kasaTekst и imena. Чисти данни, без мрежа.
    Обръщението е на „u“. Нидерландският няма падежи и не скланя собствените имена,
    затова zdravey ползва името, както го дава формата (именителен падеж): „Beste Henk,“. */
+import { MARKA, podatelMarka } from "../marka.js";
 export default {
   imena: ["нидерландски", "холандски", "nederlands", "hollands", "dutch"],
-  kasaTekst: "U betaalt voor een persoonlijk lied van Pesenta (in de bestelling staat het in het Bulgaars: «Песен по поръчка»). Het lied komt binnen 24 uur per e-mail, anders krijgt u uw geld terug. Eén correctie is gratis.",
+  kasaTekst: "U betaalt voor een persoonlijk lied van pesenta.bg (in de bestelling staat het in het Bulgaars: «Песен по поръчка»). Het lied komt binnen 24 uur per e-mail, anders krijgt u uw geld terug. Eén correctie is gratis.",
 
-  podatel: "Pesenta",
+  podatel: podatelMarka("nl"),
   podzaglavie: "Uw persoonlijke lied",
   /* В нидерландско писмо след „Hartelijke groet“ има запетая, преди името на нов ред. */
   pozdrav: "Hartelijke groet,", podpis: "Miro",
@@ -26,13 +27,13 @@ export default {
   butonPlati: "Betalen en het lied starten",
   garanciya: "Het lied is binnen 24 uur na betaling bij u – of u krijgt uw geld terug.",
 
-  dokTema: (doc) => "Aankoopbewijs " + doc + " – Pesenta",
+  dokTema: (doc) => "Aankoopbewijs " + doc + " – " + MARKA.nl,
   dok1: (doc, nomer) => "We hebben uw betaling ontvangen. Hier is het aankoopbewijs <strong>" + doc + "</strong> bij de bestelling <strong>" + nomer + "</strong>:",
   dokButon: "Aankoopbewijs openen",
   dok2: "Dit is een Bulgaarse kassabon, daarom is hij in het Bulgaars.",
   dok3: "Het lied komt binnen 24 uur op dit adres, samen met de songtekst.",
 
-  vrTema: (nomer, cyala) => (cyala ? "We hebben uw betaling terugbetaald" : "We hebben een deel van uw betaling terugbetaald") + " – bestelling " + nomer + " – Pesenta",
+  vrTema: (nomer, cyala) => (cyala ? "We hebben uw betaling terugbetaald" : "We hebben een deel van uw betaling terugbetaald") + " – bestelling " + nomer + " – " + MARKA.nl,
   vr1: (nomer, cyala) => cyala
     ? "De betaling voor de bestelling <strong>" + nomer + "</strong> is volledig terugbetaald."
     : "Een deel van de betaling voor de bestelling <strong>" + nomer + "</strong> is terugbetaald.",
@@ -79,10 +80,10 @@ export default {
   },
 
   stranica: {
-    lang: "nl", locale: "nl_NL", marka: "Pesenta",
+    lang: "nl", locale: "nl_NL", marka: MARKA.nl,
     /* za: основна форма без предлог („Voor mijn man“, „Voor Henk“). ot: след „van“ името не се променя. */
     za: (za) => "Voor " + za, ot: (ot) => "van " + ot,
     opisanie: "Een lied als cadeau. Beluister het, lees de tekst en download het.",
-    pusni: (zag) => "“" + zag + "” afspelen", svali: "Downloaden", znak: "Persoonlijk lied · pesenta.bg", znakAria: "Pesenta – persoonlijk lied", uslt: "nld"
+    pusni: (zag) => "“" + zag + "” afspelen", svali: "Downloaden", znak: "Persoonlijk lied · pesenta.bg", znakAria: MARKA.nl + " – persoonlijk lied", uslt: "nld"
   }
 };

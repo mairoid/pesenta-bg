@@ -5,7 +5,7 @@ export default [
     key: "rozhden",
     zagPovodi: "Dziesma katram notikumam",
     fail: "dziesma-dzimsanas-diena.html",
-    title: "Personīga dziesma dzimšanas dienā, 19,90 € | Pesenta",
+    title: "Personīga dziesma dzimšanas dienā, 19,90 € | {MARKA}",
     opis: "Dziesma dzimšanas dienā ar gaviļnieka vārdu un jūsu stāstiem. 19,90 €, gatava 24 stundu laikā pēc apmaksas vai atmaksāsim naudu. Fragments bez maksas.",
     ime: "Dziesma dzimšanas dienā",
     h1: 'Dziesma dzimšanas dienā <span class="grad-text">ar gaviļnieka vārdu</span> un jūsu stāstiem',

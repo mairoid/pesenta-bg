@@ -4,7 +4,7 @@ export default [
   {
     key: "rozhden",
     fail: "piesen-k-narodeninam-na-mieru.html",
-    title: "Pieseň k narodeninám na mieru, 19,90 € | Pesenta",
+    title: "Pieseň k narodeninám na mieru, 19,90 € | {MARKA}",
     opis: "Pieseň k narodeninám s menom oslávenca a príhodami, ktoré poznáte len vy. 19,90 €, hotová do 24 hodín od zaplatenia, úryvok refrénu zadarmo.",
     ime: "Pieseň k narodeninám",
     zagPovodi: "Pieseň na každú príležitosť",

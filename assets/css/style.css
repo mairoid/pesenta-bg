@@ -506,6 +506,8 @@ h3 { font-size: var(--fs-xl); font-weight: 600; }
 }
 
 .logo img { height: 38px; width: auto; }
+.ot-pesenta { margin: 0 0 1rem; font-size: var(--fs-sm); }
+.ot-pesenta a { color: var(--muted); }
 
 .main-nav { display: flex; align-items: center; gap: var(--sp-6); }
 /* :not(.btn) — CTA-то „Поръчай песен“ живее вътре в навигацията, но е бутон.

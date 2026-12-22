@@ -3,7 +3,7 @@
 export default {
   key: "valentin",
   fail: "canzone-san-valentino-personalizzata.html",
-  title: "Canzone di San Valentino personalizzata, 19,90 € | Pesenta",
+  title: "Canzone di San Valentino personalizzata, 19,90 € | {MARKA}",
   opis: "Una canzone d’amore con il suo nome e la vostra storia, per il 14 febbraio. 19,90 €, pronta entro 24 ore dal pagamento o rimborso. Anteprima gratis.",
   ime: "Canzone di San Valentino",
   povodIme: "San Valentino",

@@ -3,11 +3,12 @@
    Обръщението е учтиво: трето лице единствено число без „você“ („o seu“, „recebe“, „escreva-nos“).
    Португалският няма падежи и звателна форма: при поздрав името е както го дава формата
    („Olá, Fernando!“), затова zdravey ползва името. */
+import { MARKA, podatelMarka } from "../marka.js";
 export default {
   imena: ["португалски", "português", "portugues"],
-  kasaTekst: "Está a pagar uma canção personalizada da Pesenta (na encomenda aparece em búlgaro: «Песен по поръчка»). A canção chega por e-mail dentro de 24 horas; caso contrário, devolvemos o dinheiro. Uma correção é gratuita.",
+  kasaTekst: "Está a pagar uma canção personalizada do pesenta.bg (na encomenda aparece em búlgaro: «Песен по поръчка»). A canção chega por e-mail dentro de 24 horas; caso contrário, devolvemos o dinheiro. Uma correção é gratuita.",
 
-  podatel: "Pesenta",
+  podatel: podatelMarka("pt"),
   podzaglavie: "A sua canção personalizada",
   pozdrav: "Com os melhores cumprimentos,", podpis: "Miro",
   zdravey: (ime) => ime ? "Olá, " + ime + "!" : "Olá!",
@@ -26,13 +27,13 @@ export default {
   butonPlati: "Pagar e começar a canção",
   garanciya: "A canção chega dentro de 24 horas após o pagamento – ou devolvemos o dinheiro.",
 
-  dokTema: (doc) => "Recibo " + doc + " – Pesenta",
+  dokTema: (doc) => "Recibo " + doc + " – " + MARKA.pt,
   dok1: (doc, nomer) => "Recebemos o seu pagamento. Aqui está o recibo <strong>" + doc + "</strong> da encomenda <strong>" + nomer + "</strong>:",
   dokButon: "Abrir o recibo",
   dok2: "É um talão de caixa búlgaro, por isso está em búlgaro.",
   dok3: "A canção chega a este endereço dentro de 24 horas, juntamente com a letra.",
 
-  vrTema: (nomer, cyala) => (cyala ? "Devolvemos o seu pagamento" : "Devolvemos uma parte do seu pagamento") + " – encomenda " + nomer + " – Pesenta",
+  vrTema: (nomer, cyala) => (cyala ? "Devolvemos o seu pagamento" : "Devolvemos uma parte do seu pagamento") + " – encomenda " + nomer + " – " + MARKA.pt,
   vr1: (nomer, cyala) => cyala
     ? "O pagamento da encomenda <strong>" + nomer + "</strong> foi devolvido na totalidade."
     : "Uma parte do pagamento da encomenda <strong>" + nomer + "</strong> foi devolvida.",
@@ -80,11 +81,11 @@ export default {
   },
 
   stranica: {
-    lang: "pt", locale: "pt_PT", marka: "Pesenta",
+    lang: "pt", locale: "pt_PT", marka: MARKA.pt,
     /* za: с определителен член, без предлог („Para o Fernando“, „Para a minha mãe“).
        ot: името без член и без предлог („de Ana“, „de Ana e João“); с член би трябвало сливане („da Ana“), което шаблонът не прави. */
     za: (za) => "Para " + za, ot: (ot) => "de " + ot,
     opisanie: "Uma canção de presente. Ouça-a, leia a letra e descarregue-a.",
-    pusni: (zag) => "Ouvir «" + zag + "»", svali: "Descarregar", znak: "Canção personalizada · pesenta.bg", znakAria: "Pesenta – canção personalizada", uslt: "por"
+    pusni: (zag) => "Ouvir «" + zag + "»", svali: "Descarregar", znak: "Canção personalizada · pesenta.bg", znakAria: MARKA.pt + " – canção personalizada", uslt: "por"
   }
 };

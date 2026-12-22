@@ -6,9 +6,9 @@ export default {
   /* по-къси надписи за плочките; клиентът вижда пълните в списъка от tools/ezici/it.mjs */
   kusi: { "Италианска мелодична песен (canzone italiana)": "Melodica italiana", "Италианска авторска песен (cantautorato, китара и глас)": "Cantautorato", "Италианско лишо (танцова музика с акордеон)": "Liscio" },
   t: {
-    "Order a song | Pesenta": "Ordina una canzone | Pesenta",
+    "Order a song | Pesenta": "Ordina una canzone | {MARKA}",
     "A few short questions and your song is ordered: €19.90, ready within 24 hours or your money back.": "Poche domande veloci e la sua canzone è ordinata: 19,90 €, pronta entro 24 ore dal pagamento o rimborso.",
-    "Skip to content": "Vai al contenuto", "Hear samples": "Ascolti un esempio", "Pesenta — home": "Pesenta – pagina iniziale",
+    "Skip to content": "Vai al contenuto", "Hear samples": "Ascolti un esempio", "Pesenta — home": "{MARKA} – pagina iniziale",
     "Back to the home page": "Torna alla pagina iniziale", "Back": "Indietro", "Progress": "Avanzamento", "1 of 9": "1 di 9", "of": "di",
     "Ready within 24 hours — or your money back": "Pronta entro 24 ore dal pagamento, oppure la rimborsiamo",
     "One revision is free": "Una correzione è gratuita",

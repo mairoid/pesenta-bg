@@ -4,7 +4,7 @@ export default [
   {
     key: "rozhden",
     fail: "canzone-compleanno-personalizzata.html",
-    title: "Canzone di compleanno personalizzata, 19,90 € | Pesenta",
+    title: "Canzone di compleanno personalizzata, 19,90 € | {MARKA}",
     opis: "Una canzone di compleanno con il suo nome e le sue storie, dal diciottesimo ai novant’anni. 19,90 €, pronta entro 24 ore dal pagamento o rimborso.",
     ime: "Canzone di compleanno",
     h1: 'Una canzone di compleanno <span class="grad-text">con il suo nome</span> e le sue storie',
@@ -69,7 +69,7 @@ export default [
   {
     key: "svatba",
     fail: "canzone-matrimonio-personalizzata.html",
-    title: "Canzone per matrimonio personalizzata | Pesenta",
+    title: "Canzone per matrimonio personalizzata | {MARKA}",
     opis: "Una canzone per gli sposi, nata da come si sono conosciuti. Per il taglio della torta o la serenata. 19,90 €, entro 24 ore dal pagamento o rimborso.",
     ime: "Canzone per matrimonio",
     h1: 'Una canzone per il matrimonio che racconta <span class="grad-text">proprio quei due</span>',
@@ -137,7 +137,7 @@ export default [
   {
     key: "godishnina",
     fail: "canzone-anniversario-matrimonio.html",
-    title: "Canzone per anniversario di matrimonio | Pesenta",
+    title: "Canzone per anniversario di matrimonio | {MARKA}",
     opis: "Nozze d’argento, nozze d’oro o i primi dieci anni insieme: una canzone con i vostri ricordi. 19,90 €, entro 24 ore dal pagamento o rimborso.",
     ime: "Canzone per anniversario",
     h1: 'Una canzone per l’anniversario, <span class="grad-text">con tutti gli anni dentro</span>',
@@ -204,7 +204,7 @@ export default [
   {
     key: "mama",
     fail: "canzone-per-la-mamma.html",
-    title: "Canzone per la mamma personalizzata, 19,90 € | Pesenta",
+    title: "Canzone per la mamma personalizzata, 19,90 € | {MARKA}",
     opis: "Una canzone per la mamma con le sue frasi e i suoi ricordi, per la festa della mamma o il compleanno. 19,90 €, entro 24 ore dal pagamento o rimborso.",
     ime: "Canzone per la mamma",
     h1: 'Una canzone per la mamma, <span class="grad-text">con le parole che dice lei</span>',
@@ -272,7 +272,7 @@ export default [
   {
     key: "tatko",
     fail: "canzone-festa-del-papa.html",
-    title: "Canzone per il papà personalizzata, 19,90 € | Pesenta",
+    title: "Canzone per il papà personalizzata, 19,90 € | {MARKA}",
     opis: "Una canzone per il papà con le sue manie e le sue frasi, per il 19 marzo o il compleanno. 19,90 €, pronta entro 24 ore dal pagamento o rimborso.",
     ime: "Canzone per il papà",
     h1: 'Una canzone per il papà, <span class="grad-text">quello che «faccio io»</span>',

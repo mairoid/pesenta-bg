@@ -28,6 +28,7 @@
    "type": "module". Без разширението Node и esbuild я четат като ESM и
    не намират default export. Съдържанието ѝ не е пипано. */
 import { ezikOtVid, imaPrevod, tekstove } from "./ezici.js";
+import { MARKA, podatelMarka } from "./marka.js";
 import qrcode from "./qrcode.cjs";
 import { ADMIN_HTML } from "./admin.js";
 import { renderKartichka, renderPesenChaka } from "./kartichka.js";
@@ -364,7 +365,7 @@ export function brandPismo(tema, obrashtenie, redove, lang, predi) {
   return toploPismo({
     lang: lang || "bg", subject: tema, predi,
     nadzaglavie: lang === "en" ? "A song made for you" : imaPrevod(lang) ? tekstove(lang).podzaglavie : "Песен по поръчка",
-    zaglavie: xmlEscape(tema.replace(/\s*[—–-]\s*(Песента|Pesenta)\s*$/, "")).replace(/((?:PSN|VCH)-[\d-]+|\d{10})/, '<span style="white-space:nowrap;">$1</span>'),
+    zaglavie: xmlEscape(tema.replace(/\s*[—–-]\s*(Песента|Pesenta)\s*$/, "").replace(new RegExp("\\s*[—–]\\s*" + (MARKA[lang] || "Pesenta") + "\\s*$"), "")).replace(/((?:PSN|VCH)-[\d-]+|\d{10})/, '<span style="white-space:nowrap;">$1</span>'),
     redove: [toploAbzac(obrashtenie), ...redove]
   });
 }
@@ -528,7 +529,7 @@ async function pratiNapomnyane(env, r, p, email, sega, koe) {
       method: "POST",
       headers: { "api-key": env.BREVO_API_KEY, "content-type": "application/json", "accept": "application/json" },
       body: JSON.stringify({
-        sender: { name: chuzhd ? "Pesenta" : (env.MAIL_SENDER_NAME || "Песента"), email: env.MAIL_SENDER },
+        sender: { name: chuzhd ? podatelMarka(ezikOtVid(r.vid)) : (env.MAIL_SENDER_NAME || "Песента"), email: env.MAIL_SENDER },
         replyTo: { email: env.MAIL_SENDER },
         to: [{ email: email }],
         subject: m.subject,
@@ -1301,7 +1302,7 @@ async function sendBeleshkaEmail(env, sale) {
 
   const m = beleshkaPismo(sale, url, kart);
   const body = {
-    sender: { name: sale.ezik && sale.ezik !== "bg" ? "Pesenta" : (env.MAIL_SENDER_NAME || "Песента"), email: env.MAIL_SENDER },
+    sender: { name: sale.ezik && sale.ezik !== "bg" ? podatelMarka(sale.ezik) : (env.MAIL_SENDER_NAME || "Песента"), email: env.MAIL_SENDER },
     to: [{ email: sale.customer_email, name: sale.customer_name || undefined }],
     subject: m.subject,
     htmlContent: m.html,

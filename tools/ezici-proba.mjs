@@ -12,6 +12,7 @@ import { pathToFileURL, fileURLToPath } from "node:url";
 import { napomnyanePismo, ezikNaKlienta, beleshkaPismo, sendRefundEmail } from "../worker/src/index.js";
 import { ezikNaPesenta, ezikOtVid, EZICI_PREVOD, IME_NA_EZIK, tekstove, tekstoveDemo } from "../worker/src/ezici.js";
 import { kasaVhod, kasaParametri } from "../worker/src/kasa.js";
+import { MARKA, podatelMarka } from "../worker/src/marka.js";
 import { handleDemo, demoMatch } from "../worker/src/demo.js";
 import { pratiDemo, pratiNaKlienta } from "../worker/src/telegram.js";
 import { demoReshenie } from "./demo.mjs";
@@ -73,7 +74,7 @@ proveri(/в правилния падеж/.test(hvarlya(() => pismoEzik({ ezik: 
   for (const [vid, e] of [["пълна форма (RU)", "ru"], ["пълна форма (EL)", "el"], ["пълна форма", "bg"]]) {
     await sendRefundEmail({ ...env, DB: { prepare: () => ({ bind: () => ({ first: async () => ({ vid }) }) }) } }, { order_no: "PSN-261218-0001", customer_email: "a@example.test", total_eur_c: 1990, doc_n: 7 }, 1990, 1990);
     const m = pisma.at(-1);
-    proveri(e === "bg" ? m.sender.name === "Песента" && /Върнахме плащането/.test(m.subject) : m.sender.name === "Pesenta" && !chisto(m.subject + " " + m.htmlContent, e), "връщане на пари: " + e, m.subject);
+    proveri(e === "bg" ? m.sender.name === "Песента" && /Върнахме плащането/.test(m.subject) : m.sender.name === podatelMarka(e) && !chisto(m.subject + " " + m.htmlContent, e), "връщане на пари: " + e, m.subject);
   }
   globalThis.fetch = f0;
 }
@@ -127,6 +128,17 @@ glava("касата");
   const s = (loc, k) => { const b = kasaParametri({ ...K, ...k }, "pesen", kasaVhod(new URLSearchParams("client_reference_id=PSN-261218-0001&locale=" + loc)), null); return [b.get("locale"), b.get("success_url")]; };
   proveri(s("ru")[0] === "ru" && s("el")[0] === "el" && s("xx")[0] === "auto", "Stripe се отваря на езика на клиента");
   proveri(s("ru")[1].startsWith("https://pesenta.bg/blagodarim.html") && s("ru", { KASA_USPEH_PESEN_RU: "https://pesenta.bg/ru/spasibo.html" })[1].startsWith("https://pesenta.bg/ru/spasibo.html"), "„Благодарим“ на неговия език, щом я има");
+  /* Преведената каса (22.12.2026): име, продукт и описание на езика, без кирилица; само знакът. */
+  const toml = fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), "../worker/wrangler.toml"), "utf8");
+  const E = { ...K, KASA_PRICE_PESEN_EN: "price_2", KASA_SUMA_PESEN: "1990", KASA_ZNAK: "da" }, bez = (e, plan = "pesen", prevod = true) => kasaParametri(E, plan, kasaVhod(new URLSearchParams("locale=" + e)), null, prevod);
+  proveri(/^KASA_SUMA_PESEN = "1990"/m.test(toml) && EZICI_PREVOD.every((e) => MARKA[e]) && Object.keys(MARKA).length === EZICI_PREVOD.length, "сумата е 19,90 € и всеки език има име");
+  for (const e of EZICI_PREVOD) {
+    const b = bez(e), ime = b.get("line_items[0][price_data][product_data][name]"), op = b.get("line_items[0][price_data][product_data][description]"), tk = b.get("custom_text[submit][message]");
+    proveri(!b.has("line_items[0][price]") && b.get("line_items[0][price_data][unit_amount]") === "1990" && ime && op && !/undefined|pesenta/i.test(ime + op) && !/Песен по поръчка|\(|（/.test(tk) && tk.includes("pesenta.bg") && b.get("branding_settings[display_name]") === MARKA[e] && b.get("branding_settings[logo][url]").endsWith("/znak-kasa.png"), e + " касата: " + MARKA[e] + " · " + ime, tk);
+    proveri(fs.existsSync(path.join(path.dirname(fileURLToPath(import.meta.url)), "../assets/img/logo-" + e + ".svg")), e + " има лого");
+  }
+  proveri(bez("de", "pesen", false).get("line_items[0][price]") === "price_1" && bez("de", "pesen", false).get("custom_text[submit][message]").includes("Песен по поръчка"), "код само за стария продукт: старият вид с бележката");
+  proveri(!/branding|price_data/.test(bez("bg").toString()) && bez("en", "pesenEn").get("branding_settings[display_name]") === "Pesenta" && bez("en", "pesenEn").get("line_items[0][price]") === "price_2", "българската каса е без промяна, английската е само със знака");
   proveri(s("en")[1].startsWith("https://pesenta.bg/blagodarim.html") && s("bg")[1].startsWith("https://pesenta.bg/blagodarim.html"), "за останалите нищо не се сменя");
 }
 
@@ -153,7 +165,7 @@ for (const e of ["ru", "el"]) {
     kartinka: "../assets/img/pesen-za-odnim-stolom-hero.jpg", kartinka600: "../assets/img/pesen-za-odnim-stolom-hero-600.jpg", og: "https://pesenta.bg/assets/img/og-x.jpg", mp3: "../assets/audio/proba-" + e + ".mp3", alt: e === "ru" ? "Акварель: праздничный стол" : "Ακουαρέλα: γιορτινό τραπέζι",
     kraj: e === "ru" ? "С днём рождения, Наташа!" : "Χρόνια πολλά, Νίκο!", strofi: [{ k: "", r: ["<b>1</b>"] }, { k: "pripev", r: e === "ru" ? ["Наташа, Наташа, сегодня пятьдесят!"] : ["Νίκο μου, Νίκο, σαράντα κεριά,"] }] };
   const h = stranicaEzik({ ...d, alt: d.alt + "" }, obrazec);
-  proveri(!chisto(h.replace(/za-odnim-stolom/g, ""), e) && h.includes('<html lang="' + e + '"') && h.includes('content="noindex, nofollow"') && h.includes("&lt;b&gt;1") && h.includes("logo-en.svg") && !h.includes("img/logo.svg"), e + " страница: език, скрита от търсачките, обезопасена", chisto(h, e));
+  proveri(!chisto(h.replace(/za-odnim-stolom/g, ""), e) && h.includes('<html lang="' + e + '"') && h.includes('content="noindex, nofollow"') && h.includes("&lt;b&gt;1") && h.includes("logo-" + e + ".svg") && !h.includes("img/logo.svg"), e + " страница: език, скрита от търсачките, обезопасена", chisto(h, e));
   zapishi(e + "-stranica.html", h);
 }
 proveri(/образецът е сменен/.test(hvarlya(() => stranicaEzik({ ezik: "ru", slug: "a", zaglavie: "a", zaKogo: "a", nomer: "PSN-991231-0001", trae: "2:34", kartinka: "a", kartinka600: "a", og: "a", mp3: "a", alt: "a", strofi: [{ r: ["a"] }] }, "<html>"))), "сменен образец → спира, не прави счупена страница");
@@ -241,7 +253,7 @@ if(u.includes("/demo/")||u.endsWith("/odobrenie/gotova"))return new Response('{"
     if (s.kod) continue;
     zapishi("telegram-demo-" + e + "-" + kl + ".txt", nov.map((x) => x.text || x.caption).join("\n\n=====\n\n"));
     const r = await pratiDemo(W, n, 10), m = pisma.at(-1);
-    proveri(r.ok && m.to[0].email === "n" + n.slice(-1) + "@example.test" && m.sender.name === (kl === "bg" ? "Песента" : "Pesenta"), n + ": бутонът „Прати“ праща от правилното име", r);
+    proveri(r.ok && m.to[0].email === "n" + n.slice(-1) + "@example.test" && m.sender.name === (kl === "bg" ? "Песента" : podatelMarka(kl)), n + ": бутонът „Прати“ праща от правилното име", r);
     proveri(kl === "bg" ? /Песента за (Наташа|Анна) вече звучи/.test(m.htmlContent) : !chisto(m.subject + " " + m.htmlContent, kl) && m.htmlContent.includes("locale=" + kl), n + ": писмото е на езика на клиента", kl === "bg" ? m.subject : chisto(m.subject + " " + m.htmlContent, kl));
     const url = new URL("https://w/demo/" + s.j.token), st = await (await handleDemo(new Request(url), W, demoMatch(url.pathname))).text();
     proveri(kl === "bg" ? st.includes("Ето припева — пусни го:") : !chisto(st, kl) && st.includes('<html lang="' + kl + '"'), n + ": страницата на демото е на езика на клиента", kl === "bg" ? "" : chisto(st, kl));
@@ -250,7 +262,7 @@ if(u.includes("/demo/")||u.endsWith("/odobrenie/gotova"))return new Response('{"
   // Доставката през Worker-а
   db.prepare("UPDATE odobrenia SET status='chaka_izprashtane' WHERE order_no='PSN-261217-0001'").run();
   const dr = await pratiNaKlienta(W, "PSN-261217-0001", { signedToken: async () => "t" }), dm = pisma.at(-1);
-  proveri(dr.ok && dm.sender.name === "Pesenta" && dm.htmlContent.includes('<html lang="ru"') && dm.to[0].email === "k1@example.test", "доставката тръгва на руски до правилния адрес", dr);
+  proveri(dr.ok && dm.sender.name === podatelMarka("ru") && dm.htmlContent.includes('<html lang="ru"') && dm.to[0].email === "k1@example.test", "доставката тръгва на руски до правилния адрес", dr);
   globalThis.fetch = f0;
 } catch (e) { gr++; console.log("    ✗ пробата спря: " + (e.stack || e)); }
 finally { try { bazata && bazata.close(); } catch { /* вече е затворена */ } fs.rmSync(T, { recursive: true, force: true }); }

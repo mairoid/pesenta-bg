@@ -6,9 +6,9 @@ export default {
   /* по-къси надписи за плочките; пълните са в tools/ezici/sv.mjs */
   kusi: {"Шведска „виса“ (тиха песен с акустична китара)":"Akustisk visa"},
   t: {
-    "Order a song | Pesenta": "Beställ en låt | Pesenta",
+    "Order a song | Pesenta": "Beställ en låt | {MARKA}",
     "A few short questions and your song is ordered: €19.90, ready within 24 hours or your money back.": "Några korta frågor och din låt är beställd: 19,90 €, klar inom 24 timmar efter betalning eller pengarna tillbaka.",
-    "Skip to content": "Till innehållet", "Hear samples": "Hör exempel", "Pesenta — home": "Pesenta – startsida",
+    "Skip to content": "Till innehållet", "Hear samples": "Hör exempel", "Pesenta — home": "{MARKA} – startsida",
     "Back to the home page": "Tillbaka till startsidan", "Back": "Tillbaka", "Progress": "Förlopp", "1 of 9": "1 av 9", "of": "av",
     "Ready within 24 hours — or your money back": "Klar inom 24 timmar efter betalning, annars pengarna tillbaka",
     "One revision is free": "En rättning är kostnadsfri",

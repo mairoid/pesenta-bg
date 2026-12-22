@@ -4,7 +4,7 @@ export default [
   {
     key: "rozhden",
     fail: "piosenka-urodzinowa-na-zamowienie.html",
-    title: "Piosenka urodzinowa na zamówienie – 19,90 € | Pesenta",
+    title: "Piosenka urodzinowa na zamówienie – 19,90 € | {MARKA}",
     opis: "Piosenka urodzinowa z imieniem i historiami jubilata: na osiemnastkę, pięćdziesiątkę i każde inne urodziny. 19,90 €, gotowa w 24 godziny od zapłaty.",
     ime: "Piosenka na urodziny",
     h1: 'Piosenka urodzinowa na zamówienie, <span class="grad-text">z imieniem i historią</span>',
@@ -72,7 +72,7 @@ export default [
   {
     key: "svatba",
     fail: "piosenka-na-slub-i-wesele.html",
-    title: "Piosenka na ślub i wesele na zamówienie | Pesenta",
+    title: "Piosenka na ślub i wesele na zamówienie | {MARKA}",
     opis: "Piosenka na wesele z historii pary młodej: dla gości, na oczepiny albo jako podziękowanie dla rodziców. 19,90 €, w 24 godziny od zapłaty.",
     ime: "Piosenka na wesele",
     h1: 'Piosenka na ślub i wesele, <span class="grad-text">napisana o tej jednej parze</span>',
@@ -138,7 +138,7 @@ export default [
   {
     key: "godishnina",
     fail: "piosenka-na-rocznice-slubu.html",
-    title: "Piosenka na rocznicę ślubu na zamówienie | Pesenta",
+    title: "Piosenka na rocznicę ślubu na zamówienie | {MARKA}",
     opis: "Piosenka na rocznicę ślubu: srebrne i złote gody albo pierwszy wspólny rok, opowiedziane w refrenie. 19,90 €, gotowa w 24 godziny od zapłaty.",
     ime: "Piosenka na rocznicę ślubu",
     h1: 'Piosenka na rocznicę ślubu, <span class="grad-text">ze wspólnych lat we dwoje</span>',
@@ -207,7 +207,7 @@ export default [
   {
     key: "mama",
     fail: "piosenka-dla-mamy.html",
-    title: "Piosenka dla mamy na zamówienie – 19,90 € | Pesenta",
+    title: "Piosenka dla mamy na zamówienie – 19,90 € | {MARKA}",
     opis: "Piosenka dla mamy na Dzień Matki, urodziny lub bez okazji: o jej słoikach, powiedzonkach i telefonach. 19,90 €, w 24 godziny od zapłaty.",
     ime: "Piosenka dla mamy",
     h1: 'Piosenka dla mamy, <span class="grad-text">w której usłyszy siebie</span>',
@@ -276,7 +276,7 @@ export default [
   {
     key: "tatko",
     fail: "piosenka-dla-taty.html",
-    title: "Piosenka dla taty na zamówienie – 19,90 € | Pesenta",
+    title: "Piosenka dla taty na zamówienie – 19,90 € | {MARKA}",
     opis: "Piosenka dla taty na Dzień Ojca lub urodziny: garaż, działka, jego żarty i dobre rady. 19,90 €, gotowa w 24 godziny od zapłaty albo zwrot pieniędzy.",
     ime: "Piosenka dla taty",
     h1: 'Piosenka dla taty, <span class="grad-text">który ma już wszystkie śrubokręty</span>',

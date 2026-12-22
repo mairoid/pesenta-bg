@@ -4,7 +4,7 @@ export default {
   key: "valentin",
   povodIme: "Sõbrapäev",
   fail: "laul-sobrapaevaks.html",
-  title: "Sõbrapäevalaul sõbrale või kallimale, 19,90 € | Pesenta",
+  title: "Sõbrapäevalaul sõbrale või kallimale, 19,90 € | {MARKA}",
   opis: "Laul sõbrapäevaks nime ja teie ühise looga. 19,90 €, valmis 24 tunni jooksul pärast maksmist või tagastame raha. Refrääni katkend tasuta.",
   ime: "Sõbrapäevalaul",
   h1: 'Sõbrapäevalaul <span class="grad-text">sõbrale või kallimale</span>',

@@ -4,8 +4,9 @@
 
    Имената: литовският има звателен падеж („Jonas“ → „Jonai“, „Eglė“ → „Egle“) и скланя имената
    („Daiva“ → „Daivai“), а формата дава само именителния. Затова zdravey НЕ ползва името. */
+import { MARKA, podatelMarka } from "../marka.js";
 export default {
-  podatel: "Pesenta",
+  podatel: podatelMarka("lt"),
   podzaglavie: "Daina pagal užsakymą",
   pozdrav: "Pagarbiai", podpis: "Miro",
   /* Без името: звателният падеж не се познава сигурно от именителния. */
@@ -25,13 +26,13 @@ export default {
   butonPlati: "Apmokėti ir pradėti dainą",
   garanciya: "Dainą gausite per 24 valandas nuo apmokėjimo – arba grąžinsime pinigus.",
 
-  dokTema: (doc) => "Pirkimo dokumentas " + doc + " – Pesenta",
+  dokTema: (doc) => "Pirkimo dokumentas " + doc + " – " + MARKA.lt,
   dok1: (doc, nomer) => "Gavome apmokėjimą. Štai pirkimo dokumentas <strong>" + doc + "</strong> pagal užsakymą <strong>" + nomer + "</strong>:",
   dokButon: "Atidaryti dokumentą",
   dok2: "Tai Bulgarijos fiskalinis dokumentas, todėl jis parašytas bulgarų kalba.",
   dok3: "Dainą kartu su tekstu atsiųsime šiuo adresu per 24 valandas.",
 
-  vrTema: (nomer, cyala) => (cyala ? "Grąžinome apmokėjimą" : "Grąžinome dalį apmokėjimo") + " už užsakymą " + nomer + " – Pesenta",
+  vrTema: (nomer, cyala) => (cyala ? "Grąžinome apmokėjimą" : "Grąžinome dalį apmokėjimo") + " už užsakymą " + nomer + " – " + MARKA.lt,
   vr1: (nomer, cyala) => cyala
     ? "Apmokėjimas už užsakymą <strong>" + nomer + "</strong> grąžintas visas."
     : "Dalis apmokėjimo už užsakymą <strong>" + nomer + "</strong> grąžinta.",
@@ -82,12 +83,12 @@ export default {
   /* stranica.za: `za` в дателен падеж (вж. горе). stranica.ot: `ot` в РОДИТЕЛЕН падеж (kilmininkas)
      след предлога „nuo“: Tomas → „nuo Tomo“, Rūta → „nuo Rūtos“, vaikai → „nuo vaikų“. */
   stranica: {
-    lang: "lt", locale: "lt_LT", marka: "Pesenta",
+    lang: "lt", locale: "lt_LT", marka: MARKA.lt,
     za: (za) => "Skirta " + za, ot: (ot) => "nuo " + ot,
     opisanie: "Daina dovanų. Paklausykite jos, perskaitykite tekstą ir atsisiųskite.",
-    pusni: (zag) => "Paleisti „" + zag + "“", svali: "Atsisiųsti", znak: "Daina pagal užsakymą · pesenta.bg", znakAria: "Pesenta – daina pagal užsakymą", uslt: "lit"
+    pusni: (zag) => "Paleisti „" + zag + "“", svali: "Atsisiųsti", znak: "Daina pagal užsakymą · pesenta.bg", znakAria: MARKA.lt + " – daina pagal užsakymą", uslt: "lit"
   },
 
-  kasaTekst: "Jūs apmokate dainą pagal užsakymą iš „Pesenta“ (užsakyme ji įrašyta bulgariškai: «Песен по поръчка»). Dainą gausite el. paštu per 24 valandas, arba grąžinsime pinigus. Vienas pataisymas nemokamas.",
+  kasaTekst: "Jūs apmokate dainą pagal užsakymą iš pesenta.bg (užsakyme ji įrašyta bulgariškai: «Песен по поръчка»). Dainą gausite el. paštu per 24 valandas, arba grąžinsime pinigus. Vienas pataisymas nemokamas.",
   imena: ["литовски", "lietuvių", "lietuviškai", "lietuvių kalba"]
 };

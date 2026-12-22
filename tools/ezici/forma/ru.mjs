@@ -6,9 +6,9 @@ export default {
   /* по-къси надписи за плочките; клиентът вижда пълните в списъка от tools/ezici-stranici.mjs */
   kusi: { "Балада": "Баллада", "Руска народна (гармошка, баян)": "Народная", "Авторска песен с китара (бардове)": "Бардовская" },
   t: {
-    "Order a song | Pesenta": "Заказать песню | Pesenta",
+    "Order a song | Pesenta": "Заказать песню | {MARKA}",
     "A few short questions and your song is ordered: €19.90, ready within 24 hours or your money back.": "Несколько коротких вопросов, и песня заказана: 19,90 €, готова за 24 часа после оплаты или вернём деньги.",
-    "Skip to content": "К содержанию", "Hear samples": "Послушать пример", "Pesenta — home": "Pesenta – главная",
+    "Skip to content": "К содержанию", "Hear samples": "Послушать пример", "Pesenta — home": "{MARKA} – главная",
     "Back to the home page": "На главную", "Back": "Назад", "Progress": "Ход заказа", "1 of 9": "1 из 9", "of": "из",
     "Ready within 24 hours — or your money back": "Готова за 24 часа после оплаты, иначе вернём деньги",
     "One revision is free": "Одна правка бесплатно",

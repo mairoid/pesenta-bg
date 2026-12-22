@@ -3,9 +3,9 @@
 // Обръщението е на „vy“. Кавичките са чешките „ “.
 export default ({ MEIL, VR }) => ({
   locale: "cs_CZ",
-  title: "Písnička na míru jako dárek, česky – 19,90 €, do 24 hodin | Pesenta",
+  title: "Písnička na míru jako dárek, česky – 19,90 €, do 24 hodin | {MARKA}",
   opis: "Osobní písnička v češtině podle vašeho příběhu: se jménem, vtipem a vzpomínkami. 19,90 €, hotová do 24 hodin od zaplacení, jinak vrátíme peníze. Ukázka refrénu zdarma.",
-  kamSadarjanie: "Přeskočit na obsah", nachalo: "Pesenta – úvod", menu: "Menu", nav: "Hlavní navigace",
+  kamSadarjanie: "Přeskočit na obsah", nachalo: "{MARKA} – úvod", menu: "Menu", nav: "Hlavní navigace",
   navv: [["#primer", "Ukázka"], ["#kak", "Jak to funguje"], ["#cena", "Cena"], ["#vaprosi", "Otázky"]],
   poruchay: "Objednat písničku", poruchayKus: "Objednat",
   kicker: "Dárek, který si zazpívá celá rodina",
@@ -46,17 +46,17 @@ export default ({ MEIL, VR }) => ({
     ["Kolik stojí písnička na míru?", "19,90 € za celou písničku. Je to konečná cena: text, hudba, MP3, vlastní stránka s obalem a jedna oprava zdarma. Žádné předplatné."],
     ["Jak rychle bude písnička hotová?", "Do 24 hodin od zaplacení, často i dřív. Pokud do té doby nepřijde, vrátíme vám peníze."],
     ["Můžu si něco poslechnout ještě před platbou?", "Ano. Vyplňte formulář a klikněte na „Nejdřív si chci zdarma poslechnout ukázku“. Uděláme písničku a e-mailem vám pošleme refrén, nejvýše 30 sekund. Když se vám bude líbit, zaplatíte a dostanete ji celou. Jedna ukázka na e-mailovou adresu."],
-    ["Dělá písničku umělá inteligence?", "Hudbu a hlas vytváří umělá inteligence a pomáhá nám i s textem. Říkáme to otevřeně. Základem je váš příběh a písnička k vám odejde až ve chvíli, kdy ji schválí Miro, zakladatel Pesenty."],
+    ["Dělá písničku umělá inteligence?", "Hudbu a hlas vytváří umělá inteligence a pomáhá nám i s textem. Říkáme to otevřeně. Základem je váš příběh a písnička k vám odejde až ve chvíli, kdy ji schválí Miro, zakladatel pesenta.bg."],
     ["Co když jméno nebo některé slovo zazní špatně?", "Napište nám do 7 dnů, které slovo je potřeba opravit, a opravíme ho zdarma. Jsme malé studio z Bulharska a čeština není náš mateřský jazyk, proto nám takové připomínky moc pomáhají."],
     ["Jak zaplatím?", "Na zabezpečené stránce Stripe, v eurech: kartou nebo jiným způsobem, který vám stránka nabídne (například PayPal). Hned po platbě vám e-mailem přijde účtenka."],
     ["Můžu dostat peníze zpátky?", `Pokud písnička nepřijde do 24 hodin od zaplacení, vrátíme vám celou částku. Jakmile práce s vaším souhlasem začala, právo odstoupit od smlouvy do 14 dnů už neplatí, protože písnička se dělá osobně pro vás. Místo toho máte jednu opravu zdarma. Podrobnosti najdete v ${VR("../en/terms.html", "obchodních podmínkách (v angličtině)")}.`],
     ["Co můžu s písničkou dělat?", "Darovat ji, pustit na oslavě, sdílet na sociálních sítích. Pokud ji chcete použít v reklamě nebo jinak komerčně, nejdřív nám prosím napište."],
-    ["Kdo jste?", "Pesenta je malé studio z města Veliko Tarnovo v Bulharsku. Vede ho Miro a funguje pod firmou BAUFIZIK EOOD. Napište nám na sales@pesenta.bg, klidně česky."]
+    ["Kdo jste?", "{MARKA} (pesenta.bg) je malé studio z města Veliko Tarnovo v Bulharsku. Vede ho Miro a funguje pod firmou BAUFIZIK EOOD. Napište nám na sales@pesenta.bg, klidně česky."]
   ],
   krajH2: "Kdo bude brzy slavit?", krajP: "Napište nám o něm. Nejdřív si poslechnete refrén, rozhodnete se až potom.",
   fut: "Písničky na míru. Váš příběh, naše hudba.", usloviya: "Obchodní podmínky (anglicky)", poveritelnost: "Ochrana údajů (anglicky)", prava: "Všechna práva vyhrazena.",
   usluga: "Písnička na míru v češtině", uslugaOpis: "Osobní písnička v češtině podle příběhu zákazníka: text, hudba a nahrávka. Hotová do 24 hodin od zaplacení, 19,90 €, jedna oprava zdarma.",
-  blagoTitle: "Děkujeme – Pesenta", blagoOpis: "Vaši objednávku jsme přijali.", blagoH: "Objednávku jsme přijali! 🎶", blagoP: "Děkujeme! Písnička vám přijde e-mailem do 24 hodin od zaplacení: MP3 a text.",
+  blagoTitle: "Děkujeme – {MARKA}", blagoOpis: "Vaši objednávku jsme přijali.", blagoH: "Objednávku jsme přijali! 🎶", blagoP: "Děkujeme! Písnička vám přijde e-mailem do 24 hodin od zaplacení: MP3 a text.",
   blagoHok: "Platba proběhla! 🎶", blagoPok: "Děkujeme! Platbu jsme přijali a pouštíme se do práce. Účtenka je už na cestě na váš e-mail. Písnička přijde do 24 hodin: MP3 a text.",
   dokCh: "Vystavujeme účtenku…", dokB: "Otevřít účtenku", dokH: "Je to bulharská účtenka, proto je v bulharštině.", dokK: `Účtenka přijde na váš e-mail. Pokud ji nenajdete, napište nám na ${MEIL}.`, nazad: "← Na úvod",
   pishi: "Napište nám",

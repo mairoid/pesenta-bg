@@ -3,12 +3,13 @@
    Обръщението е на учтива форма („dumneavoastră“, глаголът във 2 л. мн.ч.).
    Румънският има звателен падеж („Ioane“, „Mario“), но при поздрав именителният е напълно
    правилен и обичаен („Bună ziua, Ion!“), затова zdravey ползва името, както го дава формата. */
+import { MARKA, podatelMarka } from "../marka.js";
 export default {
   /* По тези имена познаваме езика в брифа (с малки букви). */
   imena: ["румънски", "română", "romană", "romana", "limba română"],
-  kasaTekst: "Plătiți un cântec personalizat de la Pesenta (în comandă apare în bulgară: «Песен по поръчка»). Cântecul ajunge pe e-mail în cel mult 24 de ore, altfel primiți banii înapoi. O corectură este gratuită.",
+  kasaTekst: "Plătiți un cântec personalizat de la pesenta.bg (în comandă apare în bulgară: «Песен по поръчка»). Cântecul ajunge pe e-mail în cel mult 24 de ore, altfel primiți banii înapoi. O corectură este gratuită.",
 
-  podatel: "Pesenta",
+  podatel: podatelMarka("ro"),
   podzaglavie: "Cântecul dumneavoastră personalizat",
   pozdrav: "Cu drag,", podpis: "Miro",
   zdravey: (ime) => ime ? "Bună ziua, " + ime + "!" : "Bună ziua!",
@@ -27,13 +28,13 @@ export default {
   butonPlati: "Plătesc și începeți cântecul",
   garanciya: "Cântecul ajunge la dumneavoastră în cel mult 24 de ore de la plată – sau primiți banii înapoi.",
 
-  dokTema: (doc) => "Bonul " + doc + " – Pesenta",
+  dokTema: (doc) => "Bonul " + doc + " – " + MARKA.ro,
   dok1: (doc, nomer) => "Am primit plata dumneavoastră. Iată bonul <strong>" + doc + "</strong> pentru comanda <strong>" + nomer + "</strong>:",
   dokButon: "Deschideți bonul",
   dok2: "Este un bon fiscal bulgăresc, de aceea este în limba bulgară.",
   dok3: "Cântecul vine în cel mult 24 de ore la această adresă, împreună cu versurile.",
 
-  vrTema: (nomer, cyala) => (cyala ? "V-am returnat plata" : "V-am returnat o parte din plată") + " – comanda " + nomer + " – Pesenta",
+  vrTema: (nomer, cyala) => (cyala ? "V-am returnat plata" : "V-am returnat o parte din plată") + " – comanda " + nomer + " – " + MARKA.ro,
   vr1: (nomer, cyala) => cyala
     ? "Plata pentru comanda <strong>" + nomer + "</strong> a fost returnată integral."
     : "O parte din plata pentru comanda <strong>" + nomer + "</strong> a fost returnată.",
@@ -80,11 +81,11 @@ export default {
   },
 
   stranica: {
-    lang: "ro", locale: "ro_RO", marka: "Pesenta",
+    lang: "ro", locale: "ro_RO", marka: MARKA.ro,
     /* za: именителен/винителен без предлог („Pentru Nelu“, „Pentru soțul meu“).
        ot: също без промяна след „de la“ („de la Ana“, „de la copiii tăi“). */
     za: (za) => "Pentru " + za, ot: (ot) => "de la " + ot,
     opisanie: "Un cântec în dar. Ascultați-l, citiți versurile și descărcați-l.",
-    pusni: (zag) => "Redați „" + zag + "”", svali: "Descărcați", znak: "Cântec personalizat · pesenta.bg", znakAria: "Pesenta – cântec personalizat", uslt: "ron"
+    pusni: (zag) => "Redați „" + zag + "”", svali: "Descărcați", znak: "Cântec personalizat · pesenta.bg", znakAria: MARKA.ro + " – cântec personalizat", uslt: "ron"
   }
 };

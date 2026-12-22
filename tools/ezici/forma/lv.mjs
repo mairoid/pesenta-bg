@@ -7,9 +7,9 @@ export default {
   /* по-къси надписи за плочките; клиентът вижда пълните в списъка от tools/ezici/lv.mjs */
   kusi: { "Латвийска народна музика (кокле, акордеон)": "Tautiskā garā" },
   t: {
-    "Order a song | Pesenta": "Pasūtīt dziesmu | Pesenta",
+    "Order a song | Pesenta": "Pasūtīt dziesmu | {MARKA}",
     "A few short questions and your song is ordered: €19.90, ready within 24 hours or your money back.": "Daži īsi jautājumi, un dziesma ir pasūtīta: 19,90 €, gatava 24 stundu laikā pēc apmaksas vai atmaksāsim naudu.",
-    "Skip to content": "Uz saturu", "Hear samples": "Noklausīties piemēru", "Pesenta — home": "Pesenta – sākumlapa",
+    "Skip to content": "Uz saturu", "Hear samples": "Noklausīties piemēru", "Pesenta — home": "{MARKA} – sākumlapa",
     "Back to the home page": "Uz sākumlapu", "Back": "Atpakaļ", "Progress": "Pasūtījuma gaita", "1 of 9": "1 no 9", "of": "no",
     "Ready within 24 hours — or your money back": "Gatava 24 stundu laikā pēc apmaksas vai atmaksāsim naudu",
     "One revision is free": "Viens labojums bez maksas",

@@ -6,8 +6,9 @@
    Но „за кого“ се скланя (Mati → Matile, Mart → Mardile, ema → emale) и не се познава от
    именителния без грешки — затова „za“ идва вече склонено от автомата (виж над dostavka). */
 
+import { MARKA, podatelMarka } from "../marka.js";
 export default {
-  podatel: "Pesenta",
+  podatel: podatelMarka("et"),
   podzaglavie: "Laul tellimisel",
   pozdrav: "Lugupidamisega", podpis: "Miro",
   zdravey: (ime) => "Tere" + (ime ? ", " + ime : "") + "!",
@@ -26,13 +27,13 @@ export default {
   butonPlati: "Maksan ja laul läheb töösse",
   garanciya: "Laul on teil käes 24 tunni jooksul pärast maksmist – või tagastame raha.",
 
-  dokTema: (doc) => "Müügidokument " + doc + " – Pesenta",
+  dokTema: (doc) => "Müügidokument " + doc + " – " + MARKA.et,
   dok1: (doc, nomer) => "Saime makse kätte. Siin on müügidokument <strong>" + doc + "</strong> tellimuse <strong>" + nomer + "</strong> kohta:",
   dokButon: "Avage dokument",
   dok2: "See on Bulgaaria fiskaaldokument, seepärast on see bulgaaria keeles.",
   dok3: "Laul saabub sellele aadressile 24 tunni jooksul koos sõnadega.",
 
-  vrTema: (nomer, cyala) => (cyala ? "Tagastasime makse" : "Tagastasime osa maksest") + " tellimuse " + nomer + " eest – Pesenta",
+  vrTema: (nomer, cyala) => (cyala ? "Tagastasime makse" : "Tagastasime osa maksest") + " tellimuse " + nomer + " eest – " + MARKA.et,
   vr1: (nomer, cyala) => cyala
     ? "Tellimuse <strong>" + nomer + "</strong> makse on täielikult tagastatud."
     : "Osa tellimuse <strong>" + nomer + "</strong> maksest on tagastatud.",
@@ -79,14 +80,14 @@ export default {
   },
 
   stranica: {
-    lang: "et", locale: "et_EE", marka: "Pesenta",
+    lang: "et", locale: "et_EE", marka: MARKA.et,
     /* za: алатив („Matile“, „emale“ → „Emale“). ot: името на подарителя в именителен; „от Х“ на
        естонски иска падеж (Tiinalt), затова е „Parimate soovidega: Tiina“ — върви и за няколко души. */
     za: (za) => String(za).charAt(0).toUpperCase() + String(za).slice(1), ot: (ot) => "Parimate soovidega: " + ot,
     opisanie: "Laul kingituseks. Kuulake seda, lugege sõnu ja laadige alla.",
-    pusni: (zag) => "Kuulake: „" + zag + "“", svali: "Laadige alla", znak: "Laul tellimisel · pesenta.bg", znakAria: "Pesenta – laul tellimisel", uslt: "est"
+    pusni: (zag) => "Kuulake: „" + zag + "“", svali: "Laadige alla", znak: "Laul tellimisel · pesenta.bg", znakAria: MARKA.et + " – laul tellimisel", uslt: "est"
   },
 
-  kasaTekst: "Maksate laulu eest, mille tellisite Pesentalt (tellimuses on see kirjas bulgaaria keeles: «Песен по поръчка»). Laul saabub teie e-posti 24 tunni jooksul või tagastame raha. Üks parandus on tasuta.",
+  kasaTekst: "Maksate laulu eest, mille tellisite pesenta.bg-lt (tellimuses on see kirjas bulgaaria keeles: «Песен по поръчка»). Laul saabub teie e-posti 24 tunni jooksul või tagastame raha. Üks parandus on tasuta.",
   imena: ["естонски", "eesti", "eesti keel"]
 };

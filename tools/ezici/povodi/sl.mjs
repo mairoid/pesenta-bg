@@ -4,7 +4,7 @@ export default [
   {
     key: "rozhden",
     fail: "pesem-za-rojstni-dan-po-narocilu.html",
-    title: "Pesem za rojstni dan po naročilu, 19,90 € | Pesenta",
+    title: "Pesem za rojstni dan po naročilu, 19,90 € | {MARKA}",
     opis: "Pesem za rojstni dan z imenom slavljenca in zgodbami, ki jih poznate samo vi. 19,90 €, v 24 urah po plačilu, odlomek refrena je brezplačen.",
     ime: "Pesem za rojstni dan",
     zagPovodi: "Pesem za vsako priložnost",

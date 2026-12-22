@@ -5,7 +5,7 @@ export default [
     key: "rozhden",
     zagPovodi: "Laulu joka juhlaan",
     fail: "syntymapaivalaulu-lahjaksi.html",
-    title: "Syntymäpäivälaulu omalla nimellä, 19,90 € | Pesenta",
+    title: "Syntymäpäivälaulu omalla nimellä, 19,90 € | {MARKA}",
     opis: "Syntymäpäivälaulu, jossa ovat päivänsankarin nimi ja teidän tarinanne. 19,90 €, valmis 24 tunnissa maksusta tai rahat takaisin. Näyte ilmaiseksi.",
     ime: "Syntymäpäivälaulu",
     h1: 'Syntymäpäivälaulu <span class="grad-text">päivänsankarin nimellä</span> ja teidän tarinoillanne',

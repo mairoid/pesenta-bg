@@ -3,7 +3,7 @@
 export default {
   key: "valentin",
   fail: "sevgiliye-ozel-sarki.html",
-  title: "Sevgililer Günü için sevgiliye özel şarkı | Pesenta",
+  title: "Sevgililer Günü için sevgiliye özel şarkı | {MARKA}",
   opis: "Tanışma hikâyenizle, onun adıyla sevgiliye özel şarkı. 19,90 €, ödemeden sonra 24 saat içinde hazır. Nakarattan kısa bir bölüm ücretsiz.",
   ime: "Sevgililer Günü şarkısı",
   povodIme: "Sevgililer Günü",

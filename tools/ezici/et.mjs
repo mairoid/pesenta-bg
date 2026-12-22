@@ -2,9 +2,9 @@
 // без shrift. Примерът (Mati от Viljandi) е измислен. Обръщението е на „teie“.
 export default ({ MEIL, VR }) => ({
   locale: "et_EE",
-  title: "Laul tellimisel kingituseks, eesti keeles – 19,90 €, 24 tunniga | Pesenta",
+  title: "Laul tellimisel kingituseks, eesti keeles – 19,90 €, 24 tunniga | {MARKA}",
   opis: "Isiklik eestikeelne laul teie loo põhjal: nime, naljade ja mälestustega. 19,90 €, valmis 24 tunni jooksul pärast maksmist või tagastame raha. Refrääni katkend tasuta.",
-  kamSadarjanie: "Liigu sisu juurde", nachalo: "Pesenta – avaleht", menu: "Menüü", nav: "Peamenüü",
+  kamSadarjanie: "Liigu sisu juurde", nachalo: "{MARKA} – avaleht", menu: "Menüü", nav: "Peamenüü",
   navv: [["#primer", "Näide"], ["#kak", "Kuidas see käib"], ["#cena", "Hind"], ["#vaprosi", "Küsimused"]],
   poruchay: "Tellin laulu", poruchayKus: "Tellin",
   kicker: "Kingitus, mida lauldakse peolauas",
@@ -45,17 +45,17 @@ export default ({ MEIL, VR }) => ({
     ["Kui palju maksab laul tellimisel?", "19,90 € terve laulu eest. See on lõplik hind: sõnad, muusika, MP3, laulu oma leht koos kaanepildiga ja üks tasuta parandus. Püsitellimust ei ole."],
     ["Kui kiiresti laul valmib?", "24 tunni jooksul pärast maksmist, sageli varem. Kui laulu selleks ajaks ei ole, tagastame raha."],
     ["Kas saab enne maksmist kuulata?", "Jah. Täitke vorm ja vajutage „Soovin enne tasuta katkendit kuulata“. Teeme laulu ja saadame e-postiga refrääni, kuni 30 sekundit. Kui meeldib, maksate ja saate terve laulu. Üks katkend aadressi kohta."],
-    ["Kas laulu teeb tehisintellekt?", "Muusika ja hääle loob tehisintellekt, ka sõnade kirjutamisel on see meile abiks. Ütleme seda otse. Aluseks on teie lugu ning laul läheb teele alles siis, kui Miro, Pesenta asutaja, on selle heaks kiitnud."],
+    ["Kas laulu teeb tehisintellekt?", "Muusika ja hääle loob tehisintellekt, ka sõnade kirjutamisel on see meile abiks. Ütleme seda otse. Aluseks on teie lugu ning laul läheb teele alles siis, kui Miro, pesenta.bg asutaja, on selle heaks kiitnud."],
     ["Mis saab, kui rõhk või nimi kõlab valesti?", "Kirjutage meile 7 päeva jooksul, milline sõna vajab parandamist, ja teeme paranduse tasuta. Oleme väike stuudio Bulgaariast ja eesti keel ei ole meie emakeel, seepärast on sellised märkused meile suureks abiks."],
     ["Kuidas saab maksta?", "Stripe’i turvalisel lehel, eurodes: kaardiga või muul viisil, mida leht pakub (näiteks PayPal). Kohe pärast maksmist saate e-postiga müügidokumendi."],
     ["Kas raha saab tagasi?", `Kui laul ei ole 24 tunni jooksul pärast maksmist kohal, tagastame kogu summa. Kui töö on teie nõusolekul juba alanud, siis 14-päevane taganemisõigus ei kehti, sest laul tehakse isiklikult teie jaoks. Selle asemel on teil tasuta parandus. Täpsemalt ${VR("../en/terms.html", "tingimustes (inglise keeles)")}.`],
     ["Mida tohib lauluga teha?", "Kinkida, peol mängida, sotsiaalmeediasse panna. Reklaamiks ja muuks äriliseks kasutuseks kirjutage meile enne."],
-    ["Kes te olete?", "Pesenta on väike stuudio Veliko Tarnovost Bulgaariast. Seda veab Miro ja see tegutseb ettevõtte BAUFIZIK EOOD kaudu. Kirjutage aadressil sales@pesenta.bg, võib ka eesti keeles."]
+    ["Kes te olete?", "{MARKA} (pesenta.bg) on väike stuudio Veliko Tarnovost Bulgaariast. Seda veab Miro ja see tegutseb ettevõtte BAUFIZIK EOOD kaudu. Kirjutage aadressil sales@pesenta.bg, võib ka eesti keeles."]
   ],
   krajH2: "Kellel on varsti tähtpäev?", krajP: "Rääkige meile temast. Kõigepealt saadame refrääni, otsustate hiljem.",
   fut: "Laulud tellimisel. Teie lugu, meie muusika.", usloviya: "Tingimused (ingl k)", poveritelnost: "Privaatsus (ingl k)", prava: "Kõik õigused kaitstud.",
   usluga: "Eestikeelne laul tellimisel", uslugaOpis: "Isiklik eestikeelne laul kliendi loo põhjal: sõnad, muusika ja salvestus. Valmis 24 tunni jooksul pärast maksmist, 19,90 €, üks tasuta parandus.",
-  blagoTitle: "Aitäh – Pesenta", blagoOpis: "Teie tellimus on käes.", blagoH: "Tellimus on käes! 🎶", blagoP: "Aitäh! Laul jõuab teie e-posti 24 tunni jooksul pärast maksmist: MP3 ja sõnad.",
+  blagoTitle: "Aitäh – {MARKA}", blagoOpis: "Teie tellimus on käes.", blagoH: "Tellimus on käes! 🎶", blagoP: "Aitäh! Laul jõuab teie e-posti 24 tunni jooksul pärast maksmist: MP3 ja sõnad.",
   blagoHok: "Makse õnnestus! 🎶", blagoPok: "Aitäh! Saime makse kätte ja alustame tööd. Müügidokument on juba teel teie e-posti. Laul jõuab kohale 24 tunni jooksul: MP3 ja sõnad.",
   dokCh: "Vormistame müügidokumenti…", dokB: "Avage müügidokument", dokH: "See on Bulgaaria fiskaaldokument, seepärast on see bulgaaria keeles.", dokK: `Dokument saabub teie e-posti. Kui seda ei ole, kirjutage aadressil ${MEIL}.`, nazad: "← Avalehele",
   pishi: "Kirjutage meile",

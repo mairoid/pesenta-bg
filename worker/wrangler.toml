@@ -108,6 +108,10 @@ VAUCHER_PLINK = "plink_1UQnFSJi5XII3dF8cu5AETgp"
 # от Payment Link-овете с tools/kasa-nastroyki.mjs. KASA_REZERVA_* са старите връзки:
 # касата праща там, ако Stripe откаже.
 KASA_PRICE_PESEN = "price_1TvbWWJi5XII3dF8GtdOHcRh"
+# Касата на чужд език (kasa.js): сумата е в центове и ТРЯБВА да е като KASA_PRICE_PESEN.
+KASA_SUMA_PESEN = "1990"
+# „da“ = само знакът и преведеното име (иска assets/img/znak-kasa.png на живия сайт).
+KASA_ZNAK = "da"
 KASA_PRICE_PESEN_EN = "price_1UQ6pSJi5XII3dF8Tvh8KadI"
 KASA_PRICE_VIDEO = "price_1UZnh6Ji5XII3dF8JUclhaxM"
 KASA_PRICE_VAUCHER = "price_1UQnDfJi5XII3dF8SnHuvSoq"

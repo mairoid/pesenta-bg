@@ -3,11 +3,12 @@
    Обръщението е на „du“: в шведския това е обичайната учтива форма към клиент („Ni“ звучи старомодно).
    Шведският не скланя собствените имена след предлог и при поздрав,
    затова zdravey ползва името, както го дава формата (именителен падеж). */
+import { MARKA, podatelMarka } from "../marka.js";
 export default {
   imena: ["шведски", "svenska"],
-  kasaTekst: "Du betalar för en personlig låt från Pesenta (i beställningen står den på bulgariska: «Песен по поръчка»). Låten kommer med e-post inom 24 timmar, annars får du pengarna tillbaka. En rättning är kostnadsfri.",
+  kasaTekst: "Du betalar för en personlig låt från pesenta.bg (i beställningen står den på bulgariska: «Песен по поръчка»). Låten kommer med e-post inom 24 timmar, annars får du pengarna tillbaka. En rättning är kostnadsfri.",
 
-  podatel: "Pesenta",
+  podatel: podatelMarka("sv"),
   podzaglavie: "Din personliga låt",
   /* В шведско писмо след поздрава накрая няма запетая. */
   pozdrav: "Varma hälsningar", podpis: "Miro",
@@ -27,13 +28,13 @@ export default {
   butonPlati: "Betala och starta låten",
   garanciya: "Låten är hos dig inom 24 timmar efter betalning – eller så får du pengarna tillbaka.",
 
-  dokTema: (doc) => "Kvitto " + doc + " – Pesenta",
+  dokTema: (doc) => "Kvitto " + doc + " – " + MARKA.sv,
   dok1: (doc, nomer) => "Vi har fått din betalning. Här är kvittot <strong>" + doc + "</strong> för beställningen <strong>" + nomer + "</strong>:",
   dokButon: "Öppna kvittot",
   dok2: "Det är ett bulgariskt kassakvitto, därför är det på bulgariska.",
   dok3: "Låten kommer till den här adressen inom 24 timmar, tillsammans med låttexten.",
 
-  vrTema: (nomer, cyala) => (cyala ? "Vi har betalat tillbaka din betalning" : "Vi har betalat tillbaka en del av din betalning") + " – beställning " + nomer + " – Pesenta",
+  vrTema: (nomer, cyala) => (cyala ? "Vi har betalat tillbaka din betalning" : "Vi har betalat tillbaka en del av din betalning") + " – beställning " + nomer + " – " + MARKA.sv,
   vr1: (nomer, cyala) => cyala
     ? "Betalningen för beställningen <strong>" + nomer + "</strong> har betalats tillbaka i sin helhet."
     : "En del av betalningen för beställningen <strong>" + nomer + "</strong> har betalats tillbaka.",
@@ -81,10 +82,10 @@ export default {
   },
 
   stranica: {
-    lang: "sv", locale: "sv_SE", marka: "Pesenta",
+    lang: "sv", locale: "sv_SE", marka: MARKA.sv,
     /* za: основна форма без предлог („Till min man“, „Till Lasse“). ot: основна форма след „från“; името не се променя. */
     za: (za) => "Till " + za, ot: (ot) => "från " + ot,
     opisanie: "En låt i present. Lyssna på den, läs texten och ladda ner den.",
-    pusni: (zag) => "Spela ”" + zag + "”", svali: "Ladda ner", znak: "Personlig låt · pesenta.bg", znakAria: "Pesenta – personlig låt", uslt: "swe"
+    pusni: (zag) => "Spela ”" + zag + "”", svali: "Ladda ner", znak: "Personlig låt · pesenta.bg", znakAria: MARKA.sv + " – personlig låt", uslt: "swe"
   }
 };

@@ -2,9 +2,9 @@
    tools/ezici-stranici.mjs, без shrift. Примерът (Ante от Сплит) е измислен. */
 export default ({ MEIL, VR }) => ({
   locale: "hr_HR",
-  title: "Pjesma po narudžbi za poklon na hrvatskom — 19,90 €, za 24 sata | Pesenta",
+  title: "Pjesma po narudžbi za poklon na hrvatskom — 19,90 €, za 24 sata | {MARKA}",
   opis: "Osobna pjesma na hrvatskom prema vašoj priči: s imenom, šalama i uspomenama. 19,90 €, gotova za 24 sata nakon plaćanja ili vraćamo novac. Isječak refrena besplatno.",
-  kamSadarjanie: "Na sadržaj", nachalo: "Pesenta — početna", menu: "Izbornik", nav: "Glavna navigacija",
+  kamSadarjanie: "Na sadržaj", nachalo: "{MARKA} — početna", menu: "Izbornik", nav: "Glavna navigacija",
   navv: [["#primer", "Primjer"], ["#kak", "Kako to ide"], ["#cena", "Cijena"], ["#vaprosi", "Pitanja"]],
   poruchay: "Naručite pjesmu", poruchayKus: "Naruči",
   kicker: "Poklon koji pjeva cijeli stol",
@@ -45,17 +45,17 @@ export default ({ MEIL, VR }) => ({
     ["Koliko košta pjesma po narudžbi?", "19,90 € za cijelu pjesmu. To je konačna cijena: stihovi, glazba, MP3, osobna stranica s naslovnicom i jedan besplatan ispravak. Nema pretplate."],
     ["Koliko brzo je pjesma gotova?", "Za 24 sata nakon plaćanja, često i ranije. Ako do tada ne stigne, vraćamo novac."],
     ["Mogu li je čuti prije plaćanja?", "Da. Ispunite obrazac i pritisnite „Prvo želim besplatan isječak”. Napravit ćemo pjesmu i poslati vam na e-mail refren, do 30 sekundi. Ako vam se svidi, platite i dobijete je cijelu. Jedan isječak po adresi."],
-    ["Radi li pjesmu umjetna inteligencija?", "Glazbu i glas stvara umjetna inteligencija, a pomaže nam i pri pisanju stihova. To govorimo otvoreno. Temelj je vaša priča, a pjesma odlazi k vama tek kad je odobri Miro, osnivač Pesente."],
+    ["Radi li pjesmu umjetna inteligencija?", "Glazbu i glas stvara umjetna inteligencija, a pomaže nam i pri pisanju stihova. To govorimo otvoreno. Temelj je vaša priča, a pjesma odlazi k vama tek kad je odobri Miro, osnivač pesenta.bg."],
     ["Što ako ime ili naglasak zazvuči pogrešno?", "Javite nam u roku od 7 dana koju riječ treba ispraviti i ispravit ćemo je besplatno. Mi smo mali studio iz Bugarske i hrvatski nam nije materinski jezik, pa nam takve primjedbe puno pomažu."],
     ["Kako se plaća?", "Na sigurnoj stranici Stripea, u eurima: karticom ili na drugi način koji vam ona ponudi (na primjer PayPal). Odmah nakon plaćanja na e-mail stiže račun."],
     ["Mogu li dobiti novac natrag?", `Ako pjesma ne stigne za 24 sata nakon plaćanja, vraćamo cijeli iznos. Kad je rad već počeo uz vaš pristanak, pravo na jednostrani raskid ugovora u roku od 14 dana ne vrijedi, jer se pjesma izrađuje osobno za vas. Umjesto toga imate besplatan ispravak. Pojedinosti su u ${VR("../en/terms.html", "uvjetima (na engleskom)")}.`],
     ["Što smijem raditi s pjesmom?", "Pokloniti je, pustiti na slavlju, objaviti na društvenim mrežama. Za reklamu i drugu komercijalnu upotrebu prvo nam pišite."],
-    ["Tko ste vi?", "Pesenta je mali studio iz Velikog Trnova u Bugarskoj. Vodi ga Miro, a posluje preko tvrtke BAUFIZIK EOOD. Pišite nam na sales@pesenta.bg, može i na hrvatskom."]
+    ["Tko ste vi?", "{MARKA} (pesenta.bg) je mali studio iz Velikog Trnova u Bugarskoj. Vodi ga Miro, a posluje preko tvrtke BAUFIZIK EOOD. Pišite nam na sales@pesenta.bg, može i na hrvatskom."]
   ],
   krajH2: "Tko uskoro slavi?", krajP: "Ispričajte nam o toj osobi. Prvo čujete refren, a odlučite poslije.",
   fut: "Pjesme po narudžbi. Vaša priča, naša glazba.", usloviya: "Uvjeti (engl.)", poveritelnost: "Privatnost (engl.)", prava: "Sva prava pridržana.",
   usluga: "Pjesma po narudžbi na hrvatskom jeziku", uslugaOpis: "Osobna pjesma na hrvatskom prema priči naručitelja: stihovi, glazba i snimka. Gotova za 24 sata nakon plaćanja, 19,90 €, jedan besplatan ispravak.",
-  blagoTitle: "Hvala — Pesenta", blagoOpis: "Vaša je narudžba primljena.", blagoH: "Narudžba je primljena! 🎶", blagoP: "Hvala! Pjesma stiže na vaš e-mail za 24 sata nakon plaćanja: MP3 i stihovi.",
+  blagoTitle: "Hvala — {MARKA}", blagoOpis: "Vaša je narudžba primljena.", blagoH: "Narudžba je primljena! 🎶", blagoP: "Hvala! Pjesma stiže na vaš e-mail za 24 sata nakon plaćanja: MP3 i stihovi.",
   blagoHok: "Plaćanje je prošlo! 🎶", blagoPok: "Hvala! Primili smo uplatu i krećemo s radom. Račun je već na putu do vašeg e-maila. Pjesma stiže u roku od 24 sata: MP3 i stihovi.",
   dokCh: "Izdajemo račun…", dokB: "Otvori račun", dokH: "To je bugarski fiskalni račun, zato je na bugarskom jeziku.", dokK: `Račun stiže na vaš e-mail. Ako ga nema, pišite nam na ${MEIL}.`, nazad: "← Na početnu",
   pishi: "Pišite nam",

@@ -6,9 +6,9 @@ export default {
   /* по-къси надписи за плочките; клиентът вижда пълните в списъка от tools/ezici/pl.mjs */
   kusi: { "Полска трапезна празнична музика (бесядна, с акордеон)": "Biesiadna", "Акустична китара": "Z gitarą", "Ретро / естрада": "Retro", "Рап / Хип-хоп": "Rap", "Диско": "Disco 80/90", "Детска песен": "Dla dzieci" },
   t: {
-    "Order a song | Pesenta": "Zamówienie piosenki | Pesenta",
+    "Order a song | Pesenta": "Zamówienie piosenki | {MARKA}",
     "A few short questions and your song is ordered: €19.90, ready within 24 hours or your money back.": "Kilka krótkich pytań i piosenka zamówiona: 19,90 €, gotowa w 24 godziny od zapłaty albo zwrot pieniędzy.",
-    "Skip to content": "Przejdź do treści", "Hear samples": "Posłuchaj przykładu", "Pesenta — home": "Pesenta – strona główna",
+    "Skip to content": "Przejdź do treści", "Hear samples": "Posłuchaj przykładu", "Pesenta — home": "{MARKA} – strona główna",
     "Back to the home page": "Powrót na stronę główną", "Back": "Wstecz", "Progress": "Postęp", "1 of 9": "1 z 9", "of": "z",
     "Ready within 24 hours — or your money back": "Gotowa w 24 godziny od zapłaty albo zwrot pieniędzy",
     "One revision is free": "Jedna poprawka jest bezpłatna",

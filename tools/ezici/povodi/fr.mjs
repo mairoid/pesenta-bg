@@ -4,7 +4,7 @@ export default [
   {
     key: "rozhden",
     fail: "chanson-anniversaire-personnalisee.html",
-    title: "Chanson d’anniversaire personnalisée, 19,90 € | Pesenta",
+    title: "Chanson d’anniversaire personnalisée, 19,90 € | {MARKA}",
     opis: "Une chanson d’anniversaire avec son prénom, ses manies et vos souvenirs. 19,90 €, prête dans les 24 heures après le paiement. Extrait du refrain gratuit.",
     ime: "Chanson d’anniversaire",
     zagPovodi: "Une chanson pour chaque occasion",

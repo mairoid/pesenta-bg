@@ -4,7 +4,7 @@ export default {
   key: "valentin",
   povodIme: "Valentīndiena",
   fail: "dziesma-valentindiena.html",
-  title: "Dziesma Valentīndienā mīļotajam, 19,90 € | Pesenta",
+  title: "Dziesma Valentīndienā mīļotajam, 19,90 € | {MARKA}",
   opis: "Dziesma mīļotajam cilvēkam ar vārdu un jūsu abu stāstu. 19,90 €, gatava 24 stundu laikā pēc apmaksas vai atmaksāsim naudu. Fragments bez maksas.",
   ime: "Dziesma Valentīndienā",
   h1: 'Dziesma Valentīndienā <span class="grad-text">par jums abiem</span>',

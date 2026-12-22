@@ -6,14 +6,15 @@
    ГЛАВНИ БУКВИ: i → İ, ı → I. toUpperCase() без език прави „i“ на „I“ и греши; затова golyama(). */
 const golyama = (s) => { const t = String(s || ""); return t[0] === "i" ? "İ" + t.slice(1) : t.charAt(0).toUpperCase() + t.slice(1); };
 
+import { MARKA, podatelMarka } from "../marka.js";
 export default {
   imena: ["турски", "türkçe", "turkce"],
-  kasaTekst: "Pesenta’dan kişiye özel bir şarkı için ödeme yapıyorsunuz (siparişte Bulgarca yazar: «Песен по поръчка»). Şarkı 24 saat içinde e-postayla gelir, gelmezse paranız iade edilir. Bir düzeltme ücretsizdir.",
+  kasaTekst: "pesenta.bg’den kişiye özel bir şarkı için ödeme yapıyorsunuz (siparişte Bulgarca yazar: «Песен по поръчка»). Şarkı 24 saat içinde e-postayla gelir, gelmezse paranız iade edilir. Bir düzeltme ücretsizdir.",
 
-  podatel: "Pesenta",
+  podatel: podatelMarka("tr"),
   podzaglavie: "Size özel şarkınız",
   /* Подписът е на екипа, без име на човек (задание 11 от 22.12.2026). */
-  pozdrav: "Sevgiler,", podpis: "Pesenta ekibi",
+  pozdrav: "Sevgiler,", podpis: "pesenta.bg ekibi",
   /* Без „Bey“/„Hanım“: полът не се знае. Името тук не взима наставка. */
   zdravey: (ime) => ime ? "Merhaba " + ime + "!" : "Merhaba!",
 
@@ -31,13 +32,13 @@ export default {
   butonPlati: "Öde ve şarkıyı başlat",
   garanciya: "Şarkı, ödemeden sonra 24 saat içinde sizde olur; olmazsa paranızı iade ederiz.",
 
-  dokTema: (doc) => "Satış belgesi " + doc + " – Pesenta",
+  dokTema: (doc) => "Satış belgesi " + doc + " – " + MARKA.tr,
   dok1: (doc, nomer) => "Ödemenizi aldık. <strong>" + nomer + "</strong> numaralı siparişin satış belgesi burada: <strong>" + doc + "</strong>",
   dokButon: "Satış belgesini aç",
   dok2: "Bu bir Bulgar satış belgesidir, bu yüzden Bulgarcadır.",
   dok3: "Şarkı, sözleriyle birlikte 24 saat içinde bu adrese gelir.",
 
-  vrTema: (nomer, cyala) => (cyala ? "Ödemenizi iade ettik" : "Ödemenizin bir kısmını iade ettik") + " – Sipariş " + nomer + " – Pesenta",
+  vrTema: (nomer, cyala) => (cyala ? "Ödemenizi iade ettik" : "Ödemenizin bir kısmını iade ettik") + " – Sipariş " + nomer + " – " + MARKA.tr,
   vr1: (nomer, cyala) => cyala
     ? "<strong>" + nomer + "</strong> numaralı siparişin ödemesi tamamen iade edildi."
     : "<strong>" + nomer + "</strong> numaralı siparişin ödemesinin bir kısmı iade edildi.",
@@ -82,10 +83,10 @@ export default {
   },
 
   stranica: {
-    lang: "tr", locale: "tr_TR", marka: "Pesenta",
+    lang: "tr", locale: "tr_TR", marka: MARKA.tr,
     /* za: както горе. ot: името без наставка, затова „Gönderen: Zeynep“, а не „Zeynep’ten“. */
     za: (za) => golyama(za) + " için", ot: (ot) => "Gönderen: " + ot,
     opisanie: "Hediye olarak hazırlanmış bir şarkı. Dinleyin, sözlerini okuyun ve indirin.",
-    pusni: (zag) => "Çal: “" + zag + "”", svali: "İndir", znak: "Kişiye özel şarkı · pesenta.bg", znakAria: "Pesenta – kişiye özel şarkı", uslt: "tur"
+    pusni: (zag) => "Çal: “" + zag + "”", svali: "İndir", znak: "Kişiye özel şarkı · pesenta.bg", znakAria: MARKA.tr + " – kişiye özel şarkı", uslt: "tur"
   }
 };

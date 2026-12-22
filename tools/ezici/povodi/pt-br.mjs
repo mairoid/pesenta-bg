@@ -3,7 +3,7 @@ export default [
   {
     key: "rozhden",
     fail: "musica-de-aniversario-personalizada.html",
-    title: "Música de aniversário com nome, 19,90 € | Pesenta",
+    title: "Música de aniversário com nome, 19,90 € | {MARKA}",
     opis: "Uma música de aniversário com o nome, as manias e as histórias de quem faz anos. 19,90 €, pronta em até 24 horas após o pagamento. Trecho grátis.",
     ime: "Música de aniversário",
     zagPovodi: "Uma música para cada festa",

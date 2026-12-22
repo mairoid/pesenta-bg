@@ -3,12 +3,13 @@
    Обръщението е на учтива форма („Vi“, с главна буква в писмата, както е обичайно в словенско писмо).
    Словенският няма звателен падеж: при поздрав името е в именителен („Pozdravljeni, Ana!“),
    затова zdravey ползва името, както го дава формата. */
+import { MARKA, podatelMarka } from "../marka.js";
 export default {
   /* По тези имена познаваме езика в брифа (с малки букви). */
   imena: ["словенски", "slovenski", "slovenščina"],
-  kasaTekst: "Plačujete pesem po naročilu od Pesente (v naročilu je navedena v bolgarščini: «Песен по поръчка»). Pesem pride na Vaš e-naslov v 24 urah, sicer Vam vrnemo denar. En popravek je brezplačen.",
+  kasaTekst: "Plačujete pesem po naročilu od pesenta.bg (v naročilu je navedena v bolgarščini: «Песен по поръчка»). Pesem pride na Vaš e-naslov v 24 urah, sicer Vam vrnemo denar. En popravek je brezplačen.",
 
-  podatel: "Pesenta",
+  podatel: podatelMarka("sl"),
   podzaglavie: "Pesem po naročilu",
   pozdrav: "Lep pozdrav,", podpis: "Miro",
   zdravey: (ime) => ime ? "Pozdravljeni, " + ime + "!" : "Pozdravljeni!",
@@ -27,13 +28,13 @@ export default {
   butonPlati: "Plačajte in začnimo s pesmijo",
   garanciya: "Pesem je pri Vas v 24 urah po plačilu – ali pa Vam vrnemo denar.",
 
-  dokTema: (doc) => "Račun " + doc + " – Pesenta",
+  dokTema: (doc) => "Račun " + doc + " – " + MARKA.sl,
   dok1: (doc, nomer) => "Vaše plačilo smo prejeli. Tukaj je račun <strong>" + doc + "</strong> za naročilo <strong>" + nomer + "</strong>:",
   dokButon: "Odpri račun",
   dok2: "To je bolgarski blagajniški račun, zato je v bolgarščini.",
   dok3: "Pesem pride na ta e-naslov v 24 urah, skupaj z besedilom.",
 
-  vrTema: (nomer, cyala) => (cyala ? "Vrnili smo Vam plačilo" : "Vrnili smo Vam del plačila") + " – naročilo " + nomer + " – Pesenta",
+  vrTema: (nomer, cyala) => (cyala ? "Vrnili smo Vam plačilo" : "Vrnili smo Vam del plačila") + " – naročilo " + nomer + " – " + MARKA.sl,
   vr1: (nomer, cyala) => cyala
     ? "Plačilo za naročilo <strong>" + nomer + "</strong> je v celoti vrnjeno."
     : "Del plačila za naročilo <strong>" + nomer + "</strong> je vrnjen.",
@@ -83,11 +84,11 @@ export default {
   },
 
   stranica: {
-    lang: "sl", locale: "sl_SI", marka: "Pesenta",
+    lang: "sl", locale: "sl_SI", marka: MARKA.sl,
     /* za: винителен падеж без предлог („Za Janeza“, „Za mamo“). ot: именителен, затова „S ljubeznijo, X“
        (след „od“ името би трябвало да е в родителен: „od Marka“). */
     za: (za) => "Za " + za, ot: (ot) => "S ljubeznijo, " + ot,
     opisanie: "Pesem za darilo. Poslušajte jo, preberite besedilo in jo prenesite.",
-    pusni: (zag) => "Predvajaj »" + zag + "«", svali: "Prenesi", znak: "Pesem po naročilu · pesenta.bg", znakAria: "Pesenta – pesem po naročilu", uslt: "slv"
+    pusni: (zag) => "Predvajaj »" + zag + "«", svali: "Prenesi", znak: "Pesem po naročilu · pesenta.bg", znakAria: MARKA.sl + " – pesem po naročilu", uslt: "slv"
   }
 };

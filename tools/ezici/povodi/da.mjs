@@ -4,7 +4,7 @@ export default [
   {
     key: "rozhden",
     fail: "personlig-foedselsdagssang.html",
-    title: "Personlig fødselsdagssang med navn, 19,90 € | Pesenta",
+    title: "Personlig fødselsdagssang med navn, 19,90 € | {MARKA}",
     opis: "En fødselsdagssang med navn og jeres egne historier. 19,90 €, klar senest 24 timer efter betaling – ellers får du pengene tilbage. Hør omkvædet gratis.",
     ime: "Fødselsdagssang",
     zagPovodi: "En sang til enhver anledning",

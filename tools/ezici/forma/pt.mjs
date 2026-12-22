@@ -6,9 +6,9 @@ export default {
   /* по-къси надписи за плочките; клиентът вижда пълните в списъка от tools/ezici/pt.mjs */
   kusi: { "Португалска народна музика (весела, с акордеон, кавакиньо и китара)": "Popular, de arraial", "Рап / Хип-хоп": "Rap", "Акустична китара": "Guitarra acústica" },
   t: {
-    "Order a song | Pesenta": "Encomendar uma canção | Pesenta",
+    "Order a song | Pesenta": "Encomendar uma canção | {MARKA}",
     "A few short questions and your song is ordered: €19.90, ready within 24 hours or your money back.": "Umas perguntas rápidas e a sua canção fica encomendada: 19,90 €, pronta em 24 horas após o pagamento ou devolvemos o dinheiro.",
-    "Skip to content": "Ir para o conteúdo", "Hear samples": "Ouvir um exemplo", "Pesenta — home": "Pesenta – página inicial",
+    "Skip to content": "Ir para o conteúdo", "Hear samples": "Ouvir um exemplo", "Pesenta — home": "{MARKA} – página inicial",
     "Back to the home page": "Voltar à página inicial", "Back": "Voltar", "Progress": "Progresso", "1 of 9": "1 de 9", "of": "de",
     "Ready within 24 hours — or your money back": "Pronta em 24 horas após o pagamento, ou devolvemos o dinheiro",
     "One revision is free": "Uma correção é gratuita",

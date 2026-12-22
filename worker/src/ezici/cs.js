@@ -2,11 +2,12 @@
    worker/src/ezici.js, плюс kasaTekst и imena. Чисти данни и функции, без мрежа.
    Обръщението е на „vy“. Чешкият има ЖИВ звателен падеж („Dobrý den, Jano!“, „Petře“, „Jardo“),
    а формата дава името в именителен („Jana“, „Petr“). Затова zdravey НЕ ползва името. */
+import { MARKA, podatelMarka } from "../marka.js";
 export default {
   imena: ["чешки", "čeština", "česky", "český", "cestina", "cesky"],
-  kasaTekst: "Platíte za písničku na míru od Pesenty (v objednávce je uvedena bulharsky: «Песен по поръчка»). Písnička přijde na váš e-mail do 24 hodin, jinak vám vrátíme peníze. Jedna oprava je zdarma.",
+  kasaTekst: "Platíte za písničku na míru od pesenta.bg (v objednávce je uvedena bulharsky: «Песен по поръчка»). Písnička přijde na váš e-mail do 24 hodin, jinak vám vrátíme peníze. Jedna oprava je zdarma.",
 
-  podatel: "Pesenta",
+  podatel: podatelMarka("cs"),
   podzaglavie: "Písnička na míru",
   pozdrav: "S pozdravem", podpis: "Miro",
   zdravey: (ime) => "Dobrý den!",
@@ -25,13 +26,13 @@ export default {
   butonPlati: "Zaplatit a začít písničku",
   garanciya: "Písničku budete mít do 24 hodin od zaplacení – jinak vám vrátíme peníze.",
 
-  dokTema: (doc) => "Účtenka " + doc + " – Pesenta",
+  dokTema: (doc) => "Účtenka " + doc + " – " + MARKA.cs,
   dok1: (doc, nomer) => "Platbu jsme přijali. Tady je účtenka <strong>" + doc + "</strong> k objednávce <strong>" + nomer + "</strong>:",
   dokButon: "Otevřít účtenku",
   dok2: "Je to bulharská účtenka, proto je v bulharštině.",
   dok3: "Písnička přijde na tuto adresu do 24 hodin, spolu s textem.",
 
-  vrTema: (nomer, cyala) => (cyala ? "Vrátili jsme vám platbu" : "Vrátili jsme vám část platby") + " za objednávku " + nomer + " – Pesenta",
+  vrTema: (nomer, cyala) => (cyala ? "Vrátili jsme vám platbu" : "Vrátili jsme vám část platby") + " za objednávku " + nomer + " – " + MARKA.cs,
   vr1: (nomer, cyala) => cyala
     ? "Platbu za objednávku <strong>" + nomer + "</strong> jsme vrátili v plné výši."
     : "Část platby za objednávku <strong>" + nomer + "</strong> jsme vrátili.",
@@ -84,11 +85,11 @@ export default {
   },
 
   stranica: {
-    lang: "cs", locale: "cs_CZ", marka: "Pesenta",
+    lang: "cs", locale: "cs_CZ", marka: MARKA.cs,
     /* za: винителен падеж без предлог („Pro Janu“, „Pro tátu“). ot: името идва в именителен,
        затова без предлог „od“ (той иска родителен: „od Petra“). */
     za: (za) => "Pro " + za, ot: (ot) => "S láskou, " + ot,
     opisanie: "Písnička jako dárek. Poslechněte si ji, přečtěte si text a stáhněte si ji.",
-    pusni: (zag) => "Přehrát „" + zag + "“", svali: "Stáhnout", znak: "Písnička na míru · pesenta.bg", znakAria: "Pesenta – písnička na míru", uslt: "ces"
+    pusni: (zag) => "Přehrát „" + zag + "“", svali: "Stáhnout", znak: "Písnička na míru · pesenta.bg", znakAria: MARKA.cs + " – písnička na míru", uslt: "ces"
   }
 };

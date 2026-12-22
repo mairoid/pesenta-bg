@@ -2,9 +2,9 @@
 // Същите ключове като EZICI.ru в tools/ezici-stranici.mjs, без shrift. Примерът (баба Carmen от Sevilla) е измислен.
 export default ({ MEIL, VR }) => ({
   locale: "es_ES",
-  title: "Canción personalizada de regalo en español – 19,90 €, en 24 horas | Pesenta",
+  title: "Canción personalizada de regalo en español – 19,90 €, en 24 horas | {MARKA}",
   opis: "Una canción personalizada en español a partir de su historia: con nombres, humor y recuerdos. 19,90 €, lista en 24 horas tras el pago o le devolvemos el dinero. El estribillo se escucha gratis.",
-  kamSadarjanie: "Ir al contenido", nachalo: "Pesenta – inicio", menu: "Menú", nav: "Navegación principal",
+  kamSadarjanie: "Ir al contenido", nachalo: "{MARKA} – inicio", menu: "Menú", nav: "Navegación principal",
   navv: [["#primer", "Ejemplo"], ["#kak", "Cómo funciona"], ["#cena", "Precio"], ["#vaprosi", "Preguntas"]],
   poruchay: "Encargar una canción", poruchayKus: "Encargar",
   kicker: "El regalo que acaba cantando toda la familia",
@@ -45,17 +45,17 @@ export default ({ MEIL, VR }) => ({
     ["¿Cuánto cuesta una canción personalizada?", "19,90 € por la canción completa. Es el precio final: letra, música, MP3, una página propia con portada y una corrección gratuita. No hay suscripción."],
     ["¿Cuánto tarda en estar lista?", "24 horas tras el pago, a menudo menos. Si para entonces la canción no ha llegado, le devolvemos el dinero."],
     ["¿Puedo escucharla antes de pagar?", "Sí. Rellene el formulario y pulse «Antes, escuchar gratis el estribillo». Hacemos la canción y le enviamos el estribillo por correo electrónico, hasta 30 segundos. Si le gusta, paga y recibe la canción completa. Una muestra por dirección de correo."],
-    ["¿La canción la hace una inteligencia artificial?", "La música y la voz las genera una IA, y también nos ayuda con la letra. Lo decimos abiertamente. La base es su historia, y la canción no sale hacia usted hasta que Miro, el fundador de Pesenta, le da el visto bueno."],
+    ["¿La canción la hace una inteligencia artificial?", "La música y la voz las genera una IA, y también nos ayuda con la letra. Lo decimos abiertamente. La base es su historia, y la canción no sale hacia usted hasta que Miro, el fundador de pesenta.bg, le da el visto bueno."],
     ["¿Y si un nombre o un acento suena mal?", "Escríbanos en un plazo de 7 días y díganos qué palabra hay que corregir; lo hacemos gratis. Somos un estudio pequeño de Bulgaria y el español no es nuestra lengua materna, así que esos avisos nos ayudan mucho."],
     ["¿Cómo se paga?", "En la página segura de Stripe, en euros: con tarjeta o con otro método de pago que allí se ofrezca. Nada más pagar, recibe el justificante de compra por correo electrónico."],
     ["¿Me devuelven el dinero?", `Si la canción no llega en 24 horas tras el pago, le devolvemos el importe íntegro. Si el trabajo ya ha empezado con su consentimiento, el derecho de desistimiento de 14 días deja de aplicarse, porque la canción se hace personalmente para usted. A cambio, tiene una corrección gratuita. Los detalles están en las ${VR("../en/terms.html", "condiciones (en inglés)")}.`],
     ["¿Qué puedo hacer con la canción?", "Regalarla, ponerla en la fiesta, compartirla en redes sociales. Para publicidad y otros usos comerciales, escríbanos antes, por favor."],
-    ["¿Quiénes son ustedes?", "Pesenta es un estudio pequeño de Veliko Tarnovo, en Bulgaria. Lo lleva Miro y la empresa que hay detrás es BAUFIZIK EOOD. Escríbanos a sales@pesenta.bg, también en español."]
+    ["¿Quiénes son ustedes?", "{MARKA} (pesenta.bg) es un estudio pequeño de Veliko Tarnovo, en Bulgaria. Lo lleva Miro y la empresa que hay detrás es BAUFIZIK EOOD. Escríbanos a sales@pesenta.bg, también en español."]
   ],
   krajH2: "¿Quién está a punto de celebrar algo?", krajP: "Cuéntenoslo. Primero escucha el estribillo y luego decide.",
   fut: "Canciones personalizadas. Su historia, nuestra música.", usloviya: "Condiciones (inglés)", poveritelnost: "Privacidad (inglés)", prava: "Todos los derechos reservados.",
   usluga: "Canción personalizada en español", uslugaOpis: "Una canción personalizada en español a partir de la historia del cliente: letra, música y grabación. Lista en 24 horas tras el pago, 19,90 €, una corrección gratuita.",
-  blagoTitle: "Gracias – Pesenta", blagoOpis: "Hemos recibido su pedido.", blagoH: "¡Pedido recibido! 🎶", blagoP: "¡Muchas gracias! La canción llegará por correo electrónico en 24 horas tras el pago: el MP3 y la letra.",
+  blagoTitle: "Gracias – {MARKA}", blagoOpis: "Hemos recibido su pedido.", blagoH: "¡Pedido recibido! 🎶", blagoP: "¡Muchas gracias! La canción llegará por correo electrónico en 24 horas tras el pago: el MP3 y la letra.",
   blagoHok: "¡Pago recibido! 🎶", blagoPok: "¡Muchas gracias! Hemos recibido su pago y nos ponemos manos a la obra. El justificante de compra ya va de camino a su correo electrónico. La canción llegará en un plazo de 24 horas: el MP3 y la letra.",
   dokCh: "Se está generando el justificante de compra…", dokB: "Abrir el justificante", dokH: "Es un tique de caja búlgaro, por eso está en búlgaro.", dokK: `El justificante de compra llegará por correo electrónico. Si no le llega, escriba a ${MEIL}.`, nazad: "← Volver al inicio",
   pishi: "Escríbanos",

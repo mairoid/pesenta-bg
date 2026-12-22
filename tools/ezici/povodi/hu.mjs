@@ -4,7 +4,7 @@ export default [
   {
     key: "rozhden",
     fail: "szuletesnapi-dal-rendelesre.html",
-    title: "Születésnapi dal névre szólóan, 19,90 € | Pesenta",
+    title: "Születésnapi dal névre szólóan, 19,90 € | {MARKA}",
     opis: "Születésnapi dal az ünnepelt nevével és a közös történeteikkel. 19,90 €, a fizetéstől számított 24 órán belül elkészül, a refrénrészlet ingyenes.",
     ime: "Születésnapi dal",
     zagPovodi: "Dal minden alkalomra",

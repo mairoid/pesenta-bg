@@ -3,9 +3,9 @@
 export default {
   ezik: "Китайски", locale: "zh-TW", cena: "# 歐元", tochka: true,
   t: {
-    "Order a song | Pesenta": "訂製歌曲 | Pesenta",
+    "Order a song | Pesenta": "訂製歌曲 | {MARKA}",
     "A few short questions and your song is ordered: €19.90, ready within 24 hours or your money back.": "回答幾個簡短的問題，就能訂好一首歌：19.90 歐元，付款後 24 小時內完成，否則全額退款。",
-    "Skip to content": "跳到主要內容", "Hear samples": "聽聽範例", "Pesenta — home": "Pesenta 首頁",
+    "Skip to content": "跳到主要內容", "Hear samples": "聽聽範例", "Pesenta — home": "{MARKA} 首頁",
     "Back to the home page": "回首頁", "Back": "上一步", "Progress": "進度", "1 of 9": "1 / 9", "of": "/",
     "Ready within 24 hours — or your money back": "付款後 24 小時內完成，否則全額退款",
     "One revision is free": "一次免費修改",

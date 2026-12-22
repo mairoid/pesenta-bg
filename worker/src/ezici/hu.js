@@ -5,11 +5,12 @@
    Унгарският няма предлози: „за някого“ се казва с наставка (-nak/-nek, според гласните на думата)
    и тя не може да се познае автоматично. Затова шаблоните са направени така, че za да остане
    в ИМЕНИТЕЛЕН падеж — виж коментара над dostavka. */
+import { MARKA, podatelMarka } from "../marka.js";
 export default {
   imena: ["унгарски", "magyar"],
-  kasaTekst: "A Pesenta személyre szóló dalát fizeti ki (a rendelésben bolgárul szerepel: «Песен по поръчка»). A dal 24 órán belül megérkezik e-mailben, különben visszakapja a pénzét. Egy javítás ingyenes.",
+  kasaTekst: "A pesenta.bg személyre szóló dalát fizeti ki (a rendelésben bolgárul szerepel: «Песен по поръчка»). A dal 24 órán belül megérkezik e-mailben, különben visszakapja a pénzét. Egy javítás ingyenes.",
 
-  podatel: "Pesenta",
+  podatel: podatelMarka("hu"),
   podzaglavie: "Az Ön személyre szóló dala",
   /* В унгарско писмо след поздрава накрая стои двоеточие, не запетая. */
   pozdrav: "Szívélyes üdvözlettel:", podpis: "Miro",
@@ -30,13 +31,13 @@ export default {
   butonPlati: "Fizetek, induljon a dal",
   garanciya: "A dal a fizetéstől számított 24 órán belül Önnél lesz – vagy visszakapja a pénzét.",
 
-  dokTema: (doc) => "Vásárlási bizonylat " + doc + " – Pesenta",
+  dokTema: (doc) => "Vásárlási bizonylat " + doc + " – " + MARKA.hu,
   dok1: (doc, nomer) => "Megkaptuk a befizetését. Itt a vásárlási bizonylat (<strong>" + doc + "</strong>) a rendeléséhez (<strong>" + nomer + "</strong>):",
   dokButon: "Bizonylat megnyitása",
   dok2: "Ez bolgár pénztári bizonylat, ezért bolgár nyelvű.",
   dok3: "A dal 24 órán belül erre a címre érkezik, a dalszöveggel együtt.",
 
-  vrTema: (nomer, cyala) => (cyala ? "Visszatérítettük a befizetését" : "Visszatérítettük a befizetése egy részét") + " – rendelés: " + nomer + " – Pesenta",
+  vrTema: (nomer, cyala) => (cyala ? "Visszatérítettük a befizetését" : "Visszatérítettük a befizetése egy részét") + " – rendelés: " + nomer + " – " + MARKA.hu,
   vr1: (nomer, cyala) => cyala
     ? "A rendelése (<strong>" + nomer + "</strong>) díját teljes egészében visszatérítettük."
     : "A rendelése (<strong>" + nomer + "</strong>) díjának egy részét visszatérítettük.",
@@ -86,11 +87,11 @@ export default {
   },
 
   stranica: {
-    lang: "hu", locale: "hu_HU", marka: "Pesenta",
+    lang: "hu", locale: "hu_HU", marka: MARKA.hu,
     /* za: именителен падеж без наставка; следлогът „számára“ („за“) е в шаблона: „Dal Laci számára“,
        „Dal a férjem számára“. ot: именителен; „Küldi:“ = „изпраща го:“, за да няма наставка -tól/-től. */
     za: (za) => "Dal " + za + " számára", ot: (ot) => "Küldi: " + ot,
     opisanie: "Egy dal ajándékba. Hallgassa meg, olvassa el a szövegét, és töltse le.",
-    pusni: (zag) => "„" + zag + "” lejátszása", svali: "Letöltés", znak: "Személyre szóló dal · pesenta.bg", znakAria: "Pesenta – személyre szóló dal", uslt: "hun"
+    pusni: (zag) => "„" + zag + "” lejátszása", svali: "Letöltés", znak: "Személyre szóló dal · pesenta.bg", znakAria: MARKA.hu + " – személyre szóló dal", uslt: "hun"
   }
 };

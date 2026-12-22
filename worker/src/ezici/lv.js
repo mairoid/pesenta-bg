@@ -1,12 +1,13 @@
 /* Латвийски (20.12.2026): какво пише сайтът на клиент от /lv/. Същите ключове като T.ru в ../ezici.js.
    Чисти данни и функции, без мрежа и без import. Обръщението е на „Jūs“ (в писмата с главна буква). */
 
+import { MARKA, podatelMarka } from "../marka.js";
 export default {
   /* По какво познаваме езика в брифа (с малки букви). */
   imena: ["латвийски", "latviešu", "latviski"],
-  kasaTekst: "Jūs apmaksājat Pesenta dziesmu pēc pasūtījuma (pasūtījumā tā norādīta bulgāriski: «Песен по поръчка»). Dziesma atnāks uz Jūsu e-pastu 24 stundu laikā, vai arī atmaksāsim naudu. Viens labojums bez maksas.",
+  kasaTekst: "Jūs apmaksājat pesenta.bg dziesmu pēc pasūtījuma (pasūtījumā tā norādīta bulgāriski: «Песен по поръчка»). Dziesma atnāks uz Jūsu e-pastu 24 stundu laikā, vai arī atmaksāsim naudu. Viens labojums bez maksas.",
 
-  podatel: "Pesenta",
+  podatel: podatelMarka("lv"),
   podzaglavie: "Dziesma pēc pasūtījuma",
   pozdrav: "Ar cieņu,", podpis: "Miro",
   /* Без името: латвийският има звателен падеж (Jānis → Jāni, Pēteris → Pēter), който не се познава
@@ -27,13 +28,13 @@ export default {
   butonPlati: "Apmaksāt un sākt dziesmu",
   garanciya: "Dziesma būs pie Jums 24 stundu laikā pēc apmaksas — vai arī atmaksāsim naudu.",
 
-  dokTema: (doc) => "Pirkuma dokuments " + doc + " — Pesenta",
+  dokTema: (doc) => "Pirkuma dokuments " + doc + " — " + MARKA.lv,
   dok1: (doc, nomer) => "Esam saņēmuši apmaksu. Šeit ir pirkuma dokuments <strong>" + doc + "</strong> pasūtījumam <strong>" + nomer + "</strong>:",
   dokButon: "Atvērt dokumentu",
   dok2: "Tas ir Bulgārijas fiskālais dokuments, tāpēc tas ir bulgāru valodā.",
   dok3: "Dziesma kopā ar tekstu atnāks uz šo adresi 24 stundu laikā.",
 
-  vrTema: (nomer, cyala) => (cyala ? "Esam atmaksājuši naudu" : "Esam atmaksājuši daļu naudas") + " par pasūtījumu " + nomer + " — Pesenta",
+  vrTema: (nomer, cyala) => (cyala ? "Esam atmaksājuši naudu" : "Esam atmaksājuši daļu naudas") + " par pasūtījumu " + nomer + " — " + MARKA.lv,
   vr1: (nomer, cyala) => cyala
     ? "Maksājums par pasūtījumu <strong>" + nomer + "</strong> ir atmaksāts pilnībā."
     : "Daļa maksājuma par pasūtījumu <strong>" + nomer + "</strong> ir atmaksāta.",
@@ -78,11 +79,11 @@ export default {
   },
 
   stranica: {
-    lang: "lv", locale: "lv_LV", marka: "Pesenta",
+    lang: "lv", locale: "lv_LV", marka: MARKA.lv,
     /* za: дателен падеж („Veltīta Ilzei“). ot: именителен падеж („Dāvina Anna“), затова с глагол,
        а не с предлог „no“, който иска родителен. */
     za: (za) => "Veltīta " + za, ot: (ot) => "Dāvina " + ot,
     opisanie: "Dziesma dāvanā. Noklausieties to, izlasiet tekstu un lejupielādējiet.",
-    pusni: (zag) => "Atskaņot „" + zag + "”", svali: "Lejupielādēt", znak: "Dziesma pēc pasūtījuma · pesenta.bg", znakAria: "Pesenta — dziesma pēc pasūtījuma", uslt: "lav"
+    pusni: (zag) => "Atskaņot „" + zag + "”", svali: "Lejupielādēt", znak: "Dziesma pēc pasūtījuma · pesenta.bg", znakAria: MARKA.lv + " — dziesma pēc pasūtījuma", uslt: "lav"
   }
 };

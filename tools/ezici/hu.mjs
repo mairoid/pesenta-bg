@@ -2,9 +2,9 @@
 // Същите ключове като EZICI.ru в tools/ezici-stranici.mjs, без shrift. Примерът (Laci от Szeged) е измислен.
 export default ({ MEIL, VR }) => ({
   locale: "hu_HU",
-  title: "Személyre szóló dal ajándékba magyarul – 19,90 €, 24 órán belül | Pesenta",
+  title: "Személyre szóló dal ajándékba magyarul – 19,90 €, 24 órán belül | {MARKA}",
   opis: "Személyre szóló dal magyarul az Ön történetéből: nevekkel, humorral és emlékekkel. 19,90 €, a fizetéstől számított 24 órán belül elkészül, vagy visszaadjuk a pénzét. A refrénbe ingyen belehallgathat.",
-  kamSadarjanie: "Ugrás a tartalomhoz", nachalo: "Pesenta – főoldal", menu: "Menü", nav: "Fő navigáció",
+  kamSadarjanie: "Ugrás a tartalomhoz", nachalo: "{MARKA} – főoldal", menu: "Menü", nav: "Fő navigáció",
   navv: [["#primer", "Példa"], ["#kak", "Így működik"], ["#cena", "Ár"], ["#vaprosi", "Kérdések"]],
   poruchay: "Dal rendelése", poruchayKus: "Megrendelem",
   kicker: "Az ajándék, amit mindenki együtt énekel",
@@ -45,17 +45,17 @@ export default ({ MEIL, VR }) => ({
     ["Mennyibe kerül egy személyre szóló dal?", "19,90 € a teljes dalért. Ez a végleges ár: szöveg, zene, MP3, saját oldal borítóval és egy ingyenes javítás. Előfizetés nincs."],
     ["Milyen gyorsan készül el a dal?", "A fizetéstől számított 24 órán belül, gyakran hamarabb. Ha a dal addig nem érkezik meg, visszakapja a pénzét."],
     ["Belehallgathatok fizetés előtt?", "Igen. Töltse ki az űrlapot, és kattintson az „Előbb ingyen belehallgatok” gombra. Elkészítjük a dalt, és e-mailben elküldjük a refrént, legfeljebb 30 másodpercet. Ha tetszik, fizet, és megkapja a teljes dalt. Címenként egy részlet jár."],
-    ["Mesterséges intelligencia készíti a dalt?", "A zenét és az énekhangot mesterséges intelligencia hozza létre, és a szövegben is segít nekünk. Ezt nyíltan megmondjuk. Az alap az Ön története, és a dal csak akkor indul el Önhöz, ha Miro, a Pesenta alapítója jóváhagyta."],
+    ["Mesterséges intelligencia készíti a dalt?", "A zenét és az énekhangot mesterséges intelligencia hozza létre, és a szövegben is segít nekünk. Ezt nyíltan megmondjuk. Az alap az Ön története, és a dal csak akkor indul el Önhöz, ha Miro, a pesenta.bg alapítója jóváhagyta."],
     ["És ha egy név vagy egy hangsúly rosszul hangzik?", "Írja meg nekünk 7 napon belül, melyik szót javítsuk ki, és ingyen megtesszük. Kis bulgáriai stúdió vagyunk, a magyar nem az anyanyelvünk, ezért az ilyen jelzések sokat segítenek."],
     ["Hogyan fizethetek?", "A Stripe biztonságos oldalán, euróban: bankkártyával vagy az ott felkínált más fizetési móddal. A fizetés után azonnal megkapja e-mailben a vásárlási bizonylatot."],
     ["Visszakapom a pénzem?", `Ha a dal nem érkezik meg a fizetéstől számított 24 órán belül, a teljes összeget visszatérítjük. Ha a munka az Ön beleegyezésével már megkezdődött, a 14 napos elállási jog már nem érvényes, mert a dal személyesen Önnek készül. Cserébe egy javítás ingyenes. A részletek az ${VR("../en/terms.html", "Általános Szerződési Feltételekben (angol nyelven)")} olvashatók.`],
     ["Mit tehetek a dallal?", "Elajándékozhatja, lejátszhatja az ünnepségen, megoszthatja a közösségi médiában. Reklámhoz és más üzleti célú felhasználáshoz kérjük, előbb írjon nekünk."],
-    ["Kik állnak a Pesenta mögött?", "A Pesenta egy kis stúdió a bulgáriai Veliko Tarnovóból. Miro vezeti, a mögötte álló cég a BAUFIZIK EOOD. Írjon nekünk a sales@pesenta.bg címre, nyugodtan magyarul."]
+    ["Kik állnak a pesenta.bg mögött?", "{MARKA} (pesenta.bg) egy kis stúdió a bulgáriai Veliko Tarnovóból. Miro vezeti, a mögötte álló cég a BAUFIZIK EOOD. Írjon nekünk a sales@pesenta.bg címre, nyugodtan magyarul."]
   ],
   krajH2: "Kit ünnepelnek hamarosan?", krajP: "Meséljen róla. Előbb meghallgatja a refrént, aztán dönt.",
   fut: "Személyre szóló dalok. Az Ön története, a mi zenénk.", usloviya: "ÁSZF (angolul)", poveritelnost: "Adatkezelés (angolul)", prava: "Minden jog fenntartva.",
   usluga: "Személyre szóló dal magyarul", uslugaOpis: "Személyre szóló dal magyarul a megrendelő történetéből: szöveg, zene és felvétel. A fizetéstől számított 24 órán belül elkészül, 19,90 €, egy ingyenes javítás.",
-  blagoTitle: "Köszönjük – Pesenta", blagoOpis: "Megkaptuk a rendelését.", blagoH: "Megkaptuk a rendelését! 🎶", blagoP: "Köszönjük! A dal a fizetéstől számított 24 órán belül e-mailben érkezik: MP3 és dalszöveg.",
+  blagoTitle: "Köszönjük – {MARKA}", blagoOpis: "Megkaptuk a rendelését.", blagoH: "Megkaptuk a rendelését! 🎶", blagoP: "Köszönjük! A dal a fizetéstől számított 24 órán belül e-mailben érkezik: MP3 és dalszöveg.",
   blagoHok: "A fizetés megérkezett! 🎶", blagoPok: "Köszönjük! Megkaptuk a befizetését, és már neki is látunk. A vásárlási bizonylat már úton van az e-mail-címére. A dal 24 órán belül érkezik: MP3 és dalszöveg.",
   dokCh: "A vásárlási bizonylat készül…", dokB: "Bizonylat megnyitása", dokH: "Ez bolgár pénztári bizonylat, ezért bolgár nyelvű.", dokK: `A bizonylat e-mailben érkezik. Ha nem kapja meg, írjon ide: ${MEIL}.`, nazad: "← Vissza a főoldalra",
   pishi: "Írjon nekünk",

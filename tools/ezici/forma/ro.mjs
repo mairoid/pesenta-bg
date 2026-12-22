@@ -4,9 +4,9 @@ export default {
   ezik: "Румънски", locale: "ro-RO", cena: "# €",
   kusi: { "Ретро / естрада": "Muzică ușoară", "Имен ден": "Onomastică" },
   t: {
-    "Order a song | Pesenta": "Comandați un cântec | Pesenta",
+    "Order a song | Pesenta": "Comandați un cântec | {MARKA}",
     "A few short questions and your song is ordered: €19.90, ready within 24 hours or your money back.": "Câteva întrebări scurte și cântecul este comandat: 19,90 €, gata în 24 de ore de la plată sau primiți banii înapoi.",
-    "Skip to content": "Salt la conținut", "Hear samples": "Ascultați un exemplu", "Pesenta — home": "Pesenta – pagina principală",
+    "Skip to content": "Salt la conținut", "Hear samples": "Ascultați un exemplu", "Pesenta — home": "{MARKA} – pagina principală",
     "Back to the home page": "Înapoi la pagina principală", "Back": "Înapoi", "Progress": "Progres", "1 of 9": "1 din 9", "of": "din",
     "Ready within 24 hours — or your money back": "Gata în 24 de ore de la plată sau primiți banii înapoi",
     "One revision is free": "O corectură este gratuită",

@@ -3,11 +3,12 @@
    Обръщението е учтиво и без род: „Proszę…“ + инфинитив и „Państwo / Państwa“.
    Полският има звателен падеж („Marku!“, „Aniu!“, „Pani Anno!“), който не се познава от името,
    затова zdravey НЕ ползва името. */
+import { MARKA, podatelMarka } from "../marka.js";
 export default {
   imena: ["полски", "polski"],
-  kasaTekst: "Płacą Państwo za piosenkę na zamówienie od Pesenty (w zamówieniu jej nazwa jest po bułgarsku: «Песен по поръчка»). Piosenka przyjdzie e-mailem w ciągu 24 godzin, w przeciwnym razie zwracamy pieniądze. Jedna poprawka jest bezpłatna.",
+  kasaTekst: "Płacą Państwo za piosenkę na zamówienie od pesenta.bg (w zamówieniu jej nazwa jest po bułgarsku: «Песен по поръчка»). Piosenka przyjdzie e-mailem w ciągu 24 godzin, w przeciwnym razie zwracamy pieniądze. Jedna poprawka jest bezpłatna.",
 
-  podatel: "Pesenta",
+  podatel: podatelMarka("pl"),
   podzaglavie: "Państwa piosenka na zamówienie",
   /* В полско писмо след „Pozdrawiam serdecznie“ не се слага запетая, подписът е на нов ред. */
   pozdrav: "Pozdrawiam serdecznie", podpis: "Miro",
@@ -27,13 +28,13 @@ export default {
   butonPlati: "Zapłać i zacznijmy piosenkę",
   garanciya: "Piosenka będzie u Państwa w ciągu 24 godzin od zapłaty – albo zwracamy pieniądze.",
 
-  dokTema: (doc) => "Dowód zakupu " + doc + " – Pesenta",
+  dokTema: (doc) => "Dowód zakupu " + doc + " – " + MARKA.pl,
   dok1: (doc, nomer) => "Otrzymaliśmy Państwa płatność. Oto dowód zakupu <strong>" + doc + "</strong> do zamówienia <strong>" + nomer + "</strong>:",
   dokButon: "Otwórz dowód zakupu",
   dok2: "To bułgarski paragon fiskalny, dlatego jest po bułgarsku.",
   dok3: "Piosenka przyjdzie na ten adres w ciągu 24 godzin, razem z tekstem.",
 
-  vrTema: (nomer, cyala) => (cyala ? "Zwróciliśmy Państwa płatność" : "Zwróciliśmy część Państwa płatności") + " – zamówienie " + nomer + " – Pesenta",
+  vrTema: (nomer, cyala) => (cyala ? "Zwróciliśmy Państwa płatność" : "Zwróciliśmy część Państwa płatności") + " – zamówienie " + nomer + " – " + MARKA.pl,
   vr1: (nomer, cyala) => cyala
     ? "Płatność za zamówienie <strong>" + nomer + "</strong> została zwrócona w całości."
     : "Część płatności za zamówienie <strong>" + nomer + "</strong> została zwrócona.",
@@ -81,11 +82,11 @@ export default {
   },
 
   stranica: {
-    lang: "pl", locale: "pl_PL", marka: "Pesenta",
+    lang: "pl", locale: "pl_PL", marka: MARKA.pl,
     /* za: родителен падеж без предлог („Dla Marka“, „Dla mojego męża“). ot: именителен, както го дава формата
        („Z miłością, Kasia“) — нарочно без „od“, защото след „od“ името трябва да се склони. */
     za: (za) => "Dla " + za, ot: (ot) => "Z miłością, " + ot,
     opisanie: "Piosenka na prezent. Można jej posłuchać, przeczytać tekst i pobrać plik.",
-    pusni: (zag) => "Odtwórz: „" + zag + "”", svali: "Pobierz", znak: "Piosenka na zamówienie · pesenta.bg", znakAria: "Pesenta – piosenka na zamówienie", uslt: "pol"
+    pusni: (zag) => "Odtwórz: „" + zag + "”", svali: "Pobierz", znak: "Piosenka na zamówienie · pesenta.bg", znakAria: MARKA.pl + " – piosenka na zamówienie", uslt: "pol"
   }
 };

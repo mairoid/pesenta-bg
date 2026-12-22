@@ -5,7 +5,7 @@ export default [
     key: "rozhden",
     zagPovodi: "Daina kiekvienai progai",
     fail: "daina-gimtadieniui.html",
-    title: "Asmeninė daina gimtadieniui, 19,90 € | Pesenta",
+    title: "Asmeninė daina gimtadieniui, 19,90 € | {MARKA}",
     opis: "Daina gimtadieniui su sukaktuvininko vardu ir tikromis istorijomis. 19,90 €, paruošiame per 24 valandas nuo apmokėjimo arba grąžiname pinigus.",
     ime: "Daina gimtadieniui",
     h1: 'Daina gimtadieniui <span class="grad-text">su vardu</span> ir tikromis istorijomis',

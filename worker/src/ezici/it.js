@@ -3,11 +3,12 @@
    Обръщението е на „lei“ (учтива форма, с малка буква, както е обичайно в сайтовете).
    Италианският няма падежи и не променя собствените имена при поздрав,
    затова zdravey ползва името, както го дава формата. */
+import { MARKA, podatelMarka } from "../marka.js";
 export default {
   imena: ["италиански", "italiano"],
-  kasaTekst: "Sta pagando una canzone personalizzata di Pesenta (nell’ordine il nome è in bulgaro: «Песен по поръчка»). La canzone arriva via e-mail entro 24 ore, altrimenti le restituiamo i soldi. Una correzione è gratuita.",
+  kasaTekst: "Sta pagando una canzone personalizzata di pesenta.bg (nell’ordine il nome è in bulgaro: «Песен по поръчка»). La canzone arriva via e-mail entro 24 ore, altrimenti le restituiamo i soldi. Una correzione è gratuita.",
 
-  podatel: "Pesenta",
+  podatel: podatelMarka("it"),
   podzaglavie: "La sua canzone personalizzata",
   pozdrav: "Un caro saluto,", podpis: "Miro",
   zdravey: (ime) => ime ? "Buongiorno " + ime + "," : "Buongiorno,",
@@ -26,13 +27,13 @@ export default {
   butonPlati: "Paga e fai partire la canzone",
   garanciya: "La canzone arriva entro 24 ore dal pagamento, oppure le restituiamo i soldi.",
 
-  dokTema: (doc) => "Ricevuta " + doc + " – Pesenta",
+  dokTema: (doc) => "Ricevuta " + doc + " – " + MARKA.it,
   dok1: (doc, nomer) => "Abbiamo ricevuto il suo pagamento. Ecco la ricevuta <strong>" + doc + "</strong> dell’ordine <strong>" + nomer + "</strong>:",
   dokButon: "Apri la ricevuta",
   dok2: "È uno scontrino fiscale bulgaro, per questo è in bulgaro.",
   dok3: "La canzone arriverà entro 24 ore a questo indirizzo, insieme al testo.",
 
-  vrTema: (nomer, cyala) => (cyala ? "Abbiamo rimborsato il suo pagamento" : "Abbiamo rimborsato una parte del suo pagamento") + " – ordine " + nomer + " – Pesenta",
+  vrTema: (nomer, cyala) => (cyala ? "Abbiamo rimborsato il suo pagamento" : "Abbiamo rimborsato una parte del suo pagamento") + " – ordine " + nomer + " – " + MARKA.it,
   vr1: (nomer, cyala) => cyala
     ? "Il pagamento dell’ordine <strong>" + nomer + "</strong> è stato rimborsato per intero."
     : "Una parte del pagamento dell’ordine <strong>" + nomer + "</strong> è stata rimborsata.",
@@ -81,12 +82,12 @@ export default {
   },
 
   stranica: {
-    lang: "it", locale: "it_IT", marka: "Pesenta",
+    lang: "it", locale: "it_IT", marka: MARKA.it,
     /* za: формата след „per“, без предлога („Per mio marito“, „Per Franco“, „Per la nonna“).
        ot: име след „da“, без промяна („da Maria“). Ако ot започва с член („i figli“), предлогът
        трябва да се слее на ръка („dai figli“) — шаблонът не го прави. */
     za: (za) => "Per " + za, ot: (ot) => "da " + ot,
     opisanie: "Una canzone in regalo. La ascolti, legga il testo e la scarichi.",
-    pusni: (zag) => "Riproduci «" + zag + "»", svali: "Scarica", znak: "Canzone personalizzata · pesenta.bg", znakAria: "Pesenta – canzone personalizzata", uslt: "ita"
+    pusni: (zag) => "Riproduci «" + zag + "»", svali: "Scarica", znak: "Canzone personalizzata · pesenta.bg", znakAria: MARKA.it + " – canzone personalizzata", uslt: "ita"
   }
 };

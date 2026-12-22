@@ -5,7 +5,7 @@ export default [
     key: "rozhden",
     zagPovodi: "Laul igaks tähtpäevaks",
     fail: "sunnipaevalaul-tellimisel.html",
-    title: "Sünnipäevalaul tellimisel, 19,90 € | Pesenta",
+    title: "Sünnipäevalaul tellimisel, 19,90 € | {MARKA}",
     opis: "Sünnipäevalaul sünnipäevalapse nime ja teie lugudega. 19,90 €, valmis 24 tunni jooksul pärast maksmist või tagastame raha. Refrääni katkend tasuta.",
     ime: "Sünnipäevalaul",
     h1: 'Sünnipäevalaul <span class="grad-text">nime ja lugudega</span>, mida teab ainult oma pere',

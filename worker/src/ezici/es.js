@@ -2,11 +2,12 @@
    Същите ключове като T.ru в worker/src/ezici.js, плюс kasaTekst и imena. Чисти данни, без мрежа.
    Обръщението е на „usted“. Испанският няма падежи и не променя собствените имена при поздрав,
    затова zdravey ползва името, както го дава формата. */
+import { MARKA, podatelMarka } from "../marka.js";
 export default {
   imena: ["испански", "español", "espanol", "castellano"],
-  kasaTekst: "Está pagando una canción personalizada de Pesenta (en el pedido aparece en búlgaro: «Песен по поръчка»). La canción llegará a su correo electrónico en un plazo de 24 horas; si no, le devolvemos el dinero. Una corrección es gratuita.",
+  kasaTekst: "Está pagando una canción personalizada de pesenta.bg (en el pedido aparece en búlgaro: «Песен по поръчка»). La canción llegará a su correo electrónico en un plazo de 24 horas; si no, le devolvemos el dinero. Una corrección es gratuita.",
 
-  podatel: "Pesenta",
+  podatel: podatelMarka("es"),
   podzaglavie: "Su canción personalizada",
   pozdrav: "Un saludo cordial,", podpis: "Miro",
   zdravey: (ime) => ime ? "Hola, " + ime + ":" : "Hola:",
@@ -25,13 +26,13 @@ export default {
   butonPlati: "Pagar y empezar la canción",
   garanciya: "La canción llega en un plazo de 24 horas tras el pago, o le devolvemos el dinero.",
 
-  dokTema: (doc) => "Justificante de compra " + doc + " – Pesenta",
+  dokTema: (doc) => "Justificante de compra " + doc + " – " + MARKA.es,
   dok1: (doc, nomer) => "Hemos recibido su pago. Aquí tiene el justificante de compra <strong>" + doc + "</strong> del pedido <strong>" + nomer + "</strong>:",
   dokButon: "Abrir el justificante",
   dok2: "Es un tique de caja búlgaro, por eso está en búlgaro.",
   dok3: "La canción llegará a esta dirección en un plazo de 24 horas, junto con la letra.",
 
-  vrTema: (nomer, cyala) => (cyala ? "Le hemos devuelto el pago" : "Le hemos devuelto una parte del pago") + " – pedido " + nomer + " – Pesenta",
+  vrTema: (nomer, cyala) => (cyala ? "Le hemos devuelto el pago" : "Le hemos devuelto una parte del pago") + " – pedido " + nomer + " – " + MARKA.es,
   vr1: (nomer, cyala) => cyala
     ? "El pago del pedido <strong>" + nomer + "</strong> se ha devuelto íntegramente."
     : "Se ha devuelto una parte del pago del pedido <strong>" + nomer + "</strong>.",
@@ -79,11 +80,11 @@ export default {
   },
 
   stranica: {
-    lang: "es", locale: "es_ES", marka: "Pesenta",
+    lang: "es", locale: "es_ES", marka: MARKA.es,
     /* za: без предлог („Para la abuela Carmen“, „Para Carmen“). ot: име без предлог („de Lucía“).
        Ако ot започва с члена „el“ („el abuelo“), на испански „de el“ се слива в „del“ — шаблонът го прави сам. */
     za: (za) => "Para " + za, ot: (ot) => /^el\s/i.test(ot) ? "del " + ot.replace(/^el\s+/i, "") : "de " + ot,
     opisanie: "Una canción de regalo. Escúchela, lea la letra y descárguela.",
-    pusni: (zag) => "Reproducir «" + zag + "»", svali: "Descargar", znak: "Canción personalizada · pesenta.bg", znakAria: "Pesenta – canción personalizada", uslt: "spa"
+    pusni: (zag) => "Reproducir «" + zag + "»", svali: "Descargar", znak: "Canción personalizada · pesenta.bg", znakAria: MARKA.es + " – canción personalizada", uslt: "spa"
   }
 };

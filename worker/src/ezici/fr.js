@@ -2,11 +2,12 @@
    Същите ключове като T.ru в worker/src/ezici.js, плюс kasaTekst и imena. Чисти данни, без мрежа.
    Обръщението е на „vous“. Френският няма падежи, затова zdravey ползва името, както го дава
    формата. Пред « » ! ? : ; стои непрекъсваем интервал (U+00A0), както е прието във френския набор. */
+import { MARKA, podatelMarka } from "../marka.js";
 export default {
   imena: ["френски", "français", "francais"],
-  kasaTekst: "Vous payez une chanson personnalisée de Pesenta (sur la commande, le nom est en bulgare : «Песен по поръчка»). La chanson arrive par e-mail dans les 24 heures, sinon nous vous remboursons. Une correction est gratuite.",
+  kasaTekst: "Vous payez une chanson personnalisée de pesenta.bg (sur la commande, le nom est en bulgare : «Песен по поръчка»). La chanson arrive par e-mail dans les 24 heures, sinon nous vous remboursons. Une correction est gratuite.",
 
-  podatel: "Pesenta",
+  podatel: podatelMarka("fr"),
   podzaglavie: "Votre chanson personnalisée",
   /* Във френско писмо след поздрава накрая има запетая. */
   pozdrav: "Bien cordialement,", podpis: "Miro",
@@ -26,13 +27,13 @@ export default {
   butonPlati: "Payer et lancer la chanson",
   garanciya: "La chanson est chez vous dans les 24 heures après le paiement, ou nous vous remboursons.",
 
-  dokTema: (doc) => "Justificatif d’achat " + doc + " – Pesenta",
+  dokTema: (doc) => "Justificatif d’achat " + doc + " – " + MARKA.fr,
   dok1: (doc, nomer) => "Nous avons bien reçu votre paiement. Voici le justificatif d’achat <strong>" + doc + "</strong> de la commande <strong>" + nomer + "</strong> :",
   dokButon: "Ouvrir le justificatif d’achat",
   dok2: "C’est un ticket de caisse bulgare, il est donc en bulgare.",
   dok3: "La chanson arrivera à cette adresse dans les 24 heures, avec les paroles.",
 
-  vrTema: (nomer, cyala) => (cyala ? "Nous avons remboursé votre paiement" : "Nous avons remboursé une partie de votre paiement") + " – commande " + nomer + " – Pesenta",
+  vrTema: (nomer, cyala) => (cyala ? "Nous avons remboursé votre paiement" : "Nous avons remboursé une partie de votre paiement") + " – commande " + nomer + " – " + MARKA.fr,
   vr1: (nomer, cyala) => cyala
     ? "Le paiement de la commande <strong>" + nomer + "</strong> a été remboursé en totalité."
     : "Une partie du paiement de la commande <strong>" + nomer + "</strong> a été remboursée.",
@@ -80,10 +81,10 @@ export default {
   },
 
   stranica: {
-    lang: "fr", locale: "fr_FR", marka: "Pesenta",
+    lang: "fr", locale: "fr_FR", marka: MARKA.fr,
     /* za: без предлог, без промяна („Pour mon mari“, „Pour Michel“). ot: името както е; „Avec amour, “ не се слива с него. */
     za: (za) => "Pour " + za, ot: (ot) => "Avec amour, " + ot,
     opisanie: "Une chanson en cadeau. Écoutez-la, lisez les paroles et téléchargez-la.",
-    pusni: (zag) => "Écouter « " + zag + " »", svali: "Télécharger", znak: "Chanson personnalisée · pesenta.bg", znakAria: "Pesenta – chanson personnalisée", uslt: "fra"
+    pusni: (zag) => "Écouter « " + zag + " »", svali: "Télécharger", znak: "Chanson personnalisée · pesenta.bg", znakAria: MARKA.fr + " – chanson personnalisée", uslt: "fra"
   }
 };

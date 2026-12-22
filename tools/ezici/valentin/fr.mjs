@@ -4,7 +4,7 @@
 export default {
   key: "valentin",
   fail: "chanson-saint-valentin-personnalisee.html",
-  title: "Chanson personnalisée Saint-Valentin, 19,90 € | Pesenta",
+  title: "Chanson personnalisée Saint-Valentin, 19,90 € | {MARKA}",
   opis: "Une chanson d’amour avec son prénom et votre histoire, pour le 14 février. 19,90 €, prête dans les 24 heures après le paiement. Extrait du refrain gratuit.",
   ime: "Chanson de Saint-Valentin",
   povodIme: "Saint-Valentin",

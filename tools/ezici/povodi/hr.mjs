@@ -4,7 +4,7 @@ export default [
   {
     key: "rozhden",
     fail: "pjesma-za-rodendan-po-narudzbi.html",
-    title: "Pjesma za rođendan po narudžbi, 19,90 € | Pesenta",
+    title: "Pjesma za rođendan po narudžbi, 19,90 € | {MARKA}",
     opis: "Pjesma za rođendan s imenom slavljenika i zgodama koje zna samo obitelj. 19,90 €, gotova za 24 sata nakon plaćanja, isječak refrena besplatan.",
     ime: "Pjesma za rođendan",
     zagPovodi: "Pjesma za svaku prigodu",

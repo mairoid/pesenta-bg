@@ -5,9 +5,9 @@ export default {
   /* по-къси надписи за плочките; пълните са в tools/ezici/et.mjs */
   kusi: {"Естонски шлагер (танцувална музика)":"Šlaager","Естонска народна (с хармоника)":"Rahvalik"},
   t: {
-    "Order a song | Pesenta": "Laulu tellimine | Pesenta",
+    "Order a song | Pesenta": "Laulu tellimine | {MARKA}",
     "A few short questions and your song is ordered: €19.90, ready within 24 hours or your money back.": "Mõni lühike küsimus ja teie laul on tellitud: 19,90 €, valmis 24 tunni jooksul pärast maksmist või tagastame raha.",
-    "Skip to content": "Liigu sisu juurde", "Hear samples": "Kuulake näidet", "Pesenta — home": "Pesenta – avaleht",
+    "Skip to content": "Liigu sisu juurde", "Hear samples": "Kuulake näidet", "Pesenta — home": "{MARKA} – avaleht",
     "Back to the home page": "Tagasi avalehele", "Back": "Tagasi", "Progress": "Edenemine", "1 of 9": "1 / 9", "of": "/",
     "Ready within 24 hours — or your money back": "Valmis 24 tunni jooksul pärast maksmist, muidu tagastame raha",
     "One revision is free": "Üks parandus on tasuta",

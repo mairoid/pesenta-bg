@@ -6,9 +6,9 @@ export default {
   /* по-къси надписи за плочките; пълните са в tools/ezici/da.mjs */
   kusi: {"Датска празнична песен (фестсанг, всички пеят заедно)":"Festsang"},
   t: {
-    "Order a song | Pesenta": "Bestil en sang | Pesenta",
+    "Order a song | Pesenta": "Bestil en sang | {MARKA}",
     "A few short questions and your song is ordered: €19.90, ready within 24 hours or your money back.": "Et par korte spørgsmål, og din sang er bestilt: 19,90 €, klar senest 24 timer efter betaling, ellers får du pengene tilbage.",
-    "Skip to content": "Gå til indhold", "Hear samples": "Hør et eksempel", "Pesenta — home": "Pesenta – forside",
+    "Skip to content": "Gå til indhold", "Hear samples": "Hør et eksempel", "Pesenta — home": "{MARKA} – forside",
     "Back to the home page": "Tilbage til forsiden", "Back": "Tilbage", "Progress": "Fremskridt", "1 of 9": "1 af 9", "of": "af",
     "Ready within 24 hours — or your money back": "Klar senest 24 timer efter betaling, ellers får du pengene tilbage",
     "One revision is free": "Én rettelse er gratis",

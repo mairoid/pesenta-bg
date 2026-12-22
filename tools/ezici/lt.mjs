@@ -2,9 +2,9 @@
 // без `shrift`. Примерът (Daiva от Алитус) е измислен; припевът е от пробната песен дума по дума.
 export default ({ MEIL, VR }) => ({
   locale: "lt_LT",
-  title: "Daina pagal užsakymą dovanų lietuviškai – 19,90 €, per 24 valandas | Pesenta",
+  title: "Daina pagal užsakymą dovanų lietuviškai – 19,90 €, per 24 valandas | {MARKA}",
   opis: "Asmeninė daina lietuvių kalba pagal jūsų istoriją: su vardu, juokais ir prisiminimais. 19,90 €, paruošiame per 24 valandas nuo apmokėjimo arba grąžiname pinigus. Priedainio ištrauka nemokamai.",
-  kamSadarjanie: "Pereiti prie turinio", nachalo: "Pesenta – pradžia", menu: "Meniu", nav: "Pagrindinė navigacija",
+  kamSadarjanie: "Pereiti prie turinio", nachalo: "{MARKA} – pradžia", menu: "Meniu", nav: "Pagrindinė navigacija",
   navv: [["#primer", "Pavyzdys"], ["#kak", "Kaip tai vyksta"], ["#cena", "Kaina"], ["#vaprosi", "Klausimai"]],
   poruchay: "Užsakyti dainą", poruchayKus: "Užsakyti",
   kicker: "Dovana, kurią dainuoja visi prie stalo",
@@ -45,17 +45,17 @@ export default ({ MEIL, VR }) => ({
     ["Kiek kainuoja daina pagal užsakymą?", "19,90 € už visą dainą. Tai galutinė kaina: žodžiai, muzika, MP3, asmeninis puslapis su viršeliu ir vienas nemokamas pataisymas. Prenumeratos nėra."],
     ["Per kiek laiko daina bus paruošta?", "Per 24 valandas nuo apmokėjimo, dažnai greičiau. Jei per tą laiką dainos negausite, grąžinsime pinigus."],
     ["Ar galima paklausyti prieš mokant?", "Taip. Užpildykite formą ir spauskite „Pirmiausia nemokamai paklausyti ištraukos“. Sukursime dainą ir el. paštu atsiųsime priedainį, iki 30 sekundžių. Jei patiks – apmokėsite ir gausite ją visą. Viena ištrauka vienam adresui."],
-    ["Ar dainą kuria dirbtinis intelektas?", "Muziką ir balsą sukuria dirbtinis intelektas, jis mums padeda ir rašant žodžius. Sakome tai atvirai. Pagrindas – jūsų istorija, o daina išsiunčiama tik tada, kai ją patvirtina Miro, „Pesenta“ įkūrėjas."],
+    ["Ar dainą kuria dirbtinis intelektas?", "Muziką ir balsą sukuria dirbtinis intelektas, jis mums padeda ir rašant žodžius. Sakome tai atvirai. Pagrindas – jūsų istorija, o daina išsiunčiama tik tada, kai ją patvirtina Miro, pesenta.bg įkūrėjas."],
     ["O jeigu vardas ar kirtis nuskambės neteisingai?", "Per 7 dienas parašykite mums, kurį žodį pataisyti, ir pataisysime nemokamai. Esame nedidelė studija iš Bulgarijos, lietuvių kalba mums nėra gimtoji, todėl tokios pastabos mums labai padeda."],
     ["Kaip apmokėti?", "Saugiame „Stripe“ puslapyje, eurais: kortele arba kitu būdu, kurį jis pasiūlys (pavyzdžiui, „PayPal“). Iškart po apmokėjimo el. paštu gausite pirkimo dokumentą."],
     ["Ar galima susigrąžinti pinigus?", `Jei daina neatkeliavo per 24 valandas nuo apmokėjimo, grąžinsime visą sumą. Kai darbas jau pradėtas jūsų sutikimu, teisė per 14 dienų atsisakyti sutarties nebegalioja, nes daina kuriama asmeniškai jums. Vietoj to turite nemokamą pataisymą. Išsamiau – ${VR("../en/terms.html", "sąlygose (anglų kalba)")}.`],
     ["Ką galima daryti su daina?", "Dovanoti, paleisti per šventę, dalytis socialiniuose tinkluose. Dėl reklamos ir kitokio komercinio naudojimo pirmiausia parašykite mums."],
-    ["Kas jūs?", "„Pesenta“ – nedidelė studija iš Veliko Tarnovo miesto Bulgarijoje. Jai vadovauja Miro, o veikia ji per įmonę BAUFIZIK EOOD. Rašykite adresu sales@pesenta.bg – galima ir lietuviškai."]
+    ["Kas jūs?", "{MARKA} (pesenta.bg) – nedidelė studija iš Veliko Tarnovo miesto Bulgarijoje. Jai vadovauja Miro, o veikia ji per įmonę BAUFIZIK EOOD. Rašykite adresu sales@pesenta.bg – galima ir lietuviškai."]
   ],
   krajH2: "Kieno šventė jau greitai?", krajP: "Papasakokite apie tą žmogų. Pirmiausia atsiųsime priedainį, o apsispręsite paskui.",
   fut: "Dainos pagal užsakymą. Jūsų istorija, mūsų muzika.", usloviya: "Sąlygos (angl.)", poveritelnost: "Privatumas (angl.)", prava: "Visos teisės saugomos.",
   usluga: "Daina pagal užsakymą lietuvių kalba", uslugaOpis: "Asmeninė daina lietuvių kalba pagal kliento istoriją: žodžiai, muzika ir įrašas. Paruošiama per 24 valandas nuo apmokėjimo, 19,90 €, vienas nemokamas pataisymas.",
-  blagoTitle: "Ačiū – Pesenta", blagoOpis: "Jūsų užsakymas gautas.", blagoH: "Užsakymas gautas! 🎶", blagoP: "Ačiū! Dainą gausite el. paštu per 24 valandas nuo apmokėjimo: MP3 ir žodžius.",
+  blagoTitle: "Ačiū – {MARKA}", blagoOpis: "Jūsų užsakymas gautas.", blagoH: "Užsakymas gautas! 🎶", blagoP: "Ačiū! Dainą gausite el. paštu per 24 valandas nuo apmokėjimo: MP3 ir žodžius.",
   blagoHok: "Apmokėjimas gautas! 🎶", blagoPok: "Ačiū! Gavome apmokėjimą ir pradedame darbą. Pirkimo dokumentas jau keliauja į jūsų el. paštą. Dainą gausite per 24 valandas: MP3 ir žodžius.",
   dokCh: "Ruošiame pirkimo dokumentą…", dokB: "Atidaryti pirkimo dokumentą", dokH: "Tai Bulgarijos fiskalinis dokumentas, todėl jis parašytas bulgarų kalba.", dokK: `Dokumentą gausite el. paštu. Jei jo nėra, parašykite adresu ${MEIL}.`, nazad: "← Į pradžią",
   pishi: "Parašyti mums",
