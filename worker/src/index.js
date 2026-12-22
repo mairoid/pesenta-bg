@@ -41,7 +41,7 @@ import {
 } from "./brif.js";
 import { handleSnimki, handleSnimkiPregled } from "./snimki.js";
 import { handleOtkaz, otkazCron } from "./otkaz.js";
-import { toploPismo, toploAbzac, toploButon, toploVrazka, tekstOt } from "./pismo-toplo.js";
+import { toploPismo, toploAbzac, toploButon, toploVrazka, tekstOt, malakPleyar } from "./pismo-toplo.js";
 import { bezPismaMatch, bezPismaTekst, handleBezPisma, vrazkaBezPisma } from "./bez-pisma.js";
 import { sledDemoCron } from "./sled-demo.js";
 import { handleMagnit } from "./magnit.js";
@@ -408,6 +408,15 @@ export function pismoPodpis(lang) {
 
 /* Видът на двете напомняния (22.12.2026, Мирослав: „Направи и двете напомняния в златния вид“): като
    писмото с откъса. Заглавието е темата без нотичката и без номера; текстът не е пипан. */
+/* Нещо за слушане в първото напомняне (22.12.2026): клиентът още няма свой откъс. Примерът е
+   собствена наша песен със страница-пример. Песните на клиенти не влизат тук без тяхно съгласие.
+   Личи, че не е неговата: надписът е „Примерна песен“. Само в българското писмо. */
+function primernaPesen(povod) {
+  const rd = /рожден/i.test(String(povod || ""));
+  return toploAbzac("Чуй как звучи друга наша песен" + (rd ? " за рожден ден" : "") + " — за леля Светла, която все е на път. Твоята ще разказва вашата история.") +
+    '<div style="margin:0 0 22px 0;">' + malakPleyar({ url: "https://pesenta.bg/pesni/primer-lelya-svetla.html",
+      zaglavie: "Леля Светла", pripev: "Примерна песен", dalzh: "3:30", pusni: "Пусни примерната песен" }) + "</div>";
+}
 function napomnyaneVid(tema, zdr, redove, lang, predi, bez) {
   return toploPismo({
     lang: lang || "bg", subject: tema, predi, zashto: bez ? toploVrazka(bez, bezPismaTekst(lang || "bg")[0]) : "",
@@ -486,6 +495,7 @@ export function napomnyanePismo(env, r, p, email, sega, koe, bez) {
     toploButon(url, "Плащам и започвате"),
     A(cena + ". " + gotova + " — или ти връщаме парите."),
     (predi ? A("Поводът е на " + d[3] + "." + d[2] + "." + d[1] + " — платиш ли днес, песента е при теб навреме.") : ""),
+    primernaPesen(r.povod || p.povod),
     A("Имаше ли проблем на плащането? Отговори на това писмо с един ред или ни звънни на " + tel + " и ще го оправим.")
   ], "bg", gotova + " — или ти връщаме парите.", bez) };
 }

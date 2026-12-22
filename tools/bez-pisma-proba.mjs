@@ -50,6 +50,11 @@ for (const e of ["bg", "en", ...EZICI_PREVOD]) for (const k of [1, 2]) {
   t(i + "първи ред и текстов вариант", m.html.includes('<div style="display:none') && x.includes("/kasa/") && !/[<>]|undefined|&nbsp;/.test(x), x.slice(0, 200));
   if (e !== "bg" && e !== "en") t(i + "гаранцията я има", m.html.includes(tekstove(e).garanciya));
 }
+const pr = (vid, povod, k = 1) => napomnyanePismo(P, { order_no: "PSN-261222-0001", vid, povod }, {}, "a@b.bg", sega, k).html;
+const L1 = "https://pesenta.bg/pesni/primer-lelya-svetla.html", bg1 = pr("пълна форма", "Рожден ден"), bg2 = pr("пълна форма", "Годишнина");
+t("примерната песен: след бутона, с ясен надпис", bg1.indexOf(L1) > bg1.indexOf("/kasa/") && bg1.includes("Примерна песен") && bg1.includes("друга наша песен за рожден ден"));
+t("друг повод: не казва „за рожден ден“", bg2.includes(L1) && !bg2.includes("рожден ден"));
+t("няма я във второто и в чуждите", !pr("пълна форма", "", 2).includes(L1) && !pr("пълна форма (DE)", "").includes(L1) && !pr("пълна форма (EN)", "").includes(L1));
 const utre = (d) => napomnyanePismo(P, { order_no: "PSN-261222-0001", vid: "пълна форма" }, { event_date: d }, "a@b.bg", sega, 1).html.includes("навреме");
 t("„навреме“ само ако 24 часа стигат", !utre("2026-12-23") && utre("2026-12-24"));
 console.log(ok + " минаха, " + padna + " паднаха"); process.exit(padna ? 1 : 0);
