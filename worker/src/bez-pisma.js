@@ -66,7 +66,7 @@ export async function handleBezPisma(request, env, orderNo, { signedToken, timin
     "body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px 12px;background:#0B0A1A;color:#F4F2FF;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif}" +
     "main{width:100%;max-width:480px;background:#12101F;border:1px solid #4A3F2A;border-radius:24px;padding:28px 24px}img{display:block;width:157px;height:30px}" +
     "h1{margin:28px 0 22px;font:normal 26px/1.3 Georgia,'Times New Roman',serif}" +
-    "button{width:100%;min-height:56px;border:1px solid #E8C27A;border-radius:14px;background:#1A1830;color:#F4F2FF;font:700 17px/1.4 inherit;font-family:inherit;cursor:pointer}button:focus-visible{outline:2px solid #E8C27A;outline-offset:3px}</style></head>" +
+    "button{width:100%;min-height:56px;border:1px solid #E8C27A;border-radius:14px;background:#1A1830;color:#F4F2FF;font-family:inherit;font-size:17px;font-weight:700;line-height:1.4;cursor:pointer}button:focus-visible{outline:2px solid #E8C27A;outline-offset:3px}</style></head>" +
     '<body><main><a href="https://pesenta.bg"><img src="https://pesenta.bg/assets/img/logo-mail-v1-podpis.png" width="157" height="30" alt="pesenta.bg"></a>' + trup + "</main></body></html>", ezik),
     { headers: { "Content-Type": "text/html; charset=utf-8", "X-Robots-Tag": "noindex, nofollow", "Cache-Control": "no-store", "Referrer-Policy": "no-referrer" } });
 }
