@@ -13,7 +13,7 @@ const srv = http.createServer((q, o) => {
   o.writeHead(200, { "Content-Type": VID[path.extname(f)] || "application/octet-stream" }); fs.createReadStream(f).pipe(o);
 });
 await new Promise((r) => srv.listen(0, "127.0.0.1", r));
-const B = "http://127.0.0.1:" + srv.address().port;
+const B = process.env.ZHIVO || "http://127.0.0.1:" + srv.address().port;   /* ZHIVO=https://pesenta.bg — живият сайт; поръчките пак се прихващат */
 const prof = fs.mkdtempSync(path.join(os.tmpdir(), "forma-proba-"));
 const ch = spawn("C:/Program Files/Google/Chrome/Application/chrome.exe", ["--headless=new", "--remote-debugging-port=0", "--user-data-dir=" + prof, "--no-first-run", "about:blank"], { stdio: ["ignore", "ignore", "pipe"] });
 process.on("exit", () => ch.kill());
@@ -28,7 +28,7 @@ ws.onmessage = async (m) => {
   if (d.method === "Runtime.exceptionThrown") greshki.push(d.params.exceptionDetails.exception?.description || d.params.exceptionDetails.text);
   if (d.method === "Fetch.requestPaused") {
     const { requestId, request } = d.params;
-    if (request.url.startsWith(B)) return prati("Fetch.continueRequest", { requestId }, d.sessionId).catch(() => {});
+    if (request.url.startsWith(B + "/") && request.method === "GET") return prati("Fetch.continueRequest", { requestId }, d.sessionId).catch(() => {});
     const telo = request.postData || (request.postDataEntries || []).map((e) => Buffer.from(e.bytes || "", "base64").toString()).join("");
     navan.push({ url: request.url, method: request.method, telo });
     prati("Fetch.fulfillRequest", { requestId, responseCode: 200, responseHeaders: [{ name: "Access-Control-Allow-Origin", value: "*" }, { name: "Access-Control-Allow-Headers", value: "*" }, { name: "Content-Type", value: /\/kasa\/|stripe/.test(request.url) ? "text/html" : d.params.resourceType === "Script" ? "text/javascript" : "application/json" }], body: Buffer.from(/\/kasa\/|stripe/.test(request.url) ? "<title>KASA</title>" : d.params.resourceType === "Script" ? "" : '{"ok":true,"success":"true"}').toString("base64") }, d.sessionId).catch(() => {});
