@@ -154,6 +154,8 @@ a.onpause=()=>{b.innerHTML='&#9654;';b.setAttribute('aria-label','${D.pusni}')};
 a.onended=()=>{a.onpause();pokaji(1)};
 a.ontimeupdate=()=>{if(a.duration){pokaji(a.currentTime/a.duration);v.textContent=' · '+f(a.currentTime)+' / '+f(a.duration)}};
 a.onloadedmetadata=()=>{if(!a.played.length)v.textContent=' · '+f(a.duration)};
+const br={},S=e=>{if(br[e])return;br[e]=1;try{navigator.sendBeacon('/sabitie',new Blob([JSON.stringify({e,p:'/demo',d:'${ezik}'})],{type:'text/plain;charset=UTF-8'}))}catch(x){}};
+S('Sample Open');a.addEventListener('playing',()=>S('Sample Play'));document.querySelector('.cta').addEventListener('click',()=>S('Sample Pay Click'));
 </script></body></html>`;
   return new Response(html, { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "private, no-store", "X-Robots-Tag": "noindex" } });
 }

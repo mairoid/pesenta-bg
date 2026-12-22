@@ -925,7 +925,10 @@ export const SABITIYA = [
   /* магнитите (11.11.2026): имейлът за гайда е оставен успешно */
   "Magnet Lead",
   /* мостът преди Stripe (30.11.2026): order.js и text-order.js */
-  "Bridge Shown", "Bridge Pay Click", "Bridge In-App", "Bridge Copy Link"
+  "Bridge Shown", "Bridge Pay Click", "Bridge In-App", "Bridge Copy Link",
+  /* безплатният откъс (22.12.2026): поискан от формата; страницата /demo/: отворена, пусната,
+     натиснат бутон за плащане (demo.js). Без токен и без номер на поръчка. */
+  "Sample Requested", "Sample Open", "Sample Play", "Sample Pay Click"
 ];
 
 export async function handleSabitie(request, env) {
