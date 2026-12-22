@@ -120,7 +120,7 @@ h1{margin:0 0 18px;font-family:Unbounded,sans-serif;font-size:26px;line-height:1
 .nv{font-family:Unbounded,sans-serif;font-size:26px;line-height:1;font-weight:700}
 .st{font-size:15px;color:#a9a4c9}
 .kd{border:2px dashed #ff4d8d;border-radius:10px;padding:9px 13px;font-size:16px;line-height:1;font-weight:800;letter-spacing:.06em;color:#fff;white-space:nowrap}
-.cta{display:block;text-align:center;background:#FF6F6E linear-gradient(90deg,#FF4D8D,#FFA14D);color:#fff;text-decoration:none;font-weight:700;font-size:17px;letter-spacing:.01em;padding:18px 24px;border-radius:14px;margin:0 0 16px}
+.cta{display:block;text-align:center;background:#FF6F6E linear-gradient(90deg,#FF4D8D,#FFA14D);color:#12101F;text-decoration:none;font-weight:700;font-size:17px;letter-spacing:.01em;padding:18px 24px;border-radius:14px;margin:0 0 16px}
 .cta:focus-visible{outline:2px solid #ff7aa8;outline-offset:3px}
 .ms{margin:0 0 6px;font-size:13px;line-height:1.65;color:#a9a4c9}
 .ln{height:1px;background:#34315a;margin:24px 0 0}

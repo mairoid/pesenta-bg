@@ -14,9 +14,10 @@
 import { ezikOtVid } from "./ezici.js";
 import { kamKasata } from "./kasa.js";
 import { demoPlatena } from "./telegram.js";
-import { toploPismo, malakPleyar, toploOferta, toploAbzac as A, toploVrazka } from "./pismo-toplo.js";
+import { toploPismo, malakPleyar, toploOferta, toploAbzac as A, toploVrazka, tekstOt } from "./pismo-toplo.js";
 import { vrazkaNastroyki } from "./nastroyki.js";
 import { esc } from "./vaucher.js";
+import { bezPismaTekst } from "./bez-pisma.js";
 import { NAP_DNI, NAP_NA_DEN, napomnyaniaDnes } from "./brif.js";
 
 /* Откъсите преди този час не се закачат: 76 от хората получиха на 22.12 сутринта писмо с 20 %. */
@@ -41,7 +42,7 @@ export function sledDemoPismo(d) {
     nastr: "See or change the song settings",
     dolu: "With you within 24 hours, or you get your money back.",
     sluchka: '<b style="color:#F4F2FF;">Want to add something?</b> Reply with a sentence or two: a funny moment, a favourite saying, something only the two of you know. We\'ll put it in the verses.',
-    zashto: "We're writing because you started a song with us. This is the last email about this order. Don't want emails like this? " + toploVrazka(BEZ_PISMA + "No%20emails", "Tell us") + " and we'll stop."
+    zashto: "We're writing because you started a song with us. This is the last email about this order. " + toploVrazka(d.bez || BEZ_PISMA + "No%20emails", bezPismaTekst("en")[0])
   } : {
     subject: za ? "Да довършим ли песента за " + za + "?" : "Да довършим ли песента ти?",
     pleyar: za ? "Песента за " + zaH : "Твоята песен", pripev: "Припев", pusni: "Пусни припева", nad: "Оферта за теб",
@@ -52,10 +53,10 @@ export function sledDemoPismo(d) {
     nastr: "Виж или промени настройките на песента",
     dolu: "При теб до 24 часа след плащането — или ти връщаме парите.",
     sluchka: '<b style="color:#F4F2FF;">Искаш да добавиш нещо?</b> Отговори с едно-две изречения: смешна случка, любима дума, нещо, което само вие си знаете. Ще го сложим в куплетите.',
-    zashto: "Пишем ти, защото започна поръчка на песен при нас. Това е последното писмо за нея. Не искаш такива писма? " + toploVrazka(BEZ_PISMA + encodeURIComponent("Без писма"), "Кажи ни") + " и спираме."
+    zashto: "Пишем ти, защото започна поръчка на песен при нас. Това е последното писмо за нея. " + toploVrazka(d.bez || BEZ_PISMA + encodeURIComponent("Без писма"), bezPismaTekst("bg")[0])
   };
   return { subject: T.subject, html: toploPismo({
-    lang: en ? "en" : "bg", subject: T.subject, nadzaglavie: T.nad, zaglavie: esc(T.subject), zashto: T.zashto,
+    lang: en ? "en" : "bg", subject: T.subject, nadzaglavie: T.nad, zaglavie: esc(T.subject), zashto: T.zashto, predi: T.ostava,
     redove: [A(T.zdravey), A(T.uvod), '<div style="margin:10px 0 24px 0;">' + malakPleyar({ url: d.stranica, zaglavie: T.pleyar, pripev: T.pripev, dalzh: mss(d.sek), pusni: T.pusni }) + "</div>", A(T.ostava),
       toploOferta({ nadpis: T.nadpis, pct: d.pct, stara: d.stara, nova: d.cena, kod: d.kod, belezhka: T.belezhka, url: d.plashtane, buton: T.buton, dolu: T.dolu }),
       ...(d.nastroyki ? [A(toploVrazka(d.nastroyki, T.nastr))] : []),
@@ -124,8 +125,9 @@ export async function sledDemoCron(env, pom, sega) {
 
     const plashtane = kamKasata(env, meta.plashtane);
     const m = sledDemoPismo({
+      bez: pom.vrazkaBezPisma ? await pom.vrazkaBezPisma(env, r.order_no) : "",
       ezik, ime: pom.napomnyaneIme(p), zaKogo: meta.ime, stranica: env.PUBLIC_BASE + "/demo/" + r.token,
-      plashtane: plashtane + (plashtane.includes("?") ? "&" : "?") + "prefilled_email=" + encodeURIComponent(email),
+      plashtane: plashtane + (plashtane.includes("?") ? "&" : "?") + "prefilled_email=" + encodeURIComponent(email) + "&ot=sled",
       cena: meta.novaCena || meta.staraCena || (String(p.plan) === "pesenVideo" ? "24,90 €" : "19,90 €"),
       ...otstapka(meta, plashtane), sek: meta.sek,
       nastroyki: ezik === "bg" ? await vrazkaNastroyki(env, r.token, meta) : "",
@@ -133,7 +135,7 @@ export async function sledDemoCron(env, pom, sega) {
     });
     const rez = await pom.brevo(env, {
       sender: { name: ezik === "en" ? "Pesenta" : (env.MAIL_SENDER_NAME || "Песента"), email: env.MAIL_SENDER },
-      replyTo: { email: env.MAIL_SENDER }, to: [{ email }], subject: m.subject, htmlContent: m.html, tags: ["sled-demo"]
+      replyTo: { email: env.MAIL_SENDER }, to: [{ email }], subject: m.subject, htmlContent: m.html, textContent: tekstOt(m.html), tags: ["sled-demo"]
     });
     await env.DB.prepare("UPDATE napomnyania3 SET ok = ?, error = ? WHERE order_no = ?")
       .bind(rez.ok ? 1 : 0, rez.ok ? null : String(rez.error).slice(0, 300), r.order_no).run();

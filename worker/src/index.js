@@ -41,6 +41,8 @@ import {
 } from "./brif.js";
 import { handleSnimki, handleSnimkiPregled } from "./snimki.js";
 import { handleOtkaz, otkazCron } from "./otkaz.js";
+import { toploPismo, toploAbzac, toploMalko, toploButon, toploVrazka, tekstOt, malakPleyar } from "./pismo-toplo.js";
+import { bezPismaMatch, bezPismaTekst, handleBezPisma, vrazkaBezPisma } from "./bez-pisma.js";
 import { sledDemoCron } from "./sled-demo.js";
 import { handleMagnit } from "./magnit.js";
 import { handleTelegram, handleGotova, handlePesenFail, handlePismoPregled } from "./telegram.js";
@@ -64,9 +66,12 @@ export default {
     const nm = /^\/demo\/([0-9a-f]{16})\/nastroyki$/.exec(url.pathname);
     if (nm) return request.method === "POST" ? handleNastroyki(request, env, nm[1], ctx) : Response.redirect(url.origin + "/demo/" + nm[1], 302);
 
+    const bp = bezPismaMatch(url.pathname);
+    if (bp && (request.method === "GET" || request.method === "POST")) return handleBezPisma(request, env, bp, { signedToken, timingSafeEqual });
+
     /* Каса само в евро (16.12.2026, kasa.js). HEAD (проверки на линкове) не отваря сесия. */
     const km = kasaMatch(url.pathname);
-    if (km && request.method === "GET") return handleKasa(request, env, km);
+    if (km && request.method === "GET") return handleKasa(request, env, km, ctx);
     if (km && request.method === "HEAD") return new Response(null, { status: 200, headers: { "Cache-Control": "no-store" } });
 
     if (url.pathname === "/stripe-webhook" && request.method === "POST") {
@@ -347,60 +352,44 @@ export function napomnyaneIme(p) {
 
 /* Помощните функции за писмото на другия ден след откъса (sled-demo.js, 22.12.2026). */
 export const SLED_DEMO_POM = {
+  vrazkaBezPisma: (env, nomer) => vrazkaBezPisma(env, nomer, signedToken),
   napomnyaneIme, sofiaParts, bezPisma, brevo, VATRESHNI
 };
 
 /* Общият вид на писмата до клиента (18.11.2026): същият тъмен шаблон с логото
    като писмото за ваучера. redove са готови HTML абзаци/бутони. */
-const PISMO_F = "font-family:'Segoe UI','Helvetica Neue',Arial,sans-serif;";
-export function pismoAbzac(t, st) {
-  return '<p style="margin:0 0 14px 0;' + PISMO_F + 'font-size:15px;line-height:1.62;color:#D9D5EE;' + (st || "") + '">' + t + "</p>";
-}
-export function pismoButon(url, tekst) {
-  return '<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:6px 0 20px 0;"><tr>' +
-    '<td bgcolor="#FF4D8D" style="background-color:#FF4D8D;border-radius:999px;">' +
-    '<a href="' + xmlEscape(url) + '" style="display:inline-block;padding:13px 26px;' + PISMO_F +
-    'font-size:16px;font-weight:bold;color:#FFFFFF;text-decoration:none;border-radius:999px;">' + tekst + "</a></td></tr></table>";
-}
-export function brandPismo(zaglavie, obrashtenie, redove, lang) {
-  const td = (vatre, pad) => '<tr><td bgcolor="#12101F" style="background-color:#12101F;padding:' + pad + ';">' + vatre + "</td></tr>";
-  return naglasiEzik('<!DOCTYPE html><html lang="' + langKod(lang || "bg") + '"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">' +
-    '<meta name="color-scheme" content="dark light"><title>' + xmlEscape(zaglavie) + "</title></head>" +
-    '<body style="margin:0;padding:0;background-color:#0B0A1A;" bgcolor="#0B0A1A">' +
-    '<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" bgcolor="#0B0A1A" style="background-color:#0B0A1A;">' +
-    '<tr><td align="center" bgcolor="#0B0A1A" style="background-color:#0B0A1A;padding:28px 12px;">' +
-    '<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="600" bgcolor="#12101F" style="width:600px;max-width:600px;background-color:#12101F;">' +
-      '<tr><td bgcolor="#0B0A1A" style="background-color:#0B0A1A;padding:26px 32px 22px 32px;">' +
-        '<a href="https://pesenta.bg" style="text-decoration:none;"><img src="https://pesenta.bg/assets/img/logo-mail-v1.png" width="230" height="44" alt="pesenta.bg" ' +
-        'style="display:block;width:230px;height:44px;border:0;' + PISMO_F + 'font-size:22px;font-weight:bold;color:#F4F2FF;"></a>' +
-        '<p style="margin:10px 0 0 0;' + PISMO_F + 'font-size:11px;line-height:1.4;color:#8F8AB0;letter-spacing:0.18em;text-transform:uppercase;">' +
-        (lang === "en" ? "A song made for you" : imaPrevod(lang) ? tekstove(lang).podzaglavie : "Песен по поръчка") + "</p>" +
-      "</td></tr>" +
-      '<tr><td bgcolor="#D2577F" height="3" style="background-color:#D2577F;height:3px;font-size:0;line-height:0;">&nbsp;</td></tr>' +
-      td('<p style="margin:0 0 14px 0;' + PISMO_F + 'font-size:20px;line-height:1.3;font-weight:bold;color:#F4F2FF;">' + obrashtenie + "</p>" +
-         redove.join(""), "32px 32px 6px 32px") +
-      pismoPodpis(lang) +
-    "</table></td></tr></table></body></html>", lang);
-}
-/* Подписът е същият като в писмото за готова песен (imeyl-stelche.html), 18.11.2026.
-   Връща цял ред <tr> за тъмната таблица 600 px — ползват го brandPismo и ваучерът. */
-export function pismoPodpis(lang) {
-  return '<tr><td bgcolor="#12101F" style="background-color:#12101F;padding:20px 32px 30px 32px;">' +
-    '<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">' +
-    '<tr><td bgcolor="#2A2640" height="1" style="background-color:#2A2640;height:1px;font-size:0;line-height:0;">&nbsp;</td></tr>' +
-    '<tr><td bgcolor="#12101F" style="background-color:#12101F;padding-top:24px;">' +
-    '<p style="margin:0 0 14px 0;' + PISMO_F + 'font-size:15px;line-height:1.6;color:#D9D5EE;">' + (lang === "en" ? "Best," : imaPrevod(lang) ? tekstove(lang).pozdrav : "Поздрави,") + "</p>" +
-    '<p style="margin:0 0 3px 0;' + PISMO_F + 'font-size:19px;line-height:1.25;color:#F4F2FF;font-weight:bold;">' + (lang === "en" ? "Miro" : imaPrevod(lang) ? tekstove(lang).podpis : "Миро") + "</p>" +
-    '<a href="https://pesenta.bg" style="text-decoration:none;"><img src="https://pesenta.bg/assets/img/logo-mail-v1-podpis.png" width="150" height="29" alt="pesenta.bg" ' +
-    'style="display:block;width:150px;height:29px;border:0;outline:none;text-decoration:none;margin:4px 0 14px 0;' + PISMO_F + 'font-size:12px;color:#8F8AB0;"></a>' +
-    '<p style="margin:0;' + PISMO_F + 'font-size:14px;line-height:1.85;color:#A9A4C9;">' +
-    '<a href="tel:+359899456326" style="color:#D2577F;text-decoration:none;font-weight:bold;">+359 899 456 326</a><br>' +
-    '<a href="mailto:sales@pesenta.bg" style="color:#A9A4C9;text-decoration:none;">sales@pesenta.bg</a>&nbsp;&middot;&nbsp;' +
-    '<a href="https://pesenta.bg" style="color:#A9A4C9;text-decoration:none;">pesenta.bg</a></p>' +
-    "</td></tr></table></td></tr>";
+/* Документът за продажба и върнатата сума: същият вид като всички писма (pismo-toplo.js, 22.12.2026).
+   Заглавието е темата без подателя в края. */
+export function brandPismo(tema, obrashtenie, redove, lang, predi) {
+  return toploPismo({
+    lang: lang || "bg", subject: tema, predi,
+    nadzaglavie: lang === "en" ? "A song made for you" : imaPrevod(lang) ? tekstove(lang).podzaglavie : "Песен по поръчка",
+    zaglavie: xmlEscape(tema.replace(/\s*[—–-]\s*(Песента|Pesenta)\s*$/, "")).replace(/((?:PSN|VCH)-[\d-]+|\d{10})/, '<span style="white-space:nowrap;">$1</span>'),
+    redove: [toploAbzac(obrashtenie), ...redove]
+  });
 }
 
-export function napomnyanePismo(env, r, p, email, sega, koe) {
+/* Видът на двете напомняния (22.12.2026, Мирослав: „Направи и двете напомняния в златния вид“): като
+   писмото с откъса. Заглавието е темата без нотичката и без номера; текстът не е пипан. */
+/* Нещо за слушане в първото напомняне (22.12.2026): клиентът още няма свой откъс. Примерът е
+   собствена наша песен със страница-пример. Песните на клиенти не влизат тук без тяхно съгласие.
+   Личи, че не е неговата: надписът е „Примерна песен“. Само в българското писмо. */
+function primernaPesen(povod) {
+  const rd = /рожден/i.test(String(povod || ""));
+  return toploAbzac("Чуй как звучи друга наша песен" + (rd ? " за рожден ден" : "") + " — за леля Светла, която все е на път. Твоята ще разказва вашата история.") +
+    '<div style="margin:0 0 22px 0;">' + malakPleyar({ url: "https://pesenta.bg/pesni/primer-lelya-svetla.html",
+      zaglavie: "Леля Светла", pripev: "Примерна песен", dalzh: "3:30", pusni: "Пусни примерната песен" }) + "</div>";
+}
+function napomnyaneVid(tema, zdr, redove, lang, predi, bez) {
+  return toploPismo({
+    lang: lang || "bg", subject: tema, predi, zashto: bez ? toploVrazka(bez, bezPismaTekst(lang || "bg")[0]) : "",
+    nadzaglavie: lang === "en" ? "A song made for you" : imaPrevod(lang) ? tekstove(lang).podzaglavie : "Песен по поръчка",
+    zaglavie: xmlEscape(tema.replace(/\s*🎶\s*$/u, "").replace(/\s*[—–-]\s*PSN-[\d-]+\s*$/, "")),
+    redove: [toploAbzac(zdr), ...redove]
+  });
+}
+
+export function napomnyanePismo(env, r, p, email, sega, koe, bez) {
   const klient = ezikOtVid(r.vid);
   const en = klient === "en";
   /* Песен с видео (plan = pesenVideo) има своя каса и цена — 24,90 € (07.12.2026).
@@ -413,88 +402,83 @@ export function napomnyanePismo(env, r, p, email, sega, koe) {
     : "Песента е при теб до 24 часа след плащането";
   const url = link + (link.indexOf("?") === -1 ? "?" : "&") +
     "client_reference_id=" + encodeURIComponent(r.order_no) +
-    "&prefilled_email=" + encodeURIComponent(email) + "&locale=" + (en ? "auto" : klient);
+    "&prefilled_email=" + encodeURIComponent(email) + "&locale=" + (en ? "auto" : klient) + "&ot=nap" + (koe === 2 ? 2 : 1);
   const zaKogo = napomnyaneZaKogo(p);
   const ime = napomnyaneIme(p);
-  const nomer = xmlEscape(r.order_no);
+  const nomer = '<span style="white-space:nowrap;">' + xmlEscape(r.order_no) + "</span>";
   const tel = '<span style="white-space:nowrap;color:#F4F2FF;">' + NAP_TELEFON + "</span>";
-  const A = pismoAbzac;
-  /* Датата на повода — само ако още не е минала; тогава казва, че има време. */
+  const A = toploAbzac;
+  /* Датата на повода — само ако 24-те часа стигат: повод утре сутринта не е „навреме“ (22.12.2026). */
   const d = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(p.event_date || ""));
-  const predi = d && p.event_date > sofiaParts(sega).date;
+  const predi = d && p.event_date > sofiaParts(new Date(sega.getTime() + 24 * 3600e3)).date;
   const vtoro = koe === 2;
 
   if (en) {
     const hi = "Hi" + (ime ? " " + xmlEscape(ime) : "") + ",";
     if (vtoro) {
       const subject = "Shall we start your song? — " + r.order_no;
-      return { subject, url, html: brandPismo(subject, hi, [
+      return { subject, url, html: napomnyaneVid(subject, hi, [
         A("One last note about order <strong>" + nomer + "</strong>: your story" + (zaKogo ? " for " + xmlEscape(zaKogo) : "") +
           " is still with us and only the payment is missing."),
-        pismoButon(url, "Pay and start my song"),
+        toploButon(url, "Pay and start my song"),
         A("€19.90. The song is with you within 24 hours after payment — or you get your money back."),
         A("If something stopped you at checkout, reply to this email or call us any time on " + tel + "."),
-        A("If you've changed your mind, you don't need to do anything — we won't write about this order again.", "font-size:13px;color:#A9A4C9;")
-      ], "en") };
+        A("If you've changed your mind, you don't need to do anything — we won't write about this order again.", "font-size:14px;color:#8F8AB0;")
+      ], "en", "The song is with you within 24 hours after payment — or you get your money back.", bez) };
     }
     const subject = (zaKogo ? "The song for " + zaKogo : "Your song") + " is still waiting 🎶";
-    return { subject, url, html: brandPismo(subject, hi, [
-      A("We read your story and we're already smiling: " + (zaKogo ? "the song for " + xmlEscape(zaKogo) : "your song") +
-        " is going to be a good one. 🙂"),
-      A("Order <strong>" + nomer + "</strong> hasn't been paid yet, so we haven't started."),
-      A("Did something go wrong at checkout? If the card didn't go through, the page didn't open or something wasn't clear, " +
-        "reply to this email with one line and we'll fix it. For a technical problem you can also call us any time on " + tel + "."),
-      A("If all is fine, you can pay here — €19.90:"),
-      pismoButon(url, "Pay and start my song"),
+    return { subject, url, html: napomnyaneVid(subject, hi, [
+      A("We have your story" + (zaKogo ? " for " + xmlEscape(zaKogo) : "") + ". Order <strong>" + nomer + "</strong> hasn't been paid yet, so we haven't started."),
+      toploButon(url, "Pay and start my song"),
+      A("€19.90. The song is with you within 24 hours after payment — or you get your money back."),
       (predi ? A("The occasion is on " + d[3] + "." + d[2] + "." + d[1] + " — pay today and it arrives in time.") : ""),
-      A("The song is with you within 24 hours after payment — or you get your money back.")
-    ], "en") };
+      A("Did something go wrong at checkout? Reply to this email with one line or call us on " + tel + " and we'll fix it.")
+    ], "en", "The song is with you within 24 hours after payment — or you get your money back.", bez) };
   }
 
-  if (imaPrevod(klient)) return napomnyaneNaEzik(klient, { r, ime, url, cena, tel, vtoro, data: predi ? d[3] + "." + d[2] + "." + d[1] : "" });
+  if (imaPrevod(klient)) return napomnyaneNaEzik(klient, { bez, r, ime, url, cena, tel, vtoro, data: predi ? d[3] + "." + d[2] + "." + d[1] : "" });
 
   const zdr = "Здравей" + (ime ? ", " + xmlEscape(ime) : "") + ",";
   if (vtoro) {
     const subject = "Да започваме ли песента" + (zaKogo ? " за " + zaKogo : "") + "? — " + r.order_no;
-    return { subject, url, html: brandPismo(subject, zdr, [
+    return { subject, url, html: napomnyaneVid(subject, zdr, [
       A("Пишем ти за последно за поръчка <strong>" + nomer + "</strong>: историята ти" + (zaKogo ? " за " + xmlEscape(zaKogo) : "") +
         " още стои при нас и чака само плащането."),
-      pismoButon(url, "Плащам и започвате"),
+      toploButon(url, "Плащам и започвате"),
       A(cena + ". " + gotova + " — или ти връщаме парите."),
       A("Ако нещо те спря на плащането, отговори на това писмо или ни звънни по всяко време на " + tel + "."),
-      A("Ако си се отказал, не е нужно да правиш нищо — повече няма да ти пишем за тази поръчка.", "font-size:13px;color:#A9A4C9;")
-    ]) };
+      A("Ако си се отказал, не е нужно да правиш нищо — повече няма да ти пишем за тази поръчка.", "font-size:14px;color:#8F8AB0;")
+    ], "bg", gotova + " — или ти връщаме парите.", bez) };
   }
   const subject = (zaKogo ? "Песента за " + zaKogo : "Песента ти") + " още чака 🎶";
-  return { subject, url, html: brandPismo(subject, zdr, [
-    A("Прочетохме историята ти и вече се усмихваме: " + (zaKogo ? "песента за " + xmlEscape(zaKogo) : "песента ти") +
-      " ще стане много добра. 🙂"),
-    A("Поръчката <strong>" + nomer + "</strong> още не е платена, затова не сме започнали."),
-    A("Имаше ли проблем на плащането? Ако картата не мина, страницата не се отвори или нещо не беше ясно, " +
-      "отговори на това писмо с един ред и ще го оправим. При технически проблем можеш и да ни звъннеш по всяко време на " + tel + "."),
-    A("Ако всичко е наред, плащането е тук — " + cena + (video ? " за песента и видеото" : "") + ":"),
-    pismoButon(url, "Плащам и започвате"),
+  return { subject, url, html: napomnyaneVid(subject, zdr, [
+    /* Без „Прочетохме историята ти“: писмото тръгва по часовник и никой не я е чел (одит 22.12.2026).
+       Бутонът е след първия абзац, а не след четвъртия. */
+    A("Историята ти" + (zaKogo ? " за " + xmlEscape(zaKogo) : "") + " е при нас. Поръчката <strong>" + nomer + "</strong> още не е платена, затова не сме започнали."),
+    toploButon(url, "Плащам и започвате"),
+    A(cena + ". " + gotova + " — или ти връщаме парите."),
     (predi ? A("Поводът е на " + d[3] + "." + d[2] + "." + d[1] + " — платиш ли днес, песента е при теб навреме.") : ""),
-    A(gotova + " — или ти връщаме парите.")
-  ]) };
+    primernaPesen(r.povod || p.povod),
+    A("Имаше ли проблем на плащането? Отговори на това писмо с един ред или ни звънни на " + tel + " и ще го оправим.")
+  ], "bg", gotova + " — или ти връщаме парите.", bez) };
 }
 
 /* Същите две писма на руски и гръцки (17.12.2026). Без името на получателя — виж ezici.js. */
 function napomnyaneNaEzik(klient, n) {
-  const L = tekstove(klient), A = pismoAbzac, nomer = xmlEscape(n.r.order_no);
+  const L = tekstove(klient), A = toploAbzac, nomer = '<span style="white-space:nowrap;">' + xmlEscape(n.r.order_no) + "</span>";
   const zdr = L.zdravey(n.ime ? xmlEscape(n.ime) : "");
-  const buton = pismoButon(n.url, L.butonPlati);
+  const buton = toploButon(n.url, L.butonPlati);
   if (n.vtoro) {
     const subject = L.nap2Tema(n.r.order_no);
-    return { subject, url: n.url, html: brandPismo(subject, zdr, [
+    return { subject, url: n.url, html: napomnyaneVid(subject, zdr, [
       A(L.nap2(nomer)), buton, A(n.cena + ". " + L.garanciya), A(L.nap2Pomosht(n.tel)),
-      A(L.nap2Kraj, "font-size:13px;color:#A9A4C9;")
-    ], klient) };
+      A(L.nap2Kraj, "font-size:14px;color:#8F8AB0;")
+    ], klient, L.garanciya, n.bez) };
   }
-  return { subject: L.nap1Tema, url: n.url, html: brandPismo(L.nap1Tema, zdr, [
-    ...L.nap1(nomer, n.tel).map((t) => A(t)), A(L.nap1Kasa(n.cena)), buton,
-    (n.data ? A(L.nap1Data(n.data)) : ""), A(L.garanciya)
-  ], klient) };
+  return { subject: L.nap1Tema, url: n.url, html: napomnyaneVid(L.nap1Tema, zdr, [
+    A(L.nap1(nomer, n.tel)[0]), buton, A(n.cena + ". " + L.garanciya),
+    (n.data ? A(L.nap1Data(n.data)) : ""), A(L.nap1(nomer, n.tel)[1])
+  ], klient, L.garanciya, n.bez) };
 }
 
 /* Известие до нас за нов разказ (18.11.2026). Досега текстът стигаше само през
@@ -537,7 +521,7 @@ export function brifIzvestieHtml(telo) {
 }
 
 async function pratiNapomnyane(env, r, p, email, sega, koe) {
-  const m = napomnyanePismo(env, r, p, email, sega, koe);
+  const m = napomnyanePismo(env, r, p, email, sega, koe, await vrazkaBezPisma(env, r.order_no, signedToken));
   const chuzhd = ezikOtVid(r.vid) !== "bg";
   try {
     const res = await fetch("https://api.brevo.com/v3/smtp/email", {
@@ -548,7 +532,9 @@ async function pratiNapomnyane(env, r, p, email, sega, koe) {
         replyTo: { email: env.MAIL_SENDER },
         to: [{ email: email }],
         subject: m.subject,
-        htmlContent: m.html
+        htmlContent: m.html,
+        textContent: tekstOt(m.html),
+        tags: [koe === 2 ? "napomnyane-2" : "napomnyane-1"]
       })
     });
     if (!res.ok) return { ok: false, error: "Brevo HTTP " + res.status };
@@ -825,7 +811,7 @@ export async function sendRefundEmail(env, sale, amountC, natrupanoC) {
 
   const subject = L ? L.vrTema(sale.order_no, full) : (full ? "Върнахме плащането" : "Върнахме част от плащането") +
              " по поръчка " + sale.order_no + " — Песента";
-  const A = pismoAbzac;
+  const A = toploAbzac;
   const body = {
     sender: { name: L ? L.podatel : (env.MAIL_SENDER_NAME || "Песента"), email: env.MAIL_SENDER },
     to: [{ email: sale.customer_email, name: sale.customer_name || undefined }],
@@ -833,7 +819,7 @@ export async function sendRefundEmail(env, sale, amountC, natrupanoC) {
     /* Брандираният шаблон с подписа от писмото за готова песен (18.11.2026). */
     htmlContent: L ? brandPismo(subject, L.zdravey(sale.customer_name ? xmlEscape(sale.customer_name) : ""), [
       A(L.vr1(xmlEscape(sale.order_no), full)), A(L.vr2(sum, padDoc(sale.doc_n))), A(L.vr3), (full ? A(L.vr4) : "")
-    ], klient) : brandPismo(subject, "Здравей" + (sale.customer_name ? ", " + xmlEscape(sale.customer_name) : "") + ",", [
+    ], klient, L.vr3) : brandPismo(subject, "Здравей" + (sale.customer_name ? ", " + xmlEscape(sale.customer_name) : "") + ",", [
       A(full
         ? "Плащането по поръчка <strong>" + xmlEscape(sale.order_no) + "</strong> е върнато изцяло."
         : "Част от плащането по поръчка <strong>" + xmlEscape(sale.order_no) + "</strong> е върната."),
@@ -843,8 +829,9 @@ export async function sendRefundEmail(env, sale, amountC, natrupanoC) {
         "Банката обикновено я отразява до няколко работни дни — при някои издатели отнема " +
         "малко повече, затова не се притеснявай, ако не се появи веднага."),
       (full ? A("Ако връщането е по недоразумение или искаме да опитаме пак — просто отговори на това писмо.") : "")
-    ])
+    ], "bg", "Върнатата сума е " + sum + ". Банката я отразява до няколко работни дни.")
   };
+  body.textContent = tekstOt(body.htmlContent);
 
   try {
     const res = await fetch("https://api.brevo.com/v3/smtp/email", {
@@ -1274,7 +1261,7 @@ export function ezikNaKlienta(vidBrif, darzhava) {
    Чужд клиент: на английски, без картичката (тя е на български). Самият документ
    остава български — той е по Наредба Н-18. Чиста функция, за проверката в tools/. */
 export function beleshkaPismo(sale, url, kart) {
-  const A = pismoAbzac;
+  const A = toploAbzac;
   const doc = padDoc(sale.doc_n);
   const nomer = xmlEscape(sale.order_no);
   const ime = sale.customer_name ? xmlEscape(sale.customer_name) : "";
@@ -1282,26 +1269,26 @@ export function beleshkaPismo(sale, url, kart) {
     const subject = "Sales receipt " + doc + " — Pesenta";
     return { subject, html: brandPismo(subject, "Hi" + (ime ? " " + ime : "") + ",", [
       A("We've received your payment. Here is the sales receipt <strong>" + doc + "</strong> for order <strong>" + nomer + "</strong>:"),
-      pismoButon(url, "Open the receipt"),
-      A("The receipt is a Bulgarian fiscal document, so it is in Bulgarian.", "font-size:13px;color:#A9A4C9;"),
+      toploButon(url, "Open the receipt"),
+      toploMalko("The receipt is a Bulgarian fiscal document, so it is in Bulgarian."),
       A("Your song will arrive at this email within 24 hours, together with the lyrics.")
-    ], "en") };
+    ], "en", "Your song will arrive within 24 hours, together with the lyrics.") };
   }
   if (imaPrevod(sale.ezik)) {
     const L = tekstove(sale.ezik), subject = L.dokTema(doc);
     return { subject, html: brandPismo(subject, L.zdravey(ime), [
-      A(L.dok1(doc, nomer)), pismoButon(url, L.dokButon), A(L.dok2, "font-size:13px;color:#A9A4C9;"), A(L.dok3)
-    ], sale.ezik) };
+      A(L.dok1(doc, nomer)), toploButon(url, L.dokButon), toploMalko(L.dok2), A(L.dok3)
+    ], sale.ezik, L.dok3) };
   }
   const subject = "Документ за продажба " + doc + " — Песента";
   return { subject, html: brandPismo(subject, "Здравей" + (ime ? ", " + ime : "") + ",", [
     A("Плащането е получено. Ето документа за продажбата <strong>" + doc + "</strong> по поръчка <strong>" + nomer + "</strong>:"),
-    pismoButon(url, "Отвори документа"),
+    toploButon(url, "Отвори документа"),
     A("Песента пристига до 24 часа на този имейл, заедно с текста."),
-    (kart ? A('Подаръкът е за днес? <a href="' + xmlEscape(kart) + '" style="color:#FFA14D;">Ето картичката</a> — за печат на А6 или ' +
+    (kart ? A('Подаръкът е за днес? ' + toploVrazka(kart, "Ето картичката") + ' — за печат на А6 или ' +
               'направо на телефона: „Песента ти пътува. Утре е при теб.“, с името на човека и QR код, ' +
               'който води към песента, щом е готова.') : "")
-  ]) };
+  ], "bg", "Песента пристига до 24 часа на този имейл, заедно с текста.") };
 }
 
 async function sendBeleshkaEmail(env, sale) {
@@ -1317,7 +1304,8 @@ async function sendBeleshkaEmail(env, sale) {
     sender: { name: sale.ezik && sale.ezik !== "bg" ? "Pesenta" : (env.MAIL_SENDER_NAME || "Песента"), email: env.MAIL_SENDER },
     to: [{ email: sale.customer_email, name: sale.customer_name || undefined }],
     subject: m.subject,
-    htmlContent: m.html
+    htmlContent: m.html,
+    textContent: tekstOt(m.html)
   };
 
   try {
@@ -1638,6 +1626,7 @@ export async function pratiVaucherPismo(env, ref) {
 }
 
 async function brevo(env, body) {
+  if (body.htmlContent && !body.textContent) body = Object.assign({}, body, { textContent: tekstOt(body.htmlContent) });
   try {
     const res = await fetch("https://api.brevo.com/v3/smtp/email", {
       method: "POST",
@@ -1684,36 +1673,23 @@ async function sendVaucherEmail(env, sale, v) {
 /* По образеца на писмото при доставка: тъмно, таблици, лого-картинка. Без
    „Песента пристига до 24 часа“ и без картичката — песента още не е поръчана. */
 export function vaucherPismoHtml(sale, v, belUrl, sPdf) {
-  const F = "font-family:'Segoe UI','Helvetica Neue',Arial,sans-serif;";
-  const td = (vatre, pad) => '<tr><td bgcolor="#12101F" style="background-color:#12101F;padding:' + pad + ';">' + vatre + "</td></tr>";
-  const p = (t, st) => '<p style="margin:0 0 14px 0;' + F + 'font-size:15px;line-height:1.62;color:#D9D5EE;' + (st || "") + '">' + t + "</p>";
-  return '<!DOCTYPE html><html lang="bg"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">' +
-    '<meta name="color-scheme" content="dark light"><title>Ваучер за песен</title></head>' +
-    '<body style="margin:0;padding:0;background-color:#0B0A1A;" bgcolor="#0B0A1A">' +
-    '<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" bgcolor="#0B0A1A" style="background-color:#0B0A1A;">' +
-    '<tr><td align="center" bgcolor="#0B0A1A" style="background-color:#0B0A1A;padding:28px 12px;">' +
-    '<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="600" bgcolor="#12101F" style="width:600px;max-width:600px;background-color:#12101F;">' +
-      '<tr><td bgcolor="#0B0A1A" style="background-color:#0B0A1A;padding:26px 32px 22px 32px;">' +
-        '<a href="https://pesenta.bg" style="text-decoration:none;"><img src="https://pesenta.bg/assets/img/logo-mail-v1.png" width="230" height="44" alt="pesenta.bg" ' +
-        'style="display:block;width:230px;height:44px;border:0;' + F + 'font-size:22px;font-weight:bold;color:#F4F2FF;"></a>' +
-      "</td></tr>" +
-      '<tr><td bgcolor="#D2577F" height="3" style="background-color:#D2577F;height:3px;font-size:0;line-height:0;">&nbsp;</td></tr>' +
-      td('<p style="margin:0 0 14px 0;' + F + 'font-size:20px;line-height:1.3;font-weight:bold;color:#F4F2FF;">Здравей' +
-           (sale.customer_name ? ", " + esc(sale.customer_name) : "") + ",</p>" +
-         p("Плащането е получено и ваучерът е готов. " + (sPdf
-           ? "Прикачен е и като PDF — за печат или за препращане."
-           : "Ако искаш да го препратиш, просто препрати това писмо.")), "32px 32px 10px 32px") +
-      vaucherBlokHtml(v) +
-      td('<p style="margin:0 0 8px 0;' + F + 'font-size:14px;font-weight:bold;color:#F4F2FF;">Документ за продажбата</p>' +
-         p("Документ <strong>" + esc(padDoc(sale.doc_n)) + "</strong> по поръчка <strong>" + esc(sale.order_no) + "</strong>: " +
-           '<a href="' + esc(belUrl) + '" style="color:#FFA14D;">Отвори документа</a>', "font-size:14px;"),
-         "22px 32px 8px 32px") +
+  return toploPismo({
+    lang: "bg", subject: "Ваучер за песен", nadzaglavie: "Подарък: песен по поръчка",
+    predi: sPdf ? "Кодът и бутонът са вътре, ваучерът е прикачен и като PDF." : "Кодът и бутонът са вътре.",
+    zaglavie: v.za_kogo ? "Ваучерът за песен за " + esc(v.za_kogo) + " е готов" : "Ваучерът за песен е готов",
+    redove: [
+      toploAbzac("Здравей" + (sale.customer_name ? ", " + esc(sale.customer_name) : "") + ","),
+      toploAbzac("Плащането е получено и ваучерът е готов. " + (sPdf
+        ? "Прикачен е и като PDF — за печат или за препращане."
+        : "Ако искаш да го препратиш, просто препрати това писмо.")),
+      vaucherBlokHtml(v),
+      toploAbzac("Документ за продажбата <strong>" + esc(padDoc(sale.doc_n)) + "</strong> по поръчка <strong>" + esc(sale.order_no) + "</strong>: " +
+        toploVrazka(belUrl, "Отвори документа")),
       /* чл. 52а ЗЗП (03.11.2026): пътят към отказа стои и в писмото, не само на сайта. */
-      td(p("Можеш да се откажеш от ваучера в 14 дни от покупката, докато кодът не е използван: " +
-           '<a href="https://pesenta.bg/otkaz.html?kod=' + encodeURIComponent(v.kod || "") + '" style="color:#A9A4C9;">откажете се от договора тук</a>.', "font-size:13px;color:#A9A4C9;"),
-         "4px 32px 0 32px") +
-      pismoPodpis("bg") +
-    "</table></td></tr></table></body></html>";
+      toploMalko("Можеш да се откажеш от ваучера в 14 дни от покупката, докато кодът не е използван: " +
+        toploVrazka("https://pesenta.bg/otkaz.html?kod=" + encodeURIComponent(v.kod || ""), "откажете се от договора тук") + ".")
+    ]
+  });
 }
 
 /* POST /vaucher/izpolzvai — осребряване. UPDATE … WHERE status = 'aktiven' е

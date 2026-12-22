@@ -24,14 +24,14 @@ export function videoPismo({ ime, zaKogo, zaglavie, slug, licheno, pozhelanie })
   const str = "https://pesenta.bg/pesni/" + slug + ".html";
   const za = zaKogo ? " за " + zaKogo : "", tema = videoTema(zaKogo);
   /* Без плейър горе: тук първото е видеото и картинката с бутона за пускане е негова. */
-  return toploPismo({ lang: "bg", subject: tema, nadzaglavie: "Песен и видео по поръчка", zaglavie: e(tema), redove: [
+  return toploPismo({ lang: "bg", subject: tema, predi: licheno || "Видеото е най-горе на страницата — докосни го и тръгва.", nadzaglavie: "Песен и видео по поръчка", zaglavie: e(tema), redove: [
     A(ime ? "Здравей, " + e(ime) + "!" : "Здравей!"),
     A("Песента се казва " + B("„" + e(zaglavie) + "“") + ", а видеото е от вашите снимки." + (licheno ? " " + e(licheno) : "")),
     kolazh(str, "https://pesenta.bg/assets/img/mail-" + slug + ".jpg", "„" + zaglavie + "“ — песен и видео" + za),
     toploButon(str, "Гледай видеото"),
     A("Видеото е най-горе на страницата — докосни го и тръгва. Под него са текстът и връзките „Свали песента“ и „Свали клипа“."),
     A("Песента е прикачена и към това писмо като MP3."),
-    A("Ако нещо не е както трябва — име, дума в текста, кадър във видеото — отговори на това писмо и ще го поправим."),
+    A("Ако нещо не е както трябва — име, дума в текста, кадър във видеото — отговори на това писмо и ще го поправим. Една корекция е безплатна."),
     A(MOLBA), trustpilot("Остави оценка в"),
     pozhelanie ? A(e(pozhelanie)) : ""
   ] });

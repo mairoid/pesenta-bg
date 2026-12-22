@@ -149,8 +149,21 @@ function rezervaUrl(env, plan, searchParams) {
 
 const nanyakade = (url) => new Response(null, { status: 303, headers: { Location: url, "Cache-Control": "no-store" } });
 
-export async function handleKasa(request, env, plan) {
+/* От кое писмо е дошъл купувачът (22.12.2026): ?ot= в бутона. В sabitiya влизат само видът на писмото
+   и пакетът, без номер, имейл и IP. Проверяващите ботове на пощите също отварят връзки, затова
+   числото е горна граница. Броенето никога не спира касата. */
+const OT_RE = /^(nap1|nap2|sled|otkas)$/;
+function broiPismo(env, plan, ot, ctx) {
+  if (!OT_RE.test(ot) || !env.DB) return;
+  const z = (async () => env.DB.prepare("INSERT INTO sabitiya (ts, ime, stranica, detail) VALUES (?,?,?,?)")
+    .bind(new Date().toISOString(), "Letter Pay Click", "/kasa/" + plan, ot).run())().catch(() => {});
+  if (ctx && ctx.waitUntil) ctx.waitUntil(z);
+}
+
+export async function handleKasa(request, env, plan, ctx) {
   const url = new URL(request.url);
+  broiPismo(env, plan, url.searchParams.get("ot") || "", ctx);
+  url.searchParams.delete("ot");   /* резервната връзка към Stripe да е без него */
   const vhod = kasaVhod(url.searchParams);
   try {
     if (!env.STRIPE_API_KEY) throw new Error("няма STRIPE_API_KEY");

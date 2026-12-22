@@ -18,12 +18,10 @@ export default {
   nap1Tema: "A dala még várja Önt 🎶",
   /* Номерът е в скоби, за да не зависи членът „a/az“ от първата му буква. */
   nap1: (nomer, tel) => [
-    "Elolvastuk a történetét, és már most mosolygunk: ebből igazán szép dal lesz. 🙂",
     "A rendelése (<strong>" + nomer + "</strong>) még nincs kifizetve, ezért még nem kezdtünk hozzá.",
     "Gond volt a fizetéssel? Ha a kártya nem működött, az oldal nem nyílt meg, vagy valami nem volt világos, " +
       "válaszoljon egyetlen sorban erre az e-mailre, és megoldjuk. Fel is hívhat minket: " + tel + "."
   ],
-  nap1Kasa: (cena) => "Ha minden rendben van, itt fizethet – " + cena + ":",
   nap1Data: (d) => "Az ünnep napja: " + d + ". Ha ma fizet, a dal időben megérkezik.",
   nap2Tema: (nomer) => "Elkezdjük a dalát? – " + nomer,
   nap2: (nomer) => "Utoljára írunk Önnek erről a rendelésről (<strong>" + nomer + "</strong>): a története megvan, már csak a fizetés hiányzik.",

@@ -14,12 +14,10 @@ export default {
 
   nap1Tema: "Din sang venter stadig 🎶",
   nap1: (nomer, tel) => [
-    "Vi har læst din historie og smiler allerede: Det bliver en rigtig god sang. 🙂",
     "Bestillingen <strong>" + nomer + "</strong> er ikke betalt endnu, så vi er ikke gået i gang.",
     "Var der problemer med betalingen? Hvis kortet ikke virkede, siden ikke ville åbne, eller noget var uklart, " +
       "så svar bare på denne mail med en enkelt linje, så ordner vi det. Du kan også ringe til os: " + tel + "."
   ],
-  nap1Kasa: (cena) => "Hvis alt er i orden, kan du betale her – " + cena + ":",
   nap1Data: (d) => "Festen er den " + d + ". Betaler du i dag, når sangen frem i tide.",
   nap2Tema: (nomer) => "Skal vi gå i gang med din sang? – " + nomer,
   nap2: (nomer) => "Det er sidste gang, vi skriver til dig om bestillingen <strong>" + nomer + "</strong>: Din historie har vi, det er kun betalingen, der mangler.",

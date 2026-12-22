@@ -32,6 +32,7 @@
    Отговорът към Telegram е винаги 200 след проверката на подписа, за да не
    ретрайва едно и също натискане.
    ───────────────────────────────────────────────────────────────────── */
+import { tekstOt } from "./pismo-toplo.js";
 import { imaPrevod, tekstove, podatelNa } from "./ezici.js";
 
 const DATA_RE = /^(v1|v2|nanovo|otkaz|izprati|spri|dprati|dprati20|dprati0|dspri|dpak|dnovo|dnast):(PSN-[0-9]{6}-[0-9]{4})$/;
@@ -225,7 +226,7 @@ export async function pratiNaKlienta(env, orderNo, { signedToken }) {
     attachment: prikacheni,
     tags: ["dostavka"]
   };
-  if (p.text) telo.textContent = p.text;
+  telo.textContent = p.text || tekstOt(p.html);
   if (skrito.length) telo.bcc = skrito;
 
   let messageId = "";
@@ -496,6 +497,9 @@ export async function pratiDemo(env, orderNo, pct) {
   const platena = await demoPlatena(env.DB, orderNo, brifEmail, brif && brif.created_at);
   if (platena) return kraj("platena", platena + ". Писмо с отстъпка не тръгва; поема я обичайният ход за платени поръчки");
 
+  /* Натиснал е „Не искам такива писма“ (bez-pisma.js) или е в списъка на ръка: откъс не тръгва. */
+  if (brifEmail && await env.DB.prepare("SELECT 1 FROM bez_pisma WHERE email = ?").bind(brifEmail).first().catch(() => null)) return provali("клиентът не иска писма (bez_pisma)");
+
   const obj = await env.PESNI.get("demo/" + d.token + ".pismo" + nastavka + ".json");
   if (!obj) return provali(s20 ? "няма писмо с 20 % в R2 (за този пакет 20 % няма)" : s0 ? "няма писмо без отстъпка в R2 (демото е отпреди тази опция)" : "няма писмо в R2");
   let p;
@@ -525,7 +529,7 @@ export async function pratiDemo(env, orderNo, pct) {
     attachment: [{ url: env.PUBLIC_BASE + "/demo/" + d.token + ".mp3", name: p.fail }],
     tags: ["demo"]
   };
-  if (p.text) telo.textContent = p.text;
+  telo.textContent = p.text || tekstOt(p.html);
   if (skrito.length) telo.bcc = skrito;
 
   let messageId = "";

@@ -28,6 +28,7 @@
    са само за писмото — заявлението се записва ВИНАГИ, а известието до нас тръгва винаги.
    ───────────────────────────────────────────────────────────────────── */
 
+import { toploPismo, toploAbzac } from "./pismo-toplo.js";
 import { normKod, ipHash, broyach, chetiTelo, vjson, esc, EMAIL_RE, REF_RE } from "./vaucher.js";
 
 /* 14 дни по чл. 50 + ден запас за часовата зона и плащането около полунощ. */
@@ -267,23 +268,21 @@ const SLED = {
 
 /* Трайният носител: самото писмо носи съдържанието, датата и часа. */
 export function potvarzhdenieHtml(d, id, iso, deystvie) {
-  const F = "font-family:'Segoe UI','Helvetica Neue',Arial,sans-serif;";
   const ime = imeZaPismo(d.ime), nomer = obezvredi(d.nomer, 40);
-  const red = (k, s) => '<tr><td style="padding:4px 14px 4px 0;color:#555;' + F + 'font-size:14px;">' + k +
-    '</td><td style="padding:4px 0;' + F + 'font-size:14px;"><strong>' + esc(s) + "</strong></td></tr>";
-  return '<!DOCTYPE html><html lang="bg"><head><meta charset="UTF-8"><title>Потвърждение за отказ</title></head>' +
-    '<body style="margin:0;padding:24px;background:#ffffff;color:#1a1a1a;">' +
-    '<p style="' + F + 'font-size:16px;margin:0 0 14px;">Здравейте' + (ime ? ", " + esc(ime) : "") + ",</p>" +
-    '<p style="' + F + 'font-size:15px;line-height:1.6;margin:0 0 14px;">Потвърждаваме, че получихме заявлението ви за отказ от договора, подадено през pesenta.bg.</p>' +
-    '<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 16px;">' +
-      red("Номер на заявлението", id) + red("Подадено на", sofiaVreme(iso) + " ч. (българско време)") +
-      red("Име", ime || "—") + red("Номер на поръчка / код", nomer || "—") + red("Имейл за отговор", d.email) +
-    "</table>" +
-    '<p style="' + F + 'font-size:15px;line-height:1.6;margin:0 0 14px;"><strong>Съдържание на заявлението:</strong> „С настоящото се отказвам от договора по поръчка / код ' +
-      esc(nomer || "—") + ".“</p>" +
-    '<p style="' + F + 'font-size:15px;line-height:1.6;margin:0 0 14px;">' + esc(SLED[deystvie] || SLED.default) + "</p>" +
-    '<p style="' + F + 'font-size:13px;line-height:1.6;color:#555;margin:18px 0 0;">„БАУФИЗИК“ ЕООД, ЕИК 207427793 · pesenta.bg · sales@pesenta.bg<br>Запазете това писмо — то е потвърждението на отказа ви.</p>' +
-    "</body></html>";
+  const red = (k, s) => '<span style="color:#8F8AB0;">' + k + ':</span> <strong style="color:#F4F2FF;">' + esc(s) + "</strong>";
+  return toploPismo({
+    lang: "bg", subject: "Потвърждение за отказ", nadzaglavie: "Отказ от договор", zaglavie: "Получихме отказа ви",
+    predi: "Номер на заявлението: " + id + ". Запазете това писмо.",
+    redove: [
+      toploAbzac("Здравейте" + (ime ? ", " + esc(ime) : "") + ","),
+      toploAbzac("Потвърждаваме, че получихме заявлението ви за отказ от договора, подадено през pesenta.bg."),
+      toploAbzac([red("Номер на заявлението", id), red("Подадено на", sofiaVreme(iso) + " ч. (българско време)"),
+        red("Име", ime || "—"), red("Номер на поръчка / код", nomer || "—"), red("Имейл за отговор", d.email)].join("<br>"), "font-size:15px;line-height:1.8;word-break:break-word;"),
+      toploAbzac("<strong>Съдържание на заявлението:</strong> „С настоящото се отказвам от договора по поръчка / код " + esc(nomer || "—") + ".“"),
+      toploAbzac(esc(SLED[deystvie] || SLED.default))
+    ],
+    zashto: "„БАУФИЗИК“ ЕООД, ЕИК 207427793 · pesenta.bg · sales@pesenta.bg<br>Запазете това писмо — то е потвърждението на отказа ви."
+  });
 }
 
 const OBYASNENIE = {

@@ -21,7 +21,7 @@ export const B = (t) => '<b style="color:#F4F2FF;">' + t + "</b>";
 const TBL = 'role="presentation" cellpadding="0" cellspacing="0" border="0"', F = "font-family:'Segoe UI',Arial,sans-serif;";
 
 export const kolazh = (url, src, alt) => {
-  const img = '<img src="' + esc(src) + '" width="510" alt="' + esc(alt) + '" style="display:block;width:100%;max-width:510px;height:auto;border:0;border-radius:14px;">';
+  const img = '<img src="' + esc(src) + '" width="510" alt="' + esc(alt) + '" style="display:block;font-size:15px;color:#F4F2FF;width:100%;max-width:510px;height:auto;border:0;border-radius:14px;">';
   return '<table ' + TBL + ' width="100%" style="margin:6px 0 22px 0;"><tr><td>' + '<a href="' + url + '" style="text-decoration:none;">' + img + "</a>" + "</td></tr></table>";
 };
 
@@ -32,7 +32,10 @@ export function trustpilot(tekst) {
     '<td width="8" style="width:8px;font-size:0;">&nbsp;</td><td><a href="' + u + '" style="text-decoration:none;"><img src="https://pesenta.bg/assets/img/mail-trustpilot.png" width="98" height="22" alt="Trustpilot" ' +
     'style="display:block;width:98px;height:22px;border:0;' + F + 'font-size:15px;font-weight:bold;color:#191919;"></a></td></tr></table></td></tr></table>';
 }
-export const MOLBA = "И една малка молба, само ако ти е удобно: " + B("оцени ни в Trustpilot.") + " Отнема около минута, а за нас значи много — така и други хора ще ни намерят.";
+/* Първо пътят за корекция, после оценката: сайтът обещава безплатна корекция (poruchay.html), а писмото
+   мълчеше и пращаше направо в Trustpilot (одит 22.12.2026). Молбата е за всички, не само за доволните. */
+export const KOREKCIYA = "Ако някоя дума, име или ударение не звучи както трябва, отговори на това писмо и напиши коя. Една корекция е безплатна.";
+export const MOLBA = "И една молба за след първото слушане: " + B("оцени ни в Trustpilot.") + " Отнема около минута, а така и други хора ще ни намерят.";
 
 export function gotovaPismo(d) {
   const l = (d.pesni || []).map((p) => {
@@ -56,7 +59,7 @@ export function gotovaPismo(d) {
       (nova ? kolazh(p.url, "https://pesenta.bg/assets/img/" + p.k, "„" + p.zaglavie + "“" + za) : "") + toploButon(p.url, chuy(p));
   };
   const html = toploPismo({
-    lang: "bg", subject: tema, nadzaglavie: edna ? "Песен по поръчка" : "Песни по поръчка", zaglavie: edna ? "Песента" + esc(za) + " е готова" : "Песните" + esc(za) + " са готови",
+    lang: "bg", subject: tema, predi: d.lichno || (edna ? "Чуй я, виж текста и я свали." : "Чуй ги, виж текстовете и ги свали."), nadzaglavie: edna ? "Песен по поръчка" : "Песни по поръчка", zaglavie: edna ? "Песента" + esc(za) + " е готова" : "Песните" + esc(za) + " са готови",
     redove: [
       A(d.ime ? "Здравей, " + esc(d.ime) + "!" : "Здравей!"),
       A((edna ? "Казва се " + B(kav(l[0])) : "Казват се " + l.map((p) => B(kav(p))).join(" и ")) + "." + (d.lichno ? " " + esc(d.lichno) : "")),
@@ -64,7 +67,7 @@ export function gotovaPismo(d) {
       ...l.map(pesen),
       A(mn ? (l.length === 2 ? "И двете" : "Всички") + " са прикачени и към това писмо като MP3. Всяка има своя страница с текста и бутон за сваляне."
            : "Прикачена е и към това писмо като MP3. Има и своя страница с текста и бутон за сваляне."),
-      A(MOLBA), trustpilot("Остави оценка в"),
+      A(KOREKCIYA), A(MOLBA), trustpilot("Остави оценка в"),
       d.pozhelanie ? A(esc(d.pozhelanie)) : ""
     ]
   });

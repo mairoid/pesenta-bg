@@ -167,7 +167,7 @@ try {
   const KOD1 = v1 && v1.kod;
   proveri(p1.htmlContent.includes(KOD1), "кодът е в писмото");
   proveri(p1.htmlContent.includes("https://pesenta.bg/?kod=" + KOD1 + "#order") && p1.htmlContent.includes("Осребри подаръка"), "бутонът с попълнен код");
-  proveri(p1.htmlContent.includes("https://pesenta.bg/assets/img/vaucher-mail.jpg") && p1.htmlContent.includes('width="600"'), "картината 600");
+  proveri(p1.htmlContent.includes("https://pesenta.bg/assets/img/vaucher-mail.jpg") && p1.htmlContent.includes('width="510"'), "картината 510, колкото картата");
   proveri(p1.htmlContent.includes("Иванка &lt;b&gt;Тестова&lt;/b&gt;") && !p1.htmlContent.includes("<b>Тестова</b>"), "имената са екранирани");
   proveri(p1.htmlContent.includes("Честит рожден ден!<br>Да пееш всеки ден."), "посланието с нови редове");
   proveri(!/19[,.]90|€/.test(p1.htmlContent), "без цена в писмото");

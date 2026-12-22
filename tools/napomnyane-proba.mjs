@@ -76,8 +76,8 @@ proveri(b && b.telo.replyTo && b.telo.replyTo.email === "sales@pesenta.bg", "rep
 const e = za("en@example.com");
 proveri(e && /Your song is still waiting/.test(e.telo.subject) && e.telo.htmlContent.includes("locale=auto") && e.telo.sender.name === "Pesenta", "английското писмо");
 const h = za("html@example.com");
-proveri(h && h.telo.htmlContent.includes("песента за Том &amp; Джери") && !h.telo.htmlContent.includes("Том & Джери"), "името не е екранирано");
-proveri(b && b.telo.htmlContent.includes("Имаше ли проблем на плащането?") && b.telo.htmlContent.includes("+359 899 456 326") && b.telo.htmlContent.includes("по всяко време"), "въпросът за плащането и телефонът");
+proveri(h && h.telo.htmlContent.includes("Историята ти за Том &amp; Джери") && !h.telo.htmlContent.includes("Том & Джери"), "името не е екранирано");
+proveri(b && b.telo.htmlContent.includes("Имаше ли проблем на плащането?") && b.telo.htmlContent.includes("+359 899 456 326"), "въпросът за плащането и телефонът");
 proveri(b && !/отстъпк|промо/i.test(b.telo.htmlContent), "в писмото има отстъпка");
 const v2 = za("vtoro@example.com");
 const red2 = (no) => db.prepare("SELECT * FROM napomnyania2 WHERE order_no = ?").get(no);
@@ -91,7 +91,7 @@ proveri(bp && !bp.telo.htmlContent.includes("не е избран"), "„не е
 
 /* Песен с видео: своята каса и 24,90 €; песен без видео остава на 19,90 € */
 const vd = za("video@example.com"), vd2 = za("video2@example.com");
-proveri(vd && vd.telo.htmlContent.includes("buy.stripe.com/proba-video?client_reference_id=PSN-16") && vd.telo.htmlContent.includes("24,90 € за песента и видеото") && vd.telo.htmlContent.includes("Песента и видеото са при теб") && !vd.telo.htmlContent.includes("19,90"), "песен с видео: първото писмо е с грешна цена или каса");
+proveri(vd && vd.telo.htmlContent.includes("buy.stripe.com/proba-video?client_reference_id=PSN-16") && vd.telo.htmlContent.includes("24,90 €. Песента и видеото") && vd.telo.htmlContent.includes("Песента и видеото са при теб") && !vd.telo.htmlContent.includes("19,90"), "песен с видео: първото писмо е с грешна цена или каса");
 proveri(vd2 && vd2.telo.htmlContent.includes("buy.stripe.com/proba-video?client_reference_id=PSN-17") && vd2.telo.htmlContent.includes("24,90 €. Песента и видеото са при теб") && !vd2.telo.htmlContent.includes("19,90"), "песен с видео: второто писмо е с грешна цена или каса");
 proveri(b && b.telo.htmlContent.includes("buy.stripe.com/proba?client_reference_id=PSN-1") && b.telo.htmlContent.includes("19,90 €") && !b.telo.htmlContent.includes("24,90"), "песен без видео вече не е 19,90 €");
 proveri(e && !e.telo.htmlContent.includes("proba-video"), "английското писмо е с касата за видео");

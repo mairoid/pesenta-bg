@@ -51,15 +51,15 @@ const env = { BREVO_API_KEY: 'x', MAIL_SENDER: 'sales@pesenta.bg', MAIL_SENDER_N
 const red = { order_no: 'PSN-261118-0001', vid: 'пълна форма', povod: 'Рожден ден' };
 let p1 = napomnyanePismo(env, red, { recipient: 'Иван Мечо' }, 'a@b.bg', s('18 12:17'), 1);
 ok('тема с име', p1.subject === 'Песента за Иван Мечо още чака 🎶', p1.subject);
-ok('шега с име', p1.html.includes('песента за Иван Мечо ще стане много добра'));
+ok('историята с име', p1.html.includes('Историята ти за Иван Мечо е при нас.'));
 ok('въпрос за плащането', p1.html.includes('Имаше ли проблем на плащането?'));
-ok('телефон', p1.html.includes('+359 899 456 326') && p1.html.includes('по всяко време'));
+ok('телефон', p1.html.includes('+359 899 456 326'));
 ok('цена и гаранция', p1.html.includes('19,90 €') && p1.html.includes('или ти връщаме парите'));
 ok('без отстъпка', !/отстъпк|промо|ds?%s*(off|по-евтино)/i.test(p1.html));
-ok('връзка за плащане', p1.url === 'https://buy.stripe.com/TEST?client_reference_id=PSN-261118-0001&prefilled_email=a%40b.bg&locale=bg', p1.url);
+ok('връзка за плащане', p1.url === 'https://buy.stripe.com/TEST?client_reference_id=PSN-261118-0001&prefilled_email=a%40b.bg&locale=bg&ot=nap1', p1.url);
 let p0 = napomnyanePismo(env, red, {}, 'a@b.bg', s('18 12:17'), 1);
 ok('тема без име', p0.subject === 'Песента ти още чака 🎶', p0.subject);
-ok('шега без име', p0.html.includes('песента ти ще стане много добра'));
+ok('историята без име', p0.html.includes('Историята ти е при нас.'));
 let px = napomnyanePismo(env, red, { recipient: 'Том & <Джери>' }, 'a@b.bg', s('18 12:17'), 1);
 ok('опасни знаци: без име', px.subject === 'Песента ти още чака 🎶', px.subject);
 let pa = napomnyanePismo(env, red, { recipient: 'Том & Джери' }, 'a@b.bg', s('18 12:17'), 1);
@@ -70,7 +70,7 @@ ok('второ: последно и телефон', p2.html.includes('за по
 let pd = napomnyanePismo(env, red, { event_date: '2026-11-25' }, 'a@b.bg', s('18 12:17'), 1);
 ok('дата на повода', pd.html.includes('Поводът е на 25.11.2026'));
 let pe = napomnyanePismo(env, { ...red, vid: 'пълна форма (EN)' }, { recipient: 'Anna' }, 'a@b.bg', s('18 12:17'), 1);
-ok('английско: тема, телефон, връзка', pe.subject === 'The song for Anna is still waiting 🎶' && pe.html.includes('+359 899 456 326') && pe.url.startsWith('https://buy.stripe.com/TESTEN') && pe.url.endsWith('locale=auto'), pe.subject);
+ok('английско: тема, телефон, връзка', pe.subject === 'The song for Anna is still waiting 🎶' && pe.html.includes('+359 899 456 326') && pe.url.startsWith('https://buy.stripe.com/TESTEN') && pe.url.endsWith('locale=auto&ot=nap1'), pe.subject);
 
 // --- Цялата функция с подменена база и поща
 function bazaS(redove) {
@@ -135,7 +135,7 @@ ok('име: имейл не', napomnyaneIme({ ime: 'a@b.bg' }) === '');
 const pi = napomnyanePismo(env, red, { ime: 'Петя Иванова', recipient: 'Мария' }, 'a@b.bg', s('18 12:17'), 1);
 ok('обръщение с име', pi.html.includes('Здравей, Петя,'));
 ok('без име: само Здравей', p0.html.includes('>Здравей,</p>'));
-ok('шаблонът: лого, тъмен фон, бутон', pi.html.includes('logo-mail-v1.png') && pi.html.includes('#12101F') && pi.html.includes('Плащам и започвате') && pi.html.startsWith('<!DOCTYPE html>'));
+ok('шаблонът: лого, тъмен фон, бутон', pi.html.includes('logo-mail-v1-podpis.png') && pi.html.includes('#12101F') && pi.html.includes('#E8C27A') && pi.html.includes('Плащам и започвате') && pi.html.startsWith('<!DOCTYPE html>'));
 ok('второто също е в шаблона и с име', napomnyanePismo(env, red, { ime: 'Петя' }, 'a@b.bg', s('19 12:17'), 2).html.includes('Здравей, Петя,'));
 // --- Известието до нас за нов разказ
 const iz = brifIzvestieHtml({ order_no: 'PSN-261118-0001', vid: 'бърза текстова', povod: 'Юбилей', razkaz: 'Ред 1 <b>x</b>', email: 'k@example.com', phone: '0888', snimki: 1 });

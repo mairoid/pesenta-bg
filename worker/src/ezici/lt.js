@@ -13,12 +13,10 @@ export default {
 
   nap1Tema: "Jūsų daina vis dar laukia 🎶",
   nap1: (nomer, tel) => [
-    "Perskaitėme Jūsų istoriją ir jau šypsomės: daina bus labai graži. 🙂",
     "Užsakymas <strong>" + nomer + "</strong> dar neapmokėtas, todėl darbo kol kas nepradėjome.",
     "Kilo sunkumų apmokant? Jei kortelė nesuveikė, puslapis neatsidarė ar kas nors buvo neaišku, " +
       "atsakykite į šį laišką viena eilute, ir viską sutvarkysime. Galite ir paskambinti: " + tel + "."
   ],
-  nap1Kasa: (cena) => "Jei viskas gerai, apmokėti galite čia – " + cena + ":",
   nap1Data: (d) => "Šventė – " + d + ". Jei apmokėsite šiandien, daina bus paruošta laiku.",
   nap2Tema: (nomer) => "Ar pradedame Jūsų dainą? – " + nomer,
   nap2: (nomer) => "Paskutinį kartą rašome dėl užsakymo <strong>" + nomer + "</strong>: Jūsų istoriją turime, trūksta tik apmokėjimo.",
