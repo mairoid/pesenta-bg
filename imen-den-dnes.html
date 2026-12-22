@@ -14,8 +14,8 @@
   <meta name="theme-color" content="#0b0a1a">
   <meta name="application-name" content="Песента">
   <meta name="apple-mobile-web-app-title" content="Песента">
-  <title>Кой има имен ден днес – календар на именните дни | Песента</title>
-  <meta name="description" content="Кой има имен ден днес: имената по дата, именните дни по месеци, подвижните по Великден. И какво се подарява на именник.">
+  <title>Имен ден днес: кой празнува и кой е следващият | Песента</title>
+  <meta name="description" content="Имен ден днес: кой празнува, кой е следващият и на коя дата. Всички именни дни по месеци с имената, и подвижните по Великден.">
   <link rel="canonical" href="https://pesenta.bg/imen-den-dnes.html">
   <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
   <!-- PNG резерви: Safari на iOS не ползва SVG фавикон, а apple-touch-icon
@@ -27,8 +27,8 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="bg_BG">
   <meta property="og:site_name" content="Песента">
-  <meta property="og:title" content="Кой има имен ден днес – календар на именните дни | Песента">
-  <meta property="og:description" content="Кой има имен ден днес: имената по дата, именните дни по месеци, подвижните по Великден. И какво се подарява на именник.">
+  <meta property="og:title" content="Имен ден днес: кой празнува и кой е следващият | Песента">
+  <meta property="og:description" content="Имен ден днес: кой празнува, кой е следващият и на коя дата. Всички именни дни по месеци с имената, и подвижните по Великден.">
   <meta property="og:url" content="https://pesenta.bg/imen-den-dnes.html">
   <meta property="og:image" content="https://pesenta.bg/assets/img/og-image.jpg">
   <meta property="og:image:width" content="1200">
@@ -37,8 +37,8 @@
 
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Кой има имен ден днес – календар на именните дни | Песента">
-  <meta name="twitter:description" content="Кой има имен ден днес: имената по дата, именните дни по месеци, подвижните по Великден. И какво се подарява на именник.">
+  <meta name="twitter:title" content="Имен ден днес: кой празнува и кой е следващият | Песента">
+  <meta name="twitter:description" content="Имен ден днес: кой празнува, кой е следващият и на коя дата. Всички именни дни по месеци с имената, и подвижните по Великден.">
   <meta name="twitter:image" content="https://pesenta.bg/assets/img/og-image.jpg">
 
   <!-- Шрифтове -->
@@ -91,7 +91,7 @@
 <body>
   <a class="skip-link" href="#main">Към съдържанието</a>
 
-<a class="novo-lenta" href="podarak-za-koleda.html?utm_source=lenta&amp;utm_campaign=koleda26"><span class="novo-znak">КОЛЕДА</span> Поръчай песен до 24.12 <span class="strelka" aria-hidden="true">→</span></a>
+<a class="novo-lenta" href="podarak-v-poslednia-moment.html?utm_source=lenta&amp;utm_campaign=24chasa"><span class="novo-znak">24 ЧАСА</span> Закъсня с подаръка? Подари песен <span class="strelka" aria-hidden="true">→</span></a>
 <header class="site-header">
   <div class="container header-in">
     <a class="logo" href="index.html" aria-label="Песента — начало">
@@ -113,25 +113,25 @@
 
 <main id="main">
   <article class="article" style="padding-bottom:0;">
-    <span class="kicker">Календарът, който се проверява сутрин</span>
-    <h1 id="imen-h1">Кой има имен ден <span class="grad-text">днес</span></h1>
-
-    <p>Всяка сутрин някой се сеща късно, че някого трябва да поздрави. Тук са именниците по дата — днешните горе, всички по месеци надолу, подвижните по Великден отделно. И едно предложение какво се подарява, когато букетът не стига.</p>
+    <h1 id="imen-h1"><span class="grad-text">Имен ден</span> днес</h1>
 
     <!-- Днешният ден го пише assets/js/imenni-dni.js от assets/data/imenni-dni.json.
          Блокът е скрит, докато данните не дойдат; ако не дойдат, страницата е
          календарът отдолу — никога празна рамка. -->
     <div id="imen-dnes" hidden>
       <p class="imen-data" id="imen-data"></p>
-      <div class="chips imena" id="imen-imena" aria-label="Имена, които празнуват днес"></div>
+      <div class="chips imena" id="imen-imena" role="group" aria-label="Имена, които празнуват днес"></div>
       <p class="imen-podarak" id="imen-podarak"></p>
-      <p class="imen-utre" id="imen-utre" hidden></p>
+      <h2 class="imen-sled-zag" id="imen-sled-zag">Следващите именни дни</h2>
+      <ul class="imen-sled" id="imen-sled"></ul>
     </div>
 
     <div class="article-cta">
       <p><strong>Букетът е за всички именници. Песента е за твоя.</strong></p>
       <a class="btn btn-primary" href="./?povod=%D0%98%D0%BC%D0%B5%D0%BD%20%D0%B4%D0%B5%D0%BD#order">Поръчай песен за имен ден — 19,90 €</a>
     </div>
+
+    <p>Всяка сутрин някой се сеща късно, че някого трябва да поздрави. Тук са именниците по дата — днешните и следващите горе, всички по месеци надолу, подвижните по Великден отделно. И едно предложение какво се подарява, когато букетът не стига.</p>
 
     <h2>Именните дни по месеци</h2>
     <p>Фиксираните дати. Подвижните — Тодоровден, Лазаровден, Цветница, Великден и Спасовден — са в отделен списък след месеците, защото се броят от Великден.</p>

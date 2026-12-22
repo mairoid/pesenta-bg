@@ -53,6 +53,7 @@ export default {
     uvod: "Elkezdtük. Itt a refrén – hallgasson bele:",
     uvodStr: "Itt a refrén – hallgasson bele:",
     pripev: "Refrén",
+    poveche: "A dalok akkor a legszebbek, ha többet tudunk: neveket, történeteket, szokásokat, közös vicceket. Válaszoljon erre az e-mailre néhány sorral, és beleszőjük a versszakokba.",
     cyala: "A teljes dal, az Ön történetéből írt versszakokkal, a fizetéstől számított 24 órán belül Önnél lesz.",
     samoPripev: "Ez csak a refrén.",
     buton: "Énekeljük végig!",

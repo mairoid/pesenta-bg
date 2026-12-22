@@ -48,6 +48,7 @@ export default {
     uvod: "Pradėjome. Štai priedainis – paleiskite jį:",
     uvodStr: "Štai priedainis – paleiskite jį:",
     pripev: "Priedainis",
+    poveche: "Dainos būna gražiausios, kai žinome daugiau: vardus, istorijas, įpročius, juokelius. Atsakykite į šį laišką keliomis eilutėmis, ir mes jas įpinsime į posmus.",
     cyala: "Visą dainą, su posmais iš Jūsų istorijos, gausite per 24 valandas nuo apmokėjimo.",
     samoPripev: "Tai tik priedainis.",
     buton: "Sudainuokime ją visą!",

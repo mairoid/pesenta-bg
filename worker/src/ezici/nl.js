@@ -49,6 +49,7 @@ export default {
     uvod: "We zijn begonnen. Hier is het refrein – luister maar:",
     uvodStr: "Hier is het refrein – luister maar:",
     pripev: "Refrein",
+    poveche: "Liedjes worden het mooist als we meer weten: namen, verhalen, gewoontes, onderlinge grapjes. Beantwoord deze e-mail met een paar regels, dan verwerken we ze in de coupletten.",
     cyala: "Het hele lied, met de coupletten uit uw verhaal, is binnen 24 uur na betaling bij u.",
     samoPripev: "Dit is alleen het refrein.",
     buton: "Zing het helemaal!",

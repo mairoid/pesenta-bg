@@ -50,6 +50,7 @@ export default {
     uvod: "Esam sākuši. Lūk, piedziedājums — ieslēdziet to:",
     uvodStr: "Lūk, piedziedājums — ieslēdziet to:",
     pripev: "Piedziedājums",
+    poveche: "Dziesmas izdodas visskaistākās, ja zinām vairāk: vārdus, stāstus, ieradumus, jokus. Atbildiet uz šo e-pastu ar dažām rindām, un mēs tās iepīsim pantos.",
     cyala: "Visa dziesma, ar pantiem no Jūsu stāsta, būs pie Jums 24 stundu laikā pēc apmaksas.",
     samoPripev: "Tas ir tikai piedziedājums.",
     buton: "Nodziedāsim to visu!",

@@ -48,6 +48,7 @@ export default {
     uvod: "Ya hemos empezado. Aquí tiene el estribillo, escúchelo:",
     uvodStr: "Aquí tiene el estribillo, escúchelo:",
     pripev: "Estribillo",
+    poveche: "Las canciones quedan mejor cuando sabemos más: nombres, anécdotas, costumbres, bromas suyas. Responda a este correo con unas líneas y las pondremos en las estrofas.",
     cyala: "La canción completa, con las estrofas de su historia, llega en un plazo de 24 horas tras el pago.",
     samoPripev: "Esto es solo el estribillo.",
     buton: "¡Que suene entera!",

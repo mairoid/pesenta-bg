@@ -49,6 +49,7 @@ export default {
     uvod: "Wir haben angefangen. Hier ist der Refrain – hören Sie rein:",
     uvodStr: "Hier ist der Refrain – hören Sie rein:",
     pripev: "Refrain",
+    poveche: "Am schönsten werden Lieder, wenn wir mehr wissen: Namen, Erlebnisse, Gewohnheiten, Insiderwitze. Antworten Sie einfach mit ein paar Zeilen auf diese E-Mail, und wir bauen sie in die Strophen ein.",
     cyala: "Das ganze Lied, mit den Strophen aus Ihrer Geschichte, ist innerhalb von 24 Stunden nach Zahlung bei Ihnen.",
     samoPripev: "Das ist nur der Refrain.",
     buton: "Singen wir es ganz!",

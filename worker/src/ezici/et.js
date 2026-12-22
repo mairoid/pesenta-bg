@@ -49,6 +49,7 @@ export default {
     uvod: "Alustasime. Siin on refrään – pange see mängima:",
     uvodStr: "Siin on refrään – pange see mängima:",
     pripev: "Refrään",
+    poveche: "Laulud tulevad kõige ilusamad, kui teame rohkem: nimesid, lugusid, harjumusi, omavahelisi nalju. Vastake sellele kirjale paari reaga ja me põimime need salmidesse.",
     cyala: "Terve laul koos salmidega teie loost on teil käes 24 tunni jooksul pärast maksmist.",
     samoPripev: "See on ainult refrään.",
     buton: "Laulame selle lõpuni!",

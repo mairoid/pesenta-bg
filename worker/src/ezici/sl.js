@@ -50,6 +50,7 @@ export default {
     uvod: "Začeli smo. Tukaj je refren – prisluhnite:",
     uvodStr: "Tukaj je refren – prisluhnite:",
     pripev: "Refren",
+    poveche: "Pesmi so najlepše, kadar vemo več: imena, zgodbe, navade, interne šale. Odgovorite na to e-pošto z nekaj vrsticami in vpletli jih bomo v kitice.",
     cyala: "Cela pesem, s kiticami iz Vaše zgodbe, je pri Vas v 24 urah po plačilu.",
     samoPripev: "To je samo refren.",
     buton: "Zapojmo jo do konca!",

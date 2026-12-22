@@ -52,6 +52,7 @@ export default {
     uvod: "Olemme aloittaneet. Tässä on kertosäe – kuunnelkaa:",
     uvodStr: "Tässä on kertosäe – kuunnelkaa:",
     pripev: "Kertosäe",
+    poveche: "Lauluista tulee kauneimpia, kun tiedämme enemmän: nimiä, tarinoita, tapoja, yhteisiä vitsejä. Vastatkaa tähän viestiin muutamalla rivillä, niin punomme ne säkeistöihin.",
     cyala: "Koko laulu, säkeistöineen teidän tarinastanne, on teillä 24 tunnin kuluessa maksusta.",
     samoPripev: "Tämä on vasta kertosäe.",
     buton: "Lauletaan se loppuun!",

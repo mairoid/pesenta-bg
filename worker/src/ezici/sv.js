@@ -50,6 +50,7 @@ export default {
     uvod: "Vi har börjat. Här är refrängen – lyssna:",
     uvodStr: "Här är refrängen – lyssna:",
     pripev: "Refräng",
+    poveche: "Låtar blir finast när vi vet mer: namn, minnen, vanor, interna skämt. Svara på det här mejlet med några rader, så väver vi in dem i verserna.",
     cyala: "Hela låten, med verserna från din berättelse, är hos dig inom 24 timmar efter betalning.",
     samoPripev: "Det här är bara refrängen.",
     buton: "Vi sjunger hela!",

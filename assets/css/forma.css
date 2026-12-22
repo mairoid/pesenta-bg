@@ -384,7 +384,12 @@ textarea.pole { min-height: 150px; resize: none; font-weight: 500; line-height: 
 .primer .progress { position: relative; flex: 0 0 48px; height: 4px; border-radius: 2px; background: var(--line); overflow: hidden; }
 .primer .progress-fill { position: absolute; inset: 0 100% 0 0; background: var(--grad); }
 .primer .time { flex: none; min-width: 30px; font-size: .8125rem; color: var(--muted); font-variant-numeric: tabular-nums; }
-#btn-otkas { margin-top: 10px; min-height: 48px; font-size: 1rem; }
+/* 22.12.2026, вечерта: в деня с голям бутон за откъс 14 души го поискаха и никой не тръгна към
+   касата (при 12–13 на ден преди това). „Плати“ е главният, откъсът е тих ред под него. */
+#btn-otkas { display: block; width: auto; min-height: 44px; margin: 4px auto 0; padding: 8px 14px; background: none; border: 0; box-shadow: none;
+  color: var(--muted); font-size: .9375rem; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
+#btn-otkas:hover, #btn-otkas:focus-visible { color: var(--text); }
+#btn-otkas[hidden] { display: none; }
 .razkaz-kraj-etiket { display: block; margin: 0 0 8px; font-weight: 700; }
 #story-kraj { min-height: 84px; margin-bottom: 14px; }
 #otkas-gotovo { outline: none; }

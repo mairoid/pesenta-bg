@@ -49,6 +49,7 @@ export default {
     uvod: "Abbiamo iniziato. Ecco il ritornello, lo ascolti:",
     uvodStr: "Ecco il ritornello, lo ascolti:",
     pripev: "Ritornello",
+    poveche: "Le canzoni riescono meglio quando sappiamo di più: nomi, episodi, abitudini, battute vostre. Risponda a questa e-mail con qualche riga e la metteremo nelle strofe.",
     cyala: "La canzone completa, con le strofe nate dalla sua storia, sarà da lei entro 24 ore dal pagamento.",
     samoPripev: "Questo è solo il ritornello.",
     buton: "Cantiamola tutta!",

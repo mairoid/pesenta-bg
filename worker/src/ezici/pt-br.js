@@ -51,6 +51,7 @@ export default {
     uvod: "Já começamos. Aqui está o refrão, ouça:",
     uvodStr: "Aqui está o refrão, ouça:",
     pripev: "Refrão",
+    poveche: "As músicas ficam mais bonitas quando sabemos mais: nomes, histórias, manias, piadas internas. Responda a este e-mail com algumas linhas e a gente coloca nas estrofes.",
     cyala: "A música completa, com as estrofes da sua história, chega em até 24 horas após o pagamento.",
     samoPripev: "Este é só o refrão.",
     buton: "Quero a música inteira!",

@@ -49,6 +49,7 @@ export default {
     uvod: "Nous avons commencé. Voici le refrain, écoutez-le :",
     uvodStr: "Voici le refrain, écoutez-le :",
     pripev: "Refrain",
+    poveche: "Les chansons sont plus belles quand nous en savons plus : prénoms, anecdotes, habitudes, plaisanteries. Répondez à cet e-mail en quelques lignes et nous les glisserons dans les couplets.",
     cyala: "La chanson entière, avec les couplets tirés de votre histoire, sera chez vous dans les 24 heures après le paiement.",
     samoPripev: "Ce n’est que le refrain.",
     buton: "Chantons-la en entier !",

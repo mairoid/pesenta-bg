@@ -72,10 +72,10 @@
     var dataEl = document.getElementById("imen-data");
     var imenaEl = document.getElementById("imen-imena");
     var podarakEl = document.getElementById("imen-podarak");
-    var utreEl = document.getElementById("imen-utre");
+    var sledEl = document.getElementById("imen-sled");
 
     var dneshni = imenaZa(data, dnes.g, dnes.m, dnes.d);
-    if (h1) h1.insertAdjacentHTML("beforeend", '<span class="imen-h1-data">: ' + esc(red(dnes.m, dnes.d)) + "</span>");
+    if (h1) h1.insertAdjacentHTML("beforeend", '<span class="imen-h1-data">, ' + esc(red(dnes.m, dnes.d)) + "</span>");
 
     if (dneshni.length) {
       dataEl.textContent = red(dnes.m, dnes.d) + " — " + dneshni.map(function (p) { return p.praznik; }).join(", ");
@@ -85,33 +85,31 @@
       var str = dneshni.filter(function (p) { return p.stranica; })[0];
       podarakEl.innerHTML = esc(data.podarak) + (str ? ' За този ден има отделна страница: <a href="' + esc(str.stranica) + '">' + esc(str.praznik) + "</a>." : "");
     } else {
-      /* Днес няма — казваме кой е следващият, до 60 дни напред. */
-      var t = Date.UTC(dnes.g, dnes.m - 1, dnes.d), sledvasht = null;
-      for (var i = 1; i <= 60 && !sledvasht; i++) {
-        var u = new Date(t + i * 86400000), g2 = u.getUTCFullYear(), m2 = u.getUTCMonth() + 1, d2 = u.getUTCDate();
-        var s = imenaZa(data, g2, m2, d2);
-        if (s.length) sledvasht = { m: m2, d: d2, dni: i, p: s };
-      }
-      if (!sledvasht) return false;
-      dataEl.textContent = red(dnes.m, dnes.d) + " — днес няма голям имен ден.";
+      dataEl.textContent = "Днес, " + red(dnes.m, dnes.d) + ", няма голям имен ден.";
       imenaEl.innerHTML = "";
-      podarakEl.innerHTML = "Следващият е " + (sledvasht.dni === 1 ? "утре" : "след " + sledvasht.dni + " дни") + ", на " + esc(red(sledvasht.m, sledvasht.d)) + " — " +
-        sledvasht.p.map(function (p) { return esc(p.praznik) + ": " + p.imena.slice(0, 6).map(esc).join(", ") + (p.imena.length > 6 ? "…" : ""); }).join("; ") + ".";
+      podarakEl.textContent = "";
     }
 
-    /* Утре — един ред, само ако има. */
-    var tu = new Date(Date.UTC(dnes.g, dnes.m - 1, dnes.d) + 86400000);
-    var utre = imenaZa(data, tu.getUTCFullYear(), tu.getUTCMonth() + 1, tu.getUTCDate());
-    if (utreEl && utre.length && dneshni.length) {
-      utreEl.textContent = "Утре, " + red(tu.getUTCMonth() + 1, tu.getUTCDate()) + ": " + utre.map(function (p) { return p.praznik + " — " + p.imena.slice(0, 5).join(", ") + (p.imena.length > 5 ? "…" : ""); }).join("; ");
-      utreEl.hidden = false;
+    /* Следващите четири (22.12.2026): отговорът „а кога е следващият“ е на първия екран, до 60 дни напред. */
+    var t = Date.UTC(dnes.g, dnes.m - 1, dnes.d), redove = [];
+    for (var i = 1; i <= 60 && redove.length < 4; i++) {
+      var u = new Date(t + i * 86400000), m2 = u.getUTCMonth() + 1, d2 = u.getUTCDate();
+      var s = imenaZa(data, u.getUTCFullYear(), m2, d2);
+      if (!s.length) continue;
+      redove.push("<li><strong>" + esc(red(m2, d2)) + "</strong> <span>" + (i === 1 ? "утре" : "след " + i + " дни") + "</span><br>" +
+        s.map(function (p) {
+          return (p.stranica ? '<a href="' + esc(p.stranica) + '">' + esc(p.praznik) + "</a>" : esc(p.praznik)) + ": " +
+            p.imena.slice(0, 8).map(esc).join(", ") + (p.imena.length > 8 ? "…" : "");
+        }).join("; ") + "</li>");
     }
+    if (sledEl) sledEl.innerHTML = redove.join("");
+    if (!dneshni.length && !redove.length) return false;
     box.hidden = false;
     return true;
   }
 
   fetch(SRC, { cache: "no-cache" })
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(function (data) { if (!data || !data.fiksirani || !data.podvizhni) throw new Error("данни"); pokaji(data); })
-    .catch(function () { /* секцията остава скрита; календарът долу е статичен */ });
+    .then(function (data) { if (!data || !data.fiksirani || !data.podvizhni) throw new Error("данни"); if (!pokaji(data)) throw new Error("празно"); })
+    .catch(function () { box.style.display = "none"; /* секцията остава скрита; календарът долу е статичен */ });
 })();

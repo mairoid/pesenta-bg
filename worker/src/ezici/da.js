@@ -49,6 +49,7 @@ export default {
     uvod: "Vi er gået i gang. Her er omkvædet – lyt med:",
     uvodStr: "Her er omkvædet – lyt med:",
     pripev: "Omkvæd",
+    poveche: "Sange bliver smukkest, når vi ved mere: navne, historier, vaner, interne jokes. Svar på denne mail med et par linjer, så fletter vi dem ind i versene.",
     cyala: "Hele sangen, med vers ud fra din historie, har du senest 24 timer efter betaling.",
     samoPripev: "Det her er kun omkvædet.",
     buton: "Lad os synge den færdig!",

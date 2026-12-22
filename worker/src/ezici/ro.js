@@ -50,6 +50,7 @@ export default {
     uvod: "Am început. Iată refrenul – ascultați-l:",
     uvodStr: "Iată refrenul – ascultați-l:",
     pripev: "Refren",
+    poveche: "Cântecele ies cel mai frumos când știm mai multe: nume, întâmplări, obiceiuri, glume. Răspundeți la acest e-mail cu câteva rânduri și le punem în strofe.",
     cyala: "Cântecul întreg, cu strofele din povestea dumneavoastră, ajunge la dumneavoastră în cel mult 24 de ore de la plată.",
     samoPripev: "Acesta este doar refrenul.",
     buton: "Să-l cântăm tot!",

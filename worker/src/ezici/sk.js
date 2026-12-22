@@ -49,6 +49,7 @@ export default {
     uvod: "Začali sme. Tu je refrén – pustite si ho:",
     uvodStr: "Tu je refrén – pustite si ho:",
     pripev: "Refrén",
+    poveche: "Piesne sú najkrajšie, keď vieme viac: mená, príhody, zvyky, vaše vtipy. Odpovedzte na tento e-mail pár riadkami a my ich vpletieme do slôh.",
     cyala: "Celú pieseň, so slohami z vášho príbehu, budete mať do 24 hodín od zaplatenia.",
     samoPripev: "Toto je len refrén.",
     buton: "Poďme si ju zaspievať celú!",

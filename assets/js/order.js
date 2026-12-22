@@ -449,12 +449,12 @@
     });
   }
   function razkazGreshka(zaOtkas) {
-    /* само глас без текст стига за поръчка (слушаме го), но не и за откъса — него го прави автоматът */
-    var lipsva = zaOtkas ? !!razkazKraj && val("story").length < 20 : bezRazkaz() && !razkazNapomnen;
-    if (!lipsva) return null;
-    if (!zaOtkas) razkazNapomnen = true;
+    /* 22.12.2026, Мирослав: късият разказ не спира и откъса. Напомняме веднъж, второто натискане минава;
+       в писмото с откъса пише, че с повече подробности песента става по-хубава. */
+    if (!bezRazkaz() || razkazNapomnen) return null;
+    razkazNapomnen = true;
     razkazKraj.hidden = false;
-    return { msg: zaOtkas ? t2("Напиши поне едно изречение за човека, за да има какво да изпеем.", "Write at least one sentence about them, so we have something to sing about.")
+    return { msg: zaOtkas ? t2("Песните стават най-хубави с повече подробности. Добави изречение-две или натисни пак за откъса.", "Songs turn out best with more detail. Add a sentence or two, or tap again for the sample.")
                           : t2("Напиши поне едно изречение за човека. Ако предпочиташ да ни го пратиш после, натисни пак „Плати“.", "Write at least one sentence about them. If you'd rather send it later, tap the payment button again."), field: "story-kraj" };
   }
 

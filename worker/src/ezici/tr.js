@@ -54,6 +54,7 @@ export default {
     uvod: "Çalışmaya başladık. İşte nakarat, dinleyin:",
     uvodStr: "İşte nakarat, dinleyin:",
     pripev: "Nakarat",
+    poveche: "Ne kadar çok şey bilirsek şarkı o kadar güzel olur: isimler, anılar, alışkanlıklar, aranızdaki şakalar. Bu e-postayı birkaç satırla yanıtlayın, onları kıtalara işleyelim.",
     cyala: "Hikâyenizden yazılan kıtalarıyla şarkının tamamı, ödemeden sonra 24 saat içinde sizde olur.",
     samoPripev: "Bu yalnızca nakarat.",
     buton: "Tamamını söyleyelim!",

@@ -50,6 +50,7 @@ export default {
     uvod: "Zaczęliśmy. Oto refren – proszę posłuchać:",
     uvodStr: "Oto refren – proszę posłuchać:",
     pripev: "Refren",
+    poveche: "Piosenki wychodzą najpiękniej, gdy wiemy więcej: imiona, historie, zwyczaje, wspólne żarty. Wystarczy odpowiedzieć na tę wiadomość kilkoma zdaniami, a wpleciemy je w zwrotki.",
     cyala: "Cała piosenka, ze zwrotkami z Państwa historii, będzie u Państwa w ciągu 24 godzin od zapłaty.",
     samoPripev: "To tylko refren.",
     buton: "Zaśpiewajmy ją całą!",
