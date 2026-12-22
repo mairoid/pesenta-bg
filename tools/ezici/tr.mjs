@@ -33,7 +33,7 @@ export default ({ MEIL, VR }) => ({
   js: { razkaz: "Lütfen birkaç cümle yazın: Şarkı kimin için, neyi kutluyorsunuz?", email: "Lütfen e-posta adresini kontrol edin: Şarkıyı oraya göndereceğiz.", saglasie: "Ödemeye geçmek için lütfen koşulları onaylayın.", mrezha: "Hikâyeniz gönderilemedi. Yazdıklarınız formda duruyor. Lütfen tekrar deneyin veya sales@pesenta.bg adresine yazın.", otvaryam: "Ödeme sayfası açılıyor…", prashtam: "Gönderiliyor…" },
   primerKicker: "Örnek", primerH2: "Bir nakarat böyle duyulur",
   primerP: "Nihat Baba’yı ve hikâyesini bu örnek için uydurduk. Sizin şarkınızda sizin isimleriniz ve sizin hikâyeniz olacak.",
-  pesenIme: "Doldur Çayı, Nihat Baba", pesenPod: "60. yaş günü · bağlamalı, klarnetli Türkçe pop", pesenVreme: "0:15", pusni: "“Doldur Çayı, Nihat Baba” şarkısından bir bölüm dinle",
+  pesenIme: "Doldur Çayı, Nihat Baba", pesenPod: "60. yaş günü · bağlamalı, klarnetli Türkçe pop", pesenVreme: "0:14", pusni: "“Doldur Çayı, Nihat Baba” şarkısından bir bölüm dinle",
   audio: "tr-nihat-baba.mp3",
   stihoveZag: "Nakarat", stihove: ["Doldur çayı, Nihat Baba,", "bugün altmış yaşındasın!", "Zarlar küsse ne çıkar ki,", "soframızın başındasın!"],
   ot: "Bu hikâyeden doğdu", otTekst: "“Babam Nihat 60 yaşına basıyor. Eskişehir’de oturuyor, mahallede herkes ona Nihat Baba der. Çayı kimseye demletmez. Tavlada yenilince suçu zara atar. Tatile gideceksek sabahın dördünde kornaya basar, trafik başlamadan çıkalım diye. Televizyon karşısında uyur ama kumandayı alınca ‘İzliyorum!’ der. Birimizin başı sıkışsa hiç sormaz, arabaya atlayıp gelir.”",

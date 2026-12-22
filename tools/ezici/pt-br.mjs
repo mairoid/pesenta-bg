@@ -33,7 +33,7 @@ export default ({ MEIL, VR }) => ({
   js: { razkaz: "Escreva algumas frases: para quem é a música e o que vocês vão comemorar?", email: "Confira o e-mail, por favor: é para lá que a música vai.", saglasie: "Para ir ao pagamento, aceite os termos, por favor.", mrezha: "Não conseguimos enviar sua história. O texto continua no formulário. Tente de novo ou escreva para sales@pesenta.bg.", otvaryam: "Abrindo o pagamento…", prashtam: "Enviando…" },
   primerKicker: "Exemplo", primerH2: "Um refrão fica assim",
   primerP: "A Dona Cida e a história dela foram inventadas para este exemplo. Na sua música entram os seus nomes e a sua história.",
-  pesenIme: "Dona Cida Sessentou", pesenPod: "60 anos · sertanejo com viola e sanfona", pesenVreme: "0:15", pusni: "Ouvir um trecho de “Dona Cida Sessentou”",
+  pesenIme: "Dona Cida Sessentou", pesenPod: "60 anos · sertanejo com viola e sanfona", pesenVreme: "0:14", pusni: "Ouvir um trecho de “Dona Cida Sessentou”",
   audio: "ptbr-dona-cida.mp3",
   stihoveZag: "Refrão", stihove: ["Parabéns, ô Dona Cida,", "sessentou, mas nem parece!", "Hoje quem passa o café", "é a gente, e te agradece!"],
   ot: "Nasceu desta história", otTekst: "“Minha mãe, a Dona Cida, faz 60 anos. Mora em Uberlândia e passa café antes de o galo cantar. Quem vai lá só dar um oi sai com bolo. Ela diz ‘tô chegando’ e ainda nem escolheu a blusa. Procura os óculos que estão na testa e a culpa é nossa. Já costurou, numa noite só, a roupa de caipira dos três filhos para a festa junina. Canta alto na cozinha, erra a letra e jura que está certa. E, se um de nós chega tarde, a luz da entrada está sempre acesa.”",
