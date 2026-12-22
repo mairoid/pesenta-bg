@@ -79,6 +79,8 @@ window.PESENTA_PAYMENTS = {
      цената с отстъпката и подава кода на Stripe (prefilled_promo_code). Самата отстъпка я
      прави Stripe: кодът трябва да съществува и там, със същия процент. */
   promos: { "PESEN10": 10, "PRIYATELI20": 20, "KOLEDA50": 50 },
+  /* Кои от тях важат и за песен с видео (22.12.2026). Копие на PROMOS_VIDEO в order.js. */
+  promosVideo: ["PRIYATELI20"],
 
   /* Показни данни за страницата за плащане */
   plans: {

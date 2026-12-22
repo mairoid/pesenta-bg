@@ -68,12 +68,12 @@
     if (promoVazhi()) st -= Math.round(st * promoKod.pct / 100);
     return (st / 100).toFixed(2).replace(".", ",");
   }
-  /* Купоните в Stripe са вързани само за продукта „Песен по поръчка“. Проверено на
-     касата на 04.12.2026: с видеото (24,90 €) и двата кода НЕ се прилагат. Затова с
-     отметката за видео отстъпка не се обещава и кодът не тръгва към касата. Добавят ли
-     се купоните и към продукта с видеото в Stripe — това условие отпада (и в order.js,
-     и в plati.html). */
-  function promoVazhi() { return !!promoKod && !sasVideo(); }
+  /* PESEN10 в Stripe е само за „Песен по поръчка“: с отметката за видео отстъпка не се
+     обещава и кодът не тръгва към касата. PRIYATELI20 важи и с видеото (22.12.2026) —
+     списъкът е promosVideo в payments.js. */
+  function promoVazhi() {
+    return !!promoKod && (!sasVideo() || (videoCfg.promosVideo || []).indexOf(promoKod.kod) !== -1);
+  }
   function sendEtiket() { return SEND_TEXT.replace("19,90", cenaTekst()); }
   function promoOsvezhi() {
     if (!promoKod) return;
