@@ -32,9 +32,13 @@ import qrcode from "./qrcode.cjs";
 import { ADMIN_HTML } from "./admin.js";
 import { renderKartichka, renderPesenChaka } from "./kartichka.js";
 import {
-  REF_RE as VCH_RE, generirajKod, normKod, vLimita, chetiTelo, vjson, esc,
+  REF_RE as VCH_RE, generirajKod, normKod, vLimita, ipHash, broyach, chetiTelo, vjson, esc,
   handleVaucherNov, handleVaucherProverka, noviRef, vaucherBlokHtml
 } from "./vaucher.js";
+import {
+  tavanBrif, bezPoslednitsi, platenaLi, imeylOt, poletaOt, edinSmisal, reshiPrezapis, parvaMrezha, pomniMrezha,
+  vIstoriya, izvestiZaVtori, mnogoChuzhdi, izberiBrif, seriyaImaVeche, napomnyaniaDnes, NAP_NA_DEN
+} from "./brif.js";
 import { handleSnimki, handleSnimkiPregled } from "./snimki.js";
 import { handleOtkaz, otkazCron } from "./otkaz.js";
 import { handleMagnit } from "./magnit.js";
@@ -191,7 +195,9 @@ export default {
    Всяко решение (пратено или защо не) се пише в napomnyania (първото) и
    napomnyania2 (второто), за да не се гледа втори път. Пропуска: без имейл, наш
    адрес, платил с друга поръчка след брифа, мина ли датата на повода. Ред в
-   napomnyania с ok = 0 значи „на тази поръчка не се пише“ — и второ няма. */
+   napomnyania с ok = 0 значи „на тази поръчка не се пише“ — и второ няма.
+   22.12.2026 (одит П2): една серия на имейл за NAP_DNI дни, колкото и поръчки да е започнал,
+   и до NAP_NA_DEN писма на ден общо. Числата са в brif.js. */
 const VATRESHNI = /@(russev\.net|pesenta\.bg|energieausweis-shop\.at)$/i;
 
 /* Адреси, на които не пишем напомняния (22.12.2026, по решение на Мирослав). Списъкът е
@@ -254,22 +260,26 @@ export async function napomniNeplateni(env, sega) {
   const otkade = ` FROM briefs b LEFT JOIN napomnyania n ON n.order_no = b.order_no`;
   const kade = ` WHERE b.created_at >= ?
        AND NOT EXISTS (SELECT 1 FROM sales s WHERE s.order_no = b.order_no)`;
+  /* Първите писма преди вторите (заради дневния таван), после най-новата поръчка: от две на
+     един човек напомняме за последната. */
+  const red = " ORDER BY (n.order_no IS NULL) DESC, b.created_at DESC";
   let redove;
   let imaVtoraTablica = true;
   try {
     redove = (await env.DB.prepare(osnova + `, n2.order_no AS vtoro` + otkade +
       ` LEFT JOIN napomnyania2 n2 ON n2.order_no = b.order_no` + kade +
-      ` AND NOT EXISTS (SELECT 1 FROM vaucheri v WHERE v.izpolzvan_order = b.order_no)`
+      ` AND NOT EXISTS (SELECT 1 FROM vaucheri v WHERE v.izpolzvan_order = b.order_no)` + red
     ).bind(ot).all()).results || [];
   } catch (e) {
     /* База преди миграцията (без napomnyania2 или vaucheri): само първото писмо. */
     if (!/no such table/i.test(String(e && e.message || e))) throw e;
     imaVtoraTablica = false;
-    redove = (await env.DB.prepare(osnova + otkade + kade).bind(ot).all()).results || [];
+    redove = (await env.DB.prepare(osnova + otkade + kade + red).bind(ot).all()).results || [];
   }
 
   let prateni = 0;
   let pregledani = 0;
+  const dnes = redove.length ? await napomnyaniaDnes(env.DB, sega) : 0;
   for (const r of redove) {
     if (r.parvo && Number(r.parvo_ok) !== 1) continue;
     const koe = koeNapomnyane(r.created_at, sega, r.parvo ? r.parvo_at : null, !imaVtoraTablica || !!r.vtoro);
@@ -286,6 +296,18 @@ export async function napomniNeplateni(env, sega) {
     else if (await env.DB.prepare("SELECT 1 FROM sales WHERE lower(customer_email) = ? AND created_at >= ?")
       .bind(email, r.created_at).first()) prichina = "платил с друга поръчка";
     else if (/^\d{4}-\d{2}-\d{2}$/.test(String(p.event_date || "")) && p.event_date < sofiaParts(sega).date) prichina = "поводът мина";
+    else if (await seriyaImaVeche(env.DB, koe === 2, email, r.order_no, sega)) prichina = "писано му е за друга поръчка";
+
+    /* Дневният таван: спираме БЕЗ да записваме решение — останалите тръгват на следващия ден,
+       ако още са в срок. Едно известие на ден, за да се види, че е стигнат. */
+    if (!prichina && dnes + prateni >= NAP_NA_DEN) {
+      if ((await broyach(env.DB, "napomnyania:tavan", sega.toISOString().slice(0, 10))) === 1) {
+        await pratiVatreshno(env, "[ПРОВЕРИ] Напомнянията стигнаха тавана от " + NAP_NA_DEN + " на ден",
+          "<p>Днес са пратени " + (dnes + prateni) + " напомняния за неплатени поръчки. Повече не тръгват до утре. " +
+          "Ако поръчките са истински, вдигни NAP_NA_DEN в worker/src/brif.js; ако са измислени — виж таблицата briefs.</p>").catch(() => {});
+      }
+      break;
+    }
 
     const rez = prichina ? { ok: false, error: prichina } : await pratiNapomnyane(env, r, p, email, sega, koe);
     await env.DB.prepare("INSERT OR IGNORE INTO " + (koe === 2 ? "napomnyania2" : "napomnyania") +
@@ -300,7 +322,8 @@ export async function napomniNeplateni(env, sega) {
    и прилича на име — не адрес, не връзка, не цяло изречение. */
 export function napomnyaneZaKogo(p) {
   const s = String((p && p.recipient) || "").replace(/\s+/g, " ").trim();
-  if (!s || s.length > 40 || /[@<>\/\\]|https?:|www\./i.test(s)) return "";
+  /* „nyakoy.com“ без схема пощите сами правят на връзка (22.12.2026). */
+  if (!s || s.length > 40 || /[@<>\/\\]|https?:|www\.|[a-z0-9-]\.[a-z]{2,}/i.test(s)) return "";
   return s;
 }
 
@@ -308,7 +331,7 @@ export function napomnyaneZaKogo(p) {
    ако формата го е пратила. Само ако прилича на име; взима се първата дума. */
 export function napomnyaneIme(p) {
   const s = String((p && (p.ime || p.name)) || "").replace(/\s+/g, " ").trim();
-  if (!s || s.length > 60 || /[@<>\/\\0-9]|https?:|www\./i.test(s)) return "";
+  if (!s || s.length > 60 || /[@<>\/\\0-9]|https?:|www\.|[a-z-]\.[a-z]{2,}/i.test(s)) return "";
   const parvo = s.split(" ")[0];
   if (parvo.length < 2 || parvo.length > 24) return "";
   return parvo;
@@ -667,6 +690,7 @@ async function recordSale(env, event, ctx) {
     await zadachaVaucherPismo(env, ctx, v);
     return;
   }
+  const vtoriRazkaz = samoVideo ? "" : await izberiBrif(env.DB, orderNo, s.customer_details && s.customer_details.email, new Date().toISOString());
   await insSale.run();
 
   /* Връчването е след записа, не преди: документът трябва да съществува,
@@ -701,6 +725,7 @@ async function recordSale(env, event, ctx) {
     express: isExpress, payment_intent: s.payment_intent,
     video: saVideo ? "ДА — песен + видео" : samoVideo ? "ДА — доплатено след песента" : "не",
     vch_po_druga_vrazka: vchPoDrugaVrazka,
+    vtori_razkaz: vtoriRazkaz,
     beleshka: sent
   });
 }
@@ -848,8 +873,10 @@ async function nextDocNumber(env) {
    Тук записът е наш и не зависи от трета страна.
 
    Ендпойнтът е публичен по необходимост: вика го браузърът на клиента.
-   Затова има три ограничения — размер, формат на номера и презапис вместо
-   натрупване. Стойността му за спамър е нулева, а щетата е ограничена.
+   Затова има ограничения — размер, формат на номера, таван на новите номера и
+   (22.12.2026) кой може да презапише вече записан разказ. Правилата и числата
+   са в brif.js. Нито едно не връща грешка на клиента: формите на чуждите езици
+   не пускат към касата, ако /brief не отговори с 200.
 
    Тялото е text/plain, а не application/json: sendBeacon с JSON тип би
    поискал preflight, а sendBeacon не може да го направи. Затова четем
@@ -872,22 +899,63 @@ async function handleBrief(request, env, ctx) {
      и после — при натиснат бутон — я презаписва със същия номер. Затова известията са две:
      „Започната поръчка“ при първия запис и „Тръгна към касата“, когато започнатата бъде
      изпратена. Третото (платена) идва от Stripe, както досега. */
-  const star = await env.DB.prepare("SELECT vid FROM briefs WHERE order_no = ?").bind(orderNo).first();
+  const db = env.DB, sega = new Date().toISOString();
+  const star = await db.prepare("SELECT vid, povod, stilove, ezik, razkaz, poleta FROM briefs WHERE order_no = ?").bind(orderNo).first();
   const nov = !star;
   const zapochnata = /започната/.test(String((telo && telo.vid) || ""));
   const dovarshena = !!star && /започната/.test(String(star.vid || "")) && !zapochnata;
 
+  /* 22.12.2026 (П2, П3). Бриф за ПЛАТЕНА поръчка без разказ минава винаги и не се брои:
+     webhook-ът на Stripe може да изпревари брифа. */
+  const { platena, kupuvach } = await platenaLi(db, orderNo);
+  const mrezha = await ipHash(request, env);
+  const [vid, povod, stilove, ezik, razkaz, poleta] = briefPoleta(telo);
+  const novRed = { vid, povod, stilove, ezik, razkaz, poleta };
+  let nad = "";
+  if (nov) {
+    if (!platena) nad = await tavanBrif(db, mrezha, sega);
+  } else {
+    const reshenie = reshiPrezapis(star, telo, Object.assign({ platena, kupuvach, mrezha }, await parvaMrezha(db, orderNo)));
+    if (reshenie === "nishto") return json({ ok: true });
+    if (reshenie !== "prezapis") {
+      await vtoriBrif(env, ctx, telo, novRed, reshenie, mrezha, sega);
+      return json({ ok: true });
+    }
+    if (!edinSmisal(poletaOt(star.poleta), telo)) await vIstoriya(db, orderNo, "prezapisan", star, sega);
+  }
+
   /* ON CONFLICT, защото клиентът може да прати два пъти — при повторен
      опит или при два отворени раздела. По-новото печели. */
-  await env.DB.prepare(
+  const zapis = await db.prepare(
     `INSERT INTO briefs (order_no, created_at, vid, povod, stilove, ezik, razkaz, poleta)
      VALUES (?,?,?,?,?,?,?,?)
      ON CONFLICT(order_no) DO UPDATE SET ` + BRIEF_UPSERT + `
-     WHERE NOT (excluded.vid LIKE '%започната%' AND briefs.vid NOT LIKE '%започната%')`
-  /* WHERE: закъсняла „започната“ заявка не презаписва вече изпратена поръчка със същия номер. */
-  ).bind(orderNo, new Date().toISOString(), ...briefPoleta(telo)).run();
+     WHERE NOT (excluded.vid LIKE '%започната%' AND briefs.vid NOT LIKE '%започната%')
+       AND (? = 1 OR NOT EXISTS (SELECT 1 FROM sales WHERE sales.order_no = briefs.order_no))`
+  /* WHERE: закъсняла „започната“ заявка не презаписва вече изпратена поръчка със същия номер;
+     платена в същия миг (между проверката горе и записа) — също не. */
+  ).bind(orderNo, sega, vid, povod, stilove, ezik, razkaz, poleta, platena ? 1 : 0).run();
+  if (star && zapis && !promeni(zapis)) {
+    await vtoriBrif(env, ctx, telo, novRed, "platena", mrezha, sega);
+    return json({ ok: true });
+  }
+  if (nov) await pomniMrezha(db, orderNo, mrezha, sega);
 
-  if (nov || dovarshena) {
+  /* Над тавана: записано е и клиентът продължава, но без напомняния, демо и писмо за всеки ред.
+     Едно известие на ден, че таванът е стигнат. */
+  if (nad) {
+    await bezPoslednitsi(db, orderNo, imeylOt(telo), sega);
+    if ((await broyach(db, "brif:tavan", sega.slice(0, 10))) === 1) {
+      vavFon(ctx, pratiVatreshno(env, "[ПРОВЕРИ] Необичайно много нови поръчки — таванът е стигнат",
+        "<p>" + (nad === "mrezha" ? "От една мрежа дойдоха твърде много нови поръчки за час." : "Днес новите поръчки минаха общия таван.") +
+        " Първата над него е <strong>" + orderNo + "</strong>. Записват се всички и плащането работи, но за тези над тавана " +
+        "няма напомняния, автоматично демо и писмо до нас. Днес повече няма да пиша за това. " +
+        "Числата са в worker/src/brif.js.</p>"));
+    }
+    return json({ ok: true });
+  }
+
+  if (nov || dovarshena || platena) {
     const zaglavie = dovarshena ? "Тръгна към касата — " : (zapochnata ? "Започната поръчка, не е натиснал бутона — " : "Разказ за песен — ");
     const izv = pratiVatreshno(env, zaglavie + orderNo + (String(telo.razkaz || "").trim() ? "" : " [БЕЗ РАЗКАЗ]"), brifIzvestieHtml(telo))
       .then(function (r) { if (!r || !r.ok) console.log("brif-izvestie не тръгна", orderNo, r && r.error); return r; })
@@ -896,6 +964,23 @@ async function handleBrief(request, env, ctx) {
   }
 
   return json({ ok: true });
+}
+
+const vavFon = (ctx, p) => { const q = Promise.resolve(p).catch(() => {}); if (ctx && ctx.waitUntil) ctx.waitUntil(q); };
+
+/* Втори разказ, който НЕ отива на мястото на първия: платена поръчка или чужд имейл.
+   Може да е истинска поправка от клиента — затова се пази и идва при нас цял. */
+async function vtoriBrif(env, ctx, telo, novRed, prichina, mrezha, sega) {
+  const orderNo = String(telo.order_no);
+  if (await mnogoChuzhdi(env.DB, mrezha, sega)) { console.log("втори разказ — над тавана за мрежа, не е запазен", orderNo); return; }
+  await vIstoriya(env.DB, orderNo, prichina, novRed, sega);
+  if (!(await izvestiZaVtori(env.DB, orderNo, sega))) return;
+  const pl = prichina === "platena";
+  vavFon(ctx, pratiVatreshno(env, "[ПРОВЕРИ] Втори разказ за " + (pl ? "ПЛАТЕНА поръчка " : "поръчка ") + orderNo,
+    '<p style="background:#FEF5E7;border-left:4px solid #B9770E;padding:10px 14px;font:14px sans-serif"><strong>' +
+    (pl ? "Поръчката вече е платена, а за нея дойде друг разказ." : "За тази поръчка дойде разказ с ДРУГ имейл.") +
+    "</strong> В базата остава първият; този е долу и в таблица brif_istoriya. Ако имейлът е на клиента, вероятно е поправка — " +
+    "питай го, преди да пишеш песента. Ако е непознат, не го ползвай.</p>" + brifIzvestieHtml(telo)));
 }
 
 /* Общото между /brief и осребряването на ваучер: кои колони и колко дълги. */
@@ -1053,29 +1138,45 @@ async function handleBeleshkaLink(request, env) {
   }
 
   const sale = await env.DB.prepare(
-    "SELECT order_no, doc_n FROM sales WHERE stripe_event_key = ?"
+    "SELECT order_no, doc_n, customer_email FROM sales WHERE stripe_event_key = ?"
   ).bind("cs:" + sid).first();
 
   if (!sale) return cors(json({ ready: false }));
 
-  const url = await beleshkaUrl(env, sale.order_no);
+  const url = await beleshkaUrl(env, sale);
   /* Продажбата съществува, но липсва настройка за линка. Не лъжем клиента
      с „готово" — страницата ще му каже, че документът идва по имейл. */
   if (!url) return cors(json({ ready: false, reason: "линкът не е конфигуриран" }));
 
   /* pesen: адресът, към който сочи QR-ът на картичката — за проверка и за
      админ панела; сесията на Stripe е тайната, която го пази. */
+  const negova = await negovaPoruchka(env, sale);
   return cors(json({ ready: true, doc_n: padDoc(sale.doc_n), url: url,
-                     kartichka: await kartichkaUrl(env, sale.order_no),
-                     pesen: await pesenUrl(env, sale.order_no) }));
+                     kartichka: negova ? await kartichkaUrl(env, sale.order_no) : null,
+                     pesen: negova ? await pesenUrl(env, sale.order_no) : null }));
+}
+
+/* Картичката и чакалнята са към ПОРЪЧКАТА, не към документа: носят името на получателя и
+   водят към песента. Номерът се дава от адреса на касата, тоест човек може да плати с чужд
+   номер. Затова ги получава само този, преди когото друг не е плащал същия номер
+   (22.12.2026). Доплатено видео със същия имейл минава. */
+async function negovaPoruchka(env, sale) {
+  try {
+    return !(await env.DB.prepare(
+      "SELECT 1 FROM sales WHERE order_no = ? AND doc_n < ? AND lower(COALESCE(customer_email,'')) <> lower(?) LIMIT 1"
+    ).bind(sale.order_no, sale.doc_n, sale.customer_email || "").first());
+  } catch (e) { return true; }
 }
 
 /* Връща null, ако липсва нещо от нужното, вместо адрес, който после ще
    даде 500. По-добре клиентът да не види линк, отколкото да види счупен. */
-async function beleshkaUrl(env, orderNo) {
+/* 22.12.2026 (П5): връзката сочи ЕДИН документ (d) и подписът го включва. Преди сочеше само
+   поръчката, а едно order_no може да има повече от една продажба — и чужд, платил с твоя
+   номер, отваряше твоя документ. */
+async function beleshkaUrl(env, sale) {
   if (!env.AUDIT_TOKEN || !env.PUBLIC_BASE) return null;
-  return env.PUBLIC_BASE + "/beleshka/" + encodeURIComponent(orderNo) +
-         "?t=" + (await beleshkaToken(orderNo, env.AUDIT_TOKEN));
+  return env.PUBLIC_BASE + "/beleshka/" + encodeURIComponent(sale.order_no) +
+         "?t=" + (await beleshkaDokToken(sale.order_no, sale.doc_n, env.AUDIT_TOKEN)) + "&d=" + sale.doc_n;
 }
 
 /* ============ Картичката „песента пътува“ (11.09.2026) ============ */
@@ -1194,9 +1295,9 @@ async function sendBeleshkaEmail(env, sale) {
   if (!env.BREVO_API_KEY) return { ok: false, error: "BREVO_API_KEY не е зададен" };
   if (!sale.customer_email) return { ok: false, error: "клиентът няма имейл в Stripe" };
 
-  const url = await beleshkaUrl(env, sale.order_no);
+  const url = await beleshkaUrl(env, sale);
   if (!url) return { ok: false, error: "липсва AUDIT_TOKEN или PUBLIC_BASE — линкът не може да се подпише" };
-  const kart = await kartichkaUrl(env, sale.order_no);
+  const kart = (await negovaPoruchka(env, sale)) ? await kartichkaUrl(env, sale.order_no) : null;
 
   const m = beleshkaPismo(sale, url, kart);
   const body = {
@@ -1324,6 +1425,13 @@ export async function notifyVatreshno(env, n) {
         trevogi += "<p style=\"font:14px/1.6 sans-serif;background:#F6F5FA;border-left:3px solid #D2577F;" +
           "padding:12px 16px;white-space:pre-wrap\">" + xmlEscape(String(v.poslanie)) + "</p>";
       }
+    }
+
+    if (n.vtori_razkaz) {
+      trevogi += "<p style=\"background:#FEF5E7;border-left:4px solid #B9770E;padding:10px 14px\">" +
+        "<strong>Под този номер има два разказа от различни хора.</strong> " + (n.vtori_razkaz === "smenen"
+          ? "Долу е този с имейла от плащането. Другият е в таблица brif_istoriya."
+          : "Имейлът от плащането не показва кой е на платилия. Долу е първият, другият дойде с писмо „Втори разказ“ — питай клиента, преди да пишеш песента.") + "</p>";
     }
 
     if (n.vch_po_druga_vrazka) {
@@ -1540,7 +1648,7 @@ async function sendVaucherEmail(env, sale, v) {
   if (!sale) return { ok: false, error: "няма продажба за този ваучер" };
   const to = sale.customer_email || v.email;
   if (!to) return { ok: false, error: "клиентът няма имейл" };
-  const belUrl = await beleshkaUrl(env, sale.order_no);
+  const belUrl = await beleshkaUrl(env, sale);
   if (!belUrl) return { ok: false, error: "липсва AUDIT_TOKEN или PUBLIC_BASE — линкът не може да се подпише" };
   const pdfUrl = await vaucherPdfUrl(env, v.ref);
   const osnova = {
@@ -1610,6 +1718,16 @@ async function handleVaucherIzpolzvai(request, env, ctx) {
   const kn = normKod(telo.kod);
   if (kn.length < 8) return vjson({ ok: false, prichina: "nyama" }, 409);
 
+  /* 22.12.2026 (П3): номер, който вече е платен или осребрен с ДРУГ код, не се пипа. Кодът
+     остава активен, а формата дава нов номер при следващото натискане. */
+  let predishen = null;
+  try {
+    if (await env.DB.prepare(
+      "SELECT 1 FROM sales WHERE order_no = ? UNION ALL SELECT 1 FROM vaucheri WHERE izpolzvan_order = ? AND kod_norm <> ? LIMIT 1"
+    ).bind(orderNo, orderNo, kn).first()) return vjson({ ok: false, prichina: "zaet_nomer" }, 409);
+    predishen = await env.DB.prepare("SELECT vid, povod, stilove, ezik, razkaz, poleta FROM briefs WHERE order_no = ?").bind(orderNo).first();
+  } catch (e) { /* проверката не спира осребряването */ }
+
   const sega = new Date().toISOString();
   const brief = Object.assign({}, telo.brief, { order_no: orderNo, vaucher: String(telo.kod).toUpperCase().slice(0, 40) });
   const rez = await env.DB.batch([
@@ -1626,6 +1744,7 @@ async function handleVaucherIzpolzvai(request, env, ctx) {
 
   const v = await env.DB.prepare("SELECT * FROM vaucheri WHERE kod_norm = ?").bind(kn).first();
   if (promeni(rez[0]) === 1 && v) {
+    if (predishen && !edinSmisal(poletaOt(predishen.poleta), brief)) await vIstoriya(env.DB, orderNo, "vaucher", predishen, sega);
     const p = notifyOsrebren(env, v, orderNo).catch(() => {});
     if (ctx && typeof ctx.waitUntil === "function") ctx.waitUntil(p); else await p;
     return vjson({ ok: true });
@@ -1728,6 +1847,9 @@ export async function vaucherCron(env, sega) {
   const iztriti = promeni(await env.DB.prepare("DELETE FROM vaucheri WHERE status = 'chaka' AND created_at < ?").bind(predi30).run());
   await env.DB.prepare("DELETE FROM vaucher_opiti WHERE chas < ?")
     .bind(new Date(sega.getTime() - 86400e3).toISOString().slice(0, 13)).run();
+  try {
+    await env.DB.prepare("DELETE FROM brif_mrezha WHERE created_at < ?").bind(new Date(sega.getTime() - 7 * 86400e3).toISOString()).run();
+  } catch (e) { /* преди миграцията от 22.12.2026 */ }
   return { pregledani: redove.length, prateni: prateni, iztriti: iztriti };
 }
 
@@ -1920,18 +2042,28 @@ export async function signedToken(prefix, orderNo, secret) {
 }
 /* Три различни префикса: линкът към бележката не отваря картичката и обратно. */
 export const beleshkaToken = (orderNo, secret) => signedToken("beleshka", orderNo, secret);
+export const beleshkaDokToken = (orderNo, docN, secret) => signedToken("beleshka-dok", orderNo + ":" + docN, secret);
 export const kartichkaToken = (orderNo, secret) => signedToken("kartichka", orderNo, secret);
 export const pesenToken = (orderNo, secret) => signedToken("pesen", orderNo, secret);
 
 async function handleBeleshka(request, env, orderNo) {
   if (!env.AUDIT_TOKEN) return new Response("AUDIT_TOKEN не е зададен", { status: 500 });
 
-  const given = new URL(request.url).searchParams.get("t") || "";
-  const want = await beleshkaToken(orderNo, env.AUDIT_TOKEN);
-  if (!timingSafeEqual(given, want)) return new Response("Забранено", { status: 403 });
-
-  const sale = await env.DB.prepare("SELECT * FROM sales WHERE order_no = ?")
-    .bind(orderNo).first();
+  const q = new URL(request.url).searchParams;
+  const given = q.get("t") || "", d = q.get("d");
+  let sale;
+  if (d !== null) {
+    /* Нова връзка (22.12.2026): точно този документ. Чужд или сменен номер → 404. */
+    if (!/^[0-9]{1,10}$/.test(d) || !timingSafeEqual(given, await beleshkaDokToken(orderNo, d, env.AUDIT_TOKEN))) {
+      return new Response("Няма такъв документ", { status: 404 });
+    }
+    sale = await env.DB.prepare("SELECT * FROM sales WHERE order_no = ? AND doc_n = ?").bind(orderNo, Number(d)).first();
+  } else {
+    /* Стара връзка, вече при клиента: подписът е само за поръчката. Отваря първия документ по
+       нея — този, който е отваряла и досега. */
+    if (!timingSafeEqual(given, await beleshkaToken(orderNo, env.AUDIT_TOKEN))) return new Response("Забранено", { status: 403 });
+    sale = await env.DB.prepare("SELECT * FROM sales WHERE order_no = ? ORDER BY id LIMIT 1").bind(orderNo).first();
+  }
   if (!sale) return new Response("Няма такъв документ", { status: 404 });
 
   return new Response(renderBeleshka(env, sale), {

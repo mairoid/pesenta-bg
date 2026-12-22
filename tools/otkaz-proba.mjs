@@ -179,7 +179,7 @@ try {
   proveri(sled20.status === 200, "20 проверки на кодове не блокират отказа (" + sled20.status + ")");
   let posleden;
   for (let i = 0; i < 10; i++) posleden = await otkaz({ ime: "А", nomer: "X", email: "x@example.com" }, { ip: "192.0.2.77" });
-  proveri(posleden.status === 429, "11-и отказ от същото IP за час → 429");
+  proveri(posleden.status === 200 && posleden.json.ok, "11-и отказ от същото IP за час пак се приема (от 22.12.2026)");
 
   glava("гонка: ваучерът осребрен между четенето и UPDATE-а");
   vaucher("VCH-261101-0008", "PROBA-SERENADA-GGGGG", "aktiven", dni(1), "kupuvach@example.com", "cs_g");
