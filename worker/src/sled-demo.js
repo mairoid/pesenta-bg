@@ -14,7 +14,8 @@
 import { ezikOtVid } from "./ezici.js";
 import { kamKasata } from "./kasa.js";
 import { demoPlatena } from "./telegram.js";
-import { toploPismo, toploPleyar, toploOferta, toploAbzac as A, toploVrazka } from "./pismo-toplo.js";
+import { toploPismo, malakPleyar, toploOferta, toploAbzac as A, toploVrazka } from "./pismo-toplo.js";
+import { vrazkaNastroyki } from "./nastroyki.js";
 import { esc } from "./vaucher.js";
 import { NAP_DNI, NAP_NA_DEN, napomnyaniaDnes } from "./brif.js";
 
@@ -36,7 +37,9 @@ export function sledDemoPismo(d) {
     zdravey: "Hi" + (ime ? " " + ime : "") + "!",
     uvod: "The chorus is ready and you can hear it above. All that's left is the rest of the song, with verses from your story.",
     nadpis: "The whole song", buton: "Order the whole song",
-    dolu: (kod ? "Code " + kod + " is already applied.<br>" : "") + "With you within 24 hours, or you get your money back.",
+    belezhka: "Already applied to this song, and it works for other songs too.",
+    nastr: "See or change the song settings",
+    dolu: "With you within 24 hours, or you get your money back.",
     sluchka: '<b style="color:#2B211C;">Want to add something?</b> Reply with a sentence or two: a funny moment, a favourite saying, something only the two of you know. We\'ll put it in the verses.',
     zashto: "We're writing because you started a song with us. This is the last email about this order. Don't want emails like this? " + toploVrazka(BEZ_PISMA + "No%20emails", "Tell us") + " and we'll stop."
   } : {
@@ -45,15 +48,18 @@ export function sledDemoPismo(d) {
     zdravey: "Здравей" + (ime ? ", " + ime : "") + "!",
     uvod: "Припевът е готов и можеш да го чуеш горе. Остава цялата песен, с куплети от вашата история.",
     nadpis: d.video ? "Цялата песен с видео" : "Цялата песен", buton: "Поръчай цялата песен",
-    dolu: (kod ? "Кодът " + kod + " е вече приложен.<br>" : "") + "При теб до 24 часа след плащането — или ти връщаме парите.",
+    belezhka: "Вече е приложен за тази песен." + (d.video ? "" : " Важи и за други песни."),
+    nastr: "Виж или промени настройките на песента",
+    dolu: "При теб до 24 часа след плащането — или ти връщаме парите.",
     sluchka: '<b style="color:#2B211C;">Искаш да добавиш нещо?</b> Отговори с едно-две изречения: смешна случка, любима дума, нещо, което само вие си знаете. Ще го сложим в куплетите.',
     zashto: "Пишем ти, защото започна поръчка на песен при нас. Това е последното писмо за нея. Не искаш такива писма? " + toploVrazka(BEZ_PISMA + encodeURIComponent("Без писма"), "Кажи ни") + " и спираме."
   };
   return { subject: T.subject, html: toploPismo({
     lang: en ? "en" : "bg", subject: T.subject, nadzaglavie: T.nad, zaglavie: esc(T.subject), zashto: T.zashto,
-    gore: toploPleyar({ url: d.stranica, nadpis: T.pripev, zaglavie: T.pleyar, dalzh: mss(d.sek), buton: T.pusni }),
+    gore: malakPleyar({ url: d.stranica, zaglavie: T.pleyar, pripev: T.pripev, dalzh: mss(d.sek), pusni: T.pusni }),
     redove: [A(T.zdravey), A(T.uvod),
-      toploOferta({ nadpis: T.nadpis, pct: d.pct, stara: d.stara, nova: d.cena, url: d.plashtane, buton: T.buton, dolu: T.dolu }),
+      toploOferta({ nadpis: T.nadpis, pct: d.pct, stara: d.stara, nova: d.cena, kod: d.kod, belezhka: T.belezhka, url: d.plashtane, buton: T.buton, dolu: T.dolu }),
+      ...(d.nastroyki ? [A(toploVrazka(d.nastroyki, T.nastr))] : []),
       A(T.sluchka)]
   }) };
 }
@@ -81,6 +87,7 @@ export async function sledDemoCron(env, pom, sega) {
        FROM demota d JOIN briefs b ON b.order_no = d.order_no
        LEFT JOIN napomnyania3 n ON n.order_no = d.order_no
        WHERE d.status = 'izprateno' AND d.izprateno_at >= ? AND d.izprateno_at <= ? AND n.order_no IS NULL
+         AND b.created_at < d.izprateno_at   /* сменил е настройките след откъса → чака новия */
        ORDER BY d.izprateno_at DESC`).bind(ot, predi(OT_CH)).all()).results || [];
   } catch (e) {
     if (/no such table/i.test(String(e && e.message || e))) return nishto("изключено: няма napomnyania3");
@@ -122,6 +129,7 @@ export async function sledDemoCron(env, pom, sega) {
       plashtane: plashtane + (plashtane.includes("?") ? "&" : "?") + "prefilled_email=" + encodeURIComponent(email),
       cena: meta.novaCena || meta.staraCena || (String(p.plan) === "pesenVideo" ? "24,90 €" : "19,90 €"),
       ...otstapka(meta, plashtane), sek: meta.sek,
+      nastroyki: ezik === "bg" ? await vrazkaNastroyki(env, r.token, meta) : "",
       video: String(p.plan || "") === "pesenVideo"
     });
     const rez = await pom.brevo(env, {

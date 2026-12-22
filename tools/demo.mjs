@@ -4,6 +4,8 @@
 
 import { IME_NA_EZIK, ezikOtVid, imaDemo, imeNaEzika, tekstoveDemo } from "../worker/src/ezici.js";
 import { langKod, naglasiEzik } from "../worker/src/ezik-html.js";
+import { malakPleyar, kodKupon, saytVrazka } from "../worker/src/pismo-toplo.js";
+import { novKlyuch } from "../worker/src/nastroyki.js";
 
 export const DEMO_MIN_MIN = 15;         // толкова минути след брифа не се пипа: клиентът може още да плаща
 export const DEMO_MAX_CH = 24;          // по-стар бриф не получава демо
@@ -93,6 +95,12 @@ const mss = (sek) => Math.floor(sek / 60) + ":" + String(Math.floor(sek % 60)).p
    за пускане, изсвирените ленти и бутона за плащане. Текстът „Хайде да я запеем!“ и
    задрасканата цена остават (одобрени на 30.11). Логото logo-mail-v1-podpis.png е с
    печен фон #12101F, затова картата е в същия цвят. */
+const klyuchove = new Map();
+/* Един ключ за трите писма (10 %, 20 %, без отстъпка) на едно демо: викат се едно след друго. */
+function klyuchNa(token) {
+  if (!klyuchove.has(token)) klyuchove.set(token, novKlyuch());
+  return klyuchove.get(token);
+}
 export async function demoPismo(d) {
   if (!/^PSN-[0-9]{6}-[0-9]{4}$/.test(d.orderNo || "")) throw new Error("лош номер");
   if (!/^[0-9a-f]{16}$/.test(d.token || "")) throw new Error("лош токен");
@@ -123,43 +131,24 @@ export async function demoPismo(d) {
   const TBL = 'role="presentation" cellpadding="0" cellspacing="0" border="0"';
   const p = (t, st) => '<p style="margin:0 0 16px 0;' + F + "font-size:16px;line-height:1.65;color:#C9C5E2;" + (st || "") + '">' + t + "</p>";
 
-  // Вълната: тънки ленти; изсвирените минават от розово към оранжево като логото, останалите са сиви.
-  const VIS = [6, 10, 16, 22, 14, 8, 12, 20, 26, 18, 10, 6, 12, 18, 24, 16, 9, 14, 22, 26, 20, 12, 8, 14, 20, 16, 10, 6];
-  const IZSV = 9;
-  const smes = (i) => {
-    const t = i / (IZSV - 1), a = [0xFF, 0x4D, 0x8D], b = [0xFF, 0xA1, 0x4D];
-    return "#" + a.map((v, k) => Math.round(v + (b[k] - v) * t).toString(16).padStart(2, "0")).join("").toUpperCase();
-  };
-  const lenti = '<table ' + TBL + ' style="margin-top:12px;"><tr>' + VIS.map((h, i) =>
-    '<td valign="bottom" style="padding-right:' + (i === VIS.length - 1 ? 0 : 3) + 'px;height:26px;">' +
-    '<div style="width:3px;height:' + h + 'px;background-color:' + (i < IZSV ? smes(i) : "#3E3B5E") + ';border-radius:2px;font-size:0;line-height:0;">&nbsp;</div></td>').join("") +
-    "</tr></table>";
-
   /* 12.12.2026: в Gmail на телефона клетката на бутона се свиваше до хапче, цената и кодът
      се чупеха на два реда. Бутонът е блок с твърд размер, цената, старата цена и кодът са с
      неразделими интервали, кодът е на свой ред, страничните полета са по-тесни. */
   const nb = (t) => String(t).replace(/ /g, "&nbsp;");
-  const karta = '<table ' + TBL + ' width="100%" style="margin:10px 0 28px 0;"><tr>' +
-    '<td bgcolor="#1A1830" style="background-color:#1A1830;border:1px solid ' + ZLATO_TAMNO + ';border-radius:18px;padding:16px;">' +
-    '<a href="' + esc(str) + '" style="text-decoration:none;display:block;">' +
-    '<table ' + TBL + ' width="100%"><tr>' +
-    '<td width="56" valign="top" style="width:56px;min-width:56px;max-width:56px;">' +
-    // Картинка, не знак ▶: Gmail рисува знака със свой шрифт и го слага встрани от центъра (12.12.2026).
-    '<img src="https://pesenta.bg/assets/img/mail-play.png" width="56" height="56" alt="&#9654; ' + (D ? D.pusni : "Пусни") + '" ' +
-    'style="display:block;width:56px;min-width:56px;height:56px;border:0;border-radius:28px;background-color:#FF6F6E;' + F + 'font-size:14px;line-height:56px;color:#FFFFFF;text-align:center;"></td>' +
-    '<td valign="middle" style="padding-left:14px;">' +
-    '<p style="margin:0;' + SERIF + 'font-size:18px;line-height:1.25;color:#F4F2FF;">' + esc(d.zaglavie) + "</p>" +
-    '<p style="margin:4px 0 0 0;' + F + 'font-size:11px;line-height:1.3;letter-spacing:0.16em;text-transform:uppercase;color:' + ZLATO + ';">' + (D ? D.pripev : "Припев") + '&nbsp;·&nbsp;' + mss(sek) + "</p>" +
-    lenti + "</td></tr></table></a></td></tr></table>";
+  const karta = '<div style="margin:10px 0 28px 0;">' + malakPleyar({
+    url: str, zaglavie: esc(d.zaglavie), pripev: D ? D.pripev : "Припев", dalzh: mss(sek), pusni: D ? D.pusni : "Пусни"
+  }) + "</div>";
+  /* 22.12.2026: клиентът вижда и сменя какво е избрал. Ключът е отделно от токена, защото
+     страницата с откъса се препраща; пазят се и двата в demo/<токен>.json. Само на български. */
+  const kl = L ? "" : klyuchNa(d.token);
 
   const cena = !c.kod
     ? '<p style="margin:2px 0 18px 0;white-space:nowrap;"><span style="' + SERIF + 'font-size:30px;line-height:1.1;color:#F4F2FF;">' + nb(c.nova) + "</span></p>"
     : '<p style="margin:2px 0 10px 0;white-space:nowrap;">' +
     '<span style="' + SERIF + 'font-size:30px;line-height:1.1;color:#F4F2FF;">' + nb(c.nova) + "</span>&nbsp;&nbsp;" +
     '<s style="' + F + 'font-size:15px;line-height:1;color:#6E6A90;">' + nb(c.stara) + "</s></p>" +
-    '<table ' + TBL + ' style="margin:0 0 18px 0;"><tr>' +
-    '<td style="border:1px solid ' + ZLATO + ';border-radius:999px;padding:6px 12px;' + F + 'font-size:11px;line-height:1;font-weight:600;letter-spacing:0.08em;color:' + ZLATO + ';white-space:nowrap;">' +
-    nb("−" + c.pct + " % · " + c.kod) + "</td></tr></table>";
+    /* PESEN10 важи и за следващи поръчки (Stripe, 22.12.2026: без срок, не само за първа поръчка). */
+    kodKupon({ kod: c.kod, pct: c.pct, tamen: true, belezhka: D ? "" : c.kod === "PESEN10" ? "Вече е приложен за тази песен. Важи и за други песни." : "Вече е приложен за тази песен." });
 
   const buton = '<table ' + TBL + ' width="100%" style="margin:0 0 16px 0;"><tr>' +
     '<td align="center" bgcolor="#FF6F6E" style="background-color:#FF6F6E;' + PREL + 'border-radius:14px;">' +
@@ -180,7 +169,8 @@ export async function demoPismo(d) {
       ? "Цялата песен и видеото са при теб до 24 часа след плащането."
       : "Цялата песен, с куплетите от твоята история, е при теб до 24 часа след плащането.") +
     cena + buton +
-    (c.kod ? p(D ? D.kod : "Кодът е вече в линка, не е нужно да го пишеш.", "font-size:13px;color:#8F8AB0;margin:0 0 6px 0;") : "") +
+    (kl ? p('<a href="' + esc(str + "?k=" + kl + "#nastroyki") + '" style="color:#E8C27A;text-decoration:underline;">Виж или промени настройките на песента</a>', "font-size:15px;") : "") +
+    (c.kod && D ? p(D.kod, "font-size:13px;color:#8F8AB0;margin:0 0 6px 0;") : "") +
     p(D ? D.prikachen : "Припевът е прикачен и към писмото. Ако вече не ти трябва, не е нужно да правиш нищо.", "font-size:13px;color:#8F8AB0;");
 
   const podpis =
@@ -204,13 +194,13 @@ export async function demoPismo(d) {
     '<tr><td style="padding:22px 24px 12px 24px;">' + sadarzhanie + "</td></tr>" +
     podpis +
     "</table>" +
-    '<p style="margin:18px 0 0 0;' + F + 'font-size:11px;line-height:1.5;letter-spacing:0.18em;text-transform:uppercase;color:#4E4A6E;">' + (D ? D.lozung : "pesenta.bg · песни с история") + '</p>' +
+    '<p style="margin:18px 0 0 0;' + F + 'font-size:11px;line-height:1.5;letter-spacing:0.18em;text-transform:uppercase;color:#8F8AB0;">' + saytVrazka(D ? D.lozung : "pesenta.bg · песни с история", "#8F8AB0") + '</p>' +
     "</td></tr></table></body></html>", ezik);
 
   const fail = d.slug + "-pripev.mp3";
   return {
     subject, html, url, fail, kod: c.kod, pct: c.pct, staraCena: c.stara, novaCena: c.nova, video: c.video, stranica: str,
-    meta: { token: d.token, ime: zaKogo, zaglavie: d.zaglavie, porachka: d.orderNo, plashtane: bezImeil, staraCena: c.stara, novaCena: c.nova, pct: c.pct, fail, sek, ...(L ? { ezik } : {}) },
+    meta: { token: d.token, ime: zaKogo, zaglavie: d.zaglavie, porachka: d.orderNo, plashtane: bezImeil, staraCena: c.stara, novaCena: c.nova, pct: c.pct, fail, sek, ...(kl ? { klyuch: kl } : {}), ...(L ? { ezik } : {}) },
     pismo: { order_no: d.orderNo, to: String(d.email).trim(), toName: ime, subject, html, fail, kod: c.kod, pct: c.pct, ...(L ? { ezik } : {}) }
   };
 }

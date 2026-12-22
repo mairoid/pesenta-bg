@@ -9,6 +9,8 @@
 import { kamKasata } from "./kasa.js";
 import { imaDemo, tekstoveDemo } from "./ezici.js";
 import { langKod, naglasiEzik } from "./ezik-html.js";
+import { nastroykiBlok, NASTROYKI_CSS } from "./nastroyki.js";
+import { saytVrazka } from "./pismo-toplo.js";
 const TOKEN_RE = /^\/demo\/([0-9a-f]{16})(\.mp3|\/pismo|\/pismo20|\/pismo0)?$/;
 
 export function demoMatch(pathname) {
@@ -61,7 +63,8 @@ export async function handleDemo(request, env, m) {
     const lenta = '<div style="font:14px/1.5 system-ui,sans-serif;background:#fff3cd;color:#222;padding:12px 16px;border-bottom:2px solid #d2577f">' +
       "<b>ПРЕГЛЕД · НЕПЛАТЕНА поръчка " + esc(p.order_no) + (m.s20 ? " · писмото с 20 %" : m.s0 ? " · писмото БЕЗ отстъпка" : " · писмото с 10 %") + " — още не е пратено.</b><br>Тема: " + esc(p.subject) +
       "<br>Прикачено: " + esc(p.fail) + "</div>";
-    return new Response(lenta + p.html, {
+    /* Адресът на прегледа се познава от токена, затова ключът за настройките не се показва тук. */
+    return new Response(lenta + String(p.html).replace(/\?k=[0-9a-f]{24}(#nastroyki)?/g, ""), {
       headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "private, no-store", "X-Robots-Tag": "noindex, nofollow" }
     });
   }
@@ -89,6 +92,7 @@ export async function handleDemo(request, env, m) {
   const sek = Math.round(Number(d.sek));
   const dalzh = sek > 0 ? Math.floor(sek / 60) + ":" + String(sek % 60).padStart(2, "0") : "";
   const zaglavieGore = D.zaglavie(esc(d.ime));
+  const nastroyki = ezik === "bg" ? await nastroykiBlok(env, m.token, d, new URL(request.url)) : "";
   const VIS = [6, 10, 16, 22, 14, 8, 12, 20, 26, 18, 10, 6, 12, 18, 24, 16, 9, 14, 22, 26, 20, 12, 8, 14, 20, 16, 10, 6, 11, 17, 23, 15, 9, 13, 19, 24];
   const lenti = VIS.map((h) => '<i style="height:' + h + 'px"></i>').join("");
   const html = `<!doctype html><html lang="${langKod(ezik)}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -114,7 +118,7 @@ h1{margin:0 0 18px;font-family:Georgia,'Times New Roman',serif;font-size:32px;li
 .cn{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:2px 0 16px}
 .nv{font-family:Georgia,'Times New Roman',serif;font-size:32px;line-height:1}
 .st{font-size:15px;color:#6E6A90}
-.kd{border:1px solid #E8C27A;border-radius:999px;padding:5px 11px;font-size:11px;line-height:1;font-weight:600;letter-spacing:.08em;color:#E8C27A;white-space:nowrap}
+.kd{border:2px dashed #E8C27A;border-radius:10px;padding:9px 13px;font-size:16px;line-height:1;font-weight:800;letter-spacing:.06em;color:#fff;white-space:nowrap}
 .cta{display:block;text-align:center;background:#FF6F6E linear-gradient(90deg,#FF4D8D,#FFA14D);color:#fff;text-decoration:none;font-weight:700;font-size:17px;letter-spacing:.01em;padding:18px 24px;border-radius:14px;margin:0 0 16px}
 .cta:focus-visible{outline:2px solid #E8C27A;outline-offset:3px}
 .ms{margin:0 0 6px;font-size:13px;line-height:1.65;color:#8F8AB0}
@@ -122,7 +126,8 @@ h1{margin:0 0 18px;font-family:Georgia,'Times New Roman',serif;font-size:32px;li
 .pd{padding:24px 0 34px;font-size:13px;line-height:1.7;color:#8F8AB0}
 .pd b{display:block;margin:0 0 6px;font-family:Georgia,'Times New Roman',serif;font-size:20px;font-weight:normal;color:#E8C27A}
 .pd a{color:#8F8AB0;text-decoration:none}
-.dn{margin:18px 0 0;font-size:11px;line-height:1.5;letter-spacing:.18em;text-transform:uppercase;color:#4E4A6E}
+.dn{margin:18px 0 0;font-size:11px;line-height:1.5;letter-spacing:.18em;text-transform:uppercase;color:#8F8AB0}
+${nastroyki ? NASTROYKI_CSS : ""}
 @media (max-width:480px){.k{padding:24px 22px 0}h1{font-size:28px}.pl{padding:16px;gap:14px}}
 </style></head><body><main class="k">
 <a href="https://pesenta.bg"><img class="logo" src="https://pesenta.bg/assets/img/logo-mail-v1-podpis.png" width="157" height="30" alt="pesenta.bg"></a>
@@ -137,10 +142,11 @@ h1{margin:0 0 18px;font-family:Georgia,'Times New Roman',serif;font-size:32px;li
 <p class="t">${D.samoPripev} ${D.cyala}</p>
 <div class="cn"><span class="nv">${esc(nova)}</span>${stara ? '<s class="st">' + esc(stara) + "</s>" : ""}${kod ? '<span class="kd">−' + (Number(d.pct) || 10) + ' % · ' + esc(kod) + "</span>" : ""}</div>
 <a class="cta" href="${esc(plashtane)}">${D.buton}</a>
-${kod ? '<p class="ms">' + D.kod + "</p>" : ""}
+${kod ? '<p class="ms">' + (ezik !== "bg" ? D.kod : kod === "PESEN10" ? "Кодът е вече приложен за тази песен. Важи и за други песни." : "Кодът е вече приложен за тази песен.") + "</p>" : ""}
+${nastroyki}
 <div class="ln"></div>
 <div class="pd"><b>${D.podpis}</b><a href="tel:+359899456326" style="color:#C9C5E2">+359 899 456 326</a> · <a href="mailto:sales@pesenta.bg">sales@pesenta.bg</a> · ${D.porachka} ${esc(d.porachka)}</div>
-</main><p class="dn">${D.lozung}</p>
+</main><p class="dn">${saytVrazka(D.lozung, "#8F8AB0")}</p>
 <script>
 const a=document.getElementById('a'),b=document.getElementById('b'),v=document.getElementById('v'),L=[...document.querySelectorAll('#w i')];
 const f=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
@@ -155,8 +161,9 @@ a.onpause=()=>{b.innerHTML='&#9654;';b.setAttribute('aria-label','${D.pusni}')};
 a.onended=()=>{a.onpause();pokaji(1)};
 a.ontimeupdate=()=>{if(a.duration){pokaji(a.currentTime/a.duration);v.textContent=' · '+f(a.currentTime)+' / '+f(a.duration)}};
 a.onloadedmetadata=()=>{if(!a.played.length)v.textContent=' · '+f(a.duration)};
+if(location.search.includes('zapis='))history.replaceState(null,'',location.pathname+location.search.replace(/&zapis=\w+/,'')+location.hash);
 const br={},S=e=>{if(br[e])return;br[e]=1;try{navigator.sendBeacon('/sabitie',new Blob([JSON.stringify({e,p:'/demo',d:'${ezik}'})],{type:'text/plain;charset=UTF-8'}))}catch(x){}};
 S('Sample Open');a.addEventListener('playing',()=>S('Sample Play'));document.querySelector('.cta').addEventListener('click',()=>S('Sample Pay Click'));
 </script></body></html>`;
-  return new Response(naglasiEzik(html, ezik), { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "private, no-store", "X-Robots-Tag": "noindex" } });
+  return new Response(naglasiEzik(html, ezik), { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "private, no-store", "X-Robots-Tag": "noindex", "Referrer-Policy": "no-referrer" } });
 }

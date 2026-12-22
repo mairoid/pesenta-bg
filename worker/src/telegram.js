@@ -34,7 +34,7 @@
    ───────────────────────────────────────────────────────────────────── */
 import { imaPrevod, tekstove, podatelNa } from "./ezici.js";
 
-const DATA_RE = /^(v1|v2|nanovo|otkaz|izprati|spri|dprati|dprati20|dprati0|dspri|dpak|dnovo):(PSN-[0-9]{6}-[0-9]{4})$/;
+const DATA_RE = /^(v1|v2|nanovo|otkaz|izprati|spri|dprati|dprati20|dprati0|dspri|dpak|dnovo|dnast):(PSN-[0-9]{6}-[0-9]{4})$/;
 const VIDEO_RE = /^(vok|vdr):(PSN-[0-9]{6}-[0-9]{4}):([0-9]{1,2})$/;
 
 const IMENA = {
@@ -378,6 +378,31 @@ export async function demoBelezhka(db, orderNo, tekst, nowIso) {
   ).bind(vsichko, nowIso, nov, iskano ? 1 : 0, nowIso, orderNo, red.status, staro).run();
   if (!(r.meta && r.meta.changes > 0)) return { ok: false, otgovor: orderNo + ": нещо се смени в същия миг, не записах. Прати я пак." };
   return { ok: true, tekst: chist, predi: red.status, status: nov, iskano };
+}
+
+/* Клиентът е сменил настройките след откъса (nastroyki.js). Ново демо не тръгва само:
+   бутонът dnast го поисква. Разказът се реже — целият е в брифа. */
+export async function izvestiNastroyki(env, orderNo, razliki) {
+  const k = (v) => { const t = String(v || "").replace(/\s+/g, " ").trim(); return !t ? "(празно)" : t.length > 300 ? t.slice(0, 300) + "…" : t; };
+  return tg(env, "sendMessage", {
+    chat_id: String(env.TELEGRAM_CHAT_ID), link_preview_options: { is_disabled: true },
+    text: ("🟡 НЕПЛАТЕНА ПОРЪЧКА · " + orderNo + "\nКлиентът смени настройките на песента след откъса:\n\n" +
+      razliki.map((r) => "• " + r.ime + ": " + k(r.ot) + "\n   → " + k(r.na)).join("\n") +
+      "\n\nБрифът е сменен. Плати ли така, песента се прави наново по него. Искаш ли първо да чуе нов откъс?").slice(0, 4000),
+    reply_markup: { inline_keyboard: [[{ text: "🎵 Направи нов откъс", callback_data: "dnast:" + orderNo }]] }
+  });
+}
+const NASTR_TEKST = "Клиентът смени настройките след откъса. Направи НОВА песен по брифа, както е сега в базата; старата песен не се ползва.";
+export async function novOtkasPoNastroyki(db, orderNo, nowIso) {
+  if (await demoPlatena(db, orderNo, "", "")) return { ok: false, kratko: "Вече е платена — песента идва по обичайния ред" };
+  const r = await db.prepare(
+    "UPDATE demota SET status='iskano', belezhka=CASE WHEN COALESCE(belezhka,'')='' THEN '' ELSE belezhka || char(10) END || ?, belezhka_at=?, updated_at=? " +
+    "WHERE order_no=? AND status='izprateno'").bind("[" + nowIso + "|опит 1|izprateno] " + NASTR_TEKST, nowIso, nowIso, orderNo).run();
+  if (!(r.meta && r.meta.changes > 0)) {
+    const b = await demoBelezhka(db, orderNo, NASTR_TEKST, nowIso);
+    if (!b.ok) return { ok: false, kratko: String(b.otgovor).slice(0, 190) };
+  }
+  return { ok: true, kratko: "Ще направя нов откъс", belezhka: "🎵 " + orderNo + ": компютърът прави нова песен по новите настройки (08:00–22:30) и ще ти я прати за одобрение. До клиента не тръгва нищо без твоя бутон." };
 }
 
 /* /status — какво чака в момента. Чете направо от базата; компютърът не трябва да е включен. */
@@ -792,6 +817,7 @@ export async function handleTelegram(request, env, pom) {
       rez.vecheOtgovoreno = true;
     } else if (m[1] === "dspri") rez = await spriDemo(env.DB, m[2], new Date().toISOString());
     else if (m[1] === "dpak") rez = await povtoriDemo(env.DB, m[2], new Date().toISOString());
+    else if (m[1] === "dnast") rez = await novOtkasPoNastroyki(env.DB, m[2], new Date().toISOString());
     else if (m[1] === "dnovo") {
       const r = await demoBelezhka(env.DB, m[2], NOVO_DEMO_TEKST, new Date().toISOString());
       rez = r.ok

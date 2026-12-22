@@ -45,6 +45,7 @@ import { sledDemoCron } from "./sled-demo.js";
 import { handleMagnit } from "./magnit.js";
 import { handleTelegram, handleGotova, handlePesenFail, handlePismoPregled } from "./telegram.js";
 import { demoMatch, handleDemo } from "./demo.js";
+import { handleNastroyki } from "./nastroyki.js";
 import { kasaMatch, handleKasa } from "./kasa.js";
 import { langKod, naglasiEzik } from "./ezik-html.js";
 
@@ -58,6 +59,10 @@ export default {
 
     const dm = demoMatch(url.pathname);
     if (dm && (request.method === "GET" || request.method === "HEAD")) return handleDemo(request, env, dm);
+
+    /* Клиентът сменя настройките на песента след откъса (22.12.2026, nastroyki.js). */
+    const nm = /^\/demo\/([0-9a-f]{16})\/nastroyki$/.exec(url.pathname);
+    if (nm) return request.method === "POST" ? handleNastroyki(request, env, nm[1], ctx) : Response.redirect(url.origin + "/demo/" + nm[1], 302);
 
     /* Каса само в евро (16.12.2026, kasa.js). HEAD (проверки на линкове) не отваря сесия. */
     const km = kasaMatch(url.pathname);
