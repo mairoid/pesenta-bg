@@ -109,12 +109,13 @@
      plati.html смята цената по него. Сменят се на двете места и в Stripe. */
   var PROMOS = {
     "PESEN10": 10,
+    "SONG10": 10,
     "PRIYATELI20": 20,
     "KOLEDA50": 50
   };
   /* Кодовете, които важат и за песен с видео (22.12.2026): купонът на PRIYATELI20 в Stripe
      вече не е вързан за продукт. Копие на promosVideo в payments.js. */
-  var PROMOS_VIDEO = ["PRIYATELI20"];
+  var PROMOS_VIDEO = ["PRIYATELI20", "SONG10"];
   function promoVazhi() {
     return !!state.promoPct && (state.plan === "pesen" || PROMOS_VIDEO.indexOf(state.promoCode) !== -1);
   }
