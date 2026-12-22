@@ -69,9 +69,7 @@ export function demoReshenie(r, segaMs, k) {
 export function demoCena(plan, links, pct) {
   const video = String(plan || "") === "pesenVideo" && !!links.video;
   /* 20 % (решение на Мирослав, 12.12.2026: „дай опция за 20 % отстъпка с демо“) — втори бутон
-     в Telegram. PRIYATELI20 е проверен на касата на песента (19,90 → 15,92). За песен с видео
-     код за 20 % в Stripe няма (PESENVIDEO20 е „невалиден“, PRIYATELI20 не важи за видеото),
-     затова там 20 % не се предлага (null), докато не се направи такъв код. */
+     в Telegram. От 22.12.2026 PRIYATELI20 важи и за песен с видео (24,90 → 19,92). */
   // Без отстъпка (12.12.2026: „бота да има опция за писмо без отстъпка“): пълна цена, без код.
   if (pct !== undefined && pct !== null && Number(pct) === 0) {
     return video
@@ -79,7 +77,9 @@ export function demoCena(plan, links, pct) {
       : { video: false, pct: 0, kod: "", stara: "19,90 €", nova: "19,90 €", link: links.pesen };
   }
   if (Number(pct) === 20) {
-    return video ? null : { video: false, pct: 20, kod: "PRIYATELI20", stara: "19,90 €", nova: "15,92 €", link: links.pesen };
+    return video
+      ? { video: true, pct: 20, kod: "PRIYATELI20", stara: "24,90 €", nova: "19,92 €", link: links.video }
+      : { video: false, pct: 20, kod: "PRIYATELI20", stara: "19,90 €", nova: "15,92 €", link: links.pesen };
   }
   return video
     ? { video: true, pct: 10, kod: "PESENVIDEO10", stara: "24,90 €", nova: "22,41 €", link: links.video }
