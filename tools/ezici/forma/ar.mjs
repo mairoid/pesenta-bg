@@ -65,7 +65,7 @@ export default {
     "<strong>In your inbox within 24 hours — or your money back.</strong> Not quite right? One revision is free.": "<strong>تصلكم خلال 24 ساعة من الدفع، أو نعيد إليكم المبلغ.</strong> هل هناك ما لا يناسبكم؟ تصحيح واحد مجاني.",
     "One last thing: what should we sing about?": "بقي سؤال واحد: عمّ تتحدث الأغنية؟", "One or two sentences are enough.": "تكفي جملة أو جملتان.",
     "Email": "البريد الإلكتروني", "Your name (optional)": "اسمكم (اختياري)",
-    "Write at least one sentence about them, so we have something to sing about.": "يُرجى كتابة جملة واحدة على الأقل عن الشخص، ليكون لدينا ما نغنّيه.",
+    "Songs turn out best with more detail. Add a sentence or two, or tap again for the sample.": "تكون الأغاني أجمل كلما زادت التفاصيل. أضيفوا جملة أو اثنتين، أو اضغطوا مرة أخرى للحصول على المقطع المجاني.",
     "Write at least one sentence about them. If you'd rather send it later, tap the payment button again.": "يُرجى كتابة جملة واحدة على الأقل عن الشخص. وإن كنتم تفضّلون إرسالها لاحقًا فاضغطوا على زر الدفع مرة أخرى.",
     "Enter a valid email — that's where the song arrives.": "يُرجى التحقق من البريد الإلكتروني، فإليه سنرسل الأغنية.",
     "Please tick the box to agree to the Terms — we can't start without it.": "يُرجى الموافقة على الشروط للانتقال إلى الدفع.",
@@ -74,7 +74,7 @@ export default {
     "For": "لمن", "Occasion": "المناسبة", "Sound": "الموسيقى", "style of our choice": "أسلوب نختاره نحن", "other": "غير ذلك",
     "Custom song": "أغنية خاصة", "Total": "المجموع", "Paid when you order — receipt by email right away": "الدفع عند الطلب، ويصلكم الإيصال فورًا بالبريد الإلكتروني",
 
-    "Next": "التالي", "Next →": "التالي ←", "Skip": "تخطّي", "Pay": "ادفعوا {x}", "Continue to payment": "إلى الدفع", "Send me a free sample first": "أريد أولًا مقطعًا مجانيًا",
+    "Next": "التالي", "Next →": "التالي ←", "Skip": "تخطّي", "Pay": "ادفعوا {x}", "Continue to payment": "إلى الدفع", "Not sure yet? Hear a free sample first": "أريد أولًا مقطعًا مجانيًا",
     "<b>€19.90</b> · ready within 24 hours or your money back": "<b>\u206619,90 €\u2069</b> · خلال 24 ساعة من الدفع أو نعيد إليكم المبلغ",
     "Secure payment by Stripe. We never see your card details.": "دفع آمن عبر Stripe. لا نرى بيانات بطاقتكم أبدًا.",
     "Sending…": "جارٍ الإرسال…", "Uploading photos…": "جارٍ رفع الصور…", "Uploading your recording…": "جارٍ رفع التسجيل…",

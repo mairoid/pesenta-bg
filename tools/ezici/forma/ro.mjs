@@ -64,7 +64,7 @@ export default {
     "<strong>In your inbox within 24 hours — or your money back.</strong> Not quite right? One revision is free.": "<strong>Ajunge la dumneavoastră în 24 de ore de la plată sau primiți banii înapoi.</strong> Ceva nu se potrivește? O corectură este gratuită.",
     "One last thing: what should we sing about?": "Încă un singur lucru: despre ce să fie cântecul?", "One or two sentences are enough.": "Una sau două propoziții sunt de ajuns.",
     "Email": "Adresa de e-mail", "Your name (optional)": "Numele dumneavoastră (opțional)",
-    "Write at least one sentence about them, so we have something to sing about.": "Scrieți, vă rugăm, cel puțin o propoziție despre persoană, ca să avem ce cânta.",
+    "Songs turn out best with more detail. Add a sentence or two, or tap again for the sample.": "Cântecele ies cel mai frumos cu mai multe detalii. Adăugați o propoziție sau două ori apăsați încă o dată pentru fragment.",
     "Write at least one sentence about them. If you'd rather send it later, tap the payment button again.": "Scrieți, vă rugăm, cel puțin o propoziție despre persoană. Dacă preferați să o trimiteți mai târziu, apăsați încă o dată pe butonul de plată.",
     "Enter a valid email — that's where the song arrives.": "Verificați, vă rugăm, adresa de e-mail: acolo trimitem cântecul.",
     "Please tick the box to agree to the Terms — we can't start without it.": "Bifați, vă rugăm, acordul cu Termenii și condițiile, ca să ajungeți la plată.",
@@ -73,7 +73,7 @@ export default {
     "For": "Pentru", "Occasion": "Ocazia", "Sound": "Muzica", "style of our choice": "stil la alegerea noastră", "other": "altceva",
     "Custom song": "Cântec personalizat", "Total": "Total", "Paid when you order — receipt by email right away": "Plata se face la comandă, bonul vine imediat pe e-mail",
 
-    "Next": "Continuați", "Next →": "Continuați →", "Skip": "Omiteți", "Pay": "Plătiți {x}", "Continue to payment": "Spre plată", "Send me a free sample first": "Întâi ascult gratuit un fragment",
+    "Next": "Continuați", "Next →": "Continuați →", "Skip": "Omiteți", "Pay": "Plătiți {x}", "Continue to payment": "Spre plată", "Not sure yet? Hear a free sample first": "Întâi ascult gratuit un fragment",
     "<b>€19.90</b> · ready within 24 hours or your money back": "<b>19,90 €</b> · în 24 de ore de la plată sau banii înapoi",
     "Secure payment by Stripe. We never see your card details.": "Plată securizată prin Stripe. Nu vedem niciodată datele cardului dumneavoastră.",
     "Sending…": "Se trimite…", "Uploading photos…": "Se încarcă fotografiile…", "Uploading your recording…": "Se încarcă înregistrarea…",

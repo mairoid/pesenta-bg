@@ -65,7 +65,7 @@ export default {
     "<strong>In your inbox within 24 hours — or your money back.</strong> Not quite right? One revision is free.": "<strong>Binnen 24 uur na betaling in uw mailbox, anders geld terug.</strong> Klopt er iets niet? Eén correctie is gratis.",
     "One last thing: what should we sing about?": "Nog één ding: waar moet het lied over gaan?", "One or two sentences are enough.": "Een of twee zinnen zijn genoeg.",
     "Email": "E-mailadres", "Your name (optional)": "Uw naam (niet verplicht)",
-    "Write at least one sentence about them, so we have something to sing about.": "Schrijf minstens één zin over deze persoon, dan hebben we iets om over te zingen.",
+    "Songs turn out best with more detail. Add a sentence or two, or tap again for the sample.": "Liedjes worden het mooist met meer details. Voeg een zin of twee toe, of tik nog een keer voor het fragment.",
     "Write at least one sentence about them. If you'd rather send it later, tap the payment button again.": "Schrijf minstens één zin over deze persoon. Stuurt u die liever later? Tik dan nog een keer op de betaalknop.",
     "Enter a valid email — that's where the song arrives.": "Controleer het e-mailadres: daar sturen we het lied naartoe.",
     "Please tick the box to agree to the Terms — we can't start without it.": "Bevestig de algemene voorwaarden om naar de betaling te gaan.",
@@ -74,7 +74,7 @@ export default {
     "For": "Voor", "Occasion": "Gelegenheid", "Sound": "Muziek", "style of our choice": "stijl naar onze keuze", "other": "andere",
     "Custom song": "Persoonlijk lied", "Total": "Totaal", "Paid when you order — receipt by email right away": "U betaalt bij de bestelling, het aankoopbewijs komt direct per e-mail",
 
-    "Next": "Verder", "Next →": "Verder →", "Skip": "Overslaan", "Pay": "{x} betalen", "Continue to payment": "Naar de betaling", "Send me a free sample first": "Eerst gratis het refrein horen",
+    "Next": "Verder", "Next →": "Verder →", "Skip": "Overslaan", "Pay": "{x} betalen", "Continue to payment": "Naar de betaling", "Not sure yet? Hear a free sample first": "Eerst gratis het refrein horen",
     "<b>€19.90</b> · ready within 24 hours or your money back": "<b>€ 19,90</b> · klaar binnen 24 uur na betaling of geld terug",
     "Secure payment by Stripe. We never see your card details.": "Veilig betalen via Stripe. Uw kaartgegevens krijgen wij nooit te zien.",
     "Sending…": "Wordt verzonden …", "Uploading photos…": "Foto's worden geüpload …", "Uploading your recording…": "Opname wordt geüpload …",

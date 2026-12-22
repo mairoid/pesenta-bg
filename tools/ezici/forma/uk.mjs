@@ -67,7 +67,7 @@ export default {
     "<strong>In your inbox within 24 hours — or your money back.</strong> Not quite right? One revision is free.": "<strong>У вас за 24 години після оплати, інакше повернемо гроші.</strong> Щось не так? Одне виправлення безкоштовно.",
     "One last thing: what should we sing about?": "І останнє: про що буде пісня?", "One or two sentences are enough.": "Вистачить одного-двох речень.",
     "Email": "Електронна адреса", "Your name (optional)": "Ваше ім’я (необов’язково)",
-    "Write at least one sentence about them, so we have something to sing about.": "Напишіть про цю людину хоча б одне речення, щоб нам було про що співати.",
+    "Songs turn out best with more detail. Add a sentence or two, or tap again for the sample.": "Пісні виходять найкращими, коли ми знаємо більше. Додайте одне-два речення або натисніть ще раз, і ми надішлемо уривок.",
     "Write at least one sentence about them. If you'd rather send it later, tap the payment button again.": "Напишіть про цю людину хоча б одне речення. Якщо зручніше надіслати пізніше, натисніть кнопку оплати ще раз.",
     "Enter a valid email — that's where the song arrives.": "Перевірте, будь ласка, електронну адресу: на неї прийде пісня.",
     "Please tick the box to agree to the Terms — we can't start without it.": "Щоб перейти до оплати, позначте, що приймаєте умови.",
@@ -77,7 +77,7 @@ export default {
     "For": "Для кого", "Occasion": "Нагода", "Sound": "Звучання", "style of our choice": "стиль на наш вибір", "other": "інша",
     "Custom song": "Пісня на замовлення", "Total": "Разом", "Paid when you order — receipt by email right away": "Оплата під час замовлення, документ про продаж одразу прийде на електронну адресу",
 
-    "Next": "Далі", "Next →": "Далі →", "Skip": "Пропустити", "Pay": "Оплатити {x}", "Continue to payment": "До оплати", "Send me a free sample first": "Спершу послухати уривок безкоштовно",
+    "Next": "Далі", "Next →": "Далі →", "Skip": "Пропустити", "Pay": "Оплатити {x}", "Continue to payment": "До оплати", "Not sure yet? Hear a free sample first": "Спершу послухати уривок безкоштовно",
     "<b>€19.90</b> · ready within 24 hours or your money back": "<b>19,90 €</b> · за 24 години після оплати або повернемо гроші",
     "Secure payment by Stripe. We never see your card details.": "Безпечна оплата через Stripe. Даних вашої картки ми не бачимо.",
     "Sending…": "Надсилаємо…", "Uploading photos…": "Завантажуємо фото…", "Uploading your recording…": "Завантажуємо запис…",

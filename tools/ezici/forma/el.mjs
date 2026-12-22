@@ -66,7 +66,7 @@ export default {
     "<strong>In your inbox within 24 hours — or your money back.</strong> Not quite right? One revision is free.": "<strong>Στο email σας σε 24 ώρες από την πληρωμή, αλλιώς επιστροφή χρημάτων.</strong> Κάτι δεν σας ταιριάζει; Μία διόρθωση είναι δωρεάν.",
     "One last thing: what should we sing about?": "Και κάτι τελευταίο: τι να λέει το τραγούδι;", "One or two sentences are enough.": "Μία, δύο προτάσεις φτάνουν.",
     "Email": "Email", "Your name (optional)": "Το όνομά σας (προαιρετικά)",
-    "Write at least one sentence about them, so we have something to sing about.": "Γράψτε τουλάχιστον μία πρόταση για τον άνθρωπο, για να έχουμε κάτι να τραγουδήσουμε.",
+    "Songs turn out best with more detail. Add a sentence or two, or tap again for the sample.": "Τα τραγούδια βγαίνουν πιο όμορφα με περισσότερες λεπτομέρειες. Προσθέστε μία-δύο προτάσεις ή πατήστε ξανά για το απόσπασμα.",
     "Write at least one sentence about them. If you'd rather send it later, tap the payment button again.": "Γράψτε τουλάχιστον μία πρόταση για τον άνθρωπο. Αν προτιμάτε να τη στείλετε αργότερα, πατήστε ξανά το κουμπί πληρωμής.",
     "Enter a valid email — that's where the song arrives.": "Ελέγξτε το email: εκεί θα έρθει το τραγούδι.",
     "Please tick the box to agree to the Terms — we can't start without it.": "Σημειώστε ότι συμφωνείτε με τους όρους για να συνεχίσετε στην πληρωμή.",
@@ -76,7 +76,7 @@ export default {
     "For": "Για", "Occasion": "Περίσταση", "Sound": "Ήχος", "style of our choice": "στιλ της επιλογής μας", "other": "άλλη",
     "Custom song": "Τραγούδι κατά παραγγελία", "Total": "Σύνολο", "Paid when you order — receipt by email right away": "Πληρωμή με την παραγγελία, το παραστατικό έρχεται αμέσως με email",
 
-    "Next": "Συνέχεια", "Next →": "Συνέχεια →", "Skip": "Παράλειψη", "Pay": "Πληρωμή {x}", "Continue to payment": "Στην πληρωμή", "Send me a free sample first": "Θέλω πρώτα ένα δωρεάν απόσπασμα",
+    "Next": "Συνέχεια", "Next →": "Συνέχεια →", "Skip": "Παράλειψη", "Pay": "Πληρωμή {x}", "Continue to payment": "Στην πληρωμή", "Not sure yet? Hear a free sample first": "Θέλω πρώτα ένα δωρεάν απόσπασμα",
     "<b>€19.90</b> · ready within 24 hours or your money back": "<b>19,90 €</b> · σε 24 ώρες από την πληρωμή ή επιστροφή χρημάτων",
     "Secure payment by Stripe. We never see your card details.": "Ασφαλής πληρωμή μέσω Stripe. Δεν βλέπουμε ποτέ τα στοιχεία της κάρτας σας.",
     "Sending…": "Στέλνουμε…", "Uploading photos…": "Ανεβάζουμε τις φωτογραφίες…", "Uploading your recording…": "Ανεβάζουμε την ηχογράφηση…",

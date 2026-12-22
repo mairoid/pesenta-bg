@@ -67,7 +67,7 @@ export default {
     "<strong>In your inbox within 24 hours — or your money back.</strong> Not quite right? One revision is free.": "<strong>Gausite per 24 valandas nuo apmokėjimo arba grąžinsime pinigus.</strong> Kažkas ne taip? Vienas pataisymas nemokamas.",
     "One last thing: what should we sing about?": "Ir paskutinis dalykas: apie ką bus daina?", "One or two sentences are enough.": "Užteks vieno ar dviejų sakinių.",
     "Email": "El. paštas", "Your name (optional)": "Jūsų vardas (neprivaloma)",
-    "Write at least one sentence about them, so we have something to sing about.": "Parašykite apie šį žmogų bent vieną sakinį, kad turėtume apie ką dainuoti.",
+    "Songs turn out best with more detail. Add a sentence or two, or tap again for the sample.": "Dainos būna gražiausios, kai žinome daugiau. Pridėkite sakinį ar du arba palieskite dar kartą, ir atsiųsime ištrauką.",
     "Write at least one sentence about them. If you'd rather send it later, tap the payment button again.": "Parašykite apie šį žmogų bent vieną sakinį. Jei norite atsiųsti vėliau, dar kartą palieskite apmokėjimo mygtuką.",
     "Enter a valid email — that's where the song arrives.": "Patikrinkite el. pašto adresą: juo atsiųsime dainą.",
     "Please tick the box to agree to the Terms — we can't start without it.": "Pažymėkite, kad sutinkate su sąlygomis, ir galėsite pereiti prie apmokėjimo.",
@@ -77,7 +77,7 @@ export default {
     "For": "Kam", "Occasion": "Proga", "Sound": "Skambesys", "style of our choice": "stilių parinksime mes", "other": "kita",
     "Custom song": "Daina pagal užsakymą", "Total": "Iš viso", "Paid when you order — receipt by email right away": "Apmokama užsakant, pirkimo dokumentą iškart gausite el. paštu",
 
-    "Next": "Toliau", "Next →": "Toliau →", "Skip": "Praleisti", "Pay": "Sumokėti {x}", "Continue to payment": "Pereiti prie apmokėjimo", "Send me a free sample first": "Pirmiausia nemokamai paklausyti ištraukos",
+    "Next": "Toliau", "Next →": "Toliau →", "Skip": "Praleisti", "Pay": "Sumokėti {x}", "Continue to payment": "Pereiti prie apmokėjimo", "Not sure yet? Hear a free sample first": "Pirmiausia nemokamai paklausyti ištraukos",
     "<b>€19.90</b> · ready within 24 hours or your money back": "<b>19,90 €</b> · per 24 valandas nuo apmokėjimo arba grąžinsime pinigus",
     "Secure payment by Stripe. We never see your card details.": "Saugus apmokėjimas per „Stripe“. Jūsų kortelės duomenų nematome.",
     "Sending…": "Siunčiame…", "Uploading photos…": "Įkeliame nuotraukas…", "Uploading your recording…": "Įkeliame įrašą…",

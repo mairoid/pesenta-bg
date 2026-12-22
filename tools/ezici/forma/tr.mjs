@@ -64,7 +64,7 @@ export default {
     "<strong>In your inbox within 24 hours — or your money back.</strong> Not quite right? One revision is free.": "<strong>Ödemeden sonra 24 saat içinde sizde, yoksa paranız iade.</strong> İçinize sinmeyen bir yer mi var? Bir düzeltme ücretsiz.",
     "One last thing: what should we sing about?": "Son bir şey: Şarkı neyi anlatsın?", "One or two sentences are enough.": "Bir iki cümle yeter.",
     "Email": "E-posta adresi", "Your name (optional)": "Adınız (isteğe bağlı)",
-    "Write at least one sentence about them, so we have something to sing about.": "Lütfen o kişi hakkında en az bir cümle yazın ki şarkıda anlatacak bir şeyimiz olsun.",
+    "Songs turn out best with more detail. Add a sentence or two, or tap again for the sample.": "Ne kadar çok ayrıntı olursa şarkı o kadar güzel olur. Bir iki cümle ekleyin veya ücretsiz bölüm için bir kez daha dokunun.",
     "Write at least one sentence about them. If you'd rather send it later, tap the payment button again.": "Lütfen o kişi hakkında en az bir cümle yazın. Daha sonra göndermek isterseniz ödeme düğmesine bir kez daha dokunun.",
     "Enter a valid email — that's where the song arrives.": "Lütfen e-posta adresini kontrol edin: Şarkıyı oraya göndereceğiz.",
     "Please tick the box to agree to the Terms — we can't start without it.": "Ödemeye geçmek için lütfen koşulları onaylayın.",
@@ -73,7 +73,7 @@ export default {
     "For": "Kimin için", "Occasion": "Özel gün", "Sound": "Müzik", "style of our choice": "tarzı biz seçeriz", "other": "diğer",
     "Custom song": "Kişiye özel şarkı", "Total": "Toplam", "Paid when you order — receipt by email right away": "Ödeme sipariş sırasında yapılır, satış belgesi hemen e-postayla gelir",
 
-    "Next": "Devam", "Next →": "Devam →", "Skip": "Geç", "Pay": "{x} öde", "Continue to payment": "Ödemeye geç", "Send me a free sample first": "Önce ücretsiz bir bölüm dinle",
+    "Next": "Devam", "Next →": "Devam →", "Skip": "Geç", "Pay": "{x} öde", "Continue to payment": "Ödemeye geç", "Not sure yet? Hear a free sample first": "Önce ücretsiz bir bölüm dinle",
     "<b>€19.90</b> · ready within 24 hours or your money back": "<b>19,90 €</b> · ödemeden sonra 24 saat içinde, yoksa paranız iade",
     "Secure payment by Stripe. We never see your card details.": "Stripe ile güvenli ödeme. Kart bilgilerinizi hiçbir zaman görmeyiz.",
     "Sending…": "Gönderiliyor…", "Uploading photos…": "Fotoğraflar yükleniyor…", "Uploading your recording…": "Kayıt yükleniyor…",

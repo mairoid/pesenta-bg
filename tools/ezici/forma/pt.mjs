@@ -66,7 +66,7 @@ export default {
     "<strong>In your inbox within 24 hours — or your money back.</strong> Not quite right? One revision is free.": "<strong>No seu e-mail em 24 horas após o pagamento, ou devolvemos o dinheiro.</strong> Algo não está bem? Uma correção é gratuita.",
     "One last thing: what should we sing about?": "Só mais uma coisa: de que deve falar a canção?", "One or two sentences are enough.": "Bastam uma ou duas frases.",
     "Email": "E-mail", "Your name (optional)": "O seu nome (opcional)",
-    "Write at least one sentence about them, so we have something to sing about.": "Escreva pelo menos uma frase sobre a pessoa, para termos o que cantar.",
+    "Songs turn out best with more detail. Add a sentence or two, or tap again for the sample.": "As canções ficam mais bonitas com mais pormenores. Acrescente uma ou duas frases, ou toque outra vez para receber a amostra.",
     "Write at least one sentence about them. If you'd rather send it later, tap the payment button again.": "Escreva pelo menos uma frase sobre a pessoa. Se preferir enviá-la mais tarde, toque outra vez no botão de pagamento.",
     "Enter a valid email — that's where the song arrives.": "Verifique o e-mail, por favor: é para lá que enviamos a canção.",
     "Please tick the box to agree to the Terms — we can't start without it.": "Aceite os Termos e condições para avançar para o pagamento.",
@@ -76,7 +76,7 @@ export default {
     "For": "Para", "Occasion": "Ocasião", "Sound": "Estilo", "style of our choice": "estilo à nossa escolha", "other": "outra",
     "Custom song": "Canção personalizada", "Total": "Total", "Paid when you order — receipt by email right away": "Paga-se ao encomendar, recibo logo por e-mail",
 
-    "Next": "Continuar", "Next →": "Continuar →", "Skip": "Saltar", "Pay": "Pagar {x}", "Continue to payment": "Ir para o pagamento", "Send me a free sample first": "Primeiro, ouvir uma amostra grátis",
+    "Next": "Continuar", "Next →": "Continuar →", "Skip": "Saltar", "Pay": "Pagar {x}", "Continue to payment": "Ir para o pagamento", "Not sure yet? Hear a free sample first": "Primeiro, ouvir uma amostra grátis",
     "<b>€19.90</b> · ready within 24 hours or your money back": "<b>19,90 €</b> · em 24 horas após o pagamento ou devolvemos o dinheiro",
     "Secure payment by Stripe. We never see your card details.": "Pagamento seguro através da Stripe. Nunca vemos os dados do seu cartão.",
     "Sending…": "A enviar…", "Uploading photos…": "A enviar as fotos…", "Uploading your recording…": "A enviar a gravação…",

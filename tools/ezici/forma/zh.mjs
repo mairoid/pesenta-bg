@@ -63,7 +63,7 @@ export default {
     "<strong>In your inbox within 24 hours — or your money back.</strong> Not quite right? One revision is free.": "<strong>付款後 24 小時內寄達，否則全額退款。</strong>有哪裡不對嗎？可以免費修改一次。",
     "One last thing: what should we sing about?": "最後一個問題：這首歌要唱些什麼？", "One or two sentences are enough.": "一、兩句話就夠了。",
     "Email": "電子信箱", "Your name (optional)": "您的稱呼（可不填）",
-    "Write at least one sentence about them, so we have something to sing about.": "請至少寫一句關於這個人的話，我們才知道要唱什麼。",
+    "Songs turn out best with more detail. Add a sentence or two, or tap again for the sample.": "細節越多，歌越動人。請再補一兩句，或再按一次，我們就寄出試聽片段。",
     "Write at least one sentence about them. If you'd rather send it later, tap the payment button again.": "請至少寫一句關於這個人的話。如果想之後再補，請再按一次付款按鈕。",
     "Enter a valid email — that's where the song arrives.": "請檢查電子信箱：歌曲會寄到這裡。",
     "Please tick the box to agree to the Terms — we can't start without it.": "請先勾選同意服務條款，再前往付款。",
@@ -72,7 +72,7 @@ export default {
     "For": "送給", "Occasion": "場合", "Sound": "音樂", "style of our choice": "曲風由我們決定", "other": "其他",
     "Custom song": "專屬歌曲", "Total": "總計", "Paid when you order — receipt by email right away": "訂購時付款，憑證會立即寄到您的信箱",
 
-    "Next": "下一步", "Next →": "下一步 →", "Skip": "略過", "Pay": "付款 {x}", "Continue to payment": "前往付款", "Send me a free sample first": "先免費試聽",
+    "Next": "下一步", "Next →": "下一步 →", "Skip": "略過", "Pay": "付款 {x}", "Continue to payment": "前往付款", "Not sure yet? Hear a free sample first": "先免費試聽",
     "<b>€19.90</b> · ready within 24 hours or your money back": "<b>19.90 歐元</b> · 付款後 24 小時內完成，否則全額退款",
     "Secure payment by Stripe. We never see your card details.": "透過 Stripe 安全付款。我們不會看到您的卡片資料。",
     "Sending…": "傳送中……", "Uploading photos…": "照片上傳中……", "Uploading your recording…": "錄音上傳中……",

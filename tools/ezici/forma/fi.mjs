@@ -65,7 +65,7 @@ export default {
     "<strong>In your inbox within 24 hours — or your money back.</strong> Not quite right? One revision is free.": "<strong>Teillä 24 tunnissa maksusta, muuten rahat takaisin.</strong> Onko jokin pielessä? Yksi korjaus on maksuton.",
     "One last thing: what should we sing about?": "Vielä yksi asia: mistä laulu kertoo?", "One or two sentences are enough.": "Yksi tai kaksi lausetta riittää.",
     "Email": "Sähköpostiosoite", "Your name (optional)": "Nimenne (vapaaehtoinen)",
-    "Write at least one sentence about them, so we have something to sing about.": "Kirjoittakaa hänestä ainakin yksi lause, niin meillä on jotain laulettavaa.",
+    "Songs turn out best with more detail. Add a sentence or two, or tap again for the sample.": "Lauluista tulee kauneimpia, kun tiedämme enemmän. Lisätkää lause tai pari, tai painakaa uudelleen, niin lähetämme näytteen.",
     "Write at least one sentence about them. If you'd rather send it later, tap the payment button again.": "Kirjoittakaa hänestä ainakin yksi lause. Jos lähetätte sen mieluummin myöhemmin, painakaa maksupainiketta uudelleen.",
     "Enter a valid email — that's where the song arrives.": "Tarkistakaa sähköpostiosoite: lähetämme laulun sinne.",
     "Please tick the box to agree to the Terms — we can't start without it.": "Hyväksykää käyttöehdot, niin pääsette maksamaan.",
@@ -74,7 +74,7 @@ export default {
     "For": "Kenelle", "Occasion": "Juhlan aihe", "Sound": "Musiikki", "style of our choice": "tyyli meidän valintamme mukaan", "other": "muu",
     "Custom song": "Oma laulu", "Total": "Yhteensä", "Paid when you order — receipt by email right away": "Maksu tilattaessa, kuitti heti sähköpostiin",
 
-    "Next": "Jatka", "Next →": "Jatka →", "Skip": "Ohita", "Pay": "Maksamaan · {x}", "Continue to payment": "Maksamaan", "Send me a free sample first": "Kuuntelen ensin ilmaisen näytteen",
+    "Next": "Jatka", "Next →": "Jatka →", "Skip": "Ohita", "Pay": "Maksamaan · {x}", "Continue to payment": "Maksamaan", "Not sure yet? Hear a free sample first": "Kuuntelen ensin ilmaisen näytteen",
     "<b>€19.90</b> · ready within 24 hours or your money back": "<b>19,90 €</b> · valmis 24 tunnissa maksusta tai rahat takaisin",
     "Secure payment by Stripe. We never see your card details.": "Turvallinen maksu Stripen kautta. Emme näe korttitietojanne missään vaiheessa.",
     "Sending…": "Lähetetään …", "Uploading photos…": "Lähetetään kuvia …", "Uploading your recording…": "Lähetetään äänitystä …",

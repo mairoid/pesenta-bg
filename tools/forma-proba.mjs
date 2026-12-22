@@ -114,11 +114,11 @@ for (const z of process.argv.slice(2).length ? process.argv.slice(2) : ["de", "e
     console.log(z + ": безплатен откъс"); await tab();
     await popalni(z, ""); await pishi("#cust-email", "proba@example.com"); if (!drug) await js(`(()=>{document.querySelector("#consent").checked=true;document.querySelector("#cust-name").value="Проба"})()`);
     await klik("#btn-otkas"); await spi(500);
-    if (drug) { ok(!brifove().some((x) => /иска откъс/.test(x.vid)), "без разказ откъсът спира"); ok(await js(`!document.querySelector("#razkaz-kraj").hidden`), "полето за разказа излиза на последния екран"); await snimka(z + "-razkaz.png"); await pishi("#story-kraj", "Er singt immer falsch und grillt jeden Sonntag."); }
+    if (drug) { ok(!brifove().some((x) => /иска откъс/.test(x.vid)), "без разказ първо напомня"); const nap = await js(`document.querySelector("#form-error").textContent`); ok(nap.length > 10 && !/Songs turn|at least/.test(nap), "напомнянето е на езика: " + nap); ok(await js(`!document.querySelector("#razkaz-kraj").hidden`), "полето за разказа излиза на последния екран"); await snimka(z + "-razkaz.png"); if (!process.env.PRAZEN) await pishi("#story-kraj", "Er singt immer falsch und grillt jeden Sonntag."); }
     if (drug) await klik("#btn-otkas"); await spi(1200);   /* в en/order.html разказът не се иска */
     const o = brifove().filter((x) => /иска откъс/.test(x.vid)).at(-1);
     ok(o && o.vid === `пълна форма (${Z}) · иска откъс`, "вид: " + o?.vid);
-    if (drug) ok(o && /grillt/.test(JSON.stringify(o)), "разказът е в брифа");
+    if (drug && !process.env.PRAZEN) ok(o && /grillt/.test(JSON.stringify(o)), "разказът е в брифа");
     ok(await js(`!document.querySelector("#otkas-gotovo").hidden && document.querySelector("#otkas-email").textContent==="proba@example.com"`), "екранът „получихме“ с имейла"); await snimka(z + "-gotovo.png");
     ok(!greshki.length, "без грешки в конзолата", greshki.join("\n"));
   }

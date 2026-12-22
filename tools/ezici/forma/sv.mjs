@@ -66,7 +66,7 @@ export default {
     "<strong>In your inbox within 24 hours — or your money back.</strong> Not quite right? One revision is free.": "<strong>Hos dig inom 24 timmar efter betalning, annars pengarna tillbaka.</strong> Är något fel? En rättning är kostnadsfri.",
     "One last thing: what should we sing about?": "En sista sak: vad ska låten handla om?", "One or two sentences are enough.": "En eller två meningar räcker.",
     "Email": "E-postadress", "Your name (optional)": "Ditt namn (frivilligt)",
-    "Write at least one sentence about them, so we have something to sing about.": "Skriv minst en mening om personen, så att vi har något att sjunga om.",
+    "Songs turn out best with more detail. Add a sentence or two, or tap again for the sample.": "Låtar blir finast med fler detaljer. Lägg till en mening eller två, eller tryck igen för att få smakprovet.",
     "Write at least one sentence about them. If you'd rather send it later, tap the payment button again.": "Skriv minst en mening om personen. Vill du hellre skicka den senare, tryck på betalknappen en gång till.",
     "Enter a valid email — that's where the song arrives.": "Kontrollera e-postadressen: det är dit vi skickar låten.",
     "Please tick the box to agree to the Terms — we can't start without it.": "Godkänn villkoren för att gå vidare till betalningen.",
@@ -75,7 +75,7 @@ export default {
     "For": "Till", "Occasion": "Tillfälle", "Sound": "Musik", "style of our choice": "stil som vi väljer", "other": "annat",
     "Custom song": "Personlig låt", "Total": "Totalt", "Paid when you order — receipt by email right away": "Du betalar när du beställer, kvittot kommer direkt med e-post",
 
-    "Next": "Vidare", "Next →": "Vidare →", "Skip": "Hoppa över", "Pay": "Betala {x}", "Continue to payment": "Till betalningen", "Send me a free sample first": "Lyssna på ett gratis smakprov först",
+    "Next": "Vidare", "Next →": "Vidare →", "Skip": "Hoppa över", "Pay": "Betala {x}", "Continue to payment": "Till betalningen", "Not sure yet? Hear a free sample first": "Lyssna på ett gratis smakprov först",
     "<b>€19.90</b> · ready within 24 hours or your money back": "<b>19,90 €</b> · klar inom 24 timmar efter betalning eller pengarna tillbaka",
     "Secure payment by Stripe. We never see your card details.": "Säker betalning via Stripe. Vi ser aldrig dina kortuppgifter.",
     "Sending…": "Skickar …", "Uploading photos…": "Laddar upp foton …", "Uploading your recording…": "Laddar upp inspelningen …",

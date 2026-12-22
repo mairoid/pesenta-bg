@@ -66,7 +66,7 @@ export default {
     "<strong>In your inbox within 24 hours — or your money back.</strong> Not quite right? One revision is free.": "<strong>Kod vas za 24 sata nakon plaćanja ili vraćamo novac.</strong> Nešto nije kako treba? Jedan ispravak je besplatan.",
     "One last thing: what should we sing about?": "Još samo jedno: o čemu da pjesma govori?", "One or two sentences are enough.": "Dovoljna je jedna rečenica ili dvije.",
     "Email": "E-mail", "Your name (optional)": "Vaše ime (nije obavezno)",
-    "Write at least one sentence about them, so we have something to sing about.": "Napišite barem jednu rečenicu o toj osobi, da imamo o čemu pjevati.",
+    "Songs turn out best with more detail. Add a sentence or two, or tap again for the sample.": "Pjesme ispadnu najljepše s više detalja. Dodajte rečenicu-dvije ili ponovno pritisnite za isječak.",
     "Write at least one sentence about them. If you'd rather send it later, tap the payment button again.": "Napišite barem jednu rečenicu o toj osobi. Ako je radije šaljete kasnije, ponovno pritisnite gumb za plaćanje.",
     "Enter a valid email — that's where the song arrives.": "Provjerite e-mail: na njega stiže pjesma.",
     "Please tick the box to agree to the Terms — we can't start without it.": "Označite da prihvaćate uvjete kako biste nastavili na plaćanje.",
@@ -76,7 +76,7 @@ export default {
     "For": "Za koga", "Occasion": "Prigoda", "Sound": "Glazba", "style of our choice": "stil biramo mi", "other": "drugi",
     "Custom song": "Pjesma po narudžbi", "Total": "Ukupno", "Paid when you order — receipt by email right away": "Plaća se pri narudžbi, račun odmah stiže e-mailom",
 
-    "Next": "Dalje", "Next →": "Dalje →", "Skip": "Preskoči", "Pay": "Plati {x}", "Continue to payment": "Na plaćanje", "Send me a free sample first": "Prvo želim besplatan isječak",
+    "Next": "Dalje", "Next →": "Dalje →", "Skip": "Preskoči", "Pay": "Plati {x}", "Continue to payment": "Na plaćanje", "Not sure yet? Hear a free sample first": "Prvo želim besplatan isječak",
     "<b>€19.90</b> · ready within 24 hours or your money back": "<b>19,90 €</b> · za 24 sata nakon plaćanja ili vraćamo novac",
     "Secure payment by Stripe. We never see your card details.": "Sigurno plaćanje putem Stripea. Podatke o vašoj kartici nikad ne vidimo.",
     "Sending…": "Šaljemo…", "Uploading photos…": "Učitavamo fotografije…", "Uploading your recording…": "Učitavamo snimku…",

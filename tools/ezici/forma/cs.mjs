@@ -66,7 +66,7 @@ export default {
     "<strong>In your inbox within 24 hours — or your money back.</strong> Not quite right? One revision is free.": "<strong>U vás do 24 hodin od zaplacení, jinak vrátíme peníze.</strong> Něco nesedí? Jedna oprava je zdarma.",
     "One last thing: what should we sing about?": "Ještě poslední věc: o čem má písnička být?", "One or two sentences are enough.": "Stačí jedna dvě věty.",
     "Email": "E-mail", "Your name (optional)": "Vaše jméno (nepovinné)",
-    "Write at least one sentence about them, so we have something to sing about.": "Napište o tom člověku aspoň jednu větu, ať máme o čem zpívat.",
+    "Songs turn out best with more detail. Add a sentence or two, or tap again for the sample.": "Písničky jsou nejhezčí, když víme víc. Přidejte větu nebo dvě, nebo klepněte znovu a ukázku pošleme.",
     "Write at least one sentence about them. If you'd rather send it later, tap the payment button again.": "Napište o tom člověku aspoň jednu větu. Pokud ji raději pošlete později, klepněte znovu na tlačítko platby.",
     "Enter a valid email — that's where the song arrives.": "Zkontrolujte prosím e-mail: na něj přijde písnička.",
     "Please tick the box to agree to the Terms — we can't start without it.": "Chcete-li pokračovat k platbě, zaškrtněte souhlas s podmínkami.",
@@ -76,7 +76,7 @@ export default {
     "For": "Pro koho", "Occasion": "Příležitost", "Sound": "Hudba", "style of our choice": "styl vybereme my", "other": "jiný",
     "Custom song": "Písnička na míru", "Total": "Celkem", "Paid when you order — receipt by email right away": "Platí se při objednávce, účtenka přijde hned e-mailem",
 
-    "Next": "Dál", "Next →": "Dál →", "Skip": "Přeskočit", "Pay": "Zaplatit {x}", "Continue to payment": "K platbě", "Send me a free sample first": "Nejdřív si chci zdarma poslechnout ukázku",
+    "Next": "Dál", "Next →": "Dál →", "Skip": "Přeskočit", "Pay": "Zaplatit {x}", "Continue to payment": "K platbě", "Not sure yet? Hear a free sample first": "Nejdřív si chci zdarma poslechnout ukázku",
     "<b>€19.90</b> · ready within 24 hours or your money back": "<b>19,90 €</b> · do 24 hodin od zaplacení, jinak vrátíme peníze",
     "Secure payment by Stripe. We never see your card details.": "Bezpečná platba přes Stripe. Údaje o vaší kartě nikdy neuvidíme.",
     "Sending…": "Odesíláme…", "Uploading photos…": "Nahráváme fotky…", "Uploading your recording…": "Odesíláme nahrávku…",

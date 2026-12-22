@@ -67,7 +67,7 @@ export default {
     "<strong>In your inbox within 24 hours — or your money back.</strong> Not quite right? One revision is free.": "<strong>Jūsu e-pastā 24 stundu laikā pēc apmaksas vai atmaksāsim naudu.</strong> Kaut kas nav tā? Viens labojums ir bez maksas.",
     "One last thing: what should we sing about?": "Un pēdējais: par ko būs dziesma?", "One or two sentences are enough.": "Pietiks ar vienu diviem teikumiem.",
     "Email": "E-pasts", "Your name (optional)": "Jūsu vārds (nav obligāti)",
-    "Write at least one sentence about them, so we have something to sing about.": "Uzrakstiet par šo cilvēku vismaz vienu teikumu, lai mums būtu, par ko dziedāt.",
+    "Songs turn out best with more detail. Add a sentence or two, or tap again for the sample.": "Dziesmas izdodas visskaistākās, ja zinām vairāk. Pievienojiet teikumu vai divus vai pieskarieties vēlreiz, un mēs atsūtīsim fragmentu.",
     "Write at least one sentence about them. If you'd rather send it later, tap the payment button again.": "Uzrakstiet par šo cilvēku vismaz vienu teikumu. Ja labāk gribat to atsūtīt vēlāk, vēlreiz pieskarieties apmaksas pogai.",
     "Enter a valid email — that's where the song arrives.": "Pārbaudiet e-pastu: uz to atnāks dziesma.",
     "Please tick the box to agree to the Terms — we can't start without it.": "Lai pārietu uz apmaksu, atzīmējiet, ka piekrītat noteikumiem.",
@@ -77,7 +77,7 @@ export default {
     "For": "Kam", "Occasion": "Notikums", "Sound": "Skanējums", "style of our choice": "stils pēc mūsu izvēles", "other": "cita",
     "Custom song": "Dziesma pēc pasūtījuma", "Total": "Kopā", "Paid when you order — receipt by email right away": "Apmaksa pasūtot, pirkuma dokuments uzreiz atnāks e-pastā",
 
-    "Next": "Tālāk", "Next →": "Tālāk →", "Skip": "Izlaist", "Pay": "Samaksāt {x}", "Continue to payment": "Uz apmaksu", "Send me a free sample first": "Vispirms noklausīties fragmentu bez maksas",
+    "Next": "Tālāk", "Next →": "Tālāk →", "Skip": "Izlaist", "Pay": "Samaksāt {x}", "Continue to payment": "Uz apmaksu", "Not sure yet? Hear a free sample first": "Vispirms noklausīties fragmentu bez maksas",
     "<b>€19.90</b> · ready within 24 hours or your money back": "<b>19,90 €</b> · 24 stundu laikā pēc apmaksas vai atmaksāsim naudu",
     "Secure payment by Stripe. We never see your card details.": "Droša apmaksa ar Stripe. Jūsu kartes datus mēs neredzam.",
     "Sending…": "Sūtām…", "Uploading photos…": "Augšupielādējam foto…", "Uploading your recording…": "Augšupielādējam ierakstu…",

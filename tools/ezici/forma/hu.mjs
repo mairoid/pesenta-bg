@@ -64,7 +64,7 @@ export default {
     "<strong>In your inbox within 24 hours — or your money back.</strong> Not quite right? One revision is free.": "<strong>A fizetéstől számított 24 órán belül Önnél van, vagy visszaadjuk a pénzét.</strong> Valami nem stimmel? Egy javítás ingyenes.",
     "One last thing: what should we sing about?": "Már csak egy kérdés: miről szóljon a dal?", "One or two sentences are enough.": "Egy-két mondat elég.",
     "Email": "E-mail-cím", "Your name (optional)": "Az Ön neve (nem kötelező)",
-    "Write at least one sentence about them, so we have something to sing about.": "Kérjük, írjon legalább egy mondatot az illetőről, hogy legyen miről énekelnünk.",
+    "Songs turn out best with more detail. Add a sentence or two, or tap again for the sample.": "A dalok több részlettel a legszebbek. Írjon még egy-két mondatot, vagy koppintson újra, és küldjük a részletet.",
     "Write at least one sentence about them. If you'd rather send it later, tap the payment button again.": "Kérjük, írjon legalább egy mondatot az illetőről. Ha inkább később küldené el, koppintson még egyszer a fizetés gombra.",
     "Enter a valid email — that's where the song arrives.": "Kérjük, ellenőrizze az e-mail-címet: oda küldjük a dalt.",
     "Please tick the box to agree to the Terms — we can't start without it.": "A fizetéshez kérjük, fogadja el a szerződési feltételeket.",
@@ -73,7 +73,7 @@ export default {
     "For": "Kinek", "Occasion": "Alkalom", "Sound": "Hangzás", "style of our choice": "általunk választott stílus", "other": "egyéb",
     "Custom song": "Személyre szóló dal", "Total": "Összesen", "Paid when you order — receipt by email right away": "Fizetés rendeléskor, a bizonylat azonnal érkezik e-mailben",
 
-    "Next": "Tovább", "Next →": "Tovább →", "Skip": "Kihagyom", "Pay": "Fizetés · {x}", "Continue to payment": "Tovább a fizetéshez", "Send me a free sample first": "Előbb ingyen belehallgatok",
+    "Next": "Tovább", "Next →": "Tovább →", "Skip": "Kihagyom", "Pay": "Fizetés · {x}", "Continue to payment": "Tovább a fizetéshez", "Not sure yet? Hear a free sample first": "Előbb ingyen belehallgatok",
     "<b>€19.90</b> · ready within 24 hours or your money back": "<b>19,90 €</b> · a fizetéstől számított 24 órán belül, vagy visszaadjuk a pénzét",
     "Secure payment by Stripe. We never see your card details.": "Biztonságos fizetés a Stripe-on keresztül. A kártyaadatait soha nem látjuk.",
     "Sending…": "Küldés…", "Uploading photos…": "Fotók feltöltése…", "Uploading your recording…": "Felvétel feltöltése…",

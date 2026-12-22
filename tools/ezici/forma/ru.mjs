@@ -66,7 +66,7 @@ export default {
     "<strong>In your inbox within 24 hours — or your money back.</strong> Not quite right? One revision is free.": "<strong>У вас за 24 часа после оплаты, иначе вернём деньги.</strong> Что-то не так? Одна правка бесплатно.",
     "One last thing: what should we sing about?": "И последнее: о чём будет песня?", "One or two sentences are enough.": "Хватит одного-двух предложений.",
     "Email": "Email", "Your name (optional)": "Ваше имя (необязательно)",
-    "Write at least one sentence about them, so we have something to sing about.": "Напишите об этом человеке хотя бы одно предложение, чтобы нам было о чём петь.",
+    "Songs turn out best with more detail. Add a sentence or two, or tap again for the sample.": "Песни получаются лучше всего, когда мы знаем больше. Добавьте одно-два предложения или нажмите ещё раз, и мы пришлём отрывок.",
     "Write at least one sentence about them. If you'd rather send it later, tap the payment button again.": "Напишите об этом человеке хотя бы одно предложение. Если удобнее прислать позже, нажмите кнопку оплаты ещё раз.",
     "Enter a valid email — that's where the song arrives.": "Проверьте email: на него придёт песня.",
     "Please tick the box to agree to the Terms — we can't start without it.": "Отметьте согласие с условиями, чтобы перейти к оплате.",
@@ -76,7 +76,7 @@ export default {
     "For": "Для кого", "Occasion": "Повод", "Sound": "Звучание", "style of our choice": "стиль на наш выбор", "other": "другой",
     "Custom song": "Песня на заказ", "Total": "Итого", "Paid when you order — receipt by email right away": "Оплата при заказе, документ о продаже сразу придёт на email",
 
-    "Next": "Дальше", "Next →": "Дальше →", "Skip": "Пропустить", "Pay": "Оплатить {x}", "Continue to payment": "К оплате", "Send me a free sample first": "Сначала послушать отрывок бесплатно",
+    "Next": "Дальше", "Next →": "Дальше →", "Skip": "Пропустить", "Pay": "Оплатить {x}", "Continue to payment": "К оплате", "Not sure yet? Hear a free sample first": "Сначала послушать отрывок бесплатно",
     "<b>€19.90</b> · ready within 24 hours or your money back": "<b>19,90 €</b> · за 24 часа после оплаты или вернём деньги",
     "Secure payment by Stripe. We never see your card details.": "Безопасная оплата через Stripe. Данных вашей карты мы не видим.",
     "Sending…": "Отправляем…", "Uploading photos…": "Загружаем фото…", "Uploading your recording…": "Загружаем запись…",

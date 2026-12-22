@@ -66,7 +66,7 @@ export default {
     "<strong>In your inbox within 24 hours — or your money back.</strong> Not quite right? One revision is free.": "<strong>Hos dig senest 24 timer efter betaling, ellers får du pengene tilbage.</strong> Er der noget, der ikke passer? Én rettelse er gratis.",
     "One last thing: what should we sing about?": "En sidste ting: Hvad skal sangen handle om?", "One or two sentences are enough.": "En eller to sætninger er nok.",
     "Email": "E-mailadresse", "Your name (optional)": "Dit navn (valgfrit)",
-    "Write at least one sentence about them, so we have something to sing about.": "Skriv mindst én sætning om personen, så vi har noget at synge om.",
+    "Songs turn out best with more detail. Add a sentence or two, or tap again for the sample.": "Sange bliver smukkest med flere detaljer. Skriv en sætning eller to mere, eller tryk igen for at få smagsprøven.",
     "Write at least one sentence about them. If you'd rather send it later, tap the payment button again.": "Skriv mindst én sætning om personen. Vil du hellere sende den senere, så tryk på betalingsknappen igen.",
     "Enter a valid email — that's where the song arrives.": "Tjek lige e-mailadressen: Det er den, vi sender sangen til.",
     "Please tick the box to agree to the Terms — we can't start without it.": "Du skal acceptere handelsbetingelserne for at komme videre til betalingen.",
@@ -75,7 +75,7 @@ export default {
     "For": "Til", "Occasion": "Anledning", "Sound": "Musik", "style of our choice": "stil efter vores valg", "other": "andet",
     "Custom song": "Personlig sang", "Total": "I alt", "Paid when you order — receipt by email right away": "Du betaler ved bestilling, og kvitteringen kommer straks på e-mail",
 
-    "Next": "Videre", "Next →": "Videre →", "Skip": "Spring over", "Pay": "Betal {x}", "Continue to payment": "Til betaling", "Send me a free sample first": "Hør først en gratis smagsprøve",
+    "Next": "Videre", "Next →": "Videre →", "Skip": "Spring over", "Pay": "Betal {x}", "Continue to payment": "Til betaling", "Not sure yet? Hear a free sample first": "Hør først en gratis smagsprøve",
     "<b>€19.90</b> · ready within 24 hours or your money back": "<b>19,90 €</b> · klar senest 24 timer efter betaling eller pengene tilbage",
     "Secure payment by Stripe. We never see your card details.": "Sikker betaling via Stripe. Vi ser aldrig dine kortoplysninger.",
     "Sending…": "Sender …", "Uploading photos…": "Uploader billeder …", "Uploading your recording…": "Uploader optagelsen …",

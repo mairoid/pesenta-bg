@@ -65,7 +65,7 @@ export default {
     "<strong>In your inbox within 24 hours — or your money back.</strong> Not quite right? One revision is free.": "<strong>Teie postkastis 24 tunni jooksul pärast maksmist, muidu tagastame raha.</strong> Midagi on valesti? Üks parandus on tasuta.",
     "One last thing: what should we sing about?": "Veel üks asi: millest laul rääkida võiks?", "One or two sentences are enough.": "Ühest-kahest lausest piisab.",
     "Email": "E-posti aadress", "Your name (optional)": "Teie nimi (soovi korral)",
-    "Write at least one sentence about them, so we have something to sing about.": "Kirjutage temast vähemalt üks lause, et meil oleks, millest laulda.",
+    "Songs turn out best with more detail. Add a sentence or two, or tap again for the sample.": "Laulud tulevad kõige ilusamad, kui teame rohkem. Lisage lause või paar või vajutage uuesti ja saadame katkendi.",
     "Write at least one sentence about them. If you'd rather send it later, tap the payment button again.": "Kirjutage temast vähemalt üks lause. Kui soovite selle saata hiljem, vajutage maksenuppu uuesti.",
     "Enter a valid email — that's where the song arrives.": "Kontrollige e-posti aadressi: sinna saadame laulu.",
     "Please tick the box to agree to the Terms — we can't start without it.": "Maksma minekuks märkige, et nõustute tingimustega.",
@@ -74,7 +74,7 @@ export default {
     "For": "Kellele", "Occasion": "Tähtpäev", "Sound": "Muusika", "style of our choice": "stiil meie valikul", "other": "muu",
     "Custom song": "Laul tellimisel", "Total": "Kokku", "Paid when you order — receipt by email right away": "Maksate tellimisel, müügidokument tuleb kohe e-postiga",
 
-    "Next": "Edasi", "Next →": "Edasi →", "Skip": "Jäta vahele", "Pay": "Maksma · {x}", "Continue to payment": "Maksma", "Send me a free sample first": "Soovin enne tasuta katkendit kuulata",
+    "Next": "Edasi", "Next →": "Edasi →", "Skip": "Jäta vahele", "Pay": "Maksma · {x}", "Continue to payment": "Maksma", "Not sure yet? Hear a free sample first": "Soovin enne tasuta katkendit kuulata",
     "<b>€19.90</b> · ready within 24 hours or your money back": "<b>19,90 €</b> · valmis 24 tunni jooksul pärast maksmist või tagastame raha",
     "Secure payment by Stripe. We never see your card details.": "Turvaline makse Stripe’i kaudu. Teie kaardiandmeid me ei näe.",
     "Sending…": "Saadame…", "Uploading photos…": "Laadime fotosid üles…", "Uploading your recording…": "Laadime salvestist üles…",
