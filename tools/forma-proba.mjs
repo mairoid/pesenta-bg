@@ -58,7 +58,7 @@ async function popalni(z, istoria, ime = "Jürgen") {
   for (let i = 0; i < 14; i++) {
     const s = await stapka(); vid.push(s); if (s === 3) povod = await js(`document.querySelector("#occasion-chips .selected")?.dataset.value`); await snimka(`${z}-${s}.png`);
     const sir = await js("document.documentElement.scrollWidth"); if (sir > 375) ok(false, `екран ${s} прелива`, sir);
-    const vun = await js(`[...document.querySelectorAll(".wizard-step.current .tile, .wizard-step.current .tile .lb")].filter(e=>e.offsetParent&&(e.getBoundingClientRect().right>365||e.scrollWidth>e.clientWidth+1&&e.clientWidth)).map(e=>e.textContent.trim())`);
+    const vun = await js(`[...document.querySelectorAll(".wizard-step.current .tile, .wizard-step.current .tile .lb")].filter(e=>e.offsetParent&&(e.getBoundingClientRect().right>365||e.getBoundingClientRect().left<10||e.scrollWidth>e.clientWidth+1&&e.clientWidth)).map(e=>e.textContent.trim())`);
     if (vun.length) ok(false, `екран ${s}: плочки извън екрана`, vun.join(", "));
     if (s === 9) break;
     if (s === 2) await pishi("#recipient", ime);

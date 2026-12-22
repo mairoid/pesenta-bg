@@ -3,7 +3,6 @@
 const MAIL = '<a href="mailto:sales@pesenta.bg">sales@pesenta.bg</a>';
 export default {
   ezik: "Немски", locale: "de-DE", cena: "# €",
-  bezPovodi: [],
   /* по-къси надписи за плочките; клиентът вижда пълните в списъка от tools/ezici/de.mjs */
   kusi: { "Акустична китара": "Akustisch", "Немски парти шлагер (Балерман, за купон)": "Partyschlager", "Немска народна музика (духов оркестър и акордеон)": "Volksmusik", "Денс / Диско (танцувална поп музика)": "Dance / Disco", "Рап / Хип-хоп": "Rap" },
   t: {

@@ -11,6 +11,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { langKod } from "../../worker/src/ezik-html.js";
+import { RED, OBSHTI, VIDIMI_STILOVE } from "./forma-red.mjs";
 
 const R = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const cheti = (p) => fs.readFileSync(path.join(R, p), "utf8").replace(/\r\n/g, "\n");
@@ -55,7 +56,8 @@ function otSkriptove() {
 const IKONI = [[/шлагер|ретро|естрада|вариете/i, "tape"], [/балада/i, "piano"], [/рок/i, "pick"], [/рап|хип/i, "phones"], [/^поп$|поп /i, "mic"], [/денс|диско/i, "disco"],
   [/народн|фолк|полка|тарантела/i, "drum"], [/детска/i, "bear"], [/джаз|суинг/i, "retro"], [/соул|r&b/i, "gem"], [/кънтри/i, "hat"], [/шансон|канцона|фламенко/i, "rose"], [/китара/i, "note"], [/латино|регетон/i, "sun"], [/австрийски|скандинав/i, "peak"]];
 const ikona = (v) => (IKONI.find(([r]) => r.test(v)) || [0, "note"])[1];
-const VIDIMI_STILOVE = 10;   /* + „Изберете вие“ и „Още“ = 12, четири реда по три */
+const IKONA_POVOD = { "Имен ден": "gift", "Кръщене": "pram", "Годеж": "ring", "Предложение за брак": "ring", "Къна (вечерта преди сватбата)": "flower",
+  "Бебе": "pram", "Бебе на един месец (мануюе)": "pram", "15-и рожден ден на момиче (бал)": "gem", "Ден на влюбените": "cupid" };
 
 /* z, L — кодът и текстовете на езика; F — FORMI[z]; glava — допълнителен CSS в <head> за езика. */
 export function forma(z, L, F, glava, lipsvat = new Set(), polzvani = new Set()) {
@@ -83,17 +85,25 @@ export function forma(z, L, F, glava, lipsvat = new Set(), polzvani = new Set())
   smeni(/        <span class="etiket" id="language-etiket">[\s\S]*?<input type="hidden" id="language" name="language" value="[^"]*">/,
     `        <input type="hidden" id="language" name="language" value="${F.ezik}">`);
 
-  /* поводите: тези от английската + местните от L.povodi; F.bezPovodi маха неподходящи за страната */
-  for (const v of F.bezPovodi || []) smeni(new RegExp(` *<button[^>]*data-value="${v.replace(/[/()]/g, "\\$&")}"[^>]*>.*</button>\n`), "");
-  const mestni = L.povodi.filter(([v]) => !["За мама", "За татко", "Друг повод"].includes(v) && !h.includes(`data-value="${v}"`));
-  const parvi = F.povodiOtpred || [];
-  const redPovod = ([v, ime], vidim) => `          <button type="button" class="chip tile${vidim ? "" : " ryadak"}"${vidim ? ' data-i="gift"' : ""} data-value="${esc(v)}" data-en="${pazi(esc(ime))}"><span class="lb">${pazi(esc(ime))}</span></button>\n`;
-  smeni(/(<button[^>]*data-value="Рожден ден"[^\n]*\n)/, (m) => m + mestni.filter(([v]) => parvi.includes(v)).map((p) => redPovod(p, true)).join(""));
-  smeni(/( *<button[^>]*tile ryadak" data-value="Ергенско")/, (m) => mestni.filter(([v]) => !parvi.includes(v)).map((p) => redPovod(p, false)).join("") + m);
+  /* поводите: тези от английската + местните от L.povodi, подредени по forma-red.mjs */
+  const { stilove: red, povodi: otpred = OBSHTI, bez = [] } = RED[z];
+  smeni(/(id="occasion-chips"[^\n]*\n)([\s\S]*?)( *<button type="button" class="tile oshte")/, (_, a, sredata, b) => {
+    const vsi = new Map();
+    for (const [, v] of sredata.matchAll(/data-value="([^"]+)"/g)) vsi.set(v, sredata.split("\n").find((l) => l.includes(`data-value="${v}"`)).trim());
+    for (const [v, ime] of L.povodi) if (!["За мама", "За татко", "Друг повод"].includes(v) && !vsi.has(v))
+      vsi.set(v, `<button type="button" class="chip tile" data-value="${esc(v)}" data-en="${pazi(esc(ime))}"><span class="lb">${pazi(esc((F.kusi || {})[v] || ime))}</span></button>`);
+    for (const v of bez) if (!vsi.delete(v)) throw new Error(z + ": няма такъв повод: " + v);
+    const posledno = "Друго", redat = [...otpred, ...[...vsi.keys()].filter((v) => !otpred.includes(v) && v !== posledno), posledno];
+    return a + redat.map((v, i) => {
+      if (!vsi.has(v)) throw new Error(z + ": няма такъв повод: " + v);
+      const i0 = IKONA_POVOD[v] || (/data-i="(\w+)"/.exec(vsi.get(v)) || [0, "gift"])[1], chist = vsi.get(v).replace(/ data-i="\w+"/, "").replace(" ryadak", "");
+      return "          " + (i < otpred.length ? chist.replace(' data-value=', ` data-i="${i0}" data-value=`) : chist.replace('class="chip tile"', 'class="chip tile ryadak"')) + "\n";
+    }).join("") + b;
+  });
 
   /* стиловете: местните */
   smeni(/( *<button type="button" class="tile" id="stil-nie"[^\n]*\n)[\s\S]*?( *<button type="button" class="tile oshte" data-i="dots" data-za="style-chips")/, (_, a, b) => a +
-    L.stilove.map(([v, ime], i) => `          <button type="button" class="chip tile${i < VIDIMI_STILOVE ? "" : " ryadak"}"${i < VIDIMI_STILOVE ? ` data-i="${ikona(v)}"` : ""} data-value="${esc(v)}" data-en="${pazi(esc(ime))}"><span class="lb">${pazi(esc((F.kusi || {})[v] || ime))}</span></button>\n`).join("") + b);
+    [...red, ...L.stilove.keys()].filter((n, i, m) => m.indexOf(n) === i).map((n) => { if (!L.stilove[n]) throw new Error(z + ": няма стил номер " + n); return L.stilove[n]; }).map(([v, ime], i) => `          <button type="button" class="chip tile${i < VIDIMI_STILOVE ? "" : " ryadak"}"${i < VIDIMI_STILOVE ? ` data-i="${ikona(v)}"` : ""} data-value="${esc(v)}" data-en="${pazi(esc(ime))}"><span class="lb">${pazi(esc((F.kusi || {})[v] || ime))}</span></button>\n`).join("") + b);
   if (L.stilove.length <= VIDIMI_STILOVE) smeni(/ *<button type="button" class="tile oshte" data-i="dots" data-za="style-chips"[^\n]*\n/, "");
 
   /* последният екран: разказът, ако липсва; името по желание; съгласието от страницата на езика */
@@ -153,7 +163,9 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const z = process.argv[2], lip = new Set(), polz = new Set();
   const F = z ? FORMI[z] : { t: {}, ezik: "", cena: "# €" };
   const { default: L0 } = await import("./" + (z && fs.existsSync(path.join(R, "tools/ezici", z + ".mjs")) ? z : "de") + ".mjs");
-  forma(z || "de", L0({ MEIL: "", VR: (_, t) => t }), F, "", lip, polz);
+  const L = L0({ MEIL: "", VR: (_, t) => t });
+  if (["ru", "el"].includes(z)) L.povodi = [...L.povodi, ["Имен ден", "x"]];   /* текстовете им са в ezici-stranici.mjs; тук се гледат само липсите */
+  forma(z || "de", L, F, "", lip, polz);
   for (const x of PLOCHKI) if (F.t[x.ime] === undefined) lip.add(x.ime);
   if (!z) console.log(JSON.stringify([...lip], null, 1));
   else { console.log("липсват", lip.size, [...lip]); console.log("излишни", Object.keys(F.t).filter((k) => !polz.has(k) && !PLOCHKI.some((x) => x.ime === k))); }
