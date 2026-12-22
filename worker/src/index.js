@@ -193,6 +193,16 @@ export default {
    адрес, платил с друга поръчка след брифа, мина ли датата на повода. Ред в
    napomnyania с ok = 0 значи „на тази поръчка не се пише“ — и второ няма. */
 const VATRESHNI = /@(russev\.net|pesenta\.bg|energieausweis-shop\.at)$/i;
+
+/* Адреси, на които не пишем напомняния (22.12.2026, по решение на Мирослав). Списъкът е
+   само в D1 (таблица bez_pisma), не в кода — репото е публично. База без таблицата = никой. */
+export async function bezPisma(db, email) {
+  try {
+    return !!(await db.prepare("SELECT 1 FROM bez_pisma WHERE email = ?").bind(String(email).trim().toLowerCase()).first());
+  } catch (e) {
+    return false;
+  }
+}
 const NAP_TELEFON = "+359 899 456 326";
 
 /* Кое напомняне е ред сега: 0 = никое, 1 = първото, 2 = второто. Чиста функция. */
@@ -272,6 +282,7 @@ export async function napomniNeplateni(env, sega) {
     let prichina = "";
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) prichina = "без имейл";
     else if (VATRESHNI.test(email)) prichina = "вътрешен адрес";
+    else if (await bezPisma(env.DB, email)) prichina = "без писма";
     else if (await env.DB.prepare("SELECT 1 FROM sales WHERE lower(customer_email) = ? AND created_at >= ?")
       .bind(email, r.created_at).first()) prichina = "платил с друга поръчка";
     else if (/^\d{4}-\d{2}-\d{2}$/.test(String(p.event_date || "")) && p.event_date < sofiaParts(sega).date) prichina = "поводът мина";

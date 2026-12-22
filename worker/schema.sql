@@ -333,3 +333,8 @@ CREATE INDEX IF NOT EXISTS idx_demota_status ON demota(status);
 --   ALTER TABLE demota ADD COLUMN belezhka_vidyana_at TEXT;
 --   ALTER TABLE demota ADD COLUMN predi_status TEXT;
 -- Назад: ALTER TABLE demota DROP COLUMN <име>;
+
+-- 22.12.2026: адреси, на които сайтът не праща напомняния за неплатена поръчка (виж bezPisma в index.js).
+-- Адресите стоят само в D1, не в репото.
+CREATE TABLE IF NOT EXISTS bez_pisma (email TEXT PRIMARY KEY, created_at TEXT NOT NULL, prichina TEXT);
+-- Връщане: DROP TABLE bez_pisma;
