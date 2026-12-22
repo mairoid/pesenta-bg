@@ -18,7 +18,13 @@
    04.11.2026: до SNIMKI_NOMER_MAX (30) снимки на поръчка — сайтът ги праща на групи до 5
    (полетата носят общия номер: snimka_6…snimka_10), всяка група е отделно писмо с
    „(6–10 от 30)“ в темата. Base64 — с вградения Uint8Array.toBase64(): проба 04.11 на
-   временен Worker — 5 снимки по 500 KB струваха 5–9 ms CPU срещу 20–36 ms с JS цикъла. */
+   временен Worker — 5 снимки по 500 KB струваха 5–9 ms CPU срещу 20–36 ms с JS цикъла.
+
+   22.12.2026 (одит П6): вече качена снимка не се презаписва от друг. Номерът на поръчката е
+   само 4 цифри на ден и всеки можеше да смени чужда снимка. Сега: същата снимка → нищо;
+   друга от СЪЩАТА мрежа (клиентът се е върнал и е сменил снимката) → новата застава на
+   мястото, старата се мести на 31–99; друга от чужда мрежа → старата остава, новата отива на
+   31–99 и писмото го казва. tools/odobrenie.mjs чете 1–30, тоест винаги вижда правилните. */
 
 import { ipHash } from "./vaucher.js";
 
@@ -45,6 +51,50 @@ function base64(u8) {
   let s = "";
   for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000));
   return btoa(s);
+}
+
+const ednakvi = (a, b) => a.length === b.length && a.every((x, i) => x === b[i]);
+const RESERVNI_OT = 31, RESERVNI_DO = 99;   // двуцифрени: пътят /snimki/… и odobrenie.mjs разбират само тях
+
+/* Запис само ако ключът е свободен. false = заето. */
+async function zapishiNova(B, klyuch, u8, mrezha) {
+  const r = await B.put(klyuch, u8, {
+    httpMetadata: { contentType: "image/jpeg" }, customMetadata: { mrezha },
+    onlyIf: new Headers({ "If-None-Match": "*" })
+  });
+  return r !== null;
+}
+
+/* На първия свободен номер 31–99. Връща името или "" (няма място). Качената вече — същото име. */
+async function naReservenNomer(B, orderNo, u8, mrezha) {
+  const ima = new Map(((await B.list({ prefix: orderNo + "/" })).objects || []).map((o) => [o.key, o.size]));
+  for (let i = RESERVNI_OT; i <= RESERVNI_DO; i++) {
+    const ime = "snimka-" + orderNo + "-" + i + ".jpg", klyuch = orderNo + "/" + ime;
+    if (!ima.has(klyuch)) {
+      if (await zapishiNova(B, klyuch, u8, mrezha)) return ime;
+    } else if (ima.get(klyuch) === u8.length) {
+      const o = await B.get(klyuch);
+      if (o && ednakvi(new Uint8Array(await o.arrayBuffer()), u8)) return ime;
+    }
+  }
+  return "";
+}
+
+/* Връща "" — записана под своя номер; името на резервния файл — имало е друга, от чужда мрежа. */
+async function zapazi(B, orderNo, f, mrezha) {
+  const klyuch = orderNo + "/" + f.name;
+  if (await zapishiNova(B, klyuch, f.u8, mrezha)) return "";
+  const star = await B.get(klyuch);
+  const stari = star && new Uint8Array(await star.arrayBuffer());
+  if (stari && ednakvi(stari, f.u8)) return "";
+  if (stari && !(star.customMetadata && star.customMetadata.mrezha === mrezha)) {
+    const ime = await naReservenNomer(B, orderNo, f.u8, mrezha);
+    if (!ime) throw new Error("няма свободен номер");
+    return ime;
+  }
+  if (stari) await naReservenNomer(B, orderNo, stari, mrezha);
+  await B.put(klyuch, f.u8, { httpMetadata: { contentType: "image/jpeg" }, customMetadata: { mrezha } });
+  return "";
 }
 
 async function vLimitaSnimki(request, env) {
@@ -92,12 +142,12 @@ export async function handleSnimki(request, env, deps) {
   let zapazeni = false;
   if (env.SNIMKI) {
     try {
-      await Promise.all(failove.map((f) => env.SNIMKI.put(orderNo + "/" + f.name, f.u8, {
-        httpMetadata: { contentType: "image/jpeg" }
-      })));
+      const mrezha = await ipHash(request, env);
+      await Promise.all(failove.map(async (f) => { f.drugade = await zapazi(env.SNIMKI, orderNo, f, mrezha); }));
       zapazeni = true;
     } catch (e) { zapazeni = false; }
   }
+  const sporni = failove.filter((f) => f.drugade);
   const spisak = zapazeni && deps && deps.snimkiUrl ? await deps.snimkiUrl(env, orderNo) : null;
 
   if (!env.BREVO_API_KEY || !env.MAIL_SENDER) {
@@ -114,6 +164,9 @@ export async function handleSnimki(request, env, deps) {
     ? " (" + (nomera.length > 1 ? nomera[0] + "–" + nomera[nomera.length - 1] : nomera[0]) + " от " + vsichko + ")" : "";
   const html =
     "<p>Снимки за обложката към поръчка <strong>" + orderNo + "</strong>" + chast + " (" + tip.replace(/[<>&"]/g, "") + " форма).</p>" +
+    (sporni.length ? "<p style=\"background:#FEF5E7;border-left:4px solid #B9770E;padding:10px 14px\"><strong>Вече имаше друга снимка със същия номер, качена от друго място.</strong> " +
+      "Първата остава; тази тук е запазена като " + sporni.map((f) => f.drugade).join(", ") +
+      ". Може клиентът да е сменил снимката, може и да е чужд — питай го.</p>" : "") +
     "<ul>" + failove.map((f) => "<li>" + f.name + " — " + f.kb + " KB</li>").join("") + "</ul>" +
     (spisak ? "<p>Копие на сървъра: <a href=\"" + spisak + "\">всички снимки към " + orderNo + "</a></p>" : "") +
     "<p style=\"color:#666\">Дошли през Worker-а (/snimki), не през FormSubmit.</p>";
@@ -126,7 +179,7 @@ export async function handleSnimki(request, env, deps) {
       body: JSON.stringify({
         sender: { name: env.MAIL_SENDER_NAME || "Песента", email: env.MAIL_SENDER },
         to: poluchateli,
-        subject: "Снимки за обложката — " + orderNo + chast,
+        subject: "Снимки за обложката — " + orderNo + chast + (sporni.length ? " [ПРОВЕРИ: има друга]" : ""),
         htmlContent: html,
         attachment: failove.map((f) => ({ name: f.name, content: f.content }))
       })

@@ -139,6 +139,9 @@ CREATE TABLE IF NOT EXISTS napomnyania2 (
   ok          INTEGER NOT NULL DEFAULT 0,
   error       TEXT
 );
+-- 22.12.2026: „писано ли е на този имейл за друга поръчка“ (brif.js, една серия за 30 дни).
+CREATE INDEX IF NOT EXISTS idx_napomnyania_email ON napomnyania(email, created_at);
+CREATE INDEX IF NOT EXISTS idx_napomnyania2_email ON napomnyania2(email, created_at);
 
 -- Анонимни събития от сайта (14.10.2026): натискания, пускания, отворена форма.
 -- Без IP, без браузър, без номер на посетител — само име, страница и кратко пояснение.
@@ -217,6 +220,7 @@ CREATE TABLE IF NOT EXISTS otkazi (
   izvestie_at      TEXT                       -- кога тръгна известието до нас
 );
 CREATE INDEX IF NOT EXISTS idx_otkazi_created ON otkazi(created_at);
+CREATE INDEX IF NOT EXISTS idx_otkazi_email ON otkazi(email, created_at);   -- 22.12.2026, таваните в otkaz.js
 -- В D1 (еднократно, ПРЕДИ deploy на Worker-а — без таблицата отказът връща грешка):
 --   npx wrangler d1 execute pesenta-nap --remote --command "CREATE TABLE IF NOT EXISTS otkazi (id TEXT PRIMARY KEY, created_at TEXT NOT NULL, ime TEXT NOT NULL, nomer TEXT NOT NULL, email TEXT NOT NULL, vaucher_ref TEXT, v_status TEXT, deystvie TEXT NOT NULL DEFAULT 'priet', pismo_at TEXT, pismo_opiti INTEGER NOT NULL DEFAULT 0, pismo_greshka TEXT, izvestie_at TEXT); CREATE INDEX IF NOT EXISTS idx_otkazi_created ON otkazi(created_at)"
 -- Връщане: DROP TABLE otkazi; (заявленията са доказателство — първо ги изнеси)
@@ -338,3 +342,33 @@ CREATE INDEX IF NOT EXISTS idx_demota_status ON demota(status);
 -- Адресите стоят само в D1, не в репото.
 CREATE TABLE IF NOT EXISTS bez_pisma (email TEXT PRIMARY KEY, created_at TEXT NOT NULL, prichina TEXT);
 -- Връщане: DROP TABLE bez_pisma;
+
+-- 22.12.2026, сигурност (src/brif.js; отделно и в migracii/2026-12-22-sigurnost.sql).
+-- Втори разкази към поръчка, която вече има такъв. prichina:
+--   prezapisan — старият текст, когато същият клиент го е сменил преди плащане
+--   platena    — нов текст за вече ПЛАТЕНА поръчка; в briefs остава първият
+--   drug_imeyl — нов текст с друг имейл за неплатена; в briefs остава първият
+--   vaucher    — старият текст, когато номерът е осребрен с ваучер
+--   na_drug    — текстът на друг човек със същия номер, сменен при плащането с този на платилия
+-- Преглед: SELECT created_at, prichina, razkaz, poleta FROM brif_istoriya WHERE order_no = 'PSN-…';
+CREATE TABLE IF NOT EXISTS brif_istoriya (
+  id          INTEGER PRIMARY KEY AUTOINCREMENT,
+  order_no    TEXT NOT NULL,
+  created_at  TEXT NOT NULL,
+  prichina    TEXT NOT NULL,
+  vid         TEXT,
+  povod       TEXT,
+  stilove     TEXT,
+  ezik        TEXT,
+  razkaz      TEXT,
+  poleta      TEXT
+);
+CREATE INDEX IF NOT EXISTS idx_brif_istoriya_order ON brif_istoriya(order_no, prichina);
+-- Мрежата, от която е дошъл първият бриф: SHA-256 на адреса + сол, не самият адрес. По нея се
+-- познава клиент, който поправя имейла си. Cron-ът трие редовете след 7 дни.
+CREATE TABLE IF NOT EXISTS brif_mrezha (
+  order_no    TEXT PRIMARY KEY,
+  mrezha      TEXT NOT NULL,
+  created_at  TEXT NOT NULL
+);
+-- Връщане: DROP TABLE brif_mrezha; DROP TABLE brif_istoriya;

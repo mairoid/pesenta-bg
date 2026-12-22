@@ -136,12 +136,52 @@ async function chetiTelo(request, max) {
 export { chetiTelo };
 
 /* ============ Ограничение на опитите ============ */
-/* IP-то не се пази: SHA-256 от него + сол (AUDIT_TOKEN), по часове. Връща true,
+/* Коя МРЕЖА стои зад адреса (22.12.2026, одит О1). Един абонат с IPv6 получава цял блок /64 —
+   милиарди адреси, и всеки беше отделен „човек“ за лимитите. Затова IPv6 се реже до първите
+   4 групи; IPv4, облечен като IPv6 (::ffff:1.2.3.4), се връща като IPv4. Чистият IPv4 остава
+   както е, тоест старите отпечатъци важат. Неразпознаваемото — както е. */
+export function mrezhaOtIp(adres) {
+  const ip = String(adres || "").trim().toLowerCase().replace(/%.*$/, "");
+  if (!ip.includes(":")) return ip;
+  let s = ip;
+  const v4 = /^(.*:)(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/.exec(s);
+  if (v4) {
+    const b = v4.slice(2).map(Number);
+    if (b.some((x) => x > 255)) return ip;
+    s = v4[1] + (b[0] * 256 + b[1]).toString(16) + ":" + (b[2] * 256 + b[3]).toString(16);
+  }
+  const chasti = s.split("::");
+  if (chasti.length > 2) return ip;
+  const grupi = (x) => (x ? x.split(":") : []);
+  const lyavo = grupi(chasti[0]), dyasno = chasti.length === 2 ? grupi(chasti[1]) : [];
+  const nuli = 8 - lyavo.length - dyasno.length;
+  if (chasti.length === 2 ? nuli < 1 : nuli !== 0) return ip;
+  const g = [...lyavo, ...Array(chasti.length === 2 ? nuli : 0).fill("0"), ...dyasno];
+  if (!g.every((x) => /^[0-9a-f]{1,4}$/.test(x))) return ip;
+  const n = g.map((x) => parseInt(x, 16));
+  if (n.slice(0, 5).every((x) => x === 0) && n[5] === 0xffff) return [n[6] >> 8, n[6] & 255, n[7] >> 8, n[7] & 255].join(".");
+  return n.slice(0, 4).map((x) => x.toString(16)).join(":") + "::/64";
+}
+
+/* IP-то не се пази: SHA-256 от мрежата + сол (AUDIT_TOKEN), по часове. Връща true,
    ако заявката е в лимита. Броят се и проверките, и осребряванията. */
 export async function ipHash(request, env) {
-  const ip = request.headers.get("CF-Connecting-IP") || "nyama";
+  const ip = mrezhaOtIp(request.headers.get("CF-Connecting-IP") || "nyama");
   const d = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(ip + "|" + (env.AUDIT_TOKEN || "")));
   return [...new Uint8Array(d)].slice(0, 16).map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+/* Общият брояч (22.12.2026): +1 към klyuch за периода (час „2026-12-22T10“ или ден
+   „2026-12-22“ — vaucherCron ги трие, след като минат). Връща новия брой; 0 при грешка,
+   тоест паднала база не спира никого. */
+export async function broyach(db, klyuch, period) {
+  try {
+    const r = await db.prepare(
+      `INSERT INTO vaucher_opiti (ip_hash, chas, broi) VALUES (?,?,1)
+       ON CONFLICT(ip_hash, chas) DO UPDATE SET broi = broi + 1 RETURNING broi`
+    ).bind(klyuch, period).first();
+    return Number(r && r.broi) || 0;
+  } catch (e) { return 0; }
 }
 
 export async function vLimita(request, env, sega) {
