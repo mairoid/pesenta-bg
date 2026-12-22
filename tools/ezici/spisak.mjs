@@ -21,10 +21,11 @@ export const ezikoviVrazki = (tekusht) => Object.entries(IMENA).filter(([k]) => 
 /* Страниците по повод на чужди езици: tools/ezici/povodi/<код>.mjs. Ключът ги свързва с
    английската страница, а оттам (karta.json) и с българската — за взаимния hreflang. */
 export const POVODI_EN = { rozhden: "birthday-song.html", svatba: "wedding-song.html", godishnina: "anniversary-song.html", mama: "song-for-mom.html", tatko: "song-for-dad.html" };
-export const POVODI_EZICI = ["pl", "it", "es", "de"];
+/* pl, it, es, de имат и петте повода; останалите засега само рожден ден (22.12.2026, вечерта). */
+export const POVODI_EZICI = ["pl", "it", "es", "de", "fr", "nl", "pt", "ro", "cs", "sk", "hu", "hr", "sl", "el", "ru", "sv", "da", "fi", "lt", "lv", "et"];
 export const POVODI = {};
 for (const k of POVODI_EZICI) POVODI[k] = (await import("./povodi/" + k + ".mjs")).default;
 export const povodHreflang = (enFail) => {
   const key = Object.keys(POVODI_EN).find((k) => POVODI_EN[k] === enFail);
-  return key ? POVODI_EZICI.map((k) => `  <link rel="alternate" hreflang="${k}" href="https://pesenta.bg/${k}/${POVODI[k].find((p) => p.key === key).fail}">`) : [];
+  return key ? POVODI_EZICI.filter((k) => POVODI[k].some((p) => p.key === key)).map((k) => `  <link rel="alternate" hreflang="${k}" href="https://pesenta.bg/${k}/${POVODI[k].find((p) => p.key === key).fail}">`) : [];
 };

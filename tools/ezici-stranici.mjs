@@ -344,10 +344,10 @@ const forma = (L, p = {}) => `      <div class="ez-forma" id="order">
 
 /* Връзките към страниците по повод: на началната на езика и под всяка от тях. */
 const POVODI_ZAG = { pl: "Piosenka na konkretną okazję", it: "Una canzone per ogni occasione", es: "Una canción para cada ocasión", de: "Ein Lied für jeden Anlass" };
-const povodiVrazki = (z, bez) => !POVODI[z] ? "" : `
+const povodiVrazki = (z, bez) => !POVODI[z] || !POVODI[z].some((p) => p.key !== bez) ? "" : `
   <section class="section">
     <div class="container ez-kraj reveal">
-      <h2>${POVODI_ZAG[z]}</h2>
+      <h2>${POVODI_ZAG[z] || POVODI[z][0].zagPovodi}</h2>
       <p class="ez-povodi">${POVODI[z].filter((p) => p.key !== bez).map((p) => `<a class="btn btn-ghost" href="${p.fail}">${p.ime}</a>`).join("\n      ")}</p>
     </div>
   </section>
@@ -596,6 +596,11 @@ for (const [z, L] of Object.entries(EZICI)) {
   const razdel = NOVI.map((k) => { const L = EZICI[k]; return ["## " + L.llmsVrazka, "", "> " + L.llmsOpis, "", "- [" + L.llmsVrazka + "](https://pesenta.bg/" + k + "/): " + L.llmsPod, ...(POVODI[k] || []).map((p) => `- [${p.ime}](https://pesenta.bg/${k}/${p.fail}): ${p.opis}`)].join(n2); }).join(n2 + n2);
   const lblok = "<!-- EZICI:LLMS -->" + n2 + razdel + n2 + "<!-- /EZICI:LLMS -->" + n2 + n2;
   ll = ll.replace(/<!-- EZICI:LLMS -->[\s\S]*?<!-- \/EZICI:LLMS -->(\r?\n)*/, "");
+  /* руски и гръцки са вписани на ръка: страниците им по повод се слагат под реда на началната */
+  for (const k of ["ru", "el"]) {
+    ll = ll.split(n2).filter((r) => !r.includes("(https://pesenta.bg/" + k + "/") || r.includes("(https://pesenta.bg/" + k + "/)")).join(n2);
+    ll = ll.split(n2).flatMap((r) => r.includes("(https://pesenta.bg/" + k + "/):") ? [r, ...(POVODI[k] || []).map((p) => `- [${p.ime}](https://pesenta.bg/${k}/${p.fail}): ${p.opis}`)] : [r]).join(n2);
+  }
   if (!ll.includes("<!-- EN:LLMS -->")) throw new Error("llms.txt: няма маркер EN:LLMS");
   fs.writeFileSync(llPat, ll.replace("<!-- EN:LLMS -->", () => lblok + "<!-- EN:LLMS -->"));
   console.log("sitemap.xml и llms.txt: " + NOVI.join(", "));

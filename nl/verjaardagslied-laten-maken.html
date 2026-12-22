@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <!-- Прави се от tools/ezici-stranici.mjs — промените се правят там. -->
+  <script>document.documentElement.classList.add("js");setTimeout(function(){if(!window.__reveal)document.documentElement.classList.remove("js")},4000)</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#0b0a1a">
+  <meta name="application-name" content="Pesenta">
+  <meta name="apple-mobile-web-app-title" content="Pesenta">
+  <title>Verjaardagslied laten maken met naam, € 19,90 | Pesenta</title>
+  <meta name="description" content="Een eigen verjaardagslied met de naam, de grapjes en de verhalen van de jarige. € 19,90, klaar binnen 24 uur na betaling. Het refrein hoort u eerst gratis.">
+  <link rel="canonical" href="https://pesenta.bg/nl/verjaardagslied-laten-maken.html">
+  <!-- hreflang -->
+  <link rel="alternate" hreflang="bg" href="https://pesenta.bg/podarak-pesen-za-rojden-den.html">
+  <link rel="alternate" hreflang="en" href="https://pesenta.bg/en/birthday-song.html">
+  <link rel="alternate" hreflang="pl" href="https://pesenta.bg/pl/piosenka-urodzinowa-na-zamowienie.html">
+  <link rel="alternate" hreflang="it" href="https://pesenta.bg/it/canzone-compleanno-personalizzata.html">
+  <link rel="alternate" hreflang="es" href="https://pesenta.bg/es/cancion-cumpleanos-personalizada.html">
+  <link rel="alternate" hreflang="de" href="https://pesenta.bg/de/geburtstagslied-mit-namen.html">
+  <link rel="alternate" hreflang="fr" href="https://pesenta.bg/fr/chanson-anniversaire-personnalisee.html">
+  <link rel="alternate" hreflang="nl" href="https://pesenta.bg/nl/verjaardagslied-laten-maken.html">
+  <link rel="alternate" hreflang="pt" href="https://pesenta.bg/pt/musica-aniversario-personalizada.html">
+  <link rel="alternate" hreflang="ro" href="https://pesenta.bg/ro/cantec-personalizat-zi-de-nastere.html">
+  <link rel="alternate" hreflang="cs" href="https://pesenta.bg/cs/pisnicka-k-narozeninam-na-miru.html">
+  <link rel="alternate" hreflang="sk" href="https://pesenta.bg/sk/piesen-k-narodeninam-na-mieru.html">
+  <link rel="alternate" hreflang="hu" href="https://pesenta.bg/hu/szuletesnapi-dal-rendelesre.html">
+  <link rel="alternate" hreflang="hr" href="https://pesenta.bg/hr/pjesma-za-rodendan-po-narudzbi.html">
+  <link rel="alternate" hreflang="sl" href="https://pesenta.bg/sl/pesem-za-rojstni-dan-po-narocilu.html">
+  <link rel="alternate" hreflang="el" href="https://pesenta.bg/el/tragoudi-genethlion-me-onoma.html">
+  <link rel="alternate" hreflang="ru" href="https://pesenta.bg/ru/pesnya-na-den-rozhdeniya-na-zakaz.html">
+  <link rel="alternate" hreflang="sv" href="https://pesenta.bg/sv/personlig-fodelsedagssang.html">
+  <link rel="alternate" hreflang="da" href="https://pesenta.bg/da/personlig-foedselsdagssang.html">
+  <link rel="alternate" hreflang="fi" href="https://pesenta.bg/fi/syntymapaivalaulu-lahjaksi.html">
+  <link rel="alternate" hreflang="lt" href="https://pesenta.bg/lt/daina-gimtadieniui.html">
+  <link rel="alternate" hreflang="lv" href="https://pesenta.bg/lv/dziesma-dzimsanas-diena.html">
+  <link rel="alternate" hreflang="et" href="https://pesenta.bg/et/sunnipaevalaul-tellimisel.html">
+  <link rel="alternate" hreflang="x-default" href="https://pesenta.bg/en/birthday-song.html">
+  <!-- /hreflang -->
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="nl_NL">
+  <meta property="og:site_name" content="Pesenta">
+  <meta property="og:title" content="Verjaardagslied laten maken met naam, € 19,90 | Pesenta">
+  <meta property="og:description" content="Een eigen verjaardagslied met de naam, de grapjes en de verhalen van de jarige. € 19,90, klaar binnen 24 uur na betaling. Het refrein hoort u eerst gratis.">
+  <meta property="og:url" content="https://pesenta.bg/nl/verjaardagslied-laten-maken.html">
+  <meta property="og:image" content="https://pesenta.bg/assets/img/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="../assets/fonts/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/fonts.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <style>
+    .ez-primer { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-8); align-items: start; max-width: 900px; margin: 0 auto; }
+    .ez-primer h3 { margin: 0 0 var(--sp-3); }
+    .ez-primer blockquote { margin: 0; color: var(--muted); }
+    .ez-stih { font-size: var(--fs-xl); line-height: 1.6; margin: 0; }
+    .ez-pleyar { margin-top: var(--sp-8); max-width: 34rem; background: var(--surface-strong); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: var(--sp-4); }
+    .ez-pleyar .player { margin: 0; cursor: pointer; }
+    .ez-pleyar .play-btn { width: 56px; height: 56px; }
+    .ez-ime { flex: 1; min-width: 0; }
+    .ez-ime span { display: block; color: var(--muted); font-size: var(--fs-sm); margin: 2px 0 var(--sp-3); }
+    .ez-forma { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: var(--sp-6); scroll-margin-top: 90px; }
+    .ez-forma h2 { font-size: var(--fs-2xl); margin: 0 0 var(--sp-5); }
+    .ez-forma .btn { width: 100%; }
+    .ez-forma .btn + .btn { margin-top: var(--sp-3); }
+    .ez-forma .hint { color: var(--muted); font-size: var(--fs-sm); margin: var(--sp-3) 0 0; }
+    .hero-grid.ez { align-items: start; }
+    .ez-kraj { text-align: center; }
+    .ez-povodi { display: flex; flex-wrap: wrap; gap: var(--sp-3); justify-content: center; margin: var(--sp-5) 0 0; }
+    .ez-tekst { max-width: 760px; }
+    .ez-tekst h2 { margin: 0 0 var(--sp-4); }
+    .ez-tekst p, .ez-tekst ul { margin: 0 0 var(--sp-4); }
+    .ez-tekst ul { padding-left: 1.25em; }
+    .ez-tekst li + li { margin-top: var(--sp-2); }
+    .ez-tekst .ez-stih { margin: 0 0 var(--sp-3); }
+    @media (max-width: 768px) { .ez-primer { grid-template-columns: 1fr; } .ez-forma { padding: var(--sp-5) var(--sp-4); } }
+    @media (max-width: 480px) { .ez-forma .field-row { grid-template-columns: 1fr; gap: 0; } }
+  </style>
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://pesenta.bg/nl/verjaardagslied-laten-maken.html#page",
+   "url": "https://pesenta.bg/nl/verjaardagslied-laten-maken.html",
+   "name": "Verjaardagslied laten maken met naam, € 19,90 | Pesenta",
+   "description": "Een eigen verjaardagslied met de naam, de grapjes en de verhalen van de jarige. € 19,90, klaar binnen 24 uur na betaling. Het refrein hoort u eerst gratis.",
+   "inLanguage": "nl",
+   "publisher": {
+    "@id": "https://pesenta.bg/#org"
+   },
+   "about": {
+    "@id": "https://pesenta.bg/nl/#service"
+   }
+  },
+  {
+   "@type": "Service",
+   "@id": "https://pesenta.bg/nl/#service",
+   "name": "Persoonlijk lied in het Nederlands",
+   "serviceType": "Persoonlijk lied in het Nederlands",
+   "provider": {
+    "@id": "https://pesenta.bg/#org"
+   },
+   "description": "Een persoonlijk lied in het Nederlands, gemaakt van het verhaal van de klant: tekst, muziek en opname. Klaar binnen 24 uur na betaling, € 19,90, één gratis correctie.",
+   "url": "https://pesenta.bg/nl/",
+   "areaServed": [
+    {
+     "@type": "Country",
+     "name": "NL"
+    },
+    {
+     "@type": "Country",
+     "name": "BE"
+    }
+   ],
+   "availableLanguage": "nl",
+   "offers": {
+    "@type": "Offer",
+    "price": "19.90",
+    "priceCurrency": "EUR",
+    "url": "https://pesenta.bg/nl/#order",
+    "availability": "https://schema.org/InStock"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Persoonlijk lied in het Nederlands",
+     "item": "https://pesenta.bg/nl/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Verjaardagslied",
+     "item": "https://pesenta.bg/nl/verjaardagslied-laten-maken.html"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "inLanguage": "nl",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Wat kost een verjaardagslied op maat?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "€ 19,90, en dat is de eindprijs: het hele lied als mp3, de songtekst, een eigen pagina met een hoes en één gratis correctie. Het refrein, maximaal 30 seconden, hoort u vooraf gratis."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Kan Abraham of Sarah in het lied voorkomen?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Ja. Zet erbij dat de jarige vijftig wordt en hoe ver de grap mag gaan. Niet iedereen wil er de hele avond aan herinnerd worden."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Kunnen we het lied met de hele familie zingen?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Ja, u krijgt de songtekst erbij. Kies een meezinger en zet erbij dat het refrein kort en eenvoudig moet zijn."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Blijft het een verrassing?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "We mailen alleen naar het adres dat u zelf invult. Gebruik dus geen gezamenlijk e-mailadres."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Het feest is al geweest. Is een lied dan nog leuk?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Zeker. Vertel ons wat er op het feest is gebeurd, dan komt dat in de tekst. Daarna stuurt u het lied door in de familieapp."
+     }
+    }
+   ]
+  }
+ ]
+}
+  </script>
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon='{"token": "902a1340b733442da0ef0ebfe90903dc"}'></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Naar de inhoud</a>
+<header class="site-header">
+  <div class="container header-in">
+    <a class="logo" href="./" aria-label="Pesenta – startpagina">
+      <img src="../assets/img/logo-en.svg" alt="Pesenta" width="190" height="44">
+    </a>
+    <a class="btn btn-primary nav-cta" href="#order" aria-label="Lied bestellen">Bestellen</a>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false">☰</button>
+    <nav class="main-nav" aria-label="Hoofdnavigatie">
+      <a href="./#primer">Voorbeeld</a>
+      <a href="./#kak">Zo werkt het</a>
+      <a href="./#cena">Prijs</a>
+      <a href="./#vaprosi">Vragen</a>
+      <a class="btn btn-primary" href="#order">Lied bestellen</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="container hero-grid ez">
+      <div>
+        <span class="kicker">Verjaardagslied</span>
+        <h1>Een verjaardagslied <span class="grad-text">over de jarige zelf</span>, met naam en al</h1>
+        <p class="lead">U vertelt wie er jarig is en waar de familie altijd om moet lachen. Wij maken er een heel lied van om bij de taart te draaien, <strong class="garancia">klaar binnen 24 uur na betaling, of u krijgt uw geld terug.</strong></p>
+        <div class="ez-pleyar">
+          <div class="player" data-src="../assets/audio/nl-henk-fiets.mp3" role="button" tabindex="0" aria-label="Fragment “Henk, nog altijd op de fiets” afspelen">
+            <button class="play-btn" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+            <div class="ez-ime"><strong>Luister naar het refrein</strong><span>Henk, nog altijd op de fiets · 50 jaar (Abraham) · meezinger met accordeon en gitaar</span>
+              <div class="progress" aria-hidden="true"><div class="progress-fill"></div></div></div>
+            <span class="time">0:16</span>
+          </div>
+        </div>
+      </div>
+      <div class="ez-forma" id="order">
+        <form id="forma-ezik" novalidate>
+          <h2>Vertel ons over het lied</h2>
+          <div class="field">
+            <label for="f-razkaz">Uw verhaal * <span class="hint">Wie is het, wat is de gelegenheid, welke gewoontes, vaste uitspraken en grappige momenten zijn er? Hoe meer details, hoe persoonlijker het lied.</span></label>
+            <textarea id="f-razkaz" rows="6" maxlength="7500" aria-describedby="f-err" placeholder="Bijvoorbeeld: Marloes wordt 30. Ze praat tegen haar planten, verdwaalt in haar eigen stad en belt dan op met de vraag of wij kunnen zien waar ze staat …" required></textarea>
+          </div>
+          <div class="field-row">
+            <div class="field"><label for="f-za">Voor wie is het lied <span class="hint">De naam zoals die gezongen moet worden</span></label><input type="text" id="f-za" maxlength="120" placeholder="Marloes" autocomplete="off"></div>
+            <div class="field"><label for="f-data">Datum van het feest <span class="hint">Niet verplicht</span></label><input type="date" id="f-data"></div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label for="f-povod">Gelegenheid</label><select id="f-povod"><option value="">Kies …</option><option value="Рожден ден" selected>Verjaardag</option><option value="Юбилей">Kroonjaar (Abraham of Sarah) / jubileum</option><option value="Сватба">Bruiloft</option><option value="Годишнина">Trouwdag / huwelijksjubileum</option><option value="За мама">Voor mama</option><option value="За татко">Voor papa</option><option value="Нова година">Oud en nieuw</option><option value="Друг повод">Andere gelegenheid</option></select></div>
+            <div class="field"><label for="f-stil">Muziekstijl</label><select id="f-stil"><option value="">Kies maar voor mij</option><option value="Нидерландски левенслид (сърдечна песен на нидерландски с акордеон)">Levenslied</option><option value="Поп">Pop</option><option value="Балада">Ballad</option><option value="Рок">Rock</option><option value="Акустична китара">Met akoestische gitaar</option><option value="Нидерландска парти музика за пеене заедно (весел поп с акордеон)">Feestmuziek / meezinger</option><option value="Рап / Хип-хоп">Rap / hiphop</option><option value="Диско">Disco</option></select></div>
+          </div>
+          <div class="field"><label for="f-email">E-mailadres waar we het lied naartoe sturen *</label><input type="email" id="f-email" autocomplete="email" inputmode="email" maxlength="200" aria-describedby="f-err" placeholder="you@example.com" required></div>
+          <div class="field"><label for="f-ime">Uw naam <span class="hint">Niet verplicht</span></label><input type="text" id="f-ime" autocomplete="given-name" maxlength="80"></div>
+          <label class="consent"><input type="checkbox" id="f-saglasie" aria-describedby="f-err"><span>Ik heb de <a href="../en/terms.html" target="_blank" rel="noopener" style="color:var(--orange);text-decoration:underline;">algemene voorwaarden</a> en de <a href="../en/privacy.html" target="_blank" rel="noopener" style="color:var(--orange);text-decoration:underline;">privacyverklaring</a> (in het Engels) gelezen en ga ermee akkoord dat mijn gegevens worden gebruikt om het lied te maken. Ik verzoek u direct na de betaling met het werk te beginnen en weet dat ik daarmee <strong>mijn herroepingsrecht van 14 dagen verlies</strong> (artikel 16, onder m), van Richtlijn 2011/83/EU): het lied wordt persoonlijk voor mij gemaakt.</span></label>
+          <div class="form-error" id="f-err" role="alert"></div>
+          <button type="submit" class="btn btn-primary btn-lg" id="f-plati">Naar de betaling · € 19,90</button>
+          <button type="button" class="btn btn-ghost btn-lg" id="f-otkas">Eerst gratis het refrein horen</button>
+          <p class="hint">U betaalt op de beveiligde pagina van Stripe. Het fragment is het refrein van uw lied, maximaal 30 seconden, één per adres; daarvoor betaalt u niets. Hebt u een factuur op naam van een bedrijf nodig? Schrijf ons vóór de betaling op <a href="mailto:sales@pesenta.bg" style="color:var(--orange);text-decoration:underline;">sales@pesenta.bg</a>.</p>
+          <p class="hint">Als u het fragment aanvraagt, gaat u ermee akkoord dat we uw verhaal en uw e-mailadres gebruiken om het te maken en u over de bestelling te schrijven (<a href="../en/privacy.html" target="_blank" rel="noopener" style="color:var(--orange);text-decoration:underline;">privacy, in het Engels</a>).</p>
+        </form>
+        <div id="f-gotovo" tabindex="-1" hidden>
+          <h2>We hebben uw verhaal ontvangen 🎶</h2>
+          <p>Het refrein sturen we naar <strong id="f-gotovo-email"></strong>. Komt er geen e-mail aan? Kijk dan ook even in de map met spam.</p>
+          <p>Wilt u niet op het fragment wachten? Betaal nu, en het hele lied is binnen 24 uur bij u.</p>
+          <a class="btn btn-primary btn-lg" id="f-gotovo-kasa" href="#order">Naar de betaling · € 19,90</a>
+          <p class="hint">Met de betaling verzoekt u ons direct te beginnen en verliest u uw herroepingsrecht van 14 dagen (<a href="../en/terms.html" target="_blank" rel="noopener" style="color:var(--orange);text-decoration:underline;">algemene voorwaarden, in het Engels</a>).</p>
+        </div>
+        <script type="application/json" id="forma-tekst">{"razkaz":"Schrijf ons een paar zinnen: voor wie is het lied en wat is de gelegenheid?","email":"Controleer het e-mailadres: daar sturen we het lied naartoe.","saglasie":"Bevestig de algemene voorwaarden om naar de betaling te gaan.","mrezha":"Het verhaal kon niet worden verzonden. Uw tekst staat nog in het formulier. Probeer het nog een keer of schrijf naar sales@pesenta.bg.","otvaryam":"De betaling wordt geopend …","prashtam":"Wordt verzonden …"}</script>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container ez-tekst reveal">
+      <h2>Eerst “Lang zal ze leven”, dan haar eigen lied</h2>
+      <p>De slingers hangen, de stoelen staan in een kring en iedereen feliciteert iedereen, ook de buurvrouw. Daarna wordt er gezongen, met de armen in de lucht bij het hoera. Dat hoort erbij, maar het is wel het lied dat elke jarige krijgt.</p>
+      <p>In veel families schrijft iemand voor zo’n dag een tekst vol plagerijtjes en zingt de rest mee. Niet iedereen heeft daar tijd voor, of durft het. U levert de verhalen, wij maken de tekst en de muziek.</p>
+      <p>Wie vijftig wordt en Abraham of Sarah ziet, kan sowieso op een grapje rekenen. Een lied is net iets persoonlijker dan een pop in de voortuin.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container ez-tekst reveal">
+      <h2>Wat u ons over de jarige vertelt</h2>
+      <ul>
+        <li>De roepnaam, zoals iedereen die thuis zegt. Dus Kees, niet Cornelis.</li>
+        <li>De leeftijd, en of die in het lied mag voorkomen.</li>
+        <li>Een vaste uitspraak, letterlijk opgeschreven.</li>
+        <li>Iets kleins wat altijd misgaat: de verkeerde afslag, het aangebrande vlees, de sleutels in de andere jas.</li>
+        <li>Een hobby waar de hele familie last of plezier van heeft.</li>
+        <li>Wie er nog meer in het lied moet voorkomen, bijvoorbeeld de kinderen of de hond.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container ez-tekst reveal">
+      <h2>Zo zou het refrein voor Marloes kunnen gaan</h2>
+      <p class="ez-stih">Marloes, Marloes, dertig jaar,<br>verdwaald in je eigen stad!<br>Je groet je planten, stuk voor stuk,<br>en je aait ze blad voor blad.</p>
+      <p class="hint">Marloes bestaat niet: zij en deze tekst zijn voor dit voorbeeld verzonnen.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container ez-tekst reveal">
+      <h2>Welke stijl past bij het feest?</h2>
+      <ul>
+        <li><strong>Feestmuziek / meezinger</strong>: voor een volle kamer die na één keer luisteren het refrein kent.</li>
+        <li><strong>Levenslied</strong>: voor vader, moeder of opa: met accordeon, een grap en een beetje gevoel.</li>
+        <li><strong>Pop</strong>: voor een achttiende, een eenentwintigste of een dertigste verjaardag.</li>
+        <li><strong>Met akoestische gitaar</strong>: als u het klein houdt, met koffie en gebak en een handvol mensen.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container ez-tekst reveal">
+      <h2>Op tijd bestellen en goed afspelen</h2>
+      <p>Na de betaling hebt u het lied binnen 24 uur. Weet u de datum al langer, bestel dan een paar dagen van tevoren. Dan is er nog tijd voor de gratis correctie als een naam verkeerd klinkt.</p>
+      <p>Zet de mp3 op uw telefoon en probeer hem uit met de speaker die u op het feest gebruikt. Speel het lied af als iedereen zit en de taart is aangesneden. Druk de songtekst een paar keer af, dan zingt de kring vanzelf mee.</p>
+    </div>
+  </section>
+
+  <section class="section" id="vaprosi">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-eyebrow"><span class="kicker">Kort en eerlijk</span></span>
+        <h2>Vragen en antwoorden</h2>
+      </div>
+      <div class="faq-list reveal">
+        <details class="faq-item"><summary>Wat kost een verjaardagslied op maat?</summary><div class="faq-body">€ 19,90, en dat is de eindprijs: het hele lied als mp3, de songtekst, een eigen pagina met een hoes en één gratis correctie. Het refrein, maximaal 30 seconden, hoort u vooraf gratis.</div></details>
+        <details class="faq-item"><summary>Kan Abraham of Sarah in het lied voorkomen?</summary><div class="faq-body">Ja. Zet erbij dat de jarige vijftig wordt en hoe ver de grap mag gaan. Niet iedereen wil er de hele avond aan herinnerd worden.</div></details>
+        <details class="faq-item"><summary>Kunnen we het lied met de hele familie zingen?</summary><div class="faq-body">Ja, u krijgt de songtekst erbij. Kies een meezinger en zet erbij dat het refrein kort en eenvoudig moet zijn.</div></details>
+        <details class="faq-item"><summary>Blijft het een verrassing?</summary><div class="faq-body">We mailen alleen naar het adres dat u zelf invult. Gebruik dus geen gezamenlijk e-mailadres.</div></details>
+        <details class="faq-item"><summary>Het feest is al geweest. Is een lied dan nog leuk?</summary><div class="faq-body">Zeker. Vertel ons wat er op het feest is gebeurd, dan komt dat in de tekst. Daarna stuurt u het lied door in de familieapp.</div></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container ez-kraj reveal">
+      <h2>Wie is er binnenkort jarig?</h2>
+      <p>Schrijf ons een naam en twee goede verhalen. U hoort eerst het refrein en beslist daarna.</p>
+      <p><a class="btn btn-primary btn-lg" href="#order">Lied bestellen</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col" style="max-width:320px;">
+        <img src="../assets/img/logo-en.svg" alt="Pesenta" width="160" height="37" style="margin-bottom:1rem;" loading="lazy">
+        <p>Persoonlijke liedjes. Uw verhaal, onze muziek.</p>
+      </div>
+      <div class="footer-col">
+        <div class="footer-links">
+          <a href="mailto:sales@pesenta.bg">sales@pesenta.bg</a>
+          <a href="../en/terms.html" hreflang="en">Algemene voorwaarden (Engels)</a>
+          <a href="../en/privacy.html" hreflang="en">Privacy (Engels)</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-links">
+          <a href="../" hreflang="bg" lang="bg">Български</a>
+          <a href="../en/" hreflang="en" lang="en">English</a>
+          <a href="./">Pesenta – startpagina</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © <span id="year">2026</span> Pesenta.bg — BAUFIZIK EOOD, ЕИК 207427793, Veliko Tarnovo, Bulgaria. Alle rechten voorbehouden.
+    </div>
+    <div class="footer-bottom footer-ezici"><a href="/" hreflang="bg" lang="bg">Български</a> <a href="/en/" hreflang="en" lang="en">English</a> <a href="/ru/" hreflang="ru" lang="ru">Русский</a> <a href="/el/" hreflang="el" lang="el">Ελληνικά</a> <a href="/de/" hreflang="de" lang="de">Deutsch</a> <a href="/fr/" hreflang="fr" lang="fr">Français</a> <a href="/it/" hreflang="it" lang="it">Italiano</a> <a href="/es/" hreflang="es" lang="es">Español</a> <a href="/pt/" hreflang="pt" lang="pt">Português</a> <a href="/pl/" hreflang="pl" lang="pl">Polski</a> <a href="/cs/" hreflang="cs" lang="cs">Čeština</a> <a href="/sk/" hreflang="sk" lang="sk">Slovenčina</a> <a href="/hu/" hreflang="hu" lang="hu">Magyar</a> <a href="/ro/" hreflang="ro" lang="ro">Română</a> <a href="/hr/" hreflang="hr" lang="hr">Hrvatski</a> <a href="/sl/" hreflang="sl" lang="sl">Slovenščina</a> <a href="/lt/" hreflang="lt" lang="lt">Lietuvių</a> <a href="/lv/" hreflang="lv" lang="lv">Latviešu</a> <a href="/et/" hreflang="et" lang="et">Eesti</a> <a href="/fi/" hreflang="fi" lang="fi">Suomi</a> <a href="/sv/" hreflang="sv" lang="sv">Svenska</a> <a href="/da/" hreflang="da" lang="da">Dansk</a></div>
+  </div>
+</footer>
+
+<script src="../assets/js/main.js" defer></script>
+<script src="../assets/js/forma-ezik.js" defer></script>
+</body>
+</html>

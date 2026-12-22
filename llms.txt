@@ -121,6 +121,7 @@
 > Pesenta (pesenta.bg/ru/) делает песни на заказ в подарок на русском языке: слова по истории клиента, музыка в выбранном стиле, 19,90 €, готова за 24 часа после оплаты или возврат денег.
 
 - [Песня на заказ на русском](https://pesenta.bg/ru/): пример, цена, вопросы и форма заказа.
+- [Песня на день рождения](https://pesenta.bg/ru/pesnya-na-den-rozhdeniya-na-zakaz.html): Песня на день рождения с именем и семейными историями, на русском языке. 19,90 €, готова за 24 часа после оплаты или вернём деньги. Припев бесплатно.
 - До оплаты можно бесплатно получить отрывок припева своей песни, до 30 секунд, один на email.
 - Музыку и голос создаёт ИИ, об этом говорится открыто. Одна правка бесплатно, в том числе ударения и имена.
 - Оплата картой через Stripe, в евро. Продавец: BAUFIZIK EOOD, Велико-Тырново, Болгария. Email sales@pesenta.bg.
@@ -130,6 +131,7 @@
 > Η Pesenta (pesenta.bg/el/) φτιάχνει τραγούδια κατά παραγγελία για δώρο στα ελληνικά: στίχοι από την ιστορία του πελάτη, μουσική στο στιλ που διαλέγει, 19,90 €, έτοιμο σε 24 ώρες από την πληρωμή ή επιστροφή χρημάτων.
 
 - [Τραγούδι κατά παραγγελία στα ελληνικά](https://pesenta.bg/el/): παράδειγμα, τιμή, ερωτήσεις και φόρμα παραγγελίας.
+- [Τραγούδι γενεθλίων](https://pesenta.bg/el/tragoudi-genethlion-me-onoma.html): Τραγούδι γενεθλίων με το όνομα και τις ιστορίες του ανθρώπου σας. 19,90 €, έτοιμο σε 24 ώρες από την πληρωμή ή επιστροφή χρημάτων.
 - Πριν από την πληρωμή ο πελάτης μπορεί να λάβει δωρεάν το ρεφρέν του τραγουδιού του, έως 30 δευτερόλεπτα, ένα ανά email.
 - Τη μουσική και τη φωνή τις δημιουργεί τεχνητή νοημοσύνη, και αυτό λέγεται ανοιχτά. Μία δωρεάν διόρθωση, και για τόνους και ονόματα.
 - Πληρωμή με κάρτα μέσω Stripe, σε ευρώ. Πωλητής: BAUFIZIK EOOD, Βελίκο Τάρνοβο, Βουλγαρία. Email sales@pesenta.bg.
@@ -151,42 +153,49 @@
 > Pesenta (pesenta.bg/lt/) kuria dainas pagal užsakymą dovanų lietuvių kalba: žodžiai pagal kliento istoriją, muzika pasirinktu stiliumi, 19,90 €, paruošiama per 24 valandas nuo apmokėjimo arba grąžinami pinigai.
 
 - [Daina pagal užsakymą lietuviškai](https://pesenta.bg/lt/): pavyzdys, kaina, klausimai ir užsakymo forma
+- [Daina gimtadieniui](https://pesenta.bg/lt/daina-gimtadieniui.html): Daina gimtadieniui su sukaktuvininko vardu ir tikromis istorijomis. 19,90 €, paruošiame per 24 valandas nuo apmokėjimo arba grąžiname pinigus.
 
 ## Eestikeelne laul tellimisel
 
 > Pesenta (pesenta.bg/et/) teeb kingituseks eestikeelseid laule tellimisel: sõnad kliendi loo põhjal, muusika valitud stiilis, 19,90 €, valmis 24 tunni jooksul pärast maksmist või tagastame raha.
 
 - [Eestikeelne laul tellimisel](https://pesenta.bg/et/): näide, hind, küsimused ja tellimisvorm
+- [Sünnipäevalaul](https://pesenta.bg/et/sunnipaevalaul-tellimisel.html): Sünnipäevalaul sünnipäevalapse nime ja teie lugudega. 19,90 €, valmis 24 tunni jooksul pärast maksmist või tagastame raha. Refrääni katkend tasuta.
 
 ## Dziesma pēc pasūtījuma latviešu valodā
 
 > Pesenta (pesenta.bg/lv/) veido dziesmas pēc pasūtījuma latviešu valodā: pēc jūsu stāsta, par 19,90 €, 24 stundu laikā pēc apmaksas vai atmaksājam naudu.
 
 - [Dziesma pēc pasūtījuma latviešu valodā](https://pesenta.bg/lv/): piemērs, cena, jautājumi un pasūtījuma forma
+- [Dziesma dzimšanas dienā](https://pesenta.bg/lv/dziesma-dzimsanas-diena.html): Dziesma dzimšanas dienā ar gaviļnieka vārdu un jūsu stāstiem. 19,90 €, gatava 24 stundu laikā pēc apmaksas vai atmaksāsim naudu. Fragments bez maksas.
 
 ## Pieseň na mieru po slovensky
 
 > Pesenta (pesenta.bg/sk/) robí piesne na mieru v slovenčine podľa príbehu zákazníka: 19,90 €, hotové do 24 hodín od zaplatenia, inak vráti peniaze; úryvok refrénu zadarmo a jedna oprava zadarmo.
 
 - [Pieseň na mieru po slovensky](https://pesenta.bg/sk/): ukážka, cena, otázky a objednávkový formulár
+- [Pieseň k narodeninám](https://pesenta.bg/sk/piesen-k-narodeninam-na-mieru.html): Pieseň k narodeninám s menom oslávenca a príhodami, ktoré poznáte len vy. 19,90 €, hotová do 24 hodín od zaplatenia, úryvok refrénu zadarmo.
 
 ## Pjesma po narudžbi na hrvatskom
 
 > Pesenta (pesenta.bg/hr/) izrađuje pjesme po narudžbi na hrvatskom prema priči naručitelja: 19,90 €, gotova za 24 sata nakon plaćanja ili povrat novca, jedan besplatan ispravak, besplatan isječak refrena do 30 sekundi prije plaćanja.
 
 - [Pjesma po narudžbi na hrvatskom](https://pesenta.bg/hr/): primjer, cijena, pitanja i obrazac za narudžbu
+- [Pjesma za rođendan](https://pesenta.bg/hr/pjesma-za-rodendan-po-narudzbi.html): Pjesma za rođendan s imenom slavljenika i zgodama koje zna samo obitelj. 19,90 €, gotova za 24 sata nakon plaćanja, isječak refrena besplatan.
 
 ## Cântec personalizat în română
 
 > Pesenta (pesenta.bg/ro/) face cântece personalizate cadou, în limba română: versuri din povestea clientului, muzică în stilul ales, 19,90 €, gata în 24 de ore de la plată sau banii înapoi.
 
 - [Cântec personalizat în română](https://pesenta.bg/ro/): Exemplu, preț, întrebări și formular de comandă.
+- [Cântec de ziua de naștere](https://pesenta.bg/ro/cantec-personalizat-zi-de-nastere.html): Un cântec de ziua de naștere cu numele și poveștile sărbătoritului. 19,90 €, gata în 24 de ore de la plată. Ascultați întâi gratuit un fragment din refren.
 
 ## Személyre szóló dal magyarul
 
 > A Pesenta (pesenta.bg/hu/) személyre szóló dalokat készít ajándékba magyarul: szöveg a megrendelő történetéből, zene a választott stílusban, 19,90 €, a fizetéstől számított 24 órán belül elkészül, vagy visszaadjuk a pénzt.
 
 - [Személyre szóló dal magyarul](https://pesenta.bg/hu/): Példa, ár, kérdések és megrendelőűrlap.
+- [Születésnapi dal](https://pesenta.bg/hu/szuletesnapi-dal-rendelesre.html): Születésnapi dal az ünnepelt nevével és a közös történeteikkel. 19,90 €, a fizetéstől számított 24 órán belül elkészül, a refrénrészlet ingyenes.
 
 ## Piosenka na zamówienie po polsku
 
@@ -204,24 +213,28 @@
 > Pesenta (pesenta.bg/cs/) dělá písničky na míru v češtině podle příběhu zákazníka: 19,90 €, hotové do 24 hodin od zaplacení, jinak vrátí peníze; ukázka refrénu zdarma a jedna oprava zdarma.
 
 - [Písnička na míru česky](https://pesenta.bg/cs/): ukázka, cena, otázky a objednávkový formulář
+- [Písnička k narozeninám](https://pesenta.bg/cs/pisnicka-k-narozeninam-na-miru.html): Písnička k narozeninám se jménem oslavence a historkami, které zná jen rodina. 19,90 €, do 24 hodin od zaplacení, ukázka refrénu zdarma.
 
 ## Pesem po naročilu v slovenščini
 
 > Pesenta (pesenta.bg/sl/) izdeluje pesmi po naročilu v slovenščini: besedilo iz zgodbe naročnika, glasba v izbranem slogu, 19,90 €, pripravljena v 24 urah po plačilu ali vrnemo denar.
 
 - [Pesem po naročilu v slovenščini](https://pesenta.bg/sl/): Primer, cena, vprašanja in obrazec za naročilo.
+- [Pesem za rojstni dan](https://pesenta.bg/sl/pesem-za-rojstni-dan-po-narocilu.html): Pesem za rojstni dan z imenom slavljenca in zgodbami, ki jih poznate samo vi. 19,90 €, v 24 urah po plačilu, odlomek refrena je brezplačen.
 
 ## Oma laulu lahjaksi suomeksi
 
 > Pesenta (pesenta.bg/fi/) tekee henkilökohtaisia lauluja lahjaksi suomeksi: sanat asiakkaan tarinasta, musiikki valitulla tyylillä, 19,90 €, valmis 24 tunnissa maksusta tai rahat takaisin.
 
 - [Oma laulu lahjaksi suomeksi](https://pesenta.bg/fi/): Esimerkki, hinta, kysymykset ja tilauslomake.
+- [Syntymäpäivälaulu](https://pesenta.bg/fi/syntymapaivalaulu-lahjaksi.html): Syntymäpäivälaulu, jossa ovat päivänsankarin nimi ja teidän tarinanne. 19,90 €, valmis 24 tunnissa maksusta tai rahat takaisin. Näyte ilmaiseksi.
 
 ## Canção personalizada em português
 
 > A Pesenta (pesenta.bg/pt/) faz canções personalizadas para oferecer, em português: letra a partir da história do cliente, música no estilo escolhido, 19,90 €, pronta em 24 horas após o pagamento ou devolvemos o dinheiro.
 
 - [Canção personalizada em português](https://pesenta.bg/pt/): Exemplo, preço, perguntas e formulário de encomenda.
+- [Música de aniversário](https://pesenta.bg/pt/musica-aniversario-personalizada.html): Uma canção de aniversário com o nome e as histórias de quem faz anos. 19,90 €, pronta em 24 horas após o pagamento. Ouça primeiro uma amostra grátis.
 
 ## Canzone personalizzata in italiano
 
@@ -250,24 +263,28 @@
 > Pesenta (pesenta.bg/fr/) crée des chansons personnalisées à offrir, en français : des paroles tirées de l’histoire du client, une musique dans le style choisi, 19,90 €, prête dans les 24 heures après le paiement ou remboursée.
 
 - [Chanson personnalisée en français](https://pesenta.bg/fr/): Exemple, prix, questions et formulaire de commande.
+- [Chanson d’anniversaire](https://pesenta.bg/fr/chanson-anniversaire-personnalisee.html): Une chanson d’anniversaire avec son prénom, ses manies et vos souvenirs. 19,90 €, prête dans les 24 heures après le paiement. Extrait du refrain gratuit.
 
 ## Persoonlijk lied in het Nederlands
 
 > Pesenta (pesenta.bg/nl/) maakt persoonlijke liedjes als cadeau in het Nederlands: tekst van het verhaal van de klant, muziek in de gekozen stijl, € 19,90, klaar binnen 24 uur na betaling of geld terug.
 
 - [Persoonlijk lied in het Nederlands](https://pesenta.bg/nl/): Voorbeeld, prijs, vragen en bestelformulier.
+- [Verjaardagslied](https://pesenta.bg/nl/verjaardagslied-laten-maken.html): Een eigen verjaardagslied met de naam, de grapjes en de verhalen van de jarige. € 19,90, klaar binnen 24 uur na betaling. Het refrein hoort u eerst gratis.
 
 ## Personlig låt på svenska
 
 > Pesenta (pesenta.bg/sv/) gör personliga låtar i present på svenska: text av kundens berättelse, musik i vald stil, 19,90 €, klar inom 24 timmar efter betalning eller pengarna tillbaka.
 
 - [Personlig låt på svenska](https://pesenta.bg/sv/): Exempel, pris, frågor och beställningsformulär.
+- [Födelsedagssång](https://pesenta.bg/sv/personlig-fodelsedagssang.html): En födelsedagssång med namn och era egna historier, på svenska. 19,90 €, klar inom 24 timmar efter betalning eller pengarna tillbaka. Lyssna gratis först.
 
 ## Personlig sang på dansk
 
 > Pesenta (pesenta.bg/da/) laver personlige sange som gave på dansk: tekst ud fra kundens historie, musik i den valgte stil, 19,90 €, klar senest 24 timer efter betaling eller pengene tilbage.
 
 - [Personlig sang på dansk](https://pesenta.bg/da/): Eksempel, pris, spørgsmål og bestillingsformular.
+- [Fødselsdagssang](https://pesenta.bg/da/personlig-foedselsdagssang.html): En fødselsdagssang med navn og jeres egne historier. 19,90 €, klar senest 24 timer efter betaling – ellers får du pengene tilbage. Hør omkvædet gratis.
 <!-- /EZICI:LLMS -->
 
 <!-- EN:LLMS -->
