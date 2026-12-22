@@ -1,6 +1,7 @@
 // Клиентът вижда и сменя настройките след откъса. Без мрежа: базата, R2 и Telegram са подменени.
 // Имената са измислени. node tools/nastroyki-proba.mjs [папка за прегледа]
 import fs from "node:fs";
+import { spawnSync } from "node:child_process";
 import { DatabaseSync } from "node:sqlite";
 import worker from "../worker/src/index.js";
 import { demoPismo } from "./demo.mjs";
@@ -33,6 +34,7 @@ const prati = (d) => { const f = new URLSearchParams(); for (const [k, v] of Obj
 const zapis = (r) => /zapis=(\w+)/.exec(r.headers.get("Location") || "")?.[1];
 
 nachalo();
+t("плочките са като във формата", spawnSync(process.execPath, [new URL("./ikoni-izvadi.mjs", import.meta.url).pathname.replace(/^\/(\w:)/, "$1").replaceAll("%20", " "), "--proveri"]).status === 0);
 t("ключът е 24 знака и е в писмото", /^[0-9a-f]{24}$/.test(K) && p.html.includes("/demo/" + TOK + "?k=" + K + "#nastroyki"));
 const p20 = await demoPismo({ orderNo: N, token: TOK, slug: "pesen", zaglavie: "М", sek: 25, plan: "pesen", email: "a@example.test", links: { pesen: "https://buy.stripe.com/x" }, base: "https://w.test", pct: 20 });
 t("трите писма са с един ключ", p20.meta.klyuch === K);
@@ -42,7 +44,7 @@ let h = await stranica("");
 t("без ключ: плейър, но не и разказ", h.includes("Мързелива и красива") && !h.includes("Запознахме") && !h.includes("Твоите избори"));
 t("чужд ключ: също", !(await stranica("?k=" + "a".repeat(24))).includes("Запознахме"));
 h = await stranica();
-t("с ключ: всички избори", ["Твоите избори", "Ая", "Коледа", "Весело и енергично", "Женски", "Кючек", "Български", "Запознахме се\nна морето."].every((x) => h.includes(x)));
+t("с ключ: всички избори", ["Твоите избори", "Ая", "Коледа", "Весело", "Женски глас", "Кючек", "Български", "Половинка", "Запознахме се\nна морето."].every((x) => h.includes(x)));
 t("без имейл и телефон", !/taen|0888123456/.test(h));
 const preg = await (await iska("/demo/" + TOK + "/pismo")).text();
 t("прегледът на писмото не издава ключа", preg.includes("НЕПЛАТЕНА") && !preg.includes(K));
@@ -51,13 +53,13 @@ let r = await prati({ k: "b".repeat(24), glas: "Мъжки" });
 t("запис с чужд ключ → 404", r.status === 404 && red("SELECT poleta FROM briefs").poleta === JSON.stringify(POLETA));
 r = await prati({ recipient: "Ая", povod: "Коледа", razkaz: "Запознахме се\r\nна морето." });
 t("без промяна → нищо", r.status === 303 && zapis(r) === "bez" && !tgz.length && red("SELECT suno_v1 FROM demota").suno_v1 === "s1");
-r = await prati({ recipient: "Мая", povod: "<script>", glas: "Мъжки", nastroenie: "Романтично", stilove: ["Балада", "Рок", "зло"], razkaz: "Нов разказ $& <b>x</b>\n## Не е заглавие" });
+r = await prati({ recipient: "Мая", relation: "Колега", povod: "<script>", glas: "Мъжки", nastroenie: "Романтично", stilove: ["Балада", "Рок", "зло"], razkaz: "Нов разказ $& <b>x</b>\n## Не е заглавие" });
 const b = red("SELECT * FROM briefs"), np = JSON.parse(b.poleta);
 t("записано", zapis(r) === "ok" && np.recipient === "Мая" && np.glas === "Мъжки" && np.nastroenie === "Романтично" && b.stilove === "Балада, Рок" && b.razkaz.startsWith("Нов разказ $&"), np);
 t("непозната стойност не минава", b.povod === "Коледа" && !np.stilove.includes("зло"));
 t("имейлът, телефонът и планът са същите", np.email === POLETA.email && np.phone === POLETA.phone && np.plan === "pesen");
 const cb = np.claude_brief;
-t("готовият бриф е сменен", ["- Получател: Мая (Половинка / Партньор на клиента)", "- Стилове: Балада, Рок", "- Настроение: Романтично", "- Вокал: Мъжки", "Нов разказ $& <b>x</b>", "(!) Клиентът е приложил 1 снимки", "## Качества и навици", "- Повод: Коледа"].every((x) => cb.includes(x)) && !cb.includes("Запознахме") && !cb.includes("Кючек"), cb);
+t("готовият бриф е сменен", ["- Получател: Мая (Колега на клиента)", "- Стилове: Балада, Рок", "- Настроение: Романтично", "- Вокал: Мъжки", "Нов разказ $& <b>x</b>", "(!) Клиентът е приложил 1 снимки", "## Качества и навици", "- Повод: Коледа"].every((x) => cb.includes(x)) && !cb.includes("Запознахме") && !cb.includes("Кючек"), cb);
 const ist = red("SELECT * FROM brif_istoriya"), ip = JSON.parse(ist.poleta);
 t("старото е запазено заедно с песента", ist.prichina === "nastroyki" && ip.razkaz === POLETA.razkaz && ip._demo.suno_v1 === "s1");
 t("старата песен вече не се взима при плащане", red("SELECT suno_v1 v FROM demota").v === null);
@@ -89,7 +91,7 @@ db.exec("ALTER TABLE skrita RENAME TO brif_istoriya");
 t("GET на адреса за запис връща към страницата", (await iska("/demo/" + TOK + "/nastroyki", { redirect: "manual" })).status === 302);
 if (process.argv[2]) {
   nachalo(); fs.writeFileSync(process.argv[2] + "/stranica-nastroyki.html", (await stranica()).replaceAll('src="/demo', 'src="x'));
-  fs.writeFileSync(process.argv[2] + "/stranica-otvorena.html", (await stranica()).replace("<details>", "<details open>"));
+  fs.writeFileSync(process.argv[2] + "/stranica-otvorena.html", (await stranica()).replace('<details class="pr2">', '<details class="pr2" open>'));
   fs.writeFileSync(process.argv[2] + "/pismo-otkas.html", p.html);
 }
 console.log(ok + " минаха, " + padna + " паднаха"); process.exit(padna ? 1 : 0);

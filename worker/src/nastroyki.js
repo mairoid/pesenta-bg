@@ -17,26 +17,16 @@ import { broyach, esc } from "./vaucher.js";
 import { platenaLi, poletaOt, vIstoriya } from "./brif.js";
 import { ezikOtVid } from "./ezici.js";
 import { izvestiNastroyki } from "./telegram.js";
+import { IKONI, PLOCHKI } from "./ikoni.js";
 
 const KLYUCH_RE = /^[0-9a-f]{24}$/;
 const NA_DEN = 10, TELO_MAX = 40000, RAZKAZ_MAX = 6000;
 
 export const novKlyuch = () => [...crypto.getRandomValues(new Uint8Array(12))].map((b) => b.toString(16).padStart(2, "0")).join("");
 
-/* Същите стойности като data-value в poruchay.html: по тях автоматът избира стила. */
-export const IZBORI = {
-  povod: ["Коледа", "Рожден ден", "Имен ден", "Годишнина", "Юбилей", "Сватба", "Признание в любов", "Шега / Изненада", "Нова година",
-    "Свети Валентин", "Бебе", "Ергенско", "Моминско", "Кръщене", "Пенсиониране", "Годеж", "Абитуриентски бал", "Пълнолетие",
-    "Фирмено събитие", "Дипломиране", "Нов дом", "Друго"],
-  nastroenie: ["Весело и енергично", "Трогателно", "Романтично", "Шеговито", "Епично", "Носталгично"],
-  glas: ["Без значение", "Мъжки", "Женски", "Дует"],
-  stilove: ["Поп", "Балада", "Рок", "Поп-фолк / Чалга", "Народна музика", "Рап / Хип-хоп", "Диско / Ретро", "Кючек", "Детска песен",
-    "Естрада / Шансон", "EDM / Денс", "R&B / Соул", "Джаз / Суинг", "Кънтри", "Латино / Регетон", "Ориенталски", "Акустична китара",
-    "Метъл", "Кино / Епично"],
-  ezik: ["Български", "Английски", "Руски", "Украински", "Немски", "Френски", "Италиански", "Испански", "Гръцки", "Турски", "Сръбски",
-    "Македонски", "Румънски", "Нидерландски"]
-};
-const POLETA = [["recipient", "За кого"], ["povod", "Повод"], ["nastroenie", "Настроение"], ["glas", "Глас"], ["stilove", "Стил"], ["ezik", "Език"], ["razkaz", "Разказ"]];
+/* Същите стойности като във формата: по тях автоматът избира стила. */
+export const IZBORI = Object.fromEntries(Object.entries(PLOCHKI).map(([k, l]) => [k, l.map((x) => x.v)]));
+const POLETA = [["recipient", "За кого"], ["relation", "Кой е за теб"], ["povod", "Повод"], ["nastroenie", "Настроение"], ["glas", "Глас"], ["stilove", "Стил"], ["ezik", "Език"], ["razkaz", "Разказ"]];
 /* Редът в готовия бриф (claude_brief), от който автоматът пише песента. */
 const RED = { povod: "- Повод: ", nastroenie: "- Настроение: ", glas: "- Вокал: ", stilove: "- Стилове: ", ezik: "- Език: " };
 
@@ -57,7 +47,7 @@ export function prilozhiNastroyki(poleta, vhod) {
   const staro = nastroykiOt(poleta), novo = { ...staro };
   const kratko = (v, n) => String(v || "").replace(/\s+/g, " ").trim().slice(0, n);
   if (vhod.has("recipient") && kratko(vhod.get("recipient"), 80)) novo.recipient = kratko(vhod.get("recipient"), 80);
-  for (const k of ["povod", "nastroenie", "glas", "ezik"]) if (IZBORI[k].includes(vhod.get(k))) novo[k] = vhod.get(k);
+  for (const k of ["relation", "povod", "nastroenie", "glas", "ezik"]) if (IZBORI[k].includes(vhod.get(k))) novo[k] = vhod.get(k);
   const st = vhod.getAll("stilove").filter((x) => IZBORI.stilove.includes(x));
   if (st.length) {
     /* „R&B / Соул“ и свой стил от клиента: нещо извън списъка не се губи. */
@@ -69,14 +59,14 @@ export function prilozhiNastroyki(poleta, vhod) {
   const razliki = POLETA.filter(([k]) => novo[k] !== staro[k]).map(([k, ime]) => ({ k, ime, ot: staro[k], na: novo[k] }));
   const p = { ...poleta };
   for (const r of razliki) p[r.k] = r.na;
-  if (razliki.length && p.claude_brief) p.claude_brief = smeniBrifa(String(p.claude_brief), novo, new Set(razliki.map((r) => r.k)), poleta);
+  if (razliki.length && p.claude_brief) p.claude_brief = smeniBrifa(String(p.claude_brief), novo, new Set(razliki.map((r) => r.k)));
   return { poleta: p, razliki };
 }
-function smeniBrifa(tekst, n, koi, star) {
+function smeniBrifa(tekst, n, koi) {
   const l = tekst.split("\n");
   const smeni = (nachalo, v) => { const i = l.findIndex((x) => x.startsWith(nachalo)); if (i >= 0) l[i] = nachalo + v; };
   for (const k of Object.keys(RED)) if (koi.has(k)) smeni(RED[k], n[k]);
-  if (koi.has("recipient")) smeni("- Получател: ", n.recipient + (star.relation ? " (" + star.relation + " на клиента)" : ""));
+  if (koi.has("recipient") || koi.has("relation")) smeni("- Получател: ", (n.recipient || "не е посочен") + (n.relation ? " (" + n.relation + " на клиента)" : ""));
   if (koi.has("razkaz")) {
     const a = l.indexOf("## Историята"), b = l.indexOf("## Качества и навици", a);
     if (a >= 0 && b > a) {
@@ -114,53 +104,76 @@ async function sastoyanie(env, meta) {
   return { b, platena: (await platenaLi(env.DB, meta.porachka)).platena };
 }
 
+const ic = (i) => '<svg class="i" viewBox="0 0 24 24" aria-hidden="true">' + IKONI[i] + "</svg>";
 /* Парчето под плейъра. "" = без ключ, без бриф или паднала база: страницата остава както досега. */
 export async function nastroykiBlok(env, token, meta, url) {
   if (!klyuchatE(meta, url.searchParams.get("k"))) return "";
   let s;
   try { s = await sastoyanie(env, meta); } catch (e) { return ""; }
   if (!s) return "";
-  const n = nastroykiOt(poletaOt(s.b.poleta)), stari = n.stilove.split(", ");
+  const n = nastroykiOt(poletaOt(s.b.poleta)), stari = n.stilove.split(", ").filter(Boolean);
   const z = url.searchParams.get("zapis");
   const saobsht = z === "ok" ? "Записахме промените." : z === "bez" ? "Нищо не е променено." : z === "ne" ? "Не успяхме да запишем. Опитай пак или ни пиши." : "";
   const smenen = s.b.izprateno_at && s.b.created_at > s.b.izprateno_at;
-  const opcii = (k) => (IZBORI[k].includes(n[k]) ? "" : '<option value="">' + (n[k] ? esc(n[k]) : "Избери") + "</option>") +
-    IZBORI[k].map((v) => '<option' + (v === n[k] ? " selected" : "") + ">" + esc(v) + "</option>").join("");
-  const izbor = (k, ime) => '<label>' + ime + '<select name="' + k + '">' + opcii(k) + "</select></label>";
-  return `<section class="ns" id="nastroyki"><h2>Твоите избори за песента</h2>
+  const ikona = (x) => x.z || ic(x.i || "note");
+  const plochka = (k, x, on) => '<label class="tl' + (k === "ezik" ? " zn" : "") + '"><input type="' + (k === "stilove" ? "checkbox" : "radio") + '" name="' + k + '" value="' + esc(x.v) + '"' + (on ? " checked" : "") + ">" +
+    '<span class="pl2">' + (x.r ? "" : ikona(x)) + "<b>" + esc(x.n) + '</b><i class="ck">' + ic("check") + "</i></span></label>";
+  const grupa = (k, ime) => {
+    const on = (x) => (k === "stilove" ? stari.includes(x.v) : n[k] === x.v), red = (l) => '<div class="gr">' + l.map((x) => plochka(k, x, on(x))).join("") + "</div>";
+    const redki = PLOCHKI[k].filter((x) => x.r);
+    return "<fieldset><legend>" + ime + "</legend>" + red(PLOCHKI[k].filter((x) => !x.r)) +
+      (redki.length ? '<details class="osh"' + (redki.some(on) ? " open" : "") + "><summary>Още</summary>" + red(redki) + "</details>" : "") + "</fieldset>";
+  };
+  /* Избраното — със същата икона; стойност извън формата (стар или ръчен бриф) е само с надпис. */
+  const izbrano = POLETA.filter(([k]) => k !== "razkaz").map(([k, ime]) => {
+    const v = n[k], l = PLOCHKI[k] || [], x = l.find((y) => y.v === (k === "stilove" ? stari[0] : v));
+    const nadpis = k === "stilove" ? stari.map((y) => (l.find((q) => q.v === y) || { n: y }).n).join(", ") : x ? x.n : v;
+    return '<li class="pl2"><small>' + ime + "</small>" + (k === "recipient" ? ic("me") : x && !x.r ? ikona(x) : ic("note")) + "<b>" + (nadpis ? esc(nadpis) : "не е избрано") + "</b></li>";
+  }).join("");
+  return `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="ig" gradientUnits="userSpaceOnUse" x1="4" y1="3" x2="20" y2="21"><stop offset="0" stop-color="#ff4d8d"/><stop offset="1" stop-color="#ffa14d"/></linearGradient></defs></svg><section class="ns" id="nastroyki"><h2>Твоите избори за песента</h2>
 ${saobsht ? '<p class="sb" role="status">' + saobsht + "</p>" : ""}
 ${smenen && !s.platena ? '<p class="t">Песента ще направим наново по тези настройки. Откъсът горе е още по старите.</p>' : ""}
-<dl>${POLETA.map(([k, ime]) => "<dt>" + ime + "</dt><dd>" + (n[k] ? esc(n[k]) : "не е избрано") + "</dd>").join("")}</dl>
-${s.platena ? '<p class="ms">Песента е платена. За промяна ни пиши на <a href="mailto:sales@pesenta.bg">sales@pesenta.bg</a>.</p>' : `<details><summary>Промени настройките</summary>
+<ul class="gr iz">${izbrano}</ul>
+<p class="rz"><small>Разказ</small>${n.razkaz ? esc(n.razkaz) : "не е написан"}</p>
+${s.platena ? '<p class="ms">Песента е платена. За промяна ни пиши на <a href="mailto:sales@pesenta.bg">sales@pesenta.bg</a>.</p>' : `<details class="pr2"><summary>Промени настройките</summary>
 <p class="ms">Харесва ли ти припевът, не променяй нищо. При промяна правим песента наново и мелодията ще е друга.</p>
 <form method="post" action="/demo/${token}/nastroyki"><input type="hidden" name="k" value="${esc(meta.klyuch)}">
-<label>За кого<input name="recipient" maxlength="80" value="${esc(n.recipient)}"></label>
-${izbor("povod", "Повод")}${izbor("nastroenie", "Настроение")}${izbor("glas", "Глас")}
-<fieldset><legend>Стил</legend>${IZBORI.stilove.map((v) => '<label class="ch"><input type="checkbox" name="stilove" value="' + esc(v) + '"' + (stari.includes(v) ? " checked" : "") + "><span>" + esc(v) + "</span></label>").join("")}</fieldset>
-${izbor("ezik", "Език")}
-<label>Разказ<textarea name="razkaz" rows="7" maxlength="${RAZKAZ_MAX}">${esc(n.razkaz)}</textarea></label>
+<label class="pole">За кого (име)<input name="recipient" maxlength="80" value="${esc(n.recipient)}"></label>
+${grupa("relation", "Кой е за теб")}${grupa("povod", "Повод")}${grupa("nastroenie", "Настроение")}${grupa("glas", "Глас")}${grupa("ezik", "Език")}${grupa("stilove", "Стил (може повече от един)")}
+<label class="pole">Разказ<textarea name="razkaz" rows="7" maxlength="${RAZKAZ_MAX}">${esc(n.razkaz)}</textarea></label>
 <button class="zp">Запиши промените</button></form></details>`}</section>`;
 }
 
-export const NASTROYKI_CSS = `.ns{border-top:1px solid #4A3F2A;margin:24px 0 0;padding:24px 0 0}
-.ns h2{margin:0 0 14px;font-family:Georgia,'Times New Roman',serif;font-size:22px;font-weight:normal}
-.ns dl{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;margin:0 0 18px;font-size:15px;line-height:1.5}
-.ns dt{color:#8F8AB0}.ns dd{margin:0;color:#F4F2FF;white-space:pre-wrap;overflow-wrap:anywhere}
-.ns summary,.zp{display:block;width:100%;text-align:center;background:none;border:1px solid #E8C27A;border-radius:14px;color:#E8C27A;font-family:inherit;font-size:16px;font-weight:600;line-height:1.3;padding:15px 20px;cursor:pointer;list-style:none}
-.ns summary::-webkit-details-marker{display:none}
-.ns summary:focus-visible,.zp:focus-visible,.ns :is(input,select,textarea):focus-visible{outline:2px solid #E8C27A;outline-offset:3px}
-.ns details[open] summary{margin:0 0 16px}
-.ns form{display:grid;gap:16px;margin:16px 0 0}
-.ns form label,.ns legend{font-size:14px;color:#C9C5E2}
-.ns :is(input:not([type=checkbox]),select,textarea){display:block;width:100%;margin:6px 0 0;padding:12px;font-family:inherit;font-size:16px;line-height:1.5;color:#F4F2FF;background:#1A1830;border:1px solid #6E6A90;border-radius:10px}
-.ns fieldset{border:0;margin:0;padding:0;min-width:0}.ns legend{padding:0;margin:0 0 8px}
-.ns .ch{display:inline-block;margin:0 6px 8px 0;position:relative}
-.ns .ch input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
-.ns .ch span{display:block;padding:11px 14px;border:1px solid #6E6A90;border-radius:999px;color:#C9C5E2}
-.ns .ch input:checked+span{background:#E8C27A;border-color:#E8C27A;color:#12101F;font-weight:600}
-.ns .ch input:focus-visible+span{outline:2px solid #E8C27A;outline-offset:3px}
-.zp{background:#E8C27A;color:#12101F}
-.ns .ms a{color:#C9C5E2}.sb{margin:0 0 14px;padding:12px 14px;border:1px solid #E8C27A;border-radius:10px;font-size:15px;color:#F4F2FF}`;
+/* Плочките и иконите са като в assets/css/forma.css. */
+export const NASTROYKI_CSS = `.ns{border-top:1px solid #34315a;margin:24px 0 0;padding:24px 0 0}
+.ns h2{margin:0 0 16px;font-family:Unbounded,sans-serif;font-size:19px;line-height:1.3;font-weight:700}
+.gr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0;padding:0;list-style:none}
+.pl2{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;height:100%;min-height:78px;padding:10px 5px 9px;border:2px solid #34315a;border-radius:18px;background:linear-gradient(180deg,#211e40,#17152f);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 6px 16px rgba(0,0,0,.22);text-align:center}
+.pl2 b{font-size:13px;line-height:1.2;font-weight:700;overflow-wrap:anywhere;text-wrap:balance}
+.ns small{font-size:12px;line-height:1.2;color:#a9a4c9}
+svg.i{width:28px;height:28px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 3px 8px rgba(255,77,141,.34))}
+svg.i .a{fill:rgba(255,77,141,.22);stroke:url(#ig)}svg.i .f{fill:currentColor;stroke:none}svg.i .g{fill:url(#ig);stroke:none}
+svg.i .gr{display:inline;fill:url(#ig);stroke:url(#ig);stroke-width:1.3}svg.i .gs{stroke:url(#ig);stroke-width:2.3}svg.i .o{stroke:#f4f2ff}svg.i .t{stroke-opacity:.92}
+svg.i .h{stroke:#fff;stroke-opacity:.75;stroke-width:1.4}svg.i .w{fill:#f4f2ff;stroke:none}svg.i .d{stroke:#2a1030;stroke-width:1.5}svg.i .df{fill:#2a1030;stroke:none}
+svg.zname{width:30px;height:21px;border-radius:4px;box-shadow:0 0 0 1px rgba(128,128,128,.35)}
+.rz{margin:14px 0 18px;font-size:15px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}.rz small{display:block;margin:0 0 4px}
+.ns summary{cursor:pointer;list-style:none}.ns summary::-webkit-details-marker{display:none}
+.pr2>summary{text-align:center;border:2px solid #34315a;border-radius:27px;background:#34315a;font-weight:800;font-size:17px;line-height:1.3;padding:14px 20px}
+.pr2[open]>summary{margin:0 0 16px}
+.ns form{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;margin:16px 0 0}
+.ns fieldset{border:0;margin:0;padding:0;min-width:0}.ns legend,.pole{padding:0;margin:0 0 10px;font-size:16px;font-weight:700;color:#f4f2ff}.pole{display:block;margin:0}
+.pole :is(input,textarea){display:block;width:100%;margin:10px 0 0;padding:13px 14px;font:inherit;font-size:16px;font-weight:500;line-height:1.5;color:#f4f2ff;background:#1a1833;border:2px solid #34315a;border-radius:14px}
+.tl{position:relative;display:block;cursor:pointer}.tl input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.tl:hover .pl2{border-color:#ff4d8d}
+.tl input:checked+.pl2{border-color:#ff4d8d;background:linear-gradient(180deg,#33203f,#261733)}.tl input:checked+.pl2 b{color:#ff7aa8}
+.ck{display:none;position:absolute;top:6px;right:6px;width:20px;height:20px;border-radius:50%;background:linear-gradient(100deg,#ff4d8d,#ffa14d);color:#16091c;place-items:center}
+.ck svg.i{width:12px;height:12px;stroke-width:3;filter:none}.tl input:checked+.pl2 .ck{display:grid}
+.osh{margin:10px 0 0}.osh>summary{display:inline-block;padding:10px 0;font-size:15px;font-weight:700;color:#ff7aa8}.osh .pl2{min-height:52px}
+.zp{width:100%;min-height:54px;border:0;border-radius:27px;background:linear-gradient(100deg,#ff4d8d,#ffa14d);color:#16091c;font:inherit;font-weight:800;font-size:17px;cursor:pointer}
+.ns summary:focus-visible,.zp:focus-visible,.pole :is(input,textarea):focus-visible,.tl input:focus-visible+.pl2{outline:3px solid #ffa14d;outline-offset:2px}
+.ns .ms a{color:#ff7aa8}.sb{margin:0 0 16px;padding:12px 14px;border:2px solid #ff4d8d;border-radius:14px;font-size:15px}
+@media (max-width:520px){.pl2{padding:10px 2px 9px}.pl2 b{font-size:12px}.gr:has(>:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:521px){.gr{grid-template-columns:repeat(4,minmax(0,1fr))}}`;
 
 export async function handleNastroyki(request, env, token, ctx) {
   const ne = (s, t) => new Response(t, { status: s, headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" } });

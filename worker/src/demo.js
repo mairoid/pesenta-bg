@@ -97,38 +97,39 @@ export async function handleDemo(request, env, m) {
   const lenti = VIS.map((h) => '<i style="height:' + h + 'px"></i>').join("");
   const html = `<!doctype html><html lang="${langKod(ezik)}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><title>${esc(d.zaglavie)} · ${D.naslov}</title>
+<link rel="stylesheet" href="https://pesenta.bg/assets/css/fonts.css">
 <style>
 :root{color-scheme:dark}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:#0B0A1A;color:#F4F2FF;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Helvetica Neue',Arial,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 12px}
-.k{width:100%;max-width:560px;background:#12101F;border:1px solid #4A3F2A;border-radius:24px;padding:28px 36px 0}
+body{margin:0;min-height:100vh;background:#0B0A1A;color:#F4F2FF;font-family:Manrope,-apple-system,BlinkMacSystemFont,'Segoe UI','Helvetica Neue',Arial,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 12px}
+.k{width:100%;max-width:560px;background:#12101F;border:1px solid #34315a;border-radius:24px;padding:28px 36px 0}
 .logo{display:block;width:157px;height:30px}
-.vh{margin:26px 0 14px;font-size:11px;line-height:1.4;letter-spacing:.22em;text-transform:uppercase;color:#E8C27A}
-h1{margin:0 0 18px;font-family:Georgia,'Times New Roman',serif;font-size:32px;line-height:1.2;font-weight:normal}
-.t{margin:0 0 16px;font-size:16px;line-height:1.65;color:#C9C5E2}
-.pl{display:flex;align-items:center;gap:16px;background:#1A1830;border:1px solid #4A3F2A;border-radius:20px;padding:20px;margin:10px 0 30px;cursor:pointer}
+.vh{margin:26px 0 14px;font-size:11px;line-height:1.4;letter-spacing:.22em;text-transform:uppercase;color:#ff7aa8}
+h1{margin:0 0 18px;font-family:Unbounded,sans-serif;font-size:26px;line-height:1.3;font-weight:700}
+.t{margin:0 0 16px;font-size:16px;line-height:1.65;color:#d4d0ea}
+.pl{display:flex;align-items:center;gap:16px;background:#1A1830;border:1px solid #34315a;border-radius:20px;padding:20px;margin:10px 0 30px;cursor:pointer}
 .bt{flex:none;width:56px;height:56px;border-radius:50%;border:0;background:#FF6F6E linear-gradient(135deg,#FF4D8D,#FFA14D);color:#fff;font-size:20px;line-height:56px;padding:0;cursor:pointer}
-.bt:focus-visible{outline:2px solid #E8C27A;outline-offset:3px}
+.bt:focus-visible{outline:2px solid #ff7aa8;outline-offset:3px}
 .in{flex:1;min-width:0}
-.ime{margin:0;font-family:Georgia,'Times New Roman',serif;font-size:19px;line-height:1.25}
-.pr{margin:4px 0 0;font-size:11px;line-height:1.3;letter-spacing:.16em;text-transform:uppercase;color:#E8C27A}
+.ime{margin:0;font-family:Unbounded,sans-serif;font-size:16px;line-height:1.3;font-weight:700}
+.pr{margin:4px 0 0;font-size:11px;line-height:1.3;letter-spacing:.16em;text-transform:uppercase;color:#ff7aa8}
 .vl{display:flex;align-items:flex-end;gap:3px;height:26px;margin-top:12px;overflow:hidden}
 .vl i{flex:none;width:3px;border-radius:2px;background:#3E3B5E;transition:background-color .15s}
 .vl i.on{background:var(--c)}
 .cn{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:2px 0 16px}
-.nv{font-family:Georgia,'Times New Roman',serif;font-size:32px;line-height:1}
-.st{font-size:15px;color:#6E6A90}
-.kd{border:2px dashed #E8C27A;border-radius:10px;padding:9px 13px;font-size:16px;line-height:1;font-weight:800;letter-spacing:.06em;color:#fff;white-space:nowrap}
+.nv{font-family:Unbounded,sans-serif;font-size:26px;line-height:1;font-weight:700}
+.st{font-size:15px;color:#a9a4c9}
+.kd{border:2px dashed #ff4d8d;border-radius:10px;padding:9px 13px;font-size:16px;line-height:1;font-weight:800;letter-spacing:.06em;color:#fff;white-space:nowrap}
 .cta{display:block;text-align:center;background:#FF6F6E linear-gradient(90deg,#FF4D8D,#FFA14D);color:#fff;text-decoration:none;font-weight:700;font-size:17px;letter-spacing:.01em;padding:18px 24px;border-radius:14px;margin:0 0 16px}
-.cta:focus-visible{outline:2px solid #E8C27A;outline-offset:3px}
-.ms{margin:0 0 6px;font-size:13px;line-height:1.65;color:#8F8AB0}
-.ln{height:1px;background:#4A3F2A;margin:24px 0 0}
-.pd{padding:24px 0 34px;font-size:13px;line-height:1.7;color:#8F8AB0}
-.pd b{display:block;margin:0 0 6px;font-family:Georgia,'Times New Roman',serif;font-size:20px;font-weight:normal;color:#E8C27A}
-.pd a{color:#8F8AB0;text-decoration:none}
-.dn{margin:18px 0 0;font-size:11px;line-height:1.5;letter-spacing:.18em;text-transform:uppercase;color:#8F8AB0}
+.cta:focus-visible{outline:2px solid #ff7aa8;outline-offset:3px}
+.ms{margin:0 0 6px;font-size:13px;line-height:1.65;color:#a9a4c9}
+.ln{height:1px;background:#34315a;margin:24px 0 0}
+.pd{padding:24px 0 34px;font-size:13px;line-height:1.7;color:#a9a4c9}
+.pd b{display:block;margin:0 0 6px;font-family:Unbounded,sans-serif;font-size:17px;font-weight:700;color:#ff7aa8}
+.pd a{color:#a9a4c9;text-decoration:none}
+.dn{margin:18px 0 0;font-size:11px;line-height:1.5;letter-spacing:.18em;text-transform:uppercase;color:#a9a4c9}
 ${nastroyki ? NASTROYKI_CSS : ""}
-@media (max-width:480px){.k{padding:24px 22px 0}h1{font-size:28px}.pl{padding:16px;gap:14px}}
+@media (max-width:480px){.k{padding:24px 22px 0}h1{font-size:23px}.pl{padding:16px;gap:14px}}
 </style></head><body><main class="k">
 <a href="https://pesenta.bg"><img class="logo" src="https://pesenta.bg/assets/img/logo-mail-v1-podpis.png" width="157" height="30" alt="pesenta.bg"></a>
 <p class="vh">${D.nadzaglavie}</p>
@@ -146,7 +147,7 @@ ${kod ? '<p class="ms">' + (ezik !== "bg" ? D.kod : kod === "PESEN10" ? "Код�
 ${nastroyki}
 <div class="ln"></div>
 <div class="pd"><b>${D.podpis}</b><a href="tel:+359899456326" style="color:#C9C5E2">+359 899 456 326</a> · <a href="mailto:sales@pesenta.bg">sales@pesenta.bg</a> · ${D.porachka} ${esc(d.porachka)}</div>
-</main><p class="dn">${saytVrazka(D.lozung, "#8F8AB0")}</p>
+</main><p class="dn">${saytVrazka(D.lozung, "#a9a4c9")}</p>
 <script>
 const a=document.getElementById('a'),b=document.getElementById('b'),v=document.getElementById('v'),L=[...document.querySelectorAll('#w i')];
 const f=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
