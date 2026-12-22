@@ -37,7 +37,7 @@ const e = (r, x) => sveta([{ no: "A", email: "k@example.com", demo: D, ...r }], 
 let w = e({ za: "Мария", ime: "Петя Иванова" }), z = await pusni(w);
 t("праща едно", z.prateni === 1 && prateni.length === 1, z);
 t("тема", prateni[0]?.subject === "Да довършим ли песента за Мария?", prateni[0]?.subject);
-t("обръщение, цена, страница, каса с код и имейл", ["Здравей, Петя!", "17,91&nbsp;€", "19,90&nbsp;€", "&minus;10&nbsp;%", ">PESEN10</span>", "Важи и за други песни", "Виж или промени настройките", "0:23", "https://proba.test/demo/" + T(0), "prefilled_promo_code=PESEN10", "prefilled_email=k%40example.com"].every((x) => prateni[0].htmlContent.includes(x)));
+t("обръщение, цена, страница, каса с код и имейл", ["Здравей, Петя!", "17,91&nbsp;€", "19,90&nbsp;€", "−10&nbsp;%", ">PESEN10</span>", "Важи и за други песни", "Виж или промени настройките", "0:23", "https://proba.test/demo/" + T(0), "prefilled_promo_code=PESEN10", "prefilled_email=k%40example.com"].every((x) => prateni[0].htmlContent.includes(x)));
 t("само до клиента", prateni[0].to.length === 1 && !prateni[0].bcc && prateni[0].replyTo.email === "sales@pesenta.bg");
 z = await pusni(w); t("втори път не", prateni.length === 0, z);
 for (const [ime, svyat, kogaE] of [
@@ -59,7 +59,7 @@ t("при грешка не опитва втори път и я пише", br1 
 await pusni(e({ vid: "пълна форма (EN)", za: "Anna" })); t("английско", prateni[0]?.subject === "Shall we finish the song for Anna?" && prateni[0].sender.name === "Pesenta");
 await pusni(e({ plan: "pesenVideo" })); t("с видео", prateni[0]?.htmlContent.includes("Цялата песен с видео"));
 await pusni(e({ za: '<b>x</b>"' })); t("само логото и бутонът за пускане", (prateni[0].htmlContent.match(/<img/g) || []).length === 2);
-await pusni(e({ bezOts: true })); t("без отстъпка: само цената", !/minus;|<s |>PESEN10</.test(prateni[0].htmlContent) && prateni[0].htmlContent.includes("19,90&nbsp;€"));
+await pusni(e({ bezOts: true })); t("без отстъпка: само цената", !/−10|<s |>PESEN10</.test(prateni[0].htmlContent) && prateni[0].htmlContent.includes("19,90&nbsp;€"));
 t("без коледни думи", !/коле|christmas|празни/i.test(prateni[0].htmlContent));
 t("екраниране", !prateni[0].htmlContent.includes("<b>x</b>"));
 if (process.argv[2]) for (const ezik of ["bg", "en"]) writeFileSync(process.argv[2] + "/sled-demo-" + ezik + ".html", sledDemoPismo({ ezik, sek: 23, pct: 10, kod: "PESEN10", stara: "19,90 €", ime: ezik === "bg" ? "Петя" : "Anna", zaKogo: ezik === "bg" ? "Мария" : "Tom", stranica: "https://pesenta.bg", nastroyki: ezik === "bg" ? "https://pesenta.bg" : "", plashtane: "https://pesenta.bg", cena: "17,91 €" }).html);

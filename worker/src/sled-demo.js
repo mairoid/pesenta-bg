@@ -27,7 +27,7 @@ const KASA = /^https:\/\/(buy\.stripe\.com\/|pesenta-nap\.pesenta-nap\.workers\.
 const BEZ_PISMA = "mailto:sales@pesenta.bg?subject=";
 const mss = (sek) => { const n = Math.round(Number(sek)); return n > 0 ? Math.floor(n / 60) + ":" + String(n % 60).padStart(2, "0") : ""; };
 
-/* Видът е общият тъмен от pismo-toplo.js: плейър с припева, после офертата, после поканата за случка. */
+/* Видът е от pismo-toplo.js, еднакъв с писмото с откъса: припевът, после офертата, после поканата за случка. */
 export function sledDemoPismo(d) {
   const en = d.ezik === "en";
   const za = String(d.zaKogo || "").trim(), zaH = esc(za), ime = d.ime ? esc(d.ime) : "", kod = d.kod ? esc(d.kod) : "";
@@ -35,7 +35,7 @@ export function sledDemoPismo(d) {
     subject: za ? "Shall we finish the song for " + za + "?" : "Shall we finish your song?",
     pleyar: za ? "The song for " + zaH : "Your song", pripev: "Chorus", pusni: "Play the chorus", nad: "Your offer",
     zdravey: "Hi" + (ime ? " " + ime : "") + "!",
-    uvod: "The chorus is ready and you can hear it above. All that's left is the rest of the song, with verses from your story.",
+    uvod: "The chorus of your song is ready:", ostava: "All that's left is the rest, with verses from your story.",
     nadpis: "The whole song", buton: "Order the whole song",
     belezhka: "Already applied to this song, and it works for other songs too.",
     nastr: "See or change the song settings",
@@ -46,7 +46,7 @@ export function sledDemoPismo(d) {
     subject: za ? "Да довършим ли песента за " + za + "?" : "Да довършим ли песента ти?",
     pleyar: za ? "Песента за " + zaH : "Твоята песен", pripev: "Припев", pusni: "Пусни припева", nad: "Оферта за теб",
     zdravey: "Здравей" + (ime ? ", " + ime : "") + "!",
-    uvod: "Припевът е готов и можеш да го чуеш горе. Остава цялата песен, с куплети от вашата история.",
+    uvod: "Припевът вече е готов:", ostava: "Остава цялата песен, с куплети от вашата история.",
     nadpis: d.video ? "Цялата песен с видео" : "Цялата песен", buton: "Поръчай цялата песен",
     belezhka: "Вече е приложен за тази песен." + (d.video ? "" : " Важи и за други песни."),
     nastr: "Виж или промени настройките на песента",
@@ -56,8 +56,7 @@ export function sledDemoPismo(d) {
   };
   return { subject: T.subject, html: toploPismo({
     lang: en ? "en" : "bg", subject: T.subject, nadzaglavie: T.nad, zaglavie: esc(T.subject), zashto: T.zashto,
-    gore: malakPleyar({ url: d.stranica, zaglavie: T.pleyar, pripev: T.pripev, dalzh: mss(d.sek), pusni: T.pusni, tih: true }),
-    redove: [A(T.zdravey), A(T.uvod),
+    redove: [A(T.zdravey), A(T.uvod), '<div style="margin:10px 0 24px 0;">' + malakPleyar({ url: d.stranica, zaglavie: T.pleyar, pripev: T.pripev, dalzh: mss(d.sek), pusni: T.pusni }) + "</div>", A(T.ostava),
       toploOferta({ nadpis: T.nadpis, pct: d.pct, stara: d.stara, nova: d.cena, kod: d.kod, belezhka: T.belezhka, url: d.plashtane, buton: T.buton, dolu: T.dolu }),
       ...(d.nastroyki ? [A(toploVrazka(d.nastroyki, T.nastr))] : []),
       A(T.sluchka)]

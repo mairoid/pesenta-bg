@@ -148,7 +148,7 @@ export async function demoPismo(d) {
     '<span style="' + SERIF + 'font-size:30px;line-height:1.1;color:#F4F2FF;">' + nb(c.nova) + "</span>&nbsp;&nbsp;" +
     '<s style="' + F + 'font-size:15px;line-height:1;color:#6E6A90;">' + nb(c.stara) + "</s></p>" +
     /* PESEN10 важи и за следващи поръчки (Stripe, 22.12.2026: без срок, не само за първа поръчка). */
-    kodKupon({ kod: c.kod, pct: c.pct, tamen: true, belezhka: D ? "" : c.kod === "PESEN10" ? "Вече е приложен за тази песен. Важи и за други песни." : "Вече е приложен за тази песен." });
+    kodKupon({ kod: c.kod, pct: c.pct, belezhka: D ? "" : c.kod === "PESEN10" ? "Вече е приложен за тази песен. Важи и за други песни." : "Вече е приложен за тази песен." });
 
   const buton = '<table ' + TBL + ' width="100%" style="margin:0 0 16px 0;"><tr>' +
     '<td align="center" bgcolor="#FF6F6E" style="background-color:#FF6F6E;' + PREL + 'border-radius:14px;">' +
