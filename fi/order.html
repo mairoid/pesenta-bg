@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="fi">
+<!-- Прави се от tools/ezici/forma.mjs (en/order.html + tools/ezici/forma/fi.mjs) — промените се правят там. -->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#0b0a1a">
+  <meta name="application-name" content="Pesenta">
+  <meta name="apple-mobile-web-app-title" content="Pesenta">
+  <title>Tilaa laulu | Pesenta</title>
+  <meta name="description" content="Muutama lyhyt kysymys, ja laulunne on tilattu: 19,90 €, valmis 24 tunnissa maksusta tai rahat takaisin.">
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://pesenta.bg/fi/">
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+
+  <link rel="preload" href="../assets/fonts/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/fonts.css">
+  <link rel="stylesheet" href="../assets/css/forma.css">
+
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon='{"token": "902a1340b733442da0ef0ebfe90903dc"}'></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Siirry sisältöön</a>
+
+<header class="glava">
+  <a href="./" aria-label="Pesenta – etusivu"><img src="../assets/img/logo-en.svg" alt="Pesenta" width="190" height="44"></a>
+  <a class="pr" href="./#primer">Kuunnelkaa esimerkki</a>
+</header>
+
+<main id="main" class="app golyam" data-stapka="1">
+
+  <div class="top">
+    <a class="back" id="zatvori" href="./" aria-label="Takaisin etusivulle" data-i="x"></a>
+    <button type="button" class="back" id="btn-back" aria-label="Takaisin" data-i="left"></button>
+    <div class="prog wizard-progress" role="progressbar" aria-label="Eteneminen" aria-valuemin="1" aria-valuemax="9" aria-valuenow="1"><i id="prog"></i></div>
+    <span class="broi" id="stapka-broi" aria-live="polite">1 / 9</span>
+  </div>
+
+  <div class="hero" aria-hidden="true">
+    <div class="plocha" id="plocha"><div class="disk"></div><div class="kor" id="kor"></div></div>
+    <div class="nadpis"><b id="h-zag">Teidän laulunne</b><span id="h-pod">Syntyy vastaus vastaukselta</span></div>
+    <ul class="hero-dop">
+      <li>Valmis 24 tunnissa maksusta, muuten rahat takaisin</li>
+      <li>Yksi korjaus on maksuton</li>
+      <li>Valokuvakollaasi laulun mukana ilmaiseksi</li>
+    </ul>
+  </div>
+
+    <form id="order-form" novalidate data-napravo-kasa>
+    <div class="sreda" id="sreda">
+
+            <section class="wizard-step current" data-step="1">
+        <h1 class="step-title" tabindex="-1" id="relation-etiket">Kenelle laulu on?</h1>
+        <p class="pod">Valitkaa yksi, niin jatketaan.</p>
+        <div class="chips plochki chetiri" id="relation-chips" data-single data-auto aria-labelledby="relation-etiket">
+          <button type="button" class="chip tile" data-i="heart" data-value="Половинка / Партньор"><span class="lb">Puoliso / kumppani</span></button>
+          <button type="button" class="chip tile" data-i="home" data-value="Майка / Баща"><span class="lb">Äiti / isä</span></button>
+          <button type="button" class="chip tile" data-i="friends" data-value="Приятел / Приятелка"><span class="lb">Ystävä</span></button>
+          <button type="button" class="chip tile" data-i="link" data-value="Брат / Сестра"><span class="lb">Sisko / veli</span></button>
+          <button type="button" class="chip tile" data-i="glasses" data-value="Баба / Дядо"><span class="lb">Mummo / vaari</span></button>
+          <button type="button" class="chip tile" data-i="balloon" data-value="Син / Дъщеря"><span class="lb">Tytär / poika</span></button>
+          <button type="button" class="chip tile" data-i="case" data-value="Колега"><span class="lb">Työkaveri</span></button>
+          <button type="button" class="chip tile" data-i="me" data-value="Песента е за мен"><span class="lb">Minä itse</span></button>
+          <button type="button" class="chip tile" data-i="tie" data-value="Шеф"><span class="lb">Pomo</span></button>
+          <button type="button" class="chip tile" data-i="cross" data-value="Кръстник / Кръстница"><span class="lb">Kummi</span></button>
+          <button type="button" class="chip tile" data-i="book" data-value="Учител"><span class="lb">Opettaja</span></button>
+                    <button type="button" class="chip tile ryadak" data-value="Кумове"><span class="lb">Bestman / kaaso</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Ловец"><span class="lb">Metsästäjä</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Треньор"><span class="lb">Valmentaja</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Друго"><span class="lb">Joku muu</span></button>
+          <button type="button" class="tile oshte" data-i="dots" data-za="relation-chips" data-zag="Kenelle se on?" data-nadpis="Joku muu"><span class="lb">Joku muu</span></button>
+        </div>
+        <select id="relation" name="relation" hidden aria-hidden="true" tabindex="-1">
+          <option value="">Избери…</option>
+          <option>Приятел / Приятелка</option>
+          <option>Брат / Сестра</option>
+          <option>Половинка / Партньор</option>
+          <option>Майка / Баща</option>
+          <option>Син / Дъщеря</option>
+          <option>Баба / Дядо</option>
+          <option>Кръстник / Кръстница</option>
+          <option>Треньор</option>
+          <option>Колега</option>
+          <option>Шеф</option>
+          <option>Учител</option>
+          <option>Кумове</option>
+          <option>Ловец</option>
+          <option>Песента е за мен</option>
+          <option>Друго</option>
+        </select>
+      </section>
+
+            <section class="wizard-step" data-step="2">
+        <h2 class="step-title" tabindex="-1" id="zagl-ime">Mikä hänen nimensä on?</h2>
+        <p class="pod">Nimi tai lempinimi siinä muodossa kuin se lauletaan.</p>
+        <input class="pole" type="text" id="recipient" name="recipient" autocomplete="off" enterkeyhint="next" placeholder="esim. Antti, mummo Aino" aria-labelledby="zagl-ime">
+      </section>
+
+            <section class="wizard-step" data-step="3">
+        <h2 class="step-title" tabindex="-1" id="povod-etiket">Mikä on juhlan aihe?</h2>
+        <p class="pod">Valitkaa yksi, niin jatketaan.</p>
+        <div class="chips plochki chetiri" id="occasion-chips" data-single data-auto aria-labelledby="povod-etiket">
+          <button type="button" class="chip tile" data-i="cake" data-value="Рожден ден" data-en="Syntymäpäivä"><span class="lb">Syntymäpäivä</span></button>
+          <button type="button" class="chip tile" data-i="glass" data-value="Юбилей" data-en="Pyöreät vuodet"><span class="lb">Pyöreät vuodet</span></button>
+          <button type="button" class="chip tile" data-i="ring" data-value="Сватба" data-en="Häät"><span class="lb">Häät</span></button>
+          <button type="button" class="chip tile" data-i="hearts" data-value="Годишнина" data-en="Hääpäivä / vuosipäivä"><span class="lb">Hääpäivä / vuosipäivä</span></button>
+          <button type="button" class="chip tile" data-i="letter" data-value="Признание в любов" data-en="Rakkaudentunnustus"><span class="lb">Rakastan sinua</span></button>
+          <button type="button" class="chip tile" data-i="cupid" data-value="Свети Валентин" data-en="Ystävänpäivä"><span class="lb">Ystävänpäivä</span></button>
+          <button type="button" class="chip tile" data-i="pram" data-value="Бебе" data-en="Vauvan syntymä"><span class="lb">Vauvan syntymä</span></button>
+          <button type="button" class="chip tile" data-i="smile" data-value="Шега / Изненада" data-en="Muuten vain / yllätys"><span class="lb">Muuten vain</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Коледа" data-en="Joulu"><span class="lb">Joulu</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Нова година" data-en="Uusivuosi"><span class="lb">Uusivuosi</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Дипломиране" data-en="Valmistuminen"><span class="lb">Valmistuminen</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Ергенско" data-en="Sulhasen polttarit"><span class="lb">Sulhasen polttarit</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Моминско" data-en="Morsiamen polttarit"><span class="lb">Morsiamen polttarit</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Кръщене" data-en="Ristiäiset"><span class="lb">Ristiäiset</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Пенсиониране" data-en="Eläkejuhla"><span class="lb">Eläkejuhla</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Годеж" data-en="Kihlaus"><span class="lb">Kihlaus</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Абитуриентски бал" data-en="Lakkiaiset"><span class="lb">Lakkiaiset</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Пълнолетие" data-en="18 vuotta"><span class="lb">18 vuotta</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Фирмено събитие" data-en="Yritysjuhla"><span class="lb">Yritysjuhla</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Нов дом" data-en="Tuparit"><span class="lb">Tuparit</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Друго" data-en="Muu juhla"><span class="lb">Muu juhla</span></button>
+          <button type="button" class="tile oshte" data-i="dots" data-za="occasion-chips" data-zag="Lisää juhlia" data-nadpis="Lisää juhlia"><span class="lb">Lisää juhlia</span></button>
+        </div>
+      </section>
+
+            <section class="wizard-step" data-step="4">
+        <h2 class="step-title" tabindex="-1" id="nastr-etiket">Millainen tunnelma?</h2>
+        <p class="pod">Miltä laulun pitäisi tuntua?</p>
+        <div class="chips plochki" id="mood-chips" data-single data-auto aria-labelledby="nastr-etiket">
+          <button type="button" class="chip tile" data-i="sun" data-value="Весело и енергично" data-kratko="Iloinen" data-kg="linear-gradient(135deg,#ff4d8d,#ffa14d)"><span class="lb">Iloinen</span></button>
+          <button type="button" class="chip tile" data-i="drop" data-value="Трогателно" data-kratko="Koskettava" data-kg="linear-gradient(135deg,#9d7bff,#ff8fb8)"><span class="lb">Koskettava</span></button>
+          <button type="button" class="chip tile" data-i="rose" data-value="Романтично" data-kratko="Romanttinen" data-kg="linear-gradient(135deg,#ff5a6e,#ff9ec0)"><span class="lb">Romanttinen</span></button>
+          <button type="button" class="chip tile" data-i="wink" data-value="Шеговито" data-kratko="Hauska" data-kg="linear-gradient(135deg,#ffd24d,#ff944d)"><span class="lb">Hauska</span></button>
+          <button type="button" class="chip tile" data-i="peak" data-value="Епично" data-kratko="Eeppinen" data-kg="linear-gradient(135deg,#6b7bff,#5fd4e6)"><span class="lb">Eeppinen</span></button>
+          <button type="button" class="chip tile" data-i="tape" data-value="Носталгично" data-kratko="Nostalginen" data-kg="linear-gradient(135deg,#ffc46b,#d98a5a)"><span class="lb">Nostalginen</span></button>
+        </div>
+      </section>
+
+                  <section class="wizard-step" data-step="5">
+        <h2 class="step-title" tabindex="-1" id="glas-etiket">Kuka laulaa?</h2>
+        <p class="pod">Voitte vain jatkaa, niin me valitsemme.</p>
+        <div class="chips plochki dve" id="voice-chips" data-single aria-labelledby="glas-etiket">
+          <button type="button" class="chip tile" data-i="wand" data-value="Без значение"><span class="lb">Ei väliä</span></button>
+          <button type="button" class="chip tile" data-i="male" data-value="Мъжки"><span class="lb">Mies</span></button>
+          <button type="button" class="chip tile" data-i="female" data-value="Женски"><span class="lb">Nainen</span></button>
+          <button type="button" class="chip tile" data-i="note" data-value="Дует"><span class="lb">Duetto</span></button>
+        </div>
+        <input type="hidden" id="language" name="language" value="Фински">
+        <input type="checkbox" id="explicit" name="explicit" hidden tabindex="-1" aria-hidden="true">
+      </section>
+
+            <section class="wizard-step" data-step="6">
+        <h2 class="step-title" tabindex="-1" id="stil-etiket">Mikä musiikkityyli?</h2>
+        <p class="pod">Enintään kaksi tyyliä. Ettekö ole varma? Jättäkää valinta meille.</p>
+        <div class="chips plochki chetiri" id="style-chips" aria-labelledby="stil-etiket">
+          <button type="button" class="tile" id="stil-nie" data-i="wand"><span class="lb">Ei väliä</span></button>
+          <button type="button" class="chip tile" data-i="mic" data-value="Поп" data-en="Suomipop"><span class="lb">Suomipop</span></button>
+          <button type="button" class="chip tile" data-i="tape" data-value="Финландски шлагер (искелма)" data-en="Iskelmä"><span class="lb">Iskelmä</span></button>
+          <button type="button" class="chip tile" data-i="pick" data-value="Рок" data-en="Rock"><span class="lb">Rock</span></button>
+          <button type="button" class="chip tile" data-i="piano" data-value="Балада" data-en="Balladi"><span class="lb">Balladi</span></button>
+          <button type="button" class="chip tile" data-i="phones" data-value="Рап / Хип-хоп" data-en="Räp / hiphop"><span class="lb">Räp / hiphop</span></button>
+          <button type="button" class="chip tile" data-i="note" data-value="Метъл (мелодичен, с чист глас)" data-en="Metalli"><span class="lb">Metalli</span></button>
+          <button type="button" class="chip tile" data-i="note" data-value="Финландска хумпа (бърза танцова музика с акордеон)" data-en="Humppa"><span class="lb">Humppa</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Финландско танго (с акордеон)" data-en="Tango"><span class="lb">Tango</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Финландски валс (с акордеон и цигулка)" data-en="Valssi"><span class="lb">Valssi</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Денс / Диско (танцувална поп музика)" data-en="Dance / disko"><span class="lb">Dance / disko</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Акустична китара" data-en="Akustinen kitara"><span class="lb">Akustinen kitara</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Детска песен" data-en="Lastenlaulu"><span class="lb">Lastenlaulu</span></button>
+          <button type="button" class="tile oshte" data-i="dots" data-za="style-chips" data-zag="Lisää tyylejä" data-nadpis="Lisää tyylejä"><span class="lb">Lisää tyylejä</span></button>
+        </div>
+      </section>
+
+            <section class="wizard-step" data-step="7">
+        <h2 class="step-title" tabindex="-1" id="zagl-razkaz">Kertokaa meille hänestä</h2>
+        <p class="pod">Kolme, neljä lausetta riittää. Kirjoittakaa niin kuin puhutte.</p>
+        <div class="podskazki">
+          <button type="button" class="podskazka" data-nachalo="Tapasimme ">Miten tapasitte</button>
+          <button type="button" class="podskazka" data-nachalo="Eniten maailmassa hän rakastaa ">Mitä hän rakastaa</button>
+          <button type="button" class="podskazka" data-nachalo="Hauskinta, mitä meille on sattunut: ">Hauska sattumus</button>
+          <button type="button" class="podskazka" data-nachalo="Kaikki tuntevat hänen sanontansa: ">Lempinimi tai sanonta</button>
+          <button type="button" class="podskazka" data-nachalo="Haluan kiittää siitä, että ">Mistä haluatte kiittää</button>
+          <button type="button" class="podskazka" data-nachalo="Mainitkaa ainakin: ">Mainitkaa ainakin</button>
+          <button type="button" class="podskazka" data-nachalo="Älkää mainitko: ">Älkää mainitko</button>
+        </div>
+        <textarea class="pole" id="story" name="story" placeholder="Sattumuksia, sisäpiirin vitsejä, muistoja …" aria-labelledby="zagl-razkaz"></textarea>
+
+        <div id="voice-box"><button type="button" class="kopche voice-btn" id="voice-rec"><span id="voice-btn-label">Kertokaa ääneen</span></button></div>
+        <span class="voice-status" id="voice-status" aria-live="polite">Te puhutte, ja sananne ilmestyvät yllä olevaan kenttään.</span>
+        <div class="voice-play" id="voice-play" hidden>
+          <audio controls id="voice-audio"></audio>
+          <button type="button" class="link-btn" id="voice-del">Poista äänitys</button>
+        </div>
+
+        </section>
+
+            <section class="wizard-step" data-step="8">
+        <h2 class="step-title" tabindex="-1" id="zagl-snimki">Onko teillä valokuvia?</h2>
+        <p class="pod">Jokaisen laulun mukana tulee ilmainen valokuvakollaasi. Omilla kuvillanne siitä tulee henkilökohtainen.</p>
+        <div class="snimki-karta" id="snimki-box">
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect class="g" x="2.900" y="4.300" width="18.200" height="15.400" rx="3"/><circle class="w" cx="8.700" cy="9.500" r="2"/><path class="o" d="M3.600 17.200l4.900-4.400 3.500 3 3.100-2.600 5.300 4.300"/></svg>
+          <button type="button" class="kopche snimki-btn" id="snimki-add">Lisää kuvia</button>
+          <span class="dreben">Enintään 30 kuvaa puhelimesta, hänestä tai koko porukasta. Vapaaehtoinen.</span>
+        </div>
+        <input type="file" id="snimki" name="snimki" accept="image/*" multiple hidden>
+        <span class="voice-status" id="snimki-status" aria-live="polite"></span>
+        <div class="snimki-preview" id="snimki-preview" aria-live="polite"></div>
+      </section>
+
+            <section class="wizard-step" data-step="9">
+        <h2 class="step-title" tabindex="-1">Minne lähetämme laulun?</h2>
+        <p class="pod">Laulu tulee sähköpostiin.</p>
+        <div class="garancia">
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          <p><strong>Teillä 24 tunnissa maksusta, muuten rahat takaisin.</strong> Onko jokin pielessä? Yksi korjaus on maksuton.</p>
+        </div>
+
+        <div id="razkaz-kraj" hidden>
+          <label class="razkaz-kraj-etiket" for="story-kraj">Vielä yksi asia: mistä laulu kertoo?</label>
+          <textarea class="pole" id="story-kraj" rows="3" placeholder="Yksi tai kaksi lausetta riittää."></textarea>
+        </div>
+        <label class="sr" for="cust-email">Sähköpostiosoite</label>
+        <input class="pole" type="email" id="cust-email" name="email" autocomplete="email" inputmode="email" enterkeyhint="next" placeholder="Sähköpostiosoite">
+        <div class="red">
+          <label class="sr" for="cust-name">Nimenne (vapaaehtoinen)</label>
+          <input class="pole" type="text" id="cust-name" name="name" autocomplete="name" enterkeyhint="done" placeholder="Nimenne (vapaaehtoinen)">
+        </div>
+                <label class="otmetka-red" for="consent">
+          <input type="checkbox" id="consent" name="consent">
+          <span>Olen lukenut <a href="../en/terms.html" target="_blank" rel="noopener">käyttöehdot</a> ja <a href="../en/privacy.html" target="_blank" rel="noopener">tietosuojaselosteen</a> (englanniksi) ja hyväksyn, että tietojani käytetään laulun tekemiseen. Pyydän, että työ aloitetaan heti maksun jälkeen, ja ymmärrän, että <strong>menetän 14 päivän peruuttamisoikeuteni</strong> (direktiivin 2011/83/EU 16 artiklan m alakohta): laulu tehdään henkilökohtaisesti minulle.</span>
+        </label>
+        <div class="form-error" id="form-error" role="alert"></div>
+
+        <div class="obobshtenie">
+          <div id="moe-obobshtenie"></div>
+          <div class="order-summary" id="order-summary" aria-live="polite"></div>
+        </div>
+
+                <div hidden>
+          <input type="text" id="promo" name="promo" autocomplete="off" tabindex="-1" aria-hidden="true">
+          <button type="button" id="promo-apply" tabindex="-1" aria-hidden="true">Apply</button>
+          <div class="promo-msg" id="promo-msg"></div>
+        </div>
+        <div id="review-box" hidden></div>
+        <p class="dreben">Kun pyydätte näytteen, hyväksytte, että käytämme tarinaanne ja sähköpostiosoitettanne näytteen tekemiseen ja tilausta koskeviin viesteihin (<a href="../en/privacy.html" target="_blank" rel="noopener">tietosuoja, englanniksi</a>).</p>
+
+        <p class="dreben">Musiikin ja lauluäänen tuottaa tekoäly, ja se auttaa meitä myös sanoituksessa. Pohjana on teidän tarinanne.</p>
+        <p class="dreben">Pesenta.bg – BAUFIZIK EOOD („БАУФИЗИК“ ЕООД), yritystunnus 207427793, Veliko Tarnovo, Bulgaria · <a href="mailto:sales@pesenta.bg">sales@pesenta.bg</a> · <a href="/en/privacy.html#cookies">Evästeet</a></p>
+      </section>
+
+    </div>
+
+    <div class="dolu">
+      <button type="button" class="napred" id="btn-next">Jatka</button>
+      <button type="button" class="napred tih" id="btn-otkas" style="margin-top:10px;" hidden>Kuuntelen ensin ilmaisen näytteen</button>
+      <p class="cena" id="cena"><b>19,90 €</b> · valmis 24 tunnissa maksusta tai rahat takaisin</p>
+    </div>
+  </form>
+
+    <div class="success-box" id="otkas-gotovo" tabindex="-1" hidden>
+    <h2>Saimme tarinanne</h2>
+    <p>Teemme laulunne ja lähetämme kertosäkeen, enintään 30 sekuntia, osoitteeseen <strong id="otkas-email"></strong>. Jos viestiä ei näy, katsokaa myös roskapostikansio.</p>
+    <p style="margin-top:0.8rem;">Ettekö halua odottaa? Maksakaa nyt, niin koko laulu on teillä 24 tunnissa.</p>
+    <p style="margin-top:1rem;"><a class="btn btn-primary" id="otkas-kasa" href="./">Maksamaan · 19,90 €</a></p>
+    <p class="hint">Maksamalla pyydätte meitä aloittamaan heti ja menetätte 14 päivän peruuttamisoikeutenne (<a href="../en/terms.html" target="_blank" rel="noopener">käyttöehdot, englanniksi</a>).</p>
+    <p class="hint" style="margin-top:0.8rem;">Ilmainen näyte on oman laulunne kertosäe, yksi sähköpostiosoitetta kohti. Kysyttävää? Kirjoittakaa: <a href="mailto:sales@pesenta.bg">sales@pesenta.bg</a>.</p>
+  </div>
+
+    <div class="success-box" id="success-box" hidden>
+    <div class="check">
+      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#16091c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+    </div>
+    <h2>Saimme tarinanne</h2>
+    <div class="order-no" id="success-no">PSN-000000-0000</div>
+    <p>Tarinanne tuli perille. Maksaminen ei juuri nyt onnistu, mutta lähetämme teille pian maksulinkin sähköpostilla. Laulu on valmis 24 tunnissa maksusta.<span id="success-eta" hidden></span></p>
+    <p class="hint" style="margin-top:0.8rem;">Kysyttävää? Kirjoittakaa: <a href="mailto:sales@pesenta.bg">sales@pesenta.bg</a>.</p>
+    <p style="margin-top:1rem;"><a class="btn btn-ghost" href="./">← Takaisin etusivulle</a></p>
+  </div>
+
+  <section class="my-orders" id="my-orders" hidden>
+    <h2>Omat tilaukset</h2>
+    <div id="orders-list"></div>
+  </section>
+
+  <div class="zavesa" id="zavesa">
+    <div class="list" role="dialog" aria-modal="true" aria-labelledby="list-zag">
+      <header><h2 id="list-zag"></h2><button type="button" class="back" id="list-x" aria-label="Sulje" data-i="x"></button></header>
+      <div class="telo" id="list-telo"></div>
+      <button type="button" class="napred gotovo" id="list-gotovo" hidden>Valmis</button>
+    </div>
+  </div>
+</main>
+
+<script type="application/json" id="forma-tekst">{"ezik":"Фински","locale":"fi-FI","cena":"# €","t":{"Custom song":"Oma laulu","Continue to payment":"Maksamaan","Total":"Yhteensä","Paid when you order — receipt by email right away":"Maksu tilattaessa, kuitti heti sähköpostiin","Next →":"Jatka →","Write at least one sentence about them, so we have something to sing about.":"Kirjoittakaa hänestä ainakin yksi lause, niin meillä on jotain laulettavaa.","Write at least one sentence about them. If you'd rather send it later, tap the payment button again.":"Kirjoittakaa hänestä ainakin yksi lause. Jos lähetätte sen mieluummin myöhemmin, painakaa maksupainiketta uudelleen.","Enter a valid email — that's where the song arrives.":"Tarkistakaa sähköpostiosoite: lähetämme laulun sinne.","Please tick the box to agree to the Terms — we can't start without it.":"Hyväksykää käyttöehdot, niin pääsette maksamaan.","Record again":"Äänitä uudelleen","Say it out loud":"Kertokaa ääneen","Done. Check the text above — you can keep editing it.":"Valmis. Lukekaa yllä oleva teksti läpi, voitte yhä muokata sitä.","The recording is ready (# KB) and travels with your order.":"Äänitys on valmis (# kt) ja lähtee tilauksen mukana.","Dictation isn't allowed, but we are recording. Or just type it.":"Sanelu ei ole sallittu, mutta äänitys on käynnissä. Voitte myös kirjoittaa.","Listening… take your time. Tap “Stop recording” when you're done.":"Kuuntelemme. Puhukaa rauhassa ja painakaa lopuksi ”Lopeta äänitys”.","Recording your voice. For automatic text use Chrome — or type the story.":"Ääntänne tallennetaan. Automaattinen teksti toimii Chromessa, muuten kirjoittakaa tarina itse.","Stop recording":"Lopeta äänitys","No access to the microphone. Allow it in your browser or type the story.":"Mikrofonia ei voi käyttää. Sallikaa se selaimessa tai kirjoittakaa tarina.","Recording deleted. Record again or type the story.":"Äänitys on poistettu. Äänittäkää uudelleen tai kirjoittakaa tarina.","Photo ":"Kuva ","Remove photo ":"Poista kuva ","# photo, # KB — they travel with your order.":"# kuva, # kt, lähtee tilauksen mukana.","# photos, # KB — they travel with your order.":"# kuvaa, # kt, lähtee tilauksen mukana.","JPG or PNG from your phone — we resize them for you.":"JPG tai PNG puhelimesta, me pienennämme kuvat.","Add more":"Lisää vielä kuvia","Add photos":"Lisää kuvia","Up to # photos — we took the first #.":"Enintään # kuvaa. Mukaan otettiin ensimmäiset #.","“{f}” won't open or is over # MB — try another one.":"”{f}” ei avaudu tai on suurempi kuin # Mt. Valitkaa toinen kuva.","Sending…":"Lähetetään …","We couldn't send your request. Please try again in a moment, or email sales@pesenta.bg.":"Lähettäminen ei onnistunut. Yrittäkää hetken kuluttua uudelleen tai kirjoittakaa osoitteeseen sales@pesenta.bg.","Uploading photos…":"Lähetetään kuvia …","Uploading photos… ":"Lähetetään kuvia … ","Uploading your recording…":"Lähetetään äänitystä …","We can't reach the order server. Your answers are saved on this device — try again in a minute.":"Palvelimeen ei saada yhteyttä. Vastauksenne on tallennettu tälle laitteelle, yrittäkää minuutin kuluttua uudelleen.","Or send the order from your email app →":"Tai lähettäkää tilaus sähköpostisovelluksesta →","Download your recording to send it yourself →":"Ladatkaa äänitys ja lähettäkää se itse →","Received":"Vastaanotettu","other":"muu","\u003cb>€19.90\u003c/b> · ready within 24 hours or your money back":"\u003cb>19,90 €\u003c/b> · valmis 24 tunnissa maksusta tai rahat takaisin","A song for ":"Laulu: {x}","A song for you":"Laulu teille","Your song":"Teidän laulunne","It comes together as you answer":"Syntyy vastaus vastaukselta","What's your name?":"Mikä teidän nimenne on?","What's their name?":"Mikä hänen nimensä on?","Tell us about ":"Kertokaa, millainen {x} on","Tell us about yourself":"Kertokaa meille itsestänne","Tell us about them":"Kertokaa meille hänestä"," of ":" / ","style of our choice":"tyyli meidän valintamme mukaan","For":"Kenelle","Occasion":"Juhlan aihe","Sound":"Musiikki","Next":"Jatka","Pay ":"Maksamaan · {x}","Skip":"Ohita","Secure payment by Stripe. We never see your card details.":"Turvallinen maksu Stripen kautta. Emme näe korttitietojanne missään vaiheessa."}}</script>
+<script src="../assets/js/main.js" defer></script>
+<script src="../assets/js/payments.js" defer></script>
+<script src="../assets/js/order.js" defer></script>
+<script src="../assets/js/forma.js" defer></script>
+</body>
+</html>

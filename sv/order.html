@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="sv">
+<!-- Прави се от tools/ezici/forma.mjs (en/order.html + tools/ezici/forma/sv.mjs) — промените се правят там. -->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#0b0a1a">
+  <meta name="application-name" content="Pesenta">
+  <meta name="apple-mobile-web-app-title" content="Pesenta">
+  <title>Beställ en låt | Pesenta</title>
+  <meta name="description" content="Några korta frågor och din låt är beställd: 19,90 €, klar inom 24 timmar efter betalning eller pengarna tillbaka.">
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://pesenta.bg/sv/">
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+
+  <link rel="preload" href="../assets/fonts/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/fonts.css">
+  <link rel="stylesheet" href="../assets/css/forma.css">
+
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon='{"token": "902a1340b733442da0ef0ebfe90903dc"}'></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Till innehållet</a>
+
+<header class="glava">
+  <a href="./" aria-label="Pesenta – startsida"><img src="../assets/img/logo-en.svg" alt="Pesenta" width="190" height="44"></a>
+  <a class="pr" href="./#primer">Hör exempel</a>
+</header>
+
+<main id="main" class="app golyam" data-stapka="1">
+
+  <div class="top">
+    <a class="back" id="zatvori" href="./" aria-label="Tillbaka till startsidan" data-i="x"></a>
+    <button type="button" class="back" id="btn-back" aria-label="Tillbaka" data-i="left"></button>
+    <div class="prog wizard-progress" role="progressbar" aria-label="Förlopp" aria-valuemin="1" aria-valuemax="9" aria-valuenow="1"><i id="prog"></i></div>
+    <span class="broi" id="stapka-broi" aria-live="polite">1 av 9</span>
+  </div>
+
+  <div class="hero" aria-hidden="true">
+    <div class="plocha" id="plocha"><div class="disk"></div><div class="kor" id="kor"></div></div>
+    <div class="nadpis"><b id="h-zag">Din låt</b><span id="h-pod">Växer fram med varje svar</span></div>
+    <ul class="hero-dop">
+      <li>Klar inom 24 timmar efter betalning, annars pengarna tillbaka</li>
+      <li>En rättning är kostnadsfri</li>
+      <li>Fotokollage till låten på köpet</li>
+    </ul>
+  </div>
+
+    <form id="order-form" novalidate data-napravo-kasa>
+    <div class="sreda" id="sreda">
+
+            <section class="wizard-step current" data-step="1">
+        <h1 class="step-title" tabindex="-1" id="relation-etiket">Vem är låten till?</h1>
+        <p class="pod">Välj en så går vi vidare.</p>
+        <div class="chips plochki chetiri" id="relation-chips" data-single data-auto aria-labelledby="relation-etiket">
+          <button type="button" class="chip tile" data-i="heart" data-value="Половинка / Партньор"><span class="lb">Partner</span></button>
+          <button type="button" class="chip tile" data-i="home" data-value="Майка / Баща"><span class="lb">Mamma / pappa</span></button>
+          <button type="button" class="chip tile" data-i="friends" data-value="Приятел / Приятелка"><span class="lb">Vän</span></button>
+          <button type="button" class="chip tile" data-i="link" data-value="Брат / Сестра"><span class="lb">Syskon</span></button>
+          <button type="button" class="chip tile" data-i="glasses" data-value="Баба / Дядо"><span class="lb">Mormor / farfar</span></button>
+          <button type="button" class="chip tile" data-i="balloon" data-value="Син / Дъщеря"><span class="lb">Son / dotter</span></button>
+          <button type="button" class="chip tile" data-i="case" data-value="Колега"><span class="lb">Kollega</span></button>
+          <button type="button" class="chip tile" data-i="me" data-value="Песента е за мен"><span class="lb">Mig själv</span></button>
+          <button type="button" class="chip tile" data-i="tie" data-value="Шеф"><span class="lb">Chef</span></button>
+          <button type="button" class="chip tile" data-i="cross" data-value="Кръстник / Кръстница"><span class="lb">Gudförälder</span></button>
+          <button type="button" class="chip tile" data-i="book" data-value="Учител"><span class="lb">Lärare</span></button>
+                    <button type="button" class="chip tile ryadak" data-value="Кумове"><span class="lb">Bestman / tärna</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Ловец"><span class="lb">Jägare</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Треньор"><span class="lb">Tränare</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Друго"><span class="lb">Någon annan</span></button>
+          <button type="button" class="tile oshte" data-i="dots" data-za="relation-chips" data-zag="Vem är den till?" data-nadpis="Någon annan"><span class="lb">Någon annan</span></button>
+        </div>
+        <select id="relation" name="relation" hidden aria-hidden="true" tabindex="-1">
+          <option value="">Избери…</option>
+          <option>Приятел / Приятелка</option>
+          <option>Брат / Сестра</option>
+          <option>Половинка / Партньор</option>
+          <option>Майка / Баща</option>
+          <option>Син / Дъщеря</option>
+          <option>Баба / Дядо</option>
+          <option>Кръстник / Кръстница</option>
+          <option>Треньор</option>
+          <option>Колега</option>
+          <option>Шеф</option>
+          <option>Учител</option>
+          <option>Кумове</option>
+          <option>Ловец</option>
+          <option>Песента е за мен</option>
+          <option>Друго</option>
+        </select>
+      </section>
+
+            <section class="wizard-step" data-step="2">
+        <h2 class="step-title" tabindex="-1" id="zagl-ime">Vad heter personen?</h2>
+        <p class="pod">Namn eller smeknamn, så som det ska sjungas i låten.</p>
+        <input class="pole" type="text" id="recipient" name="recipient" autocomplete="off" enterkeyhint="next" placeholder="t.ex. Johan, mormor Britta" aria-labelledby="zagl-ime">
+      </section>
+
+            <section class="wizard-step" data-step="3">
+        <h2 class="step-title" tabindex="-1" id="povod-etiket">Vad är det för tillfälle?</h2>
+        <p class="pod">Välj en så går vi vidare.</p>
+        <div class="chips plochki chetiri" id="occasion-chips" data-single data-auto aria-labelledby="povod-etiket">
+          <button type="button" class="chip tile" data-i="cake" data-value="Рожден ден" data-en="Födelsedag"><span class="lb">Födelsedag</span></button>
+          <button type="button" class="chip tile" data-i="glass" data-value="Юбилей" data-en="Jämn födelsedag"><span class="lb">Jämn födelsedag</span></button>
+          <button type="button" class="chip tile" data-i="ring" data-value="Сватба" data-en="Bröllop"><span class="lb">Bröllop</span></button>
+          <button type="button" class="chip tile" data-i="hearts" data-value="Годишнина" data-en="Årsdag / bröllopsdag"><span class="lb">Årsdag / bröllopsdag</span></button>
+          <button type="button" class="chip tile" data-i="letter" data-value="Признание в любов" data-en="Kärleksförklaring"><span class="lb">Jag älskar dig</span></button>
+          <button type="button" class="chip tile" data-i="cupid" data-value="Свети Валентин" data-en="Alla hjärtans dag"><span class="lb">Alla hjärtans dag</span></button>
+          <button type="button" class="chip tile" data-i="pram" data-value="Бебе" data-en="Nyfödd bebis"><span class="lb">Nyfödd bebis</span></button>
+          <button type="button" class="chip tile" data-i="smile" data-value="Шега / Изненада" data-en="Bara för skoj / överraskning"><span class="lb">Bara för skoj</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Коледа" data-en="Jul"><span class="lb">Jul</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Нова година" data-en="Nyår"><span class="lb">Nyår</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Дипломиране" data-en="Examen"><span class="lb">Examen</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Ергенско" data-en="Svensexa"><span class="lb">Svensexa</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Моминско" data-en="Möhippa"><span class="lb">Möhippa</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Кръщене" data-en="Dop"><span class="lb">Dop</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Пенсиониране" data-en="Pension"><span class="lb">Pension</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Годеж" data-en="Förlovning"><span class="lb">Förlovning</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Абитуриентски бал" data-en="Studenten"><span class="lb">Studenten</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Пълнолетие" data-en="18-årsdag"><span class="lb">18-årsdag</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Фирмено събитие" data-en="Företagsfest"><span class="lb">Företagsfest</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Нов дом" data-en="Inflyttning"><span class="lb">Inflyttning</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Друго" data-en="Annat tillfälle"><span class="lb">Annat tillfälle</span></button>
+          <button type="button" class="tile oshte" data-i="dots" data-za="occasion-chips" data-zag="Fler tillfällen" data-nadpis="Fler tillfällen"><span class="lb">Fler tillfällen</span></button>
+        </div>
+      </section>
+
+            <section class="wizard-step" data-step="4">
+        <h2 class="step-title" tabindex="-1" id="nastr-etiket">Vilken stämning?</h2>
+        <p class="pod">Hur ska det kännas att höra låten?</p>
+        <div class="chips plochki" id="mood-chips" data-single data-auto aria-labelledby="nastr-etiket">
+          <button type="button" class="chip tile" data-i="sun" data-value="Весело и енергично" data-kratko="Glad" data-kg="linear-gradient(135deg,#ff4d8d,#ffa14d)"><span class="lb">Glad</span></button>
+          <button type="button" class="chip tile" data-i="drop" data-value="Трогателно" data-kratko="Rörande" data-kg="linear-gradient(135deg,#9d7bff,#ff8fb8)"><span class="lb">Rörande</span></button>
+          <button type="button" class="chip tile" data-i="rose" data-value="Романтично" data-kratko="Romantisk" data-kg="linear-gradient(135deg,#ff5a6e,#ff9ec0)"><span class="lb">Romantisk</span></button>
+          <button type="button" class="chip tile" data-i="wink" data-value="Шеговито" data-kratko="Rolig" data-kg="linear-gradient(135deg,#ffd24d,#ff944d)"><span class="lb">Rolig</span></button>
+          <button type="button" class="chip tile" data-i="peak" data-value="Епично" data-kratko="Storslagen" data-kg="linear-gradient(135deg,#6b7bff,#5fd4e6)"><span class="lb">Storslagen</span></button>
+          <button type="button" class="chip tile" data-i="tape" data-value="Носталгично" data-kratko="Nostalgisk" data-kg="linear-gradient(135deg,#ffc46b,#d98a5a)"><span class="lb">Nostalgisk</span></button>
+        </div>
+      </section>
+
+                  <section class="wizard-step" data-step="5">
+        <h2 class="step-title" tabindex="-1" id="glas-etiket">Vem ska sjunga?</h2>
+        <p class="pod">Du kan bara gå vidare, så väljer vi.</p>
+        <div class="chips plochki dve" id="voice-chips" data-single aria-labelledby="glas-etiket">
+          <button type="button" class="chip tile" data-i="wand" data-value="Без значение"><span class="lb">Valfritt</span></button>
+          <button type="button" class="chip tile" data-i="male" data-value="Мъжки"><span class="lb">En man</span></button>
+          <button type="button" class="chip tile" data-i="female" data-value="Женски"><span class="lb">En kvinna</span></button>
+          <button type="button" class="chip tile" data-i="note" data-value="Дует"><span class="lb">Duett</span></button>
+        </div>
+        <input type="hidden" id="language" name="language" value="Шведски">
+        <input type="checkbox" id="explicit" name="explicit" hidden tabindex="-1" aria-hidden="true">
+      </section>
+
+            <section class="wizard-step" data-step="6">
+        <h2 class="step-title" tabindex="-1" id="stil-etiket">Vilken musikstil?</h2>
+        <p class="pod">Högst två stilar. Osäker? Då väljer vi åt dig.</p>
+        <div class="chips plochki chetiri" id="style-chips" aria-labelledby="stil-etiket">
+          <button type="button" class="tile" id="stil-nie" data-i="wand"><span class="lb">Valfritt</span></button>
+          <button type="button" class="chip tile" data-i="mic" data-value="Поп" data-en="Svensk pop"><span class="lb">Svensk pop</span></button>
+          <button type="button" class="chip tile" data-i="tape" data-value="Шведски шлагер" data-en="Schlager / Mello"><span class="lb">Schlager / Mello</span></button>
+          <button type="button" class="chip tile" data-i="pick" data-value="Рок" data-en="Rock"><span class="lb">Rock</span></button>
+          <button type="button" class="chip tile" data-i="piano" data-value="Балада" data-en="Ballad"><span class="lb">Ballad</span></button>
+          <button type="button" class="chip tile" data-i="note" data-value="Шведски дансбанд (танцувална музика с акордеон, саксофон и китара)" data-en="Dansband"><span class="lb">Dansband</span></button>
+          <button type="button" class="chip tile" data-i="phones" data-value="Рап / Хип-хоп" data-en="Rap / hiphop"><span class="lb">Rap / hiphop</span></button>
+          <button type="button" class="chip tile" data-i="note" data-value="Шведска „виса“ (тиха песен с акустична китара)" data-en="Visa med akustisk gitarr"><span class="lb">Akustisk visa</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Денс / Диско (танцувална поп музика)" data-en="Dance / disco"><span class="lb">Dance / disco</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Шведски епадънк (младежка парти музика с тежък бас)" data-en="Epadunk"><span class="lb">Epadunk</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Детска песен" data-en="Barnvisa"><span class="lb">Barnvisa</span></button>
+          <button type="button" class="tile oshte" data-i="dots" data-za="style-chips" data-zag="Fler stilar" data-nadpis="Fler stilar"><span class="lb">Fler stilar</span></button>
+        </div>
+      </section>
+
+            <section class="wizard-step" data-step="7">
+        <h2 class="step-title" tabindex="-1" id="zagl-razkaz">Berätta om personen</h2>
+        <p class="pod">Tre, fyra meningar räcker. Skriv som du pratar.</p>
+        <div class="podskazki">
+          <button type="button" class="podskazka" data-nachalo="Vi träffades ">Hur ni träffades</button>
+          <button type="button" class="podskazka" data-nachalo="Den största passionen är ">Största passionen</button>
+          <button type="button" class="podskazka" data-nachalo="Det roligaste vi har varit med om är ">Något roligt</button>
+          <button type="button" class="podskazka" data-nachalo="Alla känner igen uttrycket: ">Smeknamn eller favorituttryck</button>
+          <button type="button" class="podskazka" data-nachalo="Jag vill tacka för ">Vad du vill tacka för</button>
+          <button type="button" class="podskazka" data-nachalo="Ta absolut med: ">Ta med det här</button>
+          <button type="button" class="podskazka" data-nachalo="Nämn helst inte: ">Nämn inte</button>
+        </div>
+        <textarea class="pole" id="story" name="story" placeholder="Händelser, interna skämt, minnen …" aria-labelledby="zagl-razkaz"></textarea>
+
+        <div id="voice-box"><button type="button" class="kopche voice-btn" id="voice-rec"><span id="voice-btn-label">Berätta med rösten</span></button></div>
+        <span class="voice-status" id="voice-status" aria-live="polite">Du pratar och orden dyker upp i rutan ovanför.</span>
+        <div class="voice-play" id="voice-play" hidden>
+          <audio controls id="voice-audio"></audio>
+          <button type="button" class="link-btn" id="voice-del">Ta bort inspelningen</button>
+        </div>
+
+        </section>
+
+            <section class="wizard-step" data-step="8">
+        <h2 class="step-title" tabindex="-1" id="zagl-snimki">Har du några foton?</h2>
+        <p class="pod">Till varje låt ingår ett fotokollage utan extra kostnad. Med dina foton blir det personligt.</p>
+        <div class="snimki-karta" id="snimki-box">
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect class="g" x="2.900" y="4.300" width="18.200" height="15.400" rx="3"/><circle class="w" cx="8.700" cy="9.500" r="2"/><path class="o" d="M3.600 17.200l4.900-4.400 3.500 3 3.100-2.600 5.300 4.300"/></svg>
+          <button type="button" class="kopche snimki-btn" id="snimki-add">Lägg till foton</button>
+          <span class="dreben">Upp till 30 foton från mobilen, på personen eller hela gänget. Frivilligt.</span>
+        </div>
+        <input type="file" id="snimki" name="snimki" accept="image/*" multiple hidden>
+        <span class="voice-status" id="snimki-status" aria-live="polite"></span>
+        <div class="snimki-preview" id="snimki-preview" aria-live="polite"></div>
+      </section>
+
+            <section class="wizard-step" data-step="9">
+        <h2 class="step-title" tabindex="-1">Vart ska vi skicka låten?</h2>
+        <p class="pod">Låten kommer med e-post.</p>
+        <div class="garancia">
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          <p><strong>Hos dig inom 24 timmar efter betalning, annars pengarna tillbaka.</strong> Är något fel? En rättning är kostnadsfri.</p>
+        </div>
+
+        <div id="razkaz-kraj" hidden>
+          <label class="razkaz-kraj-etiket" for="story-kraj">En sista sak: vad ska låten handla om?</label>
+          <textarea class="pole" id="story-kraj" rows="3" placeholder="En eller två meningar räcker."></textarea>
+        </div>
+        <label class="sr" for="cust-email">E-postadress</label>
+        <input class="pole" type="email" id="cust-email" name="email" autocomplete="email" inputmode="email" enterkeyhint="next" placeholder="E-postadress">
+        <div class="red">
+          <label class="sr" for="cust-name">Ditt namn (frivilligt)</label>
+          <input class="pole" type="text" id="cust-name" name="name" autocomplete="name" enterkeyhint="done" placeholder="Ditt namn (frivilligt)">
+        </div>
+                <label class="otmetka-red" for="consent">
+          <input type="checkbox" id="consent" name="consent">
+          <span>Jag har läst <a href="../en/terms.html" target="_blank" rel="noopener">villkoren</a> och <a href="../en/privacy.html" target="_blank" rel="noopener">integritetspolicyn</a> (på engelska) och godkänner att mina uppgifter används för att göra låten. Jag begär att ni börjar arbeta direkt efter betalningen och är medveten om att jag därmed <strong>förlorar min ångerrätt på 14 dagar</strong> (artikel 16 m i direktiv 2011/83/EU): låten görs personligen för mig.</span>
+        </label>
+        <div class="form-error" id="form-error" role="alert"></div>
+
+        <div class="obobshtenie">
+          <div id="moe-obobshtenie"></div>
+          <div class="order-summary" id="order-summary" aria-live="polite"></div>
+        </div>
+
+                <div hidden>
+          <input type="text" id="promo" name="promo" autocomplete="off" tabindex="-1" aria-hidden="true">
+          <button type="button" id="promo-apply" tabindex="-1" aria-hidden="true">Apply</button>
+          <div class="promo-msg" id="promo-msg"></div>
+        </div>
+        <div id="review-box" hidden></div>
+        <p class="dreben">När du ber om smakprovet godkänner du att vi använder din berättelse och din e-postadress för att göra det och för att skriva till dig om beställningen (<a href="../en/privacy.html" target="_blank" rel="noopener">integritetspolicy, på engelska</a>).</p>
+
+        <p class="dreben">Musiken och rösten skapas av en AI, och den hjälper oss också med texten. Grunden är din berättelse.</p>
+        <p class="dreben">Pesenta.bg – BAUFIZIK EOOD („БАУФИЗИК“ ЕООД), org.nr 207427793, Veliko Tarnovo, Bulgarien · <a href="mailto:sales@pesenta.bg">sales@pesenta.bg</a> · <a href="/en/privacy.html#cookies">Cookies</a></p>
+      </section>
+
+    </div>
+
+    <div class="dolu">
+      <button type="button" class="napred" id="btn-next">Vidare</button>
+      <button type="button" class="napred tih" id="btn-otkas" style="margin-top:10px;" hidden>Lyssna på ett gratis smakprov först</button>
+      <p class="cena" id="cena"><b>19,90 €</b> · klar inom 24 timmar efter betalning eller pengarna tillbaka</p>
+    </div>
+  </form>
+
+    <div class="success-box" id="otkas-gotovo" tabindex="-1" hidden>
+    <h2>Vi har fått din berättelse</h2>
+    <p>Vi gör din låt och skickar refrängen, upp till 30 sekunder, till <strong id="otkas-email"></strong>. Om det inte kommer något mejl, titta gärna i skräpposten också.</p>
+    <p style="margin-top:0.8rem;">Vill du inte vänta? Betala nu, så har du hela låten inom 24 timmar.</p>
+    <p style="margin-top:1rem;"><a class="btn btn-primary" id="otkas-kasa" href="./">Till betalningen · 19,90 €</a></p>
+    <p class="hint">Genom att betala begär du att vi börjar direkt och förlorar din ångerrätt på 14 dagar (<a href="../en/terms.html" target="_blank" rel="noopener">villkor, på engelska</a>).</p>
+    <p class="hint" style="margin-top:0.8rem;">Smakprovet är refrängen i din egen låt, ett per e-postadress. Frågor? Skriv till <a href="mailto:sales@pesenta.bg">sales@pesenta.bg</a>.</p>
+  </div>
+
+    <div class="success-box" id="success-box" hidden>
+    <div class="check">
+      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#16091c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+    </div>
+    <h2>Vi har fått din berättelse</h2>
+    <div class="order-no" id="success-no">PSN-000000-0000</div>
+    <p>Din berättelse har kommit fram. Det går inte att betala just nu, men vi skickar snart en betalningslänk med e-post. Låten är klar inom 24 timmar efter betalning.<span id="success-eta" hidden></span></p>
+    <p class="hint" style="margin-top:0.8rem;">Frågor? Skriv till <a href="mailto:sales@pesenta.bg">sales@pesenta.bg</a>.</p>
+    <p style="margin-top:1rem;"><a class="btn btn-ghost" href="./">← Tillbaka till startsidan</a></p>
+  </div>
+
+  <section class="my-orders" id="my-orders" hidden>
+    <h2>Mina beställningar</h2>
+    <div id="orders-list"></div>
+  </section>
+
+  <div class="zavesa" id="zavesa">
+    <div class="list" role="dialog" aria-modal="true" aria-labelledby="list-zag">
+      <header><h2 id="list-zag"></h2><button type="button" class="back" id="list-x" aria-label="Stäng" data-i="x"></button></header>
+      <div class="telo" id="list-telo"></div>
+      <button type="button" class="napred gotovo" id="list-gotovo" hidden>Klar</button>
+    </div>
+  </div>
+</main>
+
+<script type="application/json" id="forma-tekst">{"ezik":"Шведски","locale":"sv-SE","cena":"# €","t":{"Custom song":"Personlig låt","Continue to payment":"Till betalningen","Total":"Totalt","Paid when you order — receipt by email right away":"Du betalar när du beställer, kvittot kommer direkt med e-post","Next →":"Vidare →","Write at least one sentence about them, so we have something to sing about.":"Skriv minst en mening om personen, så att vi har något att sjunga om.","Write at least one sentence about them. If you'd rather send it later, tap the payment button again.":"Skriv minst en mening om personen. Vill du hellre skicka den senare, tryck på betalknappen en gång till.","Enter a valid email — that's where the song arrives.":"Kontrollera e-postadressen: det är dit vi skickar låten.","Please tick the box to agree to the Terms — we can't start without it.":"Godkänn villkoren för att gå vidare till betalningen.","Record again":"Spela in på nytt","Say it out loud":"Berätta med rösten","Done. Check the text above — you can keep editing it.":"Klart. Läs igenom texten ovanför, du kan fortsätta ändra i den.","The recording is ready (# KB) and travels with your order.":"Inspelningen är klar (# KB) och skickas med beställningen.","Dictation isn't allowed, but we are recording. Or just type it.":"Diktering är inte tillåten, men inspelningen är i gång. Eller skriv i stället.","Listening… take your time. Tap “Stop recording” when you're done.":"Vi lyssnar. Ta god tid på dig och tryck på ”Stoppa inspelningen” när du är klar.","Recording your voice. For automatic text use Chrome — or type the story.":"Din röst spelas in. Automatisk text fungerar i Chrome, annars kan du skriva berättelsen.","Stop recording":"Stoppa inspelningen","No access to the microphone. Allow it in your browser or type the story.":"Ingen åtkomst till mikrofonen. Tillåt den i webbläsaren eller skriv berättelsen.","Recording deleted. Record again or type the story.":"Inspelningen är borttagen. Spela in på nytt eller skriv berättelsen.","Photo ":"Foto ","Remove photo ":"Ta bort foto ","# photo, # KB — they travel with your order.":"# foto, # KB, skickas med beställningen.","# photos, # KB — they travel with your order.":"# foton, # KB, skickas med beställningen.","JPG or PNG from your phone — we resize them for you.":"JPG eller PNG från mobilen, vi förminskar dem åt dig.","Add more":"Lägg till fler","Add photos":"Lägg till foton","Up to # photos — we took the first #.":"Högst # foton. Vi tog med de första #.","“{f}” won't open or is over # MB — try another one.":"”{f}” går inte att öppna eller är större än # MB. Välj ett annat foto.","Sending…":"Skickar …","We couldn't send your request. Please try again in a moment, or email sales@pesenta.bg.":"Förfrågan kunde inte skickas. Försök igen om en liten stund eller skriv till sales@pesenta.bg.","Uploading photos…":"Laddar upp foton …","Uploading photos… ":"Laddar upp foton … ","Uploading your recording…":"Laddar upp inspelningen …","We can't reach the order server. Your answers are saved on this device — try again in a minute.":"Vi når inte servern just nu. Dina svar är sparade på den här enheten, försök igen om en minut.","Or send the order from your email app →":"Eller skicka beställningen från din e-postapp →","Download your recording to send it yourself →":"Ladda ner inspelningen och skicka den själv →","Received":"Mottagen","other":"annat","\u003cb>€19.90\u003c/b> · ready within 24 hours or your money back":"\u003cb>19,90 €\u003c/b> · klar inom 24 timmar efter betalning eller pengarna tillbaka","A song for ":"En låt till {x}","A song for you":"En låt till dig","Your song":"Din låt","It comes together as you answer":"Växer fram med varje svar","What's your name?":"Vad heter du?","What's their name?":"Vad heter personen?","Tell us about ":"Berätta om {x}","Tell us about yourself":"Berätta om dig själv","Tell us about them":"Berätta om personen"," of ":" av ","style of our choice":"stil som vi väljer","For":"Till","Occasion":"Tillfälle","Sound":"Musik","Next":"Vidare","Pay ":"Betala {x}","Skip":"Hoppa över","Secure payment by Stripe. We never see your card details.":"Säker betalning via Stripe. Vi ser aldrig dina kortuppgifter."}}</script>
+<script src="../assets/js/main.js" defer></script>
+<script src="../assets/js/payments.js" defer></script>
+<script src="../assets/js/order.js" defer></script>
+<script src="../assets/js/forma.js" defer></script>
+</body>
+</html>

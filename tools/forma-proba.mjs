@@ -16,6 +16,7 @@ await new Promise((r) => srv.listen(0, "127.0.0.1", r));
 const B = "http://127.0.0.1:" + srv.address().port;
 const prof = fs.mkdtempSync(path.join(os.tmpdir(), "forma-proba-"));
 const ch = spawn("C:/Program Files/Google/Chrome/Application/chrome.exe", ["--headless=new", "--remote-debugging-port=0", "--user-data-dir=" + prof, "--no-first-run", "about:blank"], { stdio: ["ignore", "ignore", "pipe"] });
+process.on("exit", () => ch.kill());
 const wsu = await new Promise((r) => { let t = ""; ch.stderr.on("data", (d) => { t += d; const m = t.match(/ws:\/\/\S+/); if (m) r(m[0]); }); });
 const ws = new WebSocket(wsu); await new Promise((r) => ws.onopen = r);
 let n = 0; const chaka = new Map(); let navan = [], greshki = [];
@@ -52,8 +53,9 @@ let losho = 0; const ok = (u, t, dop = "") => { if (!u) losho++; console.log((u 
 const brifove = () => navan.filter((x) => /\/brief/.test(x.url)).map((x) => JSON.parse(x.telo));
 
 let povod;
+const POVOD = (z) => ["ar", "pt-br"].includes(z) ? "Рожден ден" : "Свети Валентин";   /* там 14 февруари го няма във формата */
 async function popalni(z, istoria, ime = "Jürgen") {
-  await otvori(`/${z === "bg" ? "poruchay" : z + "/order"}.html?za=polovinka&povod=${encodeURIComponent("Свети Валентин")}`);
+  await otvori(`/${z === "bg" ? "poruchay" : z + "/order"}.html?za=polovinka&povod=${encodeURIComponent(POVOD(z))}`);
   const vid = [];
   for (let i = 0; i < 14; i++) {
     const s = await stapka(); vid.push(s); if (s === 3) povod = await js(`document.querySelector("#occasion-chips .selected")?.dataset.value`); await snimka(`${z}-${s}.png`);
@@ -74,7 +76,7 @@ for (const z of process.argv.slice(2).length ? process.argv.slice(2) : ["de", "e
   console.log("\n" + z + ": плащане"); await tab();
   const v = await popalni(z, "Wir haben uns 2009 beim Tanzen kennengelernt. Er singt immer falsch.");
   ok(v.at(-1) === 9, "стига до последния екран (" + v.join(",") + ")");
-  ok(povod === "Свети Валентин", "поводът от страницата е избран", povod);
+  ok(povod === POVOD(z), "поводът от страницата е избран", povod);
   if (drug) {
     const kir = await js(`[...document.querySelectorAll("body *")].filter(e=>!["SCRIPT","OPTION","STYLE"].includes(e.tagName)&&!e.closest("#review-box[hidden]")).flatMap(e=>[...e.childNodes].filter(c=>c.nodeType===3&&/[а-яА-Я]/.test(c.data)&&!/БАУФИЗИК/.test(c.data)).map(c=>c.data.trim()))`);
     ok(["ru", "uk"].includes(z) || !kir.length, "няма български текст", JSON.stringify(kir));
@@ -85,7 +87,7 @@ for (const z of process.argv.slice(2).length ? process.argv.slice(2) : ["de", "e
   navan = navan.filter((x) => !/brief/.test(x.url)); await klik("#btn-next"); await spi(1500);
   const b = brifove().at(-1), k = navan.find((x) => /\/kasa\/|stripe\.com/.test(x.url));
   ok(b && b.vid.startsWith("пълна форма" + (z === "bg" ? "" : ` (${Z})`)), "вид в брифа: " + b?.vid);
-  ok(b && /Свети Валентин/.test(JSON.stringify(b)), "поводът е в брифа"); console.log("    език " + b?.ezik + ", стил " + (b?.stil ?? b?.stilove));
+  ok(b && JSON.stringify(b).includes(POVOD(z)), "поводът е в брифа"); console.log("    език " + b?.ezik + ", стил " + (b?.stil ?? b?.stilove));
   ok(k && (drug ? k.url.includes("/kasa/pesen?") && k.url.includes("locale=" + z) : true), "каса: " + k?.url.replace(/proba\S*?(&|$)/, "…$1"));
   ok(k && b && k.url.includes(b.order_no || b.orderNo || b.nomer), "номерът в касата е същият");
   ok(!greshki.length, "без грешки в конзолата", greshki.join("\n"));
@@ -101,6 +103,14 @@ for (const z of process.argv.slice(2).length ? process.argv.slice(2) : ["de", "e
     if (drug) ok(o && /grillt/.test(JSON.stringify(o)), "разказът е в брифа");
     ok(await js(`!document.querySelector("#otkas-gotovo").hidden && document.querySelector("#otkas-email").textContent==="proba@example.com"`), "екранът „получихме“ с имейла"); await snimka(z + "-gotovo.png");
     ok(!greshki.length, "без грешки в конзолата", greshki.join("\n"));
+  }
+  if (drug) {
+    console.log(z + ": плочките на страниците"); await tab();
+    for (const f of fs.readdirSync(path.join(R, z)).filter((f) => f.endsWith(".html") && !["order.html", "thank-you.html"].includes(f))) {
+      await otvori("/" + z + "/" + f);
+      const m = JSON.parse(await js(`(()=>{const p=[...document.querySelectorAll(".nachalo-plochka")];return JSON.stringify({n:p.length,vun:p.filter(e=>{const r=e.getBoundingClientRect(),t=e.querySelector("span").getBoundingClientRect();return t.left<r.left+1||t.right>r.right-1||e.querySelector("span").scrollWidth>r.width}).map(e=>e.textContent.trim()),sir:document.documentElement.scrollWidth,stara:!!document.querySelector("#forma-ezik")})})()`));
+      ok(m.n >= 5 && !m.vun.length && m.sir <= 375 && !m.stara, f + ": " + m.n + " плочки", JSON.stringify(m)); if (f === "index.html") { await js(`document.querySelector("#order").scrollIntoView({block:"start"})`); await spi(300); await snimka(z + "-nachalna.png"); }
+    }
   }
   console.log(z + ": презареждане"); await tab(); await popalni(z, "Eine Geschichte, die bleibt."); await otvori(`/${z === "bg" ? "poruchay" : z + "/order"}.html`);
   ok(await js(`document.querySelector("#story").value`) === "Eine Geschichte, die bleibt.", "отговорите се пазят");

@@ -324,7 +324,7 @@ const pleyar = (L) => `        <div class="ez-pleyar">
           </div>
         </div>`;
 /* 22.12.2026: език с превод в tools/ezici/forma/ има формата с плочки (<код>/order.html); другите — късата. */
-const forma = (z, L, p = {}) => FORMI[z] ? nachalo(L, FORMI[z], p) : `      <div class="ez-forma" id="order">
+const forma = (z, L, p = {}) => FORMI[z] ? nachalo(z, L, FORMI[z], p) : `      <div class="ez-forma" id="order">
         <form id="forma-ezik" novalidate>
           <h2>${L.formaZag}</h2>
           <div class="field">

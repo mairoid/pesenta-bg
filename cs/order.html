@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="cs">
+<!-- Прави се от tools/ezici/forma.mjs (en/order.html + tools/ezici/forma/cs.mjs) — промените се правят там. -->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#0b0a1a">
+  <meta name="application-name" content="Pesenta">
+  <meta name="apple-mobile-web-app-title" content="Pesenta">
+  <title>Objednat písničku | Pesenta</title>
+  <meta name="description" content="Pár krátkých otázek a písnička je objednaná: 19,90 €, hotová do 24 hodin od zaplacení, jinak vrátíme peníze.">
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://pesenta.bg/cs/">
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+
+  <link rel="preload" href="../assets/fonts/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/fonts.css">
+  <link rel="stylesheet" href="../assets/css/forma.css">
+
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon='{"token": "902a1340b733442da0ef0ebfe90903dc"}'></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Přeskočit na obsah</a>
+
+<header class="glava">
+  <a href="./" aria-label="Pesenta – úvod"><img src="../assets/img/logo-en.svg" alt="Pesenta" width="190" height="44"></a>
+  <a class="pr" href="./#primer">Poslechnout ukázku</a>
+</header>
+
+<main id="main" class="app golyam" data-stapka="1">
+
+  <div class="top">
+    <a class="back" id="zatvori" href="./" aria-label="Zpět na úvod" data-i="x"></a>
+    <button type="button" class="back" id="btn-back" aria-label="Zpět" data-i="left"></button>
+    <div class="prog wizard-progress" role="progressbar" aria-label="Průběh" aria-valuemin="1" aria-valuemax="9" aria-valuenow="1"><i id="prog"></i></div>
+    <span class="broi" id="stapka-broi" aria-live="polite">1 z 9</span>
+  </div>
+
+  <div class="hero" aria-hidden="true">
+    <div class="plocha" id="plocha"><div class="disk"></div><div class="kor" id="kor"></div></div>
+    <div class="nadpis"><b id="h-zag">Vaše písnička</b><span id="h-pod">Skládá se s každou odpovědí</span></div>
+    <ul class="hero-dop">
+      <li>Hotová do 24 hodin od zaplacení, jinak vrátíme peníze</li>
+      <li>Jedna oprava je zdarma</li>
+      <li>K písničce zdarma koláž z fotek</li>
+    </ul>
+  </div>
+
+    <form id="order-form" novalidate data-napravo-kasa>
+    <div class="sreda" id="sreda">
+
+            <section class="wizard-step current" data-step="1">
+        <h1 class="step-title" tabindex="-1" id="relation-etiket">Pro koho je písnička?</h1>
+        <p class="pod">Stačí vybrat a jdeme dál.</p>
+        <div class="chips plochki chetiri" id="relation-chips" data-single data-auto aria-labelledby="relation-etiket">
+          <button type="button" class="chip tile" data-i="heart" data-value="Половинка / Партньор"><span class="lb">Partner / Partnerka</span></button>
+          <button type="button" class="chip tile" data-i="home" data-value="Майка / Баща"><span class="lb">Máma / Táta</span></button>
+          <button type="button" class="chip tile" data-i="friends" data-value="Приятел / Приятелка"><span class="lb">Kamarád / Kamarádka</span></button>
+          <button type="button" class="chip tile" data-i="link" data-value="Брат / Сестра"><span class="lb">Bratr / Sestra</span></button>
+          <button type="button" class="chip tile" data-i="glasses" data-value="Баба / Дядо"><span class="lb">Babička / Děda</span></button>
+          <button type="button" class="chip tile" data-i="balloon" data-value="Син / Дъщеря"><span class="lb">Syn / Dcera</span></button>
+          <button type="button" class="chip tile" data-i="case" data-value="Колега"><span class="lb">Kolega / Kolegyně</span></button>
+          <button type="button" class="chip tile" data-i="me" data-value="Песента е за мен"><span class="lb">Pro mě</span></button>
+          <button type="button" class="chip tile" data-i="tie" data-value="Шеф"><span class="lb">Šéf / Šéfová</span></button>
+          <button type="button" class="chip tile" data-i="cross" data-value="Кръстник / Кръстница"><span class="lb">Kmotr / Kmotra</span></button>
+          <button type="button" class="chip tile" data-i="book" data-value="Учител"><span class="lb">Učitel / Učitelka</span></button>
+                    <button type="button" class="chip tile ryadak" data-value="Кумове"><span class="lb">Svědek / Svědkyně</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Ловец"><span class="lb">Myslivec</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Треньор"><span class="lb">Trenér / Trenérka</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Друго"><span class="lb">Někdo jiný</span></button>
+          <button type="button" class="tile oshte" data-i="dots" data-za="relation-chips" data-zag="Pro koho je?" data-nadpis="Někdo jiný"><span class="lb">Někdo jiný</span></button>
+        </div>
+        <select id="relation" name="relation" hidden aria-hidden="true" tabindex="-1">
+          <option value="">Избери…</option>
+          <option>Приятел / Приятелка</option>
+          <option>Брат / Сестра</option>
+          <option>Половинка / Партньор</option>
+          <option>Майка / Баща</option>
+          <option>Син / Дъщеря</option>
+          <option>Баба / Дядо</option>
+          <option>Кръстник / Кръстница</option>
+          <option>Треньор</option>
+          <option>Колега</option>
+          <option>Шеф</option>
+          <option>Учител</option>
+          <option>Кумове</option>
+          <option>Ловец</option>
+          <option>Песента е за мен</option>
+          <option>Друго</option>
+        </select>
+      </section>
+
+            <section class="wizard-step" data-step="2">
+        <h2 class="step-title" tabindex="-1" id="zagl-ime">Jak se jmenuje?</h2>
+        <p class="pod">Jméno nebo přezdívka, tak jak se má v písničce zpívat.</p>
+        <input class="pole" type="text" id="recipient" name="recipient" autocomplete="off" enterkeyhint="next" placeholder="např. Jarda, babička Věra" aria-labelledby="zagl-ime">
+      </section>
+
+            <section class="wizard-step" data-step="3">
+        <h2 class="step-title" tabindex="-1" id="povod-etiket">Jaká je příležitost?</h2>
+        <p class="pod">Stačí vybrat a jdeme dál.</p>
+        <div class="chips plochki chetiri" id="occasion-chips" data-single data-auto aria-labelledby="povod-etiket">
+          <button type="button" class="chip tile" data-i="cake" data-value="Рожден ден" data-en="Narozeniny"><span class="lb">Narozeniny</span></button>
+          <button type="button" class="chip tile" data-i="glass" data-value="Юбилей" data-en="Kulatiny"><span class="lb">Kulatiny</span></button>
+          <button type="button" class="chip tile" data-i="ring" data-value="Сватба" data-en="Svatba"><span class="lb">Svatba</span></button>
+          <button type="button" class="chip tile" data-i="gift" data-value="Имен ден" data-en="Svátek"><span class="lb">Svátek</span></button>
+          <button type="button" class="chip tile" data-i="hearts" data-value="Годишнина" data-en="Výročí"><span class="lb">Výročí</span></button>
+          <button type="button" class="chip tile" data-i="letter" data-value="Признание в любов" data-en="Vyznání lásky"><span class="lb">Vyznání lásky</span></button>
+          <button type="button" class="chip tile" data-i="cupid" data-value="Свети Валентин" data-en="Valentýn"><span class="lb">Valentýn</span></button>
+          <button type="button" class="chip tile" data-i="pram" data-value="Бебе" data-en="Narození miminka"><span class="lb">Narození miminka</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Коледа" data-en="Vánoce"><span class="lb">Vánoce</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Шега / Изненада" data-en="Jen tak / překvapení"><span class="lb">Jen tak</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Нова година" data-en="Nový rok"><span class="lb">Nový rok</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Дипломиране" data-en="Promoce"><span class="lb">Promoce</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Ергенско" data-en="Rozlučka ženicha"><span class="lb">Rozlučka ženicha</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Моминско" data-en="Rozlučka nevěsty"><span class="lb">Rozlučka nevěsty</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Кръщене" data-en="Křtiny"><span class="lb">Křtiny</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Пенсиониране" data-en="Odchod do důchodu"><span class="lb">Odchod do důchodu</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Годеж" data-en="Zásnuby"><span class="lb">Zásnuby</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Абитуриентски бал" data-en="Maturita"><span class="lb">Maturita</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Пълнолетие" data-en="18. narozeniny"><span class="lb">18. narozeniny</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Фирмено събитие" data-en="Firemní akce"><span class="lb">Firemní akce</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Нов дом" data-en="Kolaudace"><span class="lb">Kolaudace</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Друго" data-en="Jiná příležitost"><span class="lb">Jiná příležitost</span></button>
+          <button type="button" class="tile oshte" data-i="dots" data-za="occasion-chips" data-zag="Další příležitosti" data-nadpis="Další příležitosti"><span class="lb">Další příležitosti</span></button>
+        </div>
+      </section>
+
+            <section class="wizard-step" data-step="4">
+        <h2 class="step-title" tabindex="-1" id="nastr-etiket">Jaká nálada?</h2>
+        <p class="pod">Jak má písnička při poslechu působit?</p>
+        <div class="chips plochki" id="mood-chips" data-single data-auto aria-labelledby="nastr-etiket">
+          <button type="button" class="chip tile" data-i="sun" data-value="Весело и енергично" data-kratko="Veselá" data-kg="linear-gradient(135deg,#ff4d8d,#ffa14d)"><span class="lb">Veselá</span></button>
+          <button type="button" class="chip tile" data-i="drop" data-value="Трогателно" data-kratko="Dojemná" data-kg="linear-gradient(135deg,#9d7bff,#ff8fb8)"><span class="lb">Dojemná</span></button>
+          <button type="button" class="chip tile" data-i="rose" data-value="Романтично" data-kratko="Romantická" data-kg="linear-gradient(135deg,#ff5a6e,#ff9ec0)"><span class="lb">Romantická</span></button>
+          <button type="button" class="chip tile" data-i="wink" data-value="Шеговито" data-kratko="Vtipná" data-kg="linear-gradient(135deg,#ffd24d,#ff944d)"><span class="lb">Vtipná</span></button>
+          <button type="button" class="chip tile" data-i="peak" data-value="Епично" data-kratko="Epická" data-kg="linear-gradient(135deg,#6b7bff,#5fd4e6)"><span class="lb">Epická</span></button>
+          <button type="button" class="chip tile" data-i="tape" data-value="Носталгично" data-kratko="Nostalgická" data-kg="linear-gradient(135deg,#ffc46b,#d98a5a)"><span class="lb">Nostalgická</span></button>
+        </div>
+      </section>
+
+                  <section class="wizard-step" data-step="5">
+        <h2 class="step-title" tabindex="-1" id="glas-etiket">Kdo má zpívat?</h2>
+        <p class="pod">Můžete jít rovnou dál, hlas pak vybereme my.</p>
+        <div class="chips plochki dve" id="voice-chips" data-single aria-labelledby="glas-etiket">
+          <button type="button" class="chip tile" data-i="wand" data-value="Без значение"><span class="lb">Nechám na vás</span></button>
+          <button type="button" class="chip tile" data-i="male" data-value="Мъжки"><span class="lb">Muž</span></button>
+          <button type="button" class="chip tile" data-i="female" data-value="Женски"><span class="lb">Žena</span></button>
+          <button type="button" class="chip tile" data-i="note" data-value="Дует"><span class="lb">Duet</span></button>
+        </div>
+        <input type="hidden" id="language" name="language" value="Чешки">
+        <input type="checkbox" id="explicit" name="explicit" hidden tabindex="-1" aria-hidden="true">
+      </section>
+
+            <section class="wizard-step" data-step="6">
+        <h2 class="step-title" tabindex="-1" id="stil-etiket">Jaký hudební styl?</h2>
+        <p class="pod">Nejvýše dva styly. Nevíte? Nechte to na nás.</p>
+        <div class="chips plochki chetiri" id="style-chips" aria-labelledby="stil-etiket">
+          <button type="button" class="tile" id="stil-nie" data-i="wand"><span class="lb">Nechám na vás</span></button>
+          <button type="button" class="chip tile" data-i="mic" data-value="Поп" data-en="Pop"><span class="lb">Pop</span></button>
+          <button type="button" class="chip tile" data-i="pick" data-value="Рок" data-en="Rock"><span class="lb">Rock</span></button>
+          <button type="button" class="chip tile" data-i="piano" data-value="Балада" data-en="Balada"><span class="lb">Balada</span></button>
+          <button type="button" class="chip tile" data-i="hat" data-value="Чешка трампска и кънтри песен (китара край огъня)" data-en="Country a trampská"><span class="lb">Country a trampská</span></button>
+          <button type="button" class="chip tile" data-i="phones" data-value="Рап / Хип-хоп" data-en="Rap"><span class="lb">Rap</span></button>
+          <button type="button" class="chip tile" data-i="tape" data-value="Ретро / естрада" data-en="Retro hity"><span class="lb">Retro hity</span></button>
+          <button type="button" class="chip tile" data-i="drum" data-value="Чешка духова музика (полка)" data-en="Dechovka"><span class="lb">Dechovka</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Диско" data-en="Disco"><span class="lb">Disco</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Акустична китара" data-en="S kytarou"><span class="lb">S kytarou</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Моравска народна музика (цимбал и цигулки)" data-en="Lidová s cimbálem"><span class="lb">Lidová s cimbálem</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Детска песен" data-en="Dětská písnička"><span class="lb">Dětská</span></button>
+          <button type="button" class="tile oshte" data-i="dots" data-za="style-chips" data-zag="Další styly" data-nadpis="Další styly"><span class="lb">Další styly</span></button>
+        </div>
+      </section>
+
+            <section class="wizard-step" data-step="7">
+        <h2 class="step-title" tabindex="-1" id="zagl-razkaz">Povězte nám o tom člověku</h2>
+        <p class="pod">Stačí tři čtyři věty. Pište tak, jak mluvíte.</p>
+        <div class="podskazki">
+          <button type="button" class="podskazka" data-nachalo="Známe se ">Odkud se znáte</button>
+          <button type="button" class="podskazka" data-nachalo="Největší vášeň: ">Co má nejradši</button>
+          <button type="button" class="podskazka" data-nachalo="Nejveselejší věc, která se nám stala: ">Něco veselého</button>
+          <button type="button" class="podskazka" data-nachalo="Všichni znají tuhle hlášku: ">Přezdívka nebo hláška</button>
+          <button type="button" class="podskazka" data-nachalo="Chci poděkovat za ">Za co chcete poděkovat</button>
+          <button type="button" class="podskazka" data-nachalo="Určitě prosím zmiňte: ">Určitě zmínit</button>
+          <button type="button" class="podskazka" data-nachalo="Prosím, nezmiňujte: ">Nezmiňovat</button>
+        </div>
+        <textarea class="pole" id="story" name="story" placeholder="Zážitky, vaše vtípky, vzpomínky…" aria-labelledby="zagl-razkaz"></textarea>
+
+        <div id="voice-box"><button type="button" class="kopche voice-btn" id="voice-rec"><span id="voice-btn-label">Raději to řeknu nahlas</span></button></div>
+        <span class="voice-status" id="voice-status" aria-live="polite">Vy mluvíte a slova se objevují v poli nahoře.</span>
+        <div class="voice-play" id="voice-play" hidden>
+          <audio controls id="voice-audio"></audio>
+          <button type="button" class="link-btn" id="voice-del">Smazat nahrávku</button>
+        </div>
+
+        </section>
+
+            <section class="wizard-step" data-step="8">
+        <h2 class="step-title" tabindex="-1" id="zagl-snimki">Máte fotky?</h2>
+        <p class="pod">Ke každé písničce patří zdarma koláž z fotek. S vašimi fotkami bude osobní.</p>
+        <div class="snimki-karta" id="snimki-box">
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect class="g" x="2.900" y="4.300" width="18.200" height="15.400" rx="3"/><circle class="w" cx="8.700" cy="9.500" r="2"/><path class="o" d="M3.600 17.200l4.900-4.400 3.500 3 3.100-2.600 5.300 4.300"/></svg>
+          <button type="button" class="kopche snimki-btn" id="snimki-add">Přidat fotky</button>
+          <span class="dreben">Až 30 fotek z mobilu, toho člověka nebo celé party. Nepovinné.</span>
+        </div>
+        <input type="file" id="snimki" name="snimki" accept="image/*" multiple hidden>
+        <span class="voice-status" id="snimki-status" aria-live="polite"></span>
+        <div class="snimki-preview" id="snimki-preview" aria-live="polite"></div>
+      </section>
+
+            <section class="wizard-step" data-step="9">
+        <h2 class="step-title" tabindex="-1">Kam ji máme poslat?</h2>
+        <p class="pod">Písnička přijde e-mailem.</p>
+        <div class="garancia">
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          <p><strong>U vás do 24 hodin od zaplacení, jinak vrátíme peníze.</strong> Něco nesedí? Jedna oprava je zdarma.</p>
+        </div>
+
+        <div id="razkaz-kraj" hidden>
+          <label class="razkaz-kraj-etiket" for="story-kraj">Ještě poslední věc: o čem má písnička být?</label>
+          <textarea class="pole" id="story-kraj" rows="3" placeholder="Stačí jedna dvě věty."></textarea>
+        </div>
+        <label class="sr" for="cust-email">E-mail</label>
+        <input class="pole" type="email" id="cust-email" name="email" autocomplete="email" inputmode="email" enterkeyhint="next" placeholder="E-mail">
+        <div class="red">
+          <label class="sr" for="cust-name">Vaše jméno (nepovinné)</label>
+          <input class="pole" type="text" id="cust-name" name="name" autocomplete="name" enterkeyhint="done" placeholder="Vaše jméno (nepovinné)">
+        </div>
+                <label class="otmetka-red" for="consent">
+          <input type="checkbox" id="consent" name="consent">
+          <span>Přečetl(a) jsem si <a href="../en/terms.html" target="_blank" rel="noopener">obchodní podmínky</a> a <a href="../en/privacy.html" target="_blank" rel="noopener">zásady ochrany osobních údajů</a> (v angličtině) a souhlasím, aby se moje údaje použily k vytvoření písničky. Žádám, aby práce začala hned po zaplacení, a beru na vědomí, že tím <strong>ztrácím právo odstoupit od smlouvy do 14 dnů</strong> (čl. 16 písm. m) směrnice 2011/83/EU): písnička se dělá osobně pro mě.</span>
+        </label>
+        <div class="form-error" id="form-error" role="alert"></div>
+
+        <div class="obobshtenie">
+          <div id="moe-obobshtenie"></div>
+          <div class="order-summary" id="order-summary" aria-live="polite"></div>
+        </div>
+
+                <div hidden>
+          <input type="text" id="promo" name="promo" autocomplete="off" tabindex="-1" aria-hidden="true">
+          <button type="button" id="promo-apply" tabindex="-1" aria-hidden="true">Apply</button>
+          <div class="promo-msg" id="promo-msg"></div>
+        </div>
+        <div id="review-box" hidden></div>
+        <p class="dreben">Když požádáte o ukázku, souhlasíte, že váš příběh a e-mail použijeme k tomu, abychom ji vytvořili a napsali vám o objednávce (<a href="../en/privacy.html" target="_blank" rel="noopener">ochrana údajů, v angličtině</a>).</p>
+
+        <p class="dreben">Hudbu a hlas vytváří umělá inteligence a pomáhá nám i s textem. Základem je váš příběh.</p>
+        <p class="dreben">Pesenta.bg – BAUFIZIK EOOD („БАУФИЗИК“ ЕООД), reg. č. 207427793, Veliko Tarnovo, Bulharsko · <a href="mailto:sales@pesenta.bg">sales@pesenta.bg</a> · <a href="/en/privacy.html#cookies">Cookies</a></p>
+      </section>
+
+    </div>
+
+    <div class="dolu">
+      <button type="button" class="napred" id="btn-next">Dál</button>
+      <button type="button" class="napred tih" id="btn-otkas" style="margin-top:10px;" hidden>Nejdřív si chci zdarma poslechnout ukázku</button>
+      <p class="cena" id="cena"><b>19,90 €</b> · do 24 hodin od zaplacení, jinak vrátíme peníze</p>
+    </div>
+  </form>
+
+    <div class="success-box" id="otkas-gotovo" tabindex="-1" hidden>
+    <h2>Váš příběh už máme</h2>
+    <p>Uděláme vaši písničku a refrén, nejvýše 30 sekund, pošleme na <strong id="otkas-email"></strong>. Pokud e-mail nenajdete, podívejte se i do spamu.</p>
+    <p style="margin-top:0.8rem;">Nechcete čekat? Zaplaťte teď a celou písničku budete mít do 24 hodin.</p>
+    <p style="margin-top:1rem;"><a class="btn btn-primary" id="otkas-kasa" href="./">K platbě · 19,90 €</a></p>
+    <p class="hint">Zaplacením žádáte, abychom začali hned, a ztrácíte právo odstoupit od smlouvy do 14 dnů (<a href="../en/terms.html" target="_blank" rel="noopener">obchodní podmínky, v angličtině</a>).</p>
+    <p class="hint" style="margin-top:0.8rem;">Ukázka zdarma je refrén vaší vlastní písničky, jedna na e-mailovou adresu. Máte otázky? Napište nám na <a href="mailto:sales@pesenta.bg">sales@pesenta.bg</a>.</p>
+  </div>
+
+    <div class="success-box" id="success-box" hidden>
+    <div class="check">
+      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#16091c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+    </div>
+    <h2>Váš příběh už máme</h2>
+    <div class="order-no" id="success-no">PSN-000000-0000</div>
+    <p>Váš příběh k nám dorazil. Platba teď není dostupná, brzy vám e-mailem pošleme odkaz k zaplacení. Písnička bude hotová do 24 hodin od zaplacení.<span id="success-eta" hidden></span></p>
+    <p class="hint" style="margin-top:0.8rem;">Máte otázky? Napište nám na <a href="mailto:sales@pesenta.bg">sales@pesenta.bg</a>.</p>
+    <p style="margin-top:1rem;"><a class="btn btn-ghost" href="./">← Zpět na úvod</a></p>
+  </div>
+
+  <section class="my-orders" id="my-orders" hidden>
+    <h2>Moje objednávky</h2>
+    <div id="orders-list"></div>
+  </section>
+
+  <div class="zavesa" id="zavesa">
+    <div class="list" role="dialog" aria-modal="true" aria-labelledby="list-zag">
+      <header><h2 id="list-zag"></h2><button type="button" class="back" id="list-x" aria-label="Zavřít" data-i="x"></button></header>
+      <div class="telo" id="list-telo"></div>
+      <button type="button" class="napred gotovo" id="list-gotovo" hidden>Hotovo</button>
+    </div>
+  </div>
+</main>
+
+<script type="application/json" id="forma-tekst">{"ezik":"Чешки","locale":"cs-CZ","cena":"# €","t":{"Custom song":"Písnička na míru","Continue to payment":"K platbě","Total":"Celkem","Paid when you order — receipt by email right away":"Platí se při objednávce, účtenka přijde hned e-mailem","Next →":"Dál →","Write at least one sentence about them, so we have something to sing about.":"Napište o tom člověku aspoň jednu větu, ať máme o čem zpívat.","Write at least one sentence about them. If you'd rather send it later, tap the payment button again.":"Napište o tom člověku aspoň jednu větu. Pokud ji raději pošlete později, klepněte znovu na tlačítko platby.","Enter a valid email — that's where the song arrives.":"Zkontrolujte prosím e-mail: na něj přijde písnička.","Please tick the box to agree to the Terms — we can't start without it.":"Chcete-li pokračovat k platbě, zaškrtněte souhlas s podmínkami.","Record again":"Nahrát znovu","Say it out loud":"Raději to řeknu nahlas","Done. Check the text above — you can keep editing it.":"Hotovo. Přečtěte si text nahoře, můžete ho ještě upravit.","The recording is ready (# KB) and travels with your order.":"Nahrávka je hotová (# KB) a odešle se s objednávkou.","Dictation isn't allowed, but we are recording. Or just type it.":"Diktování není povolené, ale nahrávání běží. Nebo to prostě napište.","Listening… take your time. Tap “Stop recording” when you're done.":"Posloucháme, nespěchejte. Na konci klepněte na „Ukončit nahrávání“.","Recording your voice. For automatic text use Chrome — or type the story.":"Nahráváme váš hlas. Automatický přepis funguje v Chromu, jinak příběh napište.","Stop recording":"Ukončit nahrávání","No access to the microphone. Allow it in your browser or type the story.":"Mikrofon není přístupný. Povolte ho v prohlížeči, nebo příběh napište.","Recording deleted. Record again or type the story.":"Nahrávka je smazaná. Nahrajte ji znovu, nebo příběh napište.","Photo ":"Fotka ","Remove photo ":"Odebrat: fotka ","# photo, # KB — they travel with your order.":"# fotka, # KB, odešle se s objednávkou.","# photos, # KB — they travel with your order.":"Fotky: #, celkem # KB, odešlou se s objednávkou.","JPG or PNG from your phone — we resize them for you.":"JPG nebo PNG z mobilu, zmenšíme je za vás.","Add more":"Přidat další","Add photos":"Přidat fotky","Up to # photos — we took the first #.":"Nejvyšší počet fotek je #. Přidali jsme prvních #.","“{f}” won't open or is over # MB — try another one.":"Soubor „{f}“ nejde otevřít nebo má přes # MB. Zkuste prosím jinou fotku.","Sending…":"Odesíláme…","We couldn't send your request. Please try again in a moment, or email sales@pesenta.bg.":"Objednávku se nepodařilo odeslat. Zkuste to prosím za chvíli znovu nebo nám napište na sales@pesenta.bg.","Uploading photos…":"Nahráváme fotky…","Uploading photos… ":"Nahráváme fotky… ","Uploading your recording…":"Odesíláme nahrávku…","We can't reach the order server. Your answers are saved on this device — try again in a minute.":"Server teď neodpovídá. Vaše odpovědi jsou uložené v tomto zařízení, zkuste to za minutu znovu.","Or send the order from your email app →":"Nebo pošlete objednávku ze své e-mailové aplikace →","Download your recording to send it yourself →":"Stáhnout nahrávku a poslat ji e-mailem →","Received":"Přijatá","other":"jiný","\u003cb>€19.90\u003c/b> · ready within 24 hours or your money back":"\u003cb>19,90 €\u003c/b> · do 24 hodin od zaplacení, jinak vrátíme peníze","A song for ":"Písnička: {x}","A song for you":"Písnička pro vás","Your song":"Vaše písnička","It comes together as you answer":"Skládá se s každou odpovědí","What's your name?":"Jak se jmenujete?","What's their name?":"Jak se jmenuje?","Tell us about ":"Povězte nám, kdo je {x}","Tell us about yourself":"Povězte nám o sobě","Tell us about them":"Povězte nám o tom člověku"," of ":" z ","style of our choice":"styl vybereme my","For":"Pro koho","Occasion":"Příležitost","Sound":"Hudba","Next":"Dál","Pay ":"Zaplatit {x}","Skip":"Přeskočit","Secure payment by Stripe. We never see your card details.":"Bezpečná platba přes Stripe. Údaje o vaší kartě nikdy neuvidíme."}}</script>
+<script src="../assets/js/main.js" defer></script>
+<script src="../assets/js/payments.js" defer></script>
+<script src="../assets/js/order.js" defer></script>
+<script src="../assets/js/forma.js" defer></script>
+</body>
+</html>

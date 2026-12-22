@@ -237,38 +237,23 @@
           </div>
         </div>
       </div>
-      <div class="ez-forma" id="order">
-        <form id="forma-ezik" novalidate>
-          <h2>Rääkige meile laulust</h2>
-          <div class="field">
-            <label for="f-razkaz">Teie lugu * <span class="hint">Kes see inimene on, mis on tähtpäev, harjumused, lemmikütlused, naljakad juhtumised. Mida rohkem detaile, seda täpsem laul.</span></label>
-            <textarea id="f-razkaz" rows="6" maxlength="7500" aria-describedby="f-err" placeholder="Näiteks: vanaema Helgi saab 80. Koob tervele suguvõsale sokke, sõidab jalgrattaga poodi ja võidab kaardimängus kõiki lapselapsi…" required></textarea>
-          </div>
-          <div class="field-row">
-            <div class="field"><label for="f-za">Kellele laul on <span class="hint">Nimi nii, nagu seda laulda tuleb</span></label><input type="text" id="f-za" maxlength="120" placeholder="Helgi" autocomplete="off"></div>
-            <div class="field"><label for="f-data">Peo kuupäev <span class="hint">Soovi korral</span></label><input type="date" id="f-data"></div>
-          </div>
-          <div class="field-row">
-            <div class="field"><label for="f-povod">Tähtpäev</label><select id="f-povod"><option value="">Valige…</option><option value="Рожден ден" selected>Sünnipäev</option><option value="Юбилей">Juubel</option><option value="Сватба">Pulmad</option><option value="Годишнина">Aastapäev</option><option value="За мама">Emale</option><option value="За татко">Isale</option><option value="Нова година">Uusaasta</option><option value="Друг повод">Muu tähtpäev</option></select></div>
-            <div class="field"><label for="f-stil">Muusikastiil</label><select id="f-stil"><option value="">Jätan teie valida</option><option value="Поп">Pop</option><option value="Естонски шлагер (танцувална музика)">Šlaager, tantsumuusika</option><option value="Рап / Хип-хоп">Räpp</option><option value="Балада">Ballaad</option><option value="Естонска народна (с хармоника)">Rahvalik, lõõtspilliga</option><option value="Естонска песен за общо пеене на масата (валс с акордеон)">Ühislaul peolauas</option><option value="Рок">Rokk</option><option value="Ретро / естрада">Retro, estraad</option><option value="Акустична китара">Kitarriga</option><option value="Диско">Disko</option><option value="Хорова песен (естонска хорова традиция)">Koorilaul</option><option value="Детска песен">Lastelaul</option></select></div>
-          </div>
-          <div class="field"><label for="f-email">E-post, kuhu laul saata *</label><input type="email" id="f-email" autocomplete="email" inputmode="email" maxlength="200" aria-describedby="f-err" placeholder="you@example.com" required></div>
-          <div class="field"><label for="f-ime">Teie nimi <span class="hint">Soovi korral</span></label><input type="text" id="f-ime" autocomplete="given-name" maxlength="80"></div>
-          <label class="consent"><input type="checkbox" id="f-saglasie" aria-describedby="f-err"><span>Olen lugenud <a href="../en/terms.html" target="_blank" rel="noopener" style="color:var(--orange);text-decoration:underline;">tingimusi</a> ja <a href="../en/privacy.html" target="_blank" rel="noopener" style="color:var(--orange);text-decoration:underline;">privaatsuspoliitikat</a> (inglise keeles) ning nõustun, et minu andmeid kasutatakse laulu loomiseks. Palun alustada tööd kohe pärast maksmist ja mõistan, et <strong>kaotan 14-päevase taganemisõiguse</strong> (direktiivi 2011/83/EL artikli 16 punkt m): laul tehakse isiklikult minu jaoks.</span></label>
-          <div class="form-error" id="f-err" role="alert"></div>
-          <button type="submit" class="btn btn-primary btn-lg" id="f-plati">Maksma · 19,90 €</button>
-          <button type="button" class="btn btn-ghost btn-lg" id="f-otkas">Soovin enne tasuta katkendit kuulata</button>
-          <p class="hint">Maksmine toimub Stripe’i turvalisel lehel. Katkend on teie laulu refrään, kuni 30 sekundit, üks katkend aadressi kohta; selle eest maksta ei tule. Vajate arvet ettevõttele? Kirjutage enne maksmist aadressil <a href="mailto:sales@pesenta.bg" style="color:var(--orange);text-decoration:underline;">sales@pesenta.bg</a>.</p>
-          <p class="hint">Katkendit küsides nõustute, et kasutame teie lugu ja e-posti aadressi katkendi tegemiseks ning teile tellimuse kohta kirjutamiseks (<a href="../en/privacy.html" target="_blank" rel="noopener" style="color:var(--orange);text-decoration:underline;">privaatsus, inglise keeles</a>).</p>
-        </form>
-        <div id="f-gotovo" tabindex="-1" hidden>
-          <h2>Saime teie loo kätte 🎶</h2>
-          <p>Refrääni katkendi saadame aadressile <strong id="f-gotovo-email"></strong>. Kui kirja ei ole, vaadake ka rämpsposti kausta.</p>
-          <p>Ei soovi katkendit oodata? Makske kohe ja terve laul on teil 24 tunniga käes.</p>
-          <a class="btn btn-primary btn-lg" id="f-gotovo-kasa" href="#order">Maksma · 19,90 €</a>
-          <p class="hint">Makstes palute tööd kohe alustada ja kaotate 14-päevase taganemisõiguse (<a href="../en/terms.html" target="_blank" rel="noopener" style="color:var(--orange);text-decoration:underline;">tingimused, inglise keeles</a>).</p>
+      <div class="ez-forma nachalo" id="order">
+        <h2 class="nachalo-zag" id="nachalo-zag">Kellele laul on?</h2>
+        <p class="nachalo-pod">Valige üks ja lähme edasi.</p>
+        <svg class="ikona-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs><linearGradient id="ikona-grad" gradientUnits="userSpaceOnUse" x1="4" y1="3" x2="20" y2="21"><stop offset="0" stop-color="#ff4d8d"/><stop offset="1" stop-color="#ffa14d"/></linearGradient></defs></svg>
+        <div class="nachalo-plochki" role="group" aria-labelledby="nachalo-zag">
+          <a class="nachalo-plochka" href="order.html?za=polovinka&amp;povod=%D0%A0%D0%BE%D0%B6%D0%B4%D0%B5%D0%BD%20%D0%B4%D0%B5%D0%BD"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="g" d="M12 20.6c-.3 0-.56-.1-.78-.3C7.4 17 3.6 13.9 3.6 10.1 3.6 7.5 5.6 5.4 8.1 5.4c1.55 0 2.95.78 3.9 2.05.95-1.27 2.35-2.05 3.9-2.05 2.5 0 4.5 2.1 4.5 4.7 0 3.8-3.8 6.9-7.62 10.2-.22.2-.48.3-.78.3z"/><path class="h" d="M7.9 8.3c-1 .15-1.75.95-1.8 2"/></svg><span>Elukaaslane</span></a>
+          <a class="nachalo-plochka" href="order.html?za=roditel&amp;povod=%D0%A0%D0%BE%D0%B6%D0%B4%D0%B5%D0%BD%20%D0%B4%D0%B5%D0%BD"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="g" d="M5.6 10.7 12 5.3l6.4 5.4v7.8a1.5 1.5 0 0 1-1.5 1.5H7.1a1.5 1.5 0 0 1-1.5-1.5z"/><path class="t" d="M3.2 11.1 12 3.6l8.8 7.5"/><path class="w" d="M12 17.3c-.13 0-.26-.04-.36-.13-1.45-1.2-2.8-2.27-2.8-3.72a1.7 1.7 0 0 1 3.16-.9 1.7 1.7 0 0 1 3.16.9c0 1.45-1.35 2.52-2.8 3.72-.1.09-.23.13-.36.13z"/></svg><span>Ema / isa</span></a>
+          <a class="nachalo-plochka" href="order.html?za=priyatel&amp;povod=%D0%A0%D0%BE%D0%B6%D0%B4%D0%B5%D0%BD%20%D0%B4%D0%B5%D0%BD"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="t" cx="16.9" cy="8.6" r="2.7"/><path class="t" d="M17.3 14c2.3.25 3.9 2.1 4.1 4.7"/><circle class="g" cx="9" cy="8" r="3.5"/><path class="g" d="M2.8 19.2c.25-3.5 2.9-5.9 6.2-5.9s5.95 2.4 6.2 5.9c.03.45-.32.8-.75.8H3.55c-.43 0-.78-.35-.75-.8z"/></svg><span>Sõber</span></a>
+          <a class="nachalo-plochka" href="order.html?za=brat&amp;povod=%D0%A0%D0%BE%D0%B6%D0%B4%D0%B5%D0%BD%20%D0%B4%D0%B5%D0%BD"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="t" cx="16.6" cy="13.2" r="4.9"/><path class="t" d="M15 14.6c.45.7 1.05 1.05 1.75 1.05s1.3-.35 1.75-1.05"/><circle class="w" cx="15" cy="12" r=".8"/><circle class="w" cx="18.5" cy="12" r=".8"/><circle class="g" cx="7.7" cy="10.8" r="5.5"/><path class="d" d="M5.7 12.3c.5.85 1.2 1.25 2 1.25s1.5-.4 2-1.25"/><circle class="df" cx="5.9" cy="9.5" r=".9"/><circle class="df" cx="9.5" cy="9.5" r=".9"/></svg><span>Õde / vend</span></a>
+          <a class="nachalo-plochka" href="order.html?za=baba&amp;povod=%D0%A0%D0%BE%D0%B6%D0%B4%D0%B5%D0%BD%20%D0%B4%D0%B5%D0%BD"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="t" d="M4.3 11.5 5.5 7.1c.2-.7.8-1.15 1.5-1.15M19.7 11.5l-1.2-4.4c-.2-.7-.8-1.15-1.5-1.15"/><circle class="g" cx="6.9" cy="14.8" r="3.9"/><circle class="g" cx="17.1" cy="14.8" r="3.9"/><path class="t" d="M10.7 14.1c.75-.8 1.85-.8 2.6 0"/><path class="h" d="M5 13.4c.3-.7.9-1.15 1.6-1.25M15.2 13.4c.3-.7.9-1.15 1.6-1.25"/></svg><span>Vanaema / vanaisa</span></a>
+          <a class="nachalo-plochka" href="order.html?za=dete&amp;povod=%D0%A0%D0%BE%D0%B6%D0%B4%D0%B5%D0%BD%20%D0%B4%D0%B5%D0%BD"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="g" d="M12 2.8c3.3 0 6 2.6 6 5.9 0 3.5-2.8 6.5-6 6.5s-6-3-6-6.5c0-3.3 2.7-5.9 6-5.9z"/><path class="h" d="M9.2 6.3c-.75.65-1.15 1.5-1.2 2.5"/><path class="t" d="M11 15.3h2l-1 1.5z"/><path class="t" d="M12 16.8c-1.6 1.5 1.6 2.7 0 4.4"/></svg><span>Poeg / tütar</span></a>
+          <a class="nachalo-plochka" href="order.html?za=kolega&amp;povod=%D0%A0%D0%BE%D0%B6%D0%B4%D0%B5%D0%BD%20%D0%B4%D0%B5%D0%BD"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="t" d="M9 7.5V6.2c0-.94.76-1.7 1.7-1.7h2.6c.94 0 1.7.76 1.7 1.7v1.3"/><path class="t" d="M3.3 12.6v-2.5a2.6 2.6 0 0 1 2.6-2.6h12.2a2.6 2.6 0 0 1 2.6 2.6v2.5"/><path class="g" d="M2.5 12.6h19v4.5a2.9 2.9 0 0 1-2.9 2.9H5.4a2.9 2.9 0 0 1-2.9-2.9z"/><rect class="w" x="10.4" y="11.1" width="3.2" height="3.4" rx="1"/></svg><span>Kolleeg</span></a>
+          <a class="nachalo-plochka" href="order.html?za=men&amp;povod=%D0%A0%D0%BE%D0%B6%D0%B4%D0%B5%D0%BD%20%D0%B4%D0%B5%D0%BD"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="g" cx="11" cy="8.2" r="3.7"/><path class="g" d="M4 19.6c.3-3.7 3.2-6.2 7-6.2s6.7 2.5 7 6.2c.03.22-.15.4-.37.4H4.37c-.22 0-.4-.18-.37-.4z"/><path class="t" d="M19.3 2.8l.55 1.65 1.65.55-1.65.55-.55 1.65-.55-1.65L17.1 5l1.65-.55z"/></svg><span>Mulle endale</span></a>
+          <a class="nachalo-plochka" href="order.html?povod=%D0%A0%D0%BE%D0%B6%D0%B4%D0%B5%D0%BD%20%D0%B4%D0%B5%D0%BD"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="g" cx="5.3" cy="12" r="2.2"/><circle class="g" cx="12" cy="12" r="2.2"/><circle class="g" cx="18.7" cy="12" r="2.2"/></svg><span>Keegi teine</span></a>
         </div>
-        <script type="application/json" id="forma-tekst">{"razkaz":"Kirjutage paar lauset: kellele laul on ja mis on tähtpäev.","email":"Kontrollige e-posti aadressi: sinna saadame laulu.","saglasie":"Maksma minekuks märkige, et nõustute tingimustega.","mrezha":"Loo saatmine ei õnnestunud. Tekst on vormis alles – proovige uuesti või kirjutage aadressil sales@pesenta.bg.","otvaryam":"Avame makselehe…","prashtam":"Saadame…"}</script>
+        <p class="nachalo-cena"><b>19,90 €</b> · valmis 24 tunni jooksul pärast maksmist või tagastame raha</p>
+        <p class="hint">Maksmine toimub Stripe’i turvalisel lehel. Katkend on teie laulu refrään, kuni 30 sekundit, üks katkend aadressi kohta; selle eest maksta ei tule. Vajate arvet ettevõttele? Kirjutage enne maksmist aadressil <a href="mailto:sales@pesenta.bg" style="color:var(--orange);text-decoration:underline;">sales@pesenta.bg</a>.</p>
       </div>
     </div>
   </section>
@@ -386,6 +371,5 @@
 </footer>
 
 <script src="../assets/js/main.js" defer></script>
-<script src="../assets/js/forma-ezik.js" defer></script>
 </body>
 </html>

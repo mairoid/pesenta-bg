@@ -229,38 +229,23 @@
           </div>
         </div>
       </div>
-      <div class="ez-forma" id="order">
-        <form id="forma-ezik" novalidate>
-          <h2>Cuéntenos cómo será la canción</h2>
-          <div class="field">
-            <label for="f-razkaz">Su historia * <span class="hint">¿Quién es la persona, qué se celebra, qué costumbres, frases típicas y momentos divertidos tiene? Cuantos más detalles, más personal será la canción.</span></label>
-            <textarea id="f-razkaz" rows="6" maxlength="7500" aria-describedby="f-err" placeholder="Por ejemplo: mi amigo Nacho cumple 50. Llega tarde a todas las cenas, pero al bar siempre llega el primero, y con su furgoneta vieja nos llevó a ver el mar…" required></textarea>
-          </div>
-          <div class="field-row">
-            <div class="field"><label for="f-za">Para quién es la canción <span class="hint">El nombre, tal como debe cantarse</span></label><input type="text" id="f-za" maxlength="120" placeholder="Nacho" autocomplete="off"></div>
-            <div class="field"><label for="f-data">Fecha de la celebración <span class="hint">Opcional</span></label><input type="date" id="f-data"></div>
-          </div>
-          <div class="field-row">
-            <div class="field"><label for="f-povod">Ocasión</label><select id="f-povod"><option value="">Elegir…</option><option value="Рожден ден" selected>Cumpleaños</option><option value="Юбилей">Cumpleaños redondo (40, 50, 60…)</option><option value="Сватба">Boda</option><option value="Годишнина">Aniversario</option><option value="Кръщене">Bautizo</option><option value="За мама">Para mamá</option><option value="За татко">Para papá</option><option value="Друг повод">Otra ocasión</option></select></div>
-            <div class="field"><label for="f-stil">Estilo de música</label><select id="f-stil"><option value="">Elijan ustedes por mí</option><option value="Поп">Pop español</option><option value="Балада">Balada</option><option value="Испанска румба (испанска китара и пляскане с ръце)">Rumba flamenca</option><option value="Рок">Rock</option><option value="Латино поп (танцувален латино ритъм)">Pop latino</option><option value="Латино / Регетон">Reguetón</option><option value="Акустична китара">Con guitarra acústica</option><option value="Ретро / естрада">Canción melódica, años 60 y 70</option><option value="Севиляна (андалуски танц с китара и кастанети)">Sevillanas</option><option value="Пасодобъл (духов оркестър, празничен)">Pasodoble</option><option value="Рап / Хип-хоп">Rap / Trap</option><option value="Детска песен">Canción infantil</option></select></div>
-          </div>
-          <div class="field"><label for="f-email">Correo electrónico al que enviaremos la canción *</label><input type="email" id="f-email" autocomplete="email" inputmode="email" maxlength="200" aria-describedby="f-err" placeholder="you@example.com" required></div>
-          <div class="field"><label for="f-ime">Su nombre <span class="hint">Opcional</span></label><input type="text" id="f-ime" autocomplete="given-name" maxlength="80"></div>
-          <label class="consent"><input type="checkbox" id="f-saglasie" aria-describedby="f-err"><span>He leído las <a href="../en/terms.html" target="_blank" rel="noopener" style="color:var(--orange);text-decoration:underline;">condiciones</a> y la <a href="../en/privacy.html" target="_blank" rel="noopener" style="color:var(--orange);text-decoration:underline;">política de privacidad</a> (en inglés) y acepto que mis datos se utilicen para crear la canción. Solicito que empiecen a trabajar inmediatamente después del pago y sé que con ello <strong>pierdo mi derecho de desistimiento de 14 días</strong> (artículo 16, letra m), de la Directiva 2011/83/UE): la canción se hace personalmente para mí.</span></label>
-          <div class="form-error" id="f-err" role="alert"></div>
-          <button type="submit" class="btn btn-primary btn-lg" id="f-plati">Ir al pago · 19,90 €</button>
-          <button type="button" class="btn btn-ghost btn-lg" id="f-otkas">Antes, escuchar gratis el estribillo</button>
-          <p class="hint">El pago se realiza en la página segura de Stripe. La muestra gratuita es el estribillo de su canción, hasta 30 segundos, una por dirección de correo; por ella no paga nada. ¿Necesita factura a nombre de una empresa? Escríbanos antes de pagar a <a href="mailto:sales@pesenta.bg" style="color:var(--orange);text-decoration:underline;">sales@pesenta.bg</a>.</p>
-          <p class="hint">Al pedir la muestra gratuita, acepta que utilicemos su historia y su correo electrónico para crearla y para escribirle sobre el pedido (<a href="../en/privacy.html" target="_blank" rel="noopener" style="color:var(--orange);text-decoration:underline;">privacidad, en inglés</a>).</p>
-        </form>
-        <div id="f-gotovo" tabindex="-1" hidden>
-          <h2>Hemos recibido su historia 🎶</h2>
-          <p>Enviaremos el estribillo a <strong id="f-gotovo-email"></strong>. Si no le llega el correo, mire también en la carpeta de spam.</p>
-          <p>¿No quiere esperar a la muestra? Pague ahora y tendrá la canción completa en 24 horas.</p>
-          <a class="btn btn-primary btn-lg" id="f-gotovo-kasa" href="#order">Ir al pago · 19,90 €</a>
-          <p class="hint">Al pagar, solicita que empecemos de inmediato y pierde su derecho de desistimiento de 14 días (<a href="../en/terms.html" target="_blank" rel="noopener" style="color:var(--orange);text-decoration:underline;">condiciones, en inglés</a>).</p>
+      <div class="ez-forma nachalo" id="order">
+        <h2 class="nachalo-zag" id="nachalo-zag">¿Para quién es la canción?</h2>
+        <p class="nachalo-pod">Toque una opción y seguimos.</p>
+        <svg class="ikona-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs><linearGradient id="ikona-grad" gradientUnits="userSpaceOnUse" x1="4" y1="3" x2="20" y2="21"><stop offset="0" stop-color="#ff4d8d"/><stop offset="1" stop-color="#ffa14d"/></linearGradient></defs></svg>
+        <div class="nachalo-plochki" role="group" aria-labelledby="nachalo-zag">
+          <a class="nachalo-plochka" href="order.html?za=polovinka&amp;povod=%D0%A0%D0%BE%D0%B6%D0%B4%D0%B5%D0%BD%20%D0%B4%D0%B5%D0%BD"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="g" d="M12 20.6c-.3 0-.56-.1-.78-.3C7.4 17 3.6 13.9 3.6 10.1 3.6 7.5 5.6 5.4 8.1 5.4c1.55 0 2.95.78 3.9 2.05.95-1.27 2.35-2.05 3.9-2.05 2.5 0 4.5 2.1 4.5 4.7 0 3.8-3.8 6.9-7.62 10.2-.22.2-.48.3-.78.3z"/><path class="h" d="M7.9 8.3c-1 .15-1.75.95-1.8 2"/></svg><span>Pareja</span></a>
+          <a class="nachalo-plochka" href="order.html?za=roditel&amp;povod=%D0%A0%D0%BE%D0%B6%D0%B4%D0%B5%D0%BD%20%D0%B4%D0%B5%D0%BD"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="g" d="M5.6 10.7 12 5.3l6.4 5.4v7.8a1.5 1.5 0 0 1-1.5 1.5H7.1a1.5 1.5 0 0 1-1.5-1.5z"/><path class="t" d="M3.2 11.1 12 3.6l8.8 7.5"/><path class="w" d="M12 17.3c-.13 0-.26-.04-.36-.13-1.45-1.2-2.8-2.27-2.8-3.72a1.7 1.7 0 0 1 3.16-.9 1.7 1.7 0 0 1 3.16.9c0 1.45-1.35 2.52-2.8 3.72-.1.09-.23.13-.36.13z"/></svg><span>Mamá / Papá</span></a>
+          <a class="nachalo-plochka" href="order.html?za=priyatel&amp;povod=%D0%A0%D0%BE%D0%B6%D0%B4%D0%B5%D0%BD%20%D0%B4%D0%B5%D0%BD"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="t" cx="16.9" cy="8.6" r="2.7"/><path class="t" d="M17.3 14c2.3.25 3.9 2.1 4.1 4.7"/><circle class="g" cx="9" cy="8" r="3.5"/><path class="g" d="M2.8 19.2c.25-3.5 2.9-5.9 6.2-5.9s5.95 2.4 6.2 5.9c.03.45-.32.8-.75.8H3.55c-.43 0-.78-.35-.75-.8z"/></svg><span>Amigo / Amiga</span></a>
+          <a class="nachalo-plochka" href="order.html?za=brat&amp;povod=%D0%A0%D0%BE%D0%B6%D0%B4%D0%B5%D0%BD%20%D0%B4%D0%B5%D0%BD"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="t" cx="16.6" cy="13.2" r="4.9"/><path class="t" d="M15 14.6c.45.7 1.05 1.05 1.75 1.05s1.3-.35 1.75-1.05"/><circle class="w" cx="15" cy="12" r=".8"/><circle class="w" cx="18.5" cy="12" r=".8"/><circle class="g" cx="7.7" cy="10.8" r="5.5"/><path class="d" d="M5.7 12.3c.5.85 1.2 1.25 2 1.25s1.5-.4 2-1.25"/><circle class="df" cx="5.9" cy="9.5" r=".9"/><circle class="df" cx="9.5" cy="9.5" r=".9"/></svg><span>Hermano / Hermana</span></a>
+          <a class="nachalo-plochka" href="order.html?za=baba&amp;povod=%D0%A0%D0%BE%D0%B6%D0%B4%D0%B5%D0%BD%20%D0%B4%D0%B5%D0%BD"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="t" d="M4.3 11.5 5.5 7.1c.2-.7.8-1.15 1.5-1.15M19.7 11.5l-1.2-4.4c-.2-.7-.8-1.15-1.5-1.15"/><circle class="g" cx="6.9" cy="14.8" r="3.9"/><circle class="g" cx="17.1" cy="14.8" r="3.9"/><path class="t" d="M10.7 14.1c.75-.8 1.85-.8 2.6 0"/><path class="h" d="M5 13.4c.3-.7.9-1.15 1.6-1.25M15.2 13.4c.3-.7.9-1.15 1.6-1.25"/></svg><span>Abuela / Abuelo</span></a>
+          <a class="nachalo-plochka" href="order.html?za=dete&amp;povod=%D0%A0%D0%BE%D0%B6%D0%B4%D0%B5%D0%BD%20%D0%B4%D0%B5%D0%BD"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="g" d="M12 2.8c3.3 0 6 2.6 6 5.9 0 3.5-2.8 6.5-6 6.5s-6-3-6-6.5c0-3.3 2.7-5.9 6-5.9z"/><path class="h" d="M9.2 6.3c-.75.65-1.15 1.5-1.2 2.5"/><path class="t" d="M11 15.3h2l-1 1.5z"/><path class="t" d="M12 16.8c-1.6 1.5 1.6 2.7 0 4.4"/></svg><span>Hijo / Hija</span></a>
+          <a class="nachalo-plochka" href="order.html?za=kolega&amp;povod=%D0%A0%D0%BE%D0%B6%D0%B4%D0%B5%D0%BD%20%D0%B4%D0%B5%D0%BD"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="t" d="M9 7.5V6.2c0-.94.76-1.7 1.7-1.7h2.6c.94 0 1.7.76 1.7 1.7v1.3"/><path class="t" d="M3.3 12.6v-2.5a2.6 2.6 0 0 1 2.6-2.6h12.2a2.6 2.6 0 0 1 2.6 2.6v2.5"/><path class="g" d="M2.5 12.6h19v4.5a2.9 2.9 0 0 1-2.9 2.9H5.4a2.9 2.9 0 0 1-2.9-2.9z"/><rect class="w" x="10.4" y="11.1" width="3.2" height="3.4" rx="1"/></svg><span>Colega de trabajo</span></a>
+          <a class="nachalo-plochka" href="order.html?za=men&amp;povod=%D0%A0%D0%BE%D0%B6%D0%B4%D0%B5%D0%BD%20%D0%B4%D0%B5%D0%BD"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="g" cx="11" cy="8.2" r="3.7"/><path class="g" d="M4 19.6c.3-3.7 3.2-6.2 7-6.2s6.7 2.5 7 6.2c.03.22-.15.4-.37.4H4.37c-.22 0-.4-.18-.37-.4z"/><path class="t" d="M19.3 2.8l.55 1.65 1.65.55-1.65.55-.55 1.65-.55-1.65L17.1 5l1.65-.55z"/></svg><span>Para mí</span></a>
+          <a class="nachalo-plochka" href="order.html?povod=%D0%A0%D0%BE%D0%B6%D0%B4%D0%B5%D0%BD%20%D0%B4%D0%B5%D0%BD"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="g" cx="5.3" cy="12" r="2.2"/><circle class="g" cx="12" cy="12" r="2.2"/><circle class="g" cx="18.7" cy="12" r="2.2"/></svg><span>Otra persona</span></a>
         </div>
-        <script type="application/json" id="forma-tekst">{"razkaz":"Escríbanos unas frases: ¿para quién es la canción y qué se celebra?","email":"Revise el correo electrónico, por favor: ahí enviaremos la canción.","saglasie":"Para ir al pago, confirme que acepta las condiciones.","mrezha":"No se ha podido enviar la historia. Su texto sigue en el formulario. Inténtelo de nuevo o escriba a sales@pesenta.bg.","otvaryam":"Abriendo el pago…","prashtam":"Enviando…"}</script>
+        <p class="nachalo-cena"><b>19,90 €</b> · en 24 horas tras el pago o le devolvemos el dinero</p>
+        <p class="hint">El pago se realiza en la página segura de Stripe. La muestra gratuita es el estribillo de su canción, hasta 30 segundos, una por dirección de correo; por ella no paga nada. ¿Necesita factura a nombre de una empresa? Escríbanos antes de pagar a <a href="mailto:sales@pesenta.bg" style="color:var(--orange);text-decoration:underline;">sales@pesenta.bg</a>.</p>
       </div>
     </div>
   </section>
@@ -380,6 +365,5 @@
 </footer>
 
 <script src="../assets/js/main.js" defer></script>
-<script src="../assets/js/forma-ezik.js" defer></script>
 </body>
 </html>

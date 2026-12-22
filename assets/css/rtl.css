@@ -18,3 +18,4 @@
 }
 @media (max-width: 520px) { [dir="rtl"] .podarak-svali { margin: 0 68px 0 0; } }
 [dir="rtl"] .nav-cta { white-space: nowrap; }
+[dir="rtl"] #btn-back svg { transform: scaleX(-1); }

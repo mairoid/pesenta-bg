@@ -53,7 +53,7 @@ function otSkriptove() {
 }
 
 /* Икони за плочките със стил; останалите местни жанрове са с нотичка. */
-const IKONI = [[/шлагер|ретро|естрада|вариете/i, "tape"], [/балада/i, "piano"], [/рок/i, "pick"], [/рап|хип/i, "phones"], [/^поп$|поп /i, "mic"], [/денс|диско/i, "disco"],
+const IKONI = [[/шлагер|ретро|естрада|вариете/i, "tape"], [/балада/i, "piano"], [/рок/i, "pick"], [/(^|\s)рап|хип/i, "phones"], [/денс|диско/i, "disco"], [/трапез/i, "glass"], [/^поп$|поп /i, "mic"],
   [/народн|фолк|полка|тарантела/i, "drum"], [/детска/i, "bear"], [/джаз|суинг/i, "retro"], [/соул|r&b/i, "gem"], [/кънтри/i, "hat"], [/шансон|канцона|фламенко/i, "rose"], [/китара/i, "note"], [/латино|регетон/i, "sun"], [/австрийски|скандинав/i, "peak"]];
 const ikona = (v) => (IKONI.find(([r]) => r.test(v)) || [0, "note"])[1];
 const IKONA_POVOD = { "Имен ден": "gift", "Кръщене": "pram", "Годеж": "ring", "Предложение за брак": "ring", "Къна (вечерта преди сватбата)": "flower",
@@ -119,7 +119,7 @@ export function forma(z, L, F, glava, lipsvat = new Set(), polzvani = new Set())
   smeni(/(id="otkas-kasa"[^\n]*\n)/, (m) => m + `    <p class="hint">${pazi(L.gotovoPravo.replace(/ style="[^"]*"/g, ""))}</p>\n`);
 
   /* преводът: първо цели блокове (за да не се къса изречението), после останалото */
-  h = h.replace(/<(script|svg|select)\b[\s\S]*?<\/\1>/g, (m) => pazi(m));
+  h = h.replace(/<(script|style|svg|select)\b[\s\S]*?<\/\1>/g, (m) => pazi(m));
   h = h.replace(/<(p|h1|h2|li|label|title)(\s[^>]*)?>([\s\S]*?)<\/\1>/g, (m, t, a = "", v) => /<(input|textarea|button)/.test(v) ? m : `<${t}${a}>${pazi(prev(v))}</${t}>`);
   h = h.replace(/>([^<>\u0001\u0002]+)</g, (m, v) => BUKVA.test(v) ? ">" + (v.match(/^\s*/)[0]) + pazi(prev(v)) + (v.match(/\s*$/)[0]) + "<" : m);
   h = h.replace(/(<[^>]*?\s)((?:[^>"]*="[^"]*")*[^>]*>)/g, (m) => m.replace(/\b(aria-label|placeholder|content|data-en|data-kratko|data-zag|data-nadpis|data-nachalo)="([^"\u0001]*)"/g, (x, a, v) =>
@@ -139,12 +139,12 @@ const PLOCHKI = [...cheti("en/index.html").matchAll(/<a class="nachalo-plochka" 
 const DEFS = cheti("en/index.html").match(/<svg class="ikona-defs"[\s\S]*?<\/svg>/)[0];
 const risunka = (i) => '<svg viewBox="0 0 24 24" aria-hidden="true">' + cheti("assets/js/forma.js").match(new RegExp(`^    ${i}: '(.*)',?$`, "m"))[1] + "</svg>";
 const ZA_RODITEL = [["Рожден ден", "Birthday", "cake"], ["Юбилей", "Milestone", "glass"], ["Коледа", "Christmas", "tree"], ["Годишнина", "Anniversary", "hearts"], ["Шега / Изненада", "Just for fun", "smile"], ["", "Something else", "dots"]];
-export function nachalo(L, F, p = {}) {
+export function nachalo(z, L, F, p = {}) {
   if (PLOCHKI.length < 9) throw new Error("en/index.html: плочките са " + PLOCHKI.length);
   const t = (en) => { if (F.t[en] === undefined) throw new Error("няма превод: " + en); return F.t[en]; };
   const adres = (za, povod) => { const q = [za && "za=" + za, povod && "povod=" + encodeURIComponent(povod)].filter(Boolean).join("&amp;"); return "order.html" + (q ? "?" + q : ""); };
   const roditel = p.povod === "За мама" || p.povod === "За татко";
-  const plochki = roditel ? ZA_RODITEL.map(([v, ime, i]) => ({ href: adres("roditel", v), svg: risunka(i), ime }))
+  const plochki = roditel ? ZA_RODITEL.filter(([v]) => !(RED[z].bez || []).includes(v)).map(([v, ime, i]) => ({ href: adres("roditel", v), svg: risunka(i), ime }))
     : PLOCHKI.map((x) => ({ href: adres(x.za, p.povod), svg: x.svg, ime: x.ime }));
   return `      <div class="ez-forma nachalo" id="order">
         <h2 class="nachalo-zag" id="nachalo-zag">${t(roditel ? "What's the occasion?" : "Who is the song for?")}</h2>

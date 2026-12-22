@@ -1,0 +1,95 @@
+// Китайски, традиционно писмо (22.12.2026): формата с плочки, /zh/order.html. На „您“, като останалата част от /zh/.
+// Ключът е английският надпис от en/order.html или от order.js / forma.js; „#“ е число, „{x}“ — името или цената.
+export default {
+  ezik: "Китайски", locale: "zh-TW", cena: "# 歐元", tochka: true,
+  t: {
+    "Order a song | Pesenta": "訂製歌曲 | Pesenta",
+    "A few short questions and your song is ordered: €19.90, ready within 24 hours or your money back.": "回答幾個簡短的問題，就能訂好一首歌：19.90 歐元，付款後 24 小時內完成，否則全額退款。",
+    "Skip to content": "跳到主要內容", "Hear samples": "聽聽範例", "Pesenta — home": "Pesenta 首頁",
+    "Back to the home page": "回首頁", "Back": "上一步", "Progress": "進度", "1 of 9": "1 / 9", "of": "/",
+    "Ready within 24 hours — or your money back": "付款後 24 小時內完成，否則全額退款",
+    "One revision is free": "一次免費修改",
+    "A free photo collage with the song": "隨歌附贈照片拼貼",
+    "Your song": "您的歌", "It comes together as you answer": "每回答一題，就更完整一點",
+
+    "Who is the song for?": "這首歌要送給誰？", "Who is it for?": "要送給誰？", "Pick one and we'll go on.": "點選一項，就會進入下一題。",
+    "Partner": "另一半", "Mom / Dad": "媽媽／爸爸", "Friend": "朋友", "Sibling": "兄弟姊妹", "Grandparent": "爺爺奶奶",
+    "Son / Daughter": "兒子／女兒", "Coworker": "同事", "For me": "送給自己", "Boss": "主管／老闆", "Godparent": "乾爹／乾媽",
+    "Teacher": "老師", "Best man / Maid of honour": "伴郎／伴娘", "Hunter": "獵人", "Coach": "教練", "Someone else": "其他人",
+
+    "What's their name?": "要怎麼稱呼這個人？", "What's your name?": "請問怎麼稱呼您？",
+    "A name or a nickname — the way it should sound in the song.": "名字或小名都可以，請寫歌裡要唱的稱呼。",
+    "e.g. Sam, Grandma Rose": "例如：媽媽淑芬、阿明",
+
+    "What's the occasion?": "是什麼場合？",
+    "Christmas": "聖誕節", "Birthday": "生日", "Anniversary": "紀念日", "Wedding": "婚禮", "Milestone": "大壽／整數生日", "Milestone birthday": "大壽／整數生日",
+    "Love": "告白", "Declaration of love": "告白", "New baby": "寶寶出生", "Just for fun": "純粹好玩", "Just for fun / surprise": "純粹好玩／驚喜",
+    "New Year": "新年", "Valentine's": "情人節", "Valentine's Day": "情人節", "Graduation": "畢業", "Bachelor party": "新郎單身派對", "Bachelorette party": "新娘單身派對",
+    "Christening": "受洗", "Retirement": "退休", "Engagement": "訂婚", "Prom / school graduation": "高中畢業", "18th birthday": "18 歲生日",
+    "Company event": "公司活動", "Housewarming": "搬新家", "Something else": "其他場合", "More occasions": "更多場合",
+
+    "What mood?": "想要什麼氣氛？", "How it should feel when they hear it.": "希望聽的人有什麼感覺？",
+    "Upbeat": "歡樂", "Touching": "感人", "Romantic": "浪漫", "Funny": "搞笑", "Epic": "磅礴", "Nostalgic": "懷舊",
+
+    "Who should sing?": "想要誰來唱？", "You can just go on — we'll choose.": "不選也可以直接繼續，由我們決定。",
+    "You choose": "都可以", "Male voice": "男聲", "Female voice": "女聲", "Duet": "對唱",
+
+    "What style of music?": "想要什麼曲風？", "Up to two styles. Not sure? Leave it to us.": "最多選兩種。不確定的話，交給我們就好。", "More styles": "更多曲風",
+
+    "Tell us about them": "說說這個人的故事", "Tell us about": "說說{x}的故事", "Tell us about yourself": "說說您自己的故事",
+    "Three or four sentences are enough. Write the way you talk.": "三、四句話就夠了，平常怎麼說就怎麼寫。",
+    "How you met": "怎麼認識的", "What they love": "最愛什麼", "A funny moment": "好笑的往事", "Nickname or catchphrase": "綽號或口頭禪",
+    "What you're thankful for": "想感謝的事", "Be sure to mention": "一定要提到", "Don't mention": "請別提到",
+    "We met …": "我們是這樣認識的：", "More than anything they love …": "這個人最愛的是：", "The funniest thing that happened to us was …": "我們之間最好笑的事是：",
+    "Everyone knows them for …": "大家都知道這句口頭禪：", "I want to say thank you for …": "我想說聲謝謝，因為", "Be sure to mention …": "請一定要提到：", "Please don't mention …": "請不要提到：",
+    "Moments, in-jokes, memories…": "往事、只有你們懂的笑點、回憶……",
+    "Say it out loud": "用說的", "You talk — your words appear in the box above.": "您說話，文字會出現在上面的欄位裡。", "Delete the recording": "刪除錄音",
+    "Record again": "重新錄音", "Stop recording": "停止錄音",
+    "Done. Check the text above — you can keep editing it.": "完成了。請看一下上面的文字，還可以繼續修改。",
+    "The recording is ready (# KB) and travels with your order.": "錄音完成（# KB），會隨訂單一起送出。",
+    "Dictation isn't allowed, but we are recording. Or just type it.": "語音輸入未獲允許，但錄音仍在進行。您也可以直接打字。",
+    "Listening… take your time. Tap “Stop recording” when you're done.": "正在聽您說，慢慢來。說完後請按「停止錄音」。",
+    "Recording your voice. For automatic text use Chrome — or type the story.": "正在錄音。想自動轉成文字請使用 Chrome，或直接打字寫下故事。",
+    "No access to the microphone. Allow it in your browser or type the story.": "無法使用麥克風。請在瀏覽器中允許存取，或直接打字寫下故事。",
+    "Recording deleted. Record again or type the story.": "錄音已刪除。請重新錄音，或直接打字寫下故事。",
+
+    "Got any photos?": "有照片嗎？", "Every song comes with a free photo collage. With your photos it becomes personal.": "每首歌都附贈照片拼貼。放上您的照片，會更有意義。",
+    "Add photos": "加入照片", "Add more": "再加幾張", "Up to 30 photos from your phone — of the person or the group. Optional.": "最多 30 張手機裡的照片，獨照或合照都可以。可不附。",
+    "Photo": "照片", "Remove photo": "移除照片", "# photo, # KB — they travel with your order.": "# 張照片，# KB，會隨訂單一起送出。", "# photos, # KB — they travel with your order.": "# 張照片，共 # KB，會隨訂單一起送出。",
+    "JPG or PNG from your phone — we resize them for you.": "手機裡的 JPG 或 PNG 都可以，我們會自動縮小。", "Up to # photos — we took the first #.": "最多 # 張照片，已加入前 # 張。",
+    "“{f}” won't open or is over # MB — try another one.": "「{f}」無法開啟，或超過 # MB。請換一張照片。",
+
+    "Where should we send it?": "歌曲要寄到哪裡？", "The song arrives in your inbox.": "歌曲會寄到您的電子信箱。",
+    "<strong>In your inbox within 24 hours — or your money back.</strong> Not quite right? One revision is free.": "<strong>付款後 24 小時內寄達，否則全額退款。</strong>有哪裡不對嗎？可以免費修改一次。",
+    "One last thing: what should we sing about?": "最後一個問題：這首歌要唱些什麼？", "One or two sentences are enough.": "一、兩句話就夠了。",
+    "Email": "電子信箱", "Your name (optional)": "您的稱呼（可不填）",
+    "Write at least one sentence about them, so we have something to sing about.": "請至少寫一句關於這個人的話，我們才知道要唱什麼。",
+    "Write at least one sentence about them. If you'd rather send it later, tap the payment button again.": "請至少寫一句關於這個人的話。如果想之後再補，請再按一次付款按鈕。",
+    "Enter a valid email — that's where the song arrives.": "請檢查電子信箱：歌曲會寄到這裡。",
+    "Please tick the box to agree to the Terms — we can't start without it.": "請先勾選同意服務條款，再前往付款。",
+    "We write the lyrics ourselves, from your story. The music and the voice are generated from them with music software.": "音樂和歌聲由 AI 生成，歌詞也有 AI 協助。歌的內容來自您的故事。",
+    "Pesenta.bg — BAUFIZIK EOOD („БАУФИЗИК“ ЕООД), company no. 207427793, Veliko Tarnovo, Bulgaria · <a href=\"mailto:sales@pesenta.bg\">sales@pesenta.bg</a> · <a href=\"tel:+359899456326\">+359 899 456 326</a> · <a href=\"/en/privacy.html#cookies\">Cookies</a>": "Pesenta.bg – BAUFIZIK EOOD（„БАУФИЗИК“ ЕООД），公司編號 207427793，保加利亞大特爾諾沃 · <a href=\"mailto:sales@pesenta.bg\">sales@pesenta.bg</a> · <a href=\"/en/privacy.html#cookies\">Cookies</a>",
+    "For": "送給", "Occasion": "場合", "Sound": "音樂", "style of our choice": "曲風由我們決定", "other": "其他",
+    "Custom song": "專屬歌曲", "Total": "總計", "Paid when you order — receipt by email right away": "訂購時付款，憑證會立即寄到您的信箱",
+
+    "Next": "下一步", "Next →": "下一步 →", "Skip": "略過", "Pay": "付款 {x}", "Continue to payment": "前往付款", "Send me a free sample first": "先免費試聽",
+    "<b>€19.90</b> · ready within 24 hours or your money back": "<b>19.90 歐元</b> · 付款後 24 小時內完成，否則全額退款",
+    "Secure payment by Stripe. We never see your card details.": "透過 Stripe 安全付款。我們不會看到您的卡片資料。",
+    "Sending…": "傳送中……", "Uploading photos…": "照片上傳中……", "Uploading your recording…": "錄音上傳中……",
+    "We couldn't send your request. Please try again in a moment, or email sales@pesenta.bg.": "資料沒有送出。請稍後再試一次，或來信 sales@pesenta.bg。",
+    "We can't reach the order server. Your answers are saved on this device — try again in a minute.": "目前無法連線到訂單伺服器。您的回答已儲存在這台裝置上，請過一分鐘再試。",
+    "Or send the order from your email app →": "或用您的郵件應用程式寄出訂單 →", "Download your recording to send it yourself →": "下載錄音，自行寄給我們 →",
+
+    "Your request is in": "我們收到您的故事了",
+    "We'll make your song and email the chorus, up to 30 seconds, to <strong id=\"otkas-email\"></strong>. If you can't find it, check your spam folder.": "我們會製作您的歌，並把副歌（最長 30 秒）寄到 <strong id=\"otkas-email\"></strong>。如果沒看到信，請也檢查一下垃圾郵件匣。",
+    "Don't want to wait? Pay now and the full song is yours within 24 hours.": "不想等？現在付款，整首歌會在 24 小時內寄給您。",
+    "<a class=\"btn btn-primary\" id=\"otkas-kasa\" href=\"./\">Pay now · €19.90</a>": "<a class=\"btn btn-primary\" id=\"otkas-kasa\" href=\"./\">前往付款 · 19.90 歐元</a>",
+    "The free sample is the chorus of your own song, one per email address. Questions? Email <a href=\"mailto:sales@pesenta.bg\">sales@pesenta.bg</a>.": "免費試聽的是您這首歌的副歌，每個電子信箱限一次。有問題嗎？請來信 <a href=\"mailto:sales@pesenta.bg\">sales@pesenta.bg</a>。",
+    "We've got your story": "我們收到您的故事了",
+    "Your story reached us. Card payment isn't available right now — we'll email you a payment link shortly. The song is ready within 24 hours after payment.<span id=\"success-eta\" hidden></span>": "您的故事已經送達。目前暫時無法付款，我們會盡快把付款連結寄到您的信箱。歌曲會在付款後 24 小時內完成。<span id=\"success-eta\" hidden></span>",
+    "Questions? Email <a href=\"mailto:sales@pesenta.bg\">sales@pesenta.bg</a>.": "有問題嗎？請來信 <a href=\"mailto:sales@pesenta.bg\">sales@pesenta.bg</a>。",
+    "<a class=\"btn btn-ghost\" href=\"./\">← Back to the home page</a>": "<a class=\"btn btn-ghost\" href=\"./\">← 回首頁</a>",
+    "My orders": "我的訂單", "Received": "已收到", "Done": "完成", "Close": "關閉",
+    "A song for": "送給{x}的歌", "A song for you": "送給您的歌"
+  }
+};

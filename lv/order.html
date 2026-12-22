@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="lv">
+<!-- Прави се от tools/ezici/forma.mjs (en/order.html + tools/ezici/forma/lv.mjs) — промените се правят там. -->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#0b0a1a">
+  <meta name="application-name" content="Pesenta">
+  <meta name="apple-mobile-web-app-title" content="Pesenta">
+  <title>Pasūtīt dziesmu | Pesenta</title>
+  <meta name="description" content="Daži īsi jautājumi, un dziesma ir pasūtīta: 19,90 €, gatava 24 stundu laikā pēc apmaksas vai atmaksāsim naudu.">
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://pesenta.bg/lv/">
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+
+  <link rel="preload" href="../assets/fonts/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/fonts.css">
+  <link rel="stylesheet" href="../assets/css/forma.css">
+
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon='{"token": "902a1340b733442da0ef0ebfe90903dc"}'></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Uz saturu</a>
+
+<header class="glava">
+  <a href="./" aria-label="Pesenta – sākumlapa"><img src="../assets/img/logo-en.svg" alt="Pesenta" width="190" height="44"></a>
+  <a class="pr" href="./#primer">Noklausīties piemēru</a>
+</header>
+
+<main id="main" class="app golyam" data-stapka="1">
+
+  <div class="top">
+    <a class="back" id="zatvori" href="./" aria-label="Uz sākumlapu" data-i="x"></a>
+    <button type="button" class="back" id="btn-back" aria-label="Atpakaļ" data-i="left"></button>
+    <div class="prog wizard-progress" role="progressbar" aria-label="Pasūtījuma gaita" aria-valuemin="1" aria-valuemax="9" aria-valuenow="1"><i id="prog"></i></div>
+    <span class="broi" id="stapka-broi" aria-live="polite">1 no 9</span>
+  </div>
+
+  <div class="hero" aria-hidden="true">
+    <div class="plocha" id="plocha"><div class="disk"></div><div class="kor" id="kor"></div></div>
+    <div class="nadpis"><b id="h-zag">Jūsu dziesma</b><span id="h-pod">Top no jūsu atbildēm</span></div>
+    <ul class="hero-dop">
+      <li>Gatava 24 stundu laikā pēc apmaksas vai atmaksāsim naudu</li>
+      <li>Viens labojums bez maksas</li>
+      <li>Fotokolāža pie dziesmas dāvanā</li>
+    </ul>
+  </div>
+
+    <form id="order-form" novalidate data-napravo-kasa>
+    <div class="sreda" id="sreda">
+
+            <section class="wizard-step current" data-step="1">
+        <h1 class="step-title" tabindex="-1" id="relation-etiket">Kam dziesma domāta?</h1>
+        <p class="pod">Pieskarieties, un iesim tālāk.</p>
+        <div class="chips plochki chetiri" id="relation-chips" data-single data-auto aria-labelledby="relation-etiket">
+          <button type="button" class="chip tile" data-i="heart" data-value="Половинка / Партньор"><span class="lb">Otrajai pusītei</span></button>
+          <button type="button" class="chip tile" data-i="home" data-value="Майка / Баща"><span class="lb">Mammai / tētim</span></button>
+          <button type="button" class="chip tile" data-i="friends" data-value="Приятел / Приятелка"><span class="lb">Draugam / draudzenei</span></button>
+          <button type="button" class="chip tile" data-i="link" data-value="Брат / Сестра"><span class="lb">Brālim / māsai</span></button>
+          <button type="button" class="chip tile" data-i="glasses" data-value="Баба / Дядо"><span class="lb">Omītei / opim</span></button>
+          <button type="button" class="chip tile" data-i="balloon" data-value="Син / Дъщеря"><span class="lb">Dēlam / meitai</span></button>
+          <button type="button" class="chip tile" data-i="case" data-value="Колега"><span class="lb">Kolēģim / kolēģei</span></button>
+          <button type="button" class="chip tile" data-i="me" data-value="Песента е за мен"><span class="lb">Man</span></button>
+          <button type="button" class="chip tile" data-i="tie" data-value="Шеф"><span class="lb">Priekšniekam</span></button>
+          <button type="button" class="chip tile" data-i="cross" data-value="Кръстник / Кръстница"><span class="lb">Krusttēvam / krustmātei</span></button>
+          <button type="button" class="chip tile" data-i="book" data-value="Учител"><span class="lb">Skolotājai / skolotājam</span></button>
+                    <button type="button" class="chip tile ryadak" data-value="Кумове"><span class="lb">Kāzu vedējiem</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Ловец"><span class="lb">Medniekam</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Треньор"><span class="lb">Trenerim / trenerei</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Друго"><span class="lb">Kādam citam</span></button>
+          <button type="button" class="tile oshte" data-i="dots" data-za="relation-chips" data-zag="Kam tā domāta?" data-nadpis="Kādam citam"><span class="lb">Kādam citam</span></button>
+        </div>
+        <select id="relation" name="relation" hidden aria-hidden="true" tabindex="-1">
+          <option value="">Избери…</option>
+          <option>Приятел / Приятелка</option>
+          <option>Брат / Сестра</option>
+          <option>Половинка / Партньор</option>
+          <option>Майка / Баща</option>
+          <option>Син / Дъщеря</option>
+          <option>Баба / Дядо</option>
+          <option>Кръстник / Кръстница</option>
+          <option>Треньор</option>
+          <option>Колега</option>
+          <option>Шеф</option>
+          <option>Учител</option>
+          <option>Кумове</option>
+          <option>Ловец</option>
+          <option>Песента е за мен</option>
+          <option>Друго</option>
+        </select>
+      </section>
+
+            <section class="wizard-step" data-step="2">
+        <h2 class="step-title" tabindex="-1" id="zagl-ime">Kā šo cilvēku sauc?</h2>
+        <p class="pod">Vārds vai iesauka tā, kā tas jādzied.</p>
+        <input class="pole" type="text" id="recipient" name="recipient" autocomplete="off" enterkeyhint="next" placeholder="piem., Jānis, omīte Anna" aria-labelledby="zagl-ime">
+      </section>
+
+            <section class="wizard-step" data-step="3">
+        <h2 class="step-title" tabindex="-1" id="povod-etiket">Kāds ir notikums?</h2>
+        <p class="pod">Pieskarieties, un iesim tālāk.</p>
+        <div class="chips plochki chetiri" id="occasion-chips" data-single data-auto aria-labelledby="povod-etiket">
+          <button type="button" class="chip tile" data-i="cake" data-value="Рожден ден" data-en="Dzimšanas diena"><span class="lb">Dzimšanas diena</span></button>
+          <button type="button" class="chip tile" data-i="glass" data-value="Юбилей" data-en="Jubileja"><span class="lb">Jubileja</span></button>
+          <button type="button" class="chip tile" data-i="gift" data-value="Имен ден" data-en="Vārda diena"><span class="lb">Vārda diena</span></button>
+          <button type="button" class="chip tile" data-i="ring" data-value="Сватба" data-en="Kāzas"><span class="lb">Kāzas</span></button>
+          <button type="button" class="chip tile" data-i="hearts" data-value="Годишнина" data-en="Gadadiena"><span class="lb">Gadadiena</span></button>
+          <button type="button" class="chip tile" data-i="letter" data-value="Признание в любов" data-en="Mīlestības atzīšanās"><span class="lb">Mīlestības atzīšanās</span></button>
+          <button type="button" class="chip tile" data-i="cupid" data-value="Свети Валентин" data-en="Valentīndiena"><span class="lb">Valentīndiena</span></button>
+          <button type="button" class="chip tile" data-i="pram" data-value="Бебе" data-en="Mazuļa piedzimšana"><span class="lb">Mazuļa piedzimšana</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Коледа" data-en="Ziemassvētki"><span class="lb">Ziemassvētki</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Шега / Изненада" data-en="Tāpat vien / pārsteigums"><span class="lb">Tāpat vien</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Нова година" data-en="Jaunais gads"><span class="lb">Jaunais gads</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Дипломиране" data-en="Augstskolas izlaidums"><span class="lb">Augstskolas izlaidums</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Ергенско" data-en="Vecpuišu ballīte"><span class="lb">Vecpuišu ballīte</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Моминско" data-en="Vecmeitu ballīte"><span class="lb">Vecmeitu ballīte</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Кръщене" data-en="Kristības"><span class="lb">Kristības</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Пенсиониране" data-en="Došanās pensijā"><span class="lb">Došanās pensijā</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Годеж" data-en="Saderināšanās"><span class="lb">Saderināšanās</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Абитуриентски бал" data-en="Skolas izlaidums"><span class="lb">Skolas izlaidums</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Пълнолетие" data-en="18. dzimšanas diena"><span class="lb">18. dzimšanas diena</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Фирмено събитие" data-en="Uzņēmuma svētki"><span class="lb">Uzņēmuma svētki</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Нов дом" data-en="Sālsmaize"><span class="lb">Sālsmaize</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Друго" data-en="Cits notikums"><span class="lb">Cits notikums</span></button>
+          <button type="button" class="tile oshte" data-i="dots" data-za="occasion-chips" data-zag="Vairāk notikumu" data-nadpis="Vairāk notikumu"><span class="lb">Vairāk notikumu</span></button>
+        </div>
+      </section>
+
+            <section class="wizard-step" data-step="4">
+        <h2 class="step-title" tabindex="-1" id="nastr-etiket">Kāda noskaņa?</h2>
+        <p class="pod">Kādām izjūtām jārodas, dziesmu klausoties?</p>
+        <div class="chips plochki" id="mood-chips" data-single data-auto aria-labelledby="nastr-etiket">
+          <button type="button" class="chip tile" data-i="sun" data-value="Весело и енергично" data-kratko="Jautra" data-kg="linear-gradient(135deg,#ff4d8d,#ffa14d)"><span class="lb">Jautra</span></button>
+          <button type="button" class="chip tile" data-i="drop" data-value="Трогателно" data-kratko="Aizkustinoša" data-kg="linear-gradient(135deg,#9d7bff,#ff8fb8)"><span class="lb">Aizkustinoša</span></button>
+          <button type="button" class="chip tile" data-i="rose" data-value="Романтично" data-kratko="Romantiska" data-kg="linear-gradient(135deg,#ff5a6e,#ff9ec0)"><span class="lb">Romantiska</span></button>
+          <button type="button" class="chip tile" data-i="wink" data-value="Шеговито" data-kratko="Humorīga" data-kg="linear-gradient(135deg,#ffd24d,#ff944d)"><span class="lb">Humorīga</span></button>
+          <button type="button" class="chip tile" data-i="peak" data-value="Епично" data-kratko="Episka" data-kg="linear-gradient(135deg,#6b7bff,#5fd4e6)"><span class="lb">Episka</span></button>
+          <button type="button" class="chip tile" data-i="tape" data-value="Носталгично" data-kratko="Nostalģiska" data-kg="linear-gradient(135deg,#ffc46b,#d98a5a)"><span class="lb">Nostalģiska</span></button>
+        </div>
+      </section>
+
+                  <section class="wizard-step" data-step="5">
+        <h2 class="step-title" tabindex="-1" id="glas-etiket">Kurš dziedās?</h2>
+        <p class="pod">Varat vienkārši iet tālāk, tad izvēlēsimies mēs.</p>
+        <div class="chips plochki dve" id="voice-chips" data-single aria-labelledby="glas-etiket">
+          <button type="button" class="chip tile" data-i="wand" data-value="Без значение"><span class="lb">Nav svarīgi</span></button>
+          <button type="button" class="chip tile" data-i="male" data-value="Мъжки"><span class="lb">Vīrietis</span></button>
+          <button type="button" class="chip tile" data-i="female" data-value="Женски"><span class="lb">Sieviete</span></button>
+          <button type="button" class="chip tile" data-i="note" data-value="Дует"><span class="lb">Duets</span></button>
+        </div>
+        <input type="hidden" id="language" name="language" value="Латвийски">
+        <input type="checkbox" id="explicit" name="explicit" hidden tabindex="-1" aria-hidden="true">
+      </section>
+
+            <section class="wizard-step" data-step="6">
+        <h2 class="step-title" tabindex="-1" id="stil-etiket">Kāds mūzikas stils?</h2>
+        <p class="pod">Līdz diviem stiliem. Šaubāties? Atstājiet to mūsu ziņā.</p>
+        <div class="chips plochki chetiri" id="style-chips" aria-labelledby="stil-etiket">
+          <button type="button" class="tile" id="stil-nie" data-i="wand"><span class="lb">Nav svarīgi</span></button>
+          <button type="button" class="chip tile" data-i="mic" data-value="Поп" data-en="Popmūzika"><span class="lb">Popmūzika</span></button>
+          <button type="button" class="chip tile" data-i="tape" data-value="Латвийски шлагер" data-en="Šlāgeris"><span class="lb">Šlāgeris</span></button>
+          <button type="button" class="chip tile" data-i="pick" data-value="Рок" data-en="Roks"><span class="lb">Roks</span></button>
+          <button type="button" class="chip tile" data-i="piano" data-value="Балада" data-en="Balāde"><span class="lb">Balāde</span></button>
+          <button type="button" class="chip tile" data-i="drum" data-value="Латвийска музика за селска забава (валс и полка с акордеон)" data-en="Zaļumballes mūzika"><span class="lb">Zaļumballes mūzika</span></button>
+          <button type="button" class="chip tile" data-i="phones" data-value="Рап / Хип-хоп" data-en="Reps"><span class="lb">Reps</span></button>
+          <button type="button" class="chip tile" data-i="hat" data-value="Кънтри" data-en="Kantri"><span class="lb">Kantri</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Латвийска народна музика (кокле, акордеон)" data-en="Tautiskā garā, ar kokli"><span class="lb">Tautiskā garā</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Ретро / естрада" data-en="Retro, estrāde"><span class="lb">Retro, estrāde</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Акустична китара" data-en="Ar ģitāru"><span class="lb">Ar ģitāru</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Диско" data-en="Disko"><span class="lb">Disko</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Детска песен" data-en="Bērnu dziesma"><span class="lb">Bērnu dziesma</span></button>
+          <button type="button" class="tile oshte" data-i="dots" data-za="style-chips" data-zag="Vairāk stilu" data-nadpis="Vairāk stilu"><span class="lb">Vairāk stilu</span></button>
+        </div>
+      </section>
+
+            <section class="wizard-step" data-step="7">
+        <h2 class="step-title" tabindex="-1" id="zagl-razkaz">Pastāstiet par šo cilvēku</h2>
+        <p class="pod">Pietiks ar trim četriem teikumiem. Rakstiet tā, kā runājat.</p>
+        <div class="podskazki">
+          <button type="button" class="podskazka" data-nachalo="Mēs iepazināmies ">Kā iepazināties</button>
+          <button type="button" class="podskazka" data-nachalo="Visvairāk pasaulē patīk ">Kas vislabāk patīk</button>
+          <button type="button" class="podskazka" data-nachalo="Smieklīgākais, kas ar mums noticis: ">Smieklīgs atgadījums</button>
+          <button type="button" class="podskazka" data-nachalo="Visi zina teicienu: ">Iesauka vai iemīļots teiciens</button>
+          <button type="button" class="podskazka" data-nachalo="Gribu pateikt paldies par ">Par ko esat pateicīgi</button>
+          <button type="button" class="podskazka" data-nachalo="Noteikti pieminiet: ">Noteikti pieminēt</button>
+          <button type="button" class="podskazka" data-nachalo="Lūdzu, nepieminiet: ">Nepieminēt</button>
+        </div>
+        <textarea class="pole" id="story" name="story" placeholder="Atgadījumi, jūsu joki, atmiņas…" aria-labelledby="zagl-razkaz"></textarea>
+
+        <div id="voice-box"><button type="button" class="kopche voice-btn" id="voice-rec"><span id="voice-btn-label">Pastāstīt balsī</span></button></div>
+        <span class="voice-status" id="voice-status" aria-live="polite">Jūs runājat, un vārdi parādās laukā augšā.</span>
+        <div class="voice-play" id="voice-play" hidden>
+          <audio controls id="voice-audio"></audio>
+          <button type="button" class="link-btn" id="voice-del">Dzēst ierakstu</button>
+        </div>
+
+        </section>
+
+            <section class="wizard-step" data-step="8">
+        <h2 class="step-title" tabindex="-1" id="zagl-snimki">Vai jums ir fotogrāfijas?</h2>
+        <p class="pod">Katrai dziesmai bez maksas izveidojam fotokolāžu. Ar jūsu fotogrāfijām tā kļūs personīga.</p>
+        <div class="snimki-karta" id="snimki-box">
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect class="g" x="2.900" y="4.300" width="18.200" height="15.400" rx="3"/><circle class="w" cx="8.700" cy="9.500" r="2"/><path class="o" d="M3.600 17.200l4.900-4.400 3.500 3 3.100-2.600 5.300 4.300"/></svg>
+          <button type="button" class="kopche snimki-btn" id="snimki-add">Pievienot foto</button>
+          <span class="dreben">Līdz 30 foto no telefona: pats cilvēks vai visa kompānija. Nav obligāti.</span>
+        </div>
+        <input type="file" id="snimki" name="snimki" accept="image/*" multiple hidden>
+        <span class="voice-status" id="snimki-status" aria-live="polite"></span>
+        <div class="snimki-preview" id="snimki-preview" aria-live="polite"></div>
+      </section>
+
+            <section class="wizard-step" data-step="9">
+        <h2 class="step-title" tabindex="-1">Uz kurieni nosūtīt dziesmu?</h2>
+        <p class="pod">Dziesma atnāks uz jūsu e-pastu.</p>
+        <div class="garancia">
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          <p><strong>Jūsu e-pastā 24 stundu laikā pēc apmaksas vai atmaksāsim naudu.</strong> Kaut kas nav tā? Viens labojums ir bez maksas.</p>
+        </div>
+
+        <div id="razkaz-kraj" hidden>
+          <label class="razkaz-kraj-etiket" for="story-kraj">Un pēdējais: par ko būs dziesma?</label>
+          <textarea class="pole" id="story-kraj" rows="3" placeholder="Pietiks ar vienu diviem teikumiem."></textarea>
+        </div>
+        <label class="sr" for="cust-email">E-pasts</label>
+        <input class="pole" type="email" id="cust-email" name="email" autocomplete="email" inputmode="email" enterkeyhint="next" placeholder="E-pasts">
+        <div class="red">
+          <label class="sr" for="cust-name">Jūsu vārds (nav obligāti)</label>
+          <input class="pole" type="text" id="cust-name" name="name" autocomplete="name" enterkeyhint="done" placeholder="Jūsu vārds (nav obligāti)">
+        </div>
+                <label class="otmetka-red" for="consent">
+          <input type="checkbox" id="consent" name="consent">
+          <span>Esmu izlasījis(-usi) <a href="../en/terms.html" target="_blank" rel="noopener">noteikumus</a> un <a href="../en/privacy.html" target="_blank" rel="noopener">privātuma politiku</a> (angļu valodā) un piekrītu, ka mani dati tiek izmantoti dziesmas radīšanai. Lūdzu sākt darbu uzreiz pēc apmaksas un saprotu, ka <strong>zaudēju 14 dienu atteikuma tiesības</strong> (Direktīvas 2011/83/ES 16. panta m) punkts): dziesma tiek veidota personīgi man.</span>
+        </label>
+        <div class="form-error" id="form-error" role="alert"></div>
+
+        <div class="obobshtenie">
+          <div id="moe-obobshtenie"></div>
+          <div class="order-summary" id="order-summary" aria-live="polite"></div>
+        </div>
+
+                <div hidden>
+          <input type="text" id="promo" name="promo" autocomplete="off" tabindex="-1" aria-hidden="true">
+          <button type="button" id="promo-apply" tabindex="-1" aria-hidden="true">Apply</button>
+          <div class="promo-msg" id="promo-msg"></div>
+        </div>
+        <div id="review-box" hidden></div>
+        <p class="dreben">Pieprasot fragmentu, jūs piekrītat, ka izmantojam jūsu stāstu un e-pastu, lai to izveidotu un rakstītu jums par pasūtījumu (<a href="../en/privacy.html" target="_blank" rel="noopener">privātums, angļu valodā</a>).</p>
+
+        <p class="dreben">Mūziku un balsi rada mākslīgais intelekts, un tas mums palīdz arī ar vārdiem. Pamatā ir jūsu stāsts.</p>
+        <p class="dreben">Pesenta.bg – BAUFIZIK EOOD („БАУФИЗИК“ ЕООД), reģ. nr. 207427793, Veliko Tirnova, Bulgārija · <a href="mailto:sales@pesenta.bg">sales@pesenta.bg</a> · <a href="/en/privacy.html#cookies">Cookies</a></p>
+      </section>
+
+    </div>
+
+    <div class="dolu">
+      <button type="button" class="napred" id="btn-next">Tālāk</button>
+      <button type="button" class="napred tih" id="btn-otkas" style="margin-top:10px;" hidden>Vispirms noklausīties fragmentu bez maksas</button>
+      <p class="cena" id="cena"><b>19,90 €</b> · 24 stundu laikā pēc apmaksas vai atmaksāsim naudu</p>
+    </div>
+  </form>
+
+    <div class="success-box" id="otkas-gotovo" tabindex="-1" hidden>
+    <h2>Jūsu stāstu esam saņēmuši</h2>
+    <p>Mēs izveidosim jūsu dziesmu un nosūtīsim piedziedājumu, līdz 30 sekundēm, uz <strong id="otkas-email"></strong>. Ja vēstules nav, ieskatieties mēstuļu („Spam”) mapē.</p>
+    <p style="margin-top:0.8rem;">Negribat gaidīt? Apmaksājiet tagad, un visa dziesma būs pie jums 24 stundu laikā.</p>
+    <p style="margin-top:1rem;"><a class="btn btn-primary" id="otkas-kasa" href="./">Uz apmaksu · 19,90 €</a></p>
+    <p class="hint">Apmaksājot jūs lūdzat sākt darbu uzreiz un zaudējat 14 dienu atteikuma tiesības (<a href="../en/terms.html" target="_blank" rel="noopener">noteikumi, angļu valodā</a>).</p>
+    <p class="hint" style="margin-top:0.8rem;">Bezmaksas fragments ir jūsu pašu dziesmas piedziedājums, viens uz vienu e-pasta adresi. Ir jautājumi? Rakstiet uz <a href="mailto:sales@pesenta.bg">sales@pesenta.bg</a>.</p>
+  </div>
+
+    <div class="success-box" id="success-box" hidden>
+    <div class="check">
+      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#16091c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+    </div>
+    <h2>Jūsu stāstu esam saņēmuši</h2>
+    <div class="order-no" id="success-no">PSN-000000-0000</div>
+    <p>Jūsu stāsts ir pie mums. Apmaksa pašlaik nav pieejama, drīz nosūtīsim uz jūsu e-pastu apmaksas saiti. Dziesma būs gatava 24 stundu laikā pēc apmaksas.<span id="success-eta" hidden></span></p>
+    <p class="hint" style="margin-top:0.8rem;">Ir jautājumi? Rakstiet uz <a href="mailto:sales@pesenta.bg">sales@pesenta.bg</a>.</p>
+    <p style="margin-top:1rem;"><a class="btn btn-ghost" href="./">← Uz sākumlapu</a></p>
+  </div>
+
+  <section class="my-orders" id="my-orders" hidden>
+    <h2>Mani pasūtījumi</h2>
+    <div id="orders-list"></div>
+  </section>
+
+  <div class="zavesa" id="zavesa">
+    <div class="list" role="dialog" aria-modal="true" aria-labelledby="list-zag">
+      <header><h2 id="list-zag"></h2><button type="button" class="back" id="list-x" aria-label="Aizvērt" data-i="x"></button></header>
+      <div class="telo" id="list-telo"></div>
+      <button type="button" class="napred gotovo" id="list-gotovo" hidden>Gatavs</button>
+    </div>
+  </div>
+</main>
+
+<script type="application/json" id="forma-tekst">{"ezik":"Латвийски","locale":"lv-LV","cena":"# €","t":{"Custom song":"Dziesma pēc pasūtījuma","Continue to payment":"Uz apmaksu","Total":"Kopā","Paid when you order — receipt by email right away":"Apmaksa pasūtot, pirkuma dokuments uzreiz atnāks e-pastā","Next →":"Tālāk →","Write at least one sentence about them, so we have something to sing about.":"Uzrakstiet par šo cilvēku vismaz vienu teikumu, lai mums būtu, par ko dziedāt.","Write at least one sentence about them. If you'd rather send it later, tap the payment button again.":"Uzrakstiet par šo cilvēku vismaz vienu teikumu. Ja labāk gribat to atsūtīt vēlāk, vēlreiz pieskarieties apmaksas pogai.","Enter a valid email — that's where the song arrives.":"Pārbaudiet e-pastu: uz to atnāks dziesma.","Please tick the box to agree to the Terms — we can't start without it.":"Lai pārietu uz apmaksu, atzīmējiet, ka piekrītat noteikumiem.","Record again":"Ierakstīt no jauna","Say it out loud":"Pastāstīt balsī","Done. Check the text above — you can keep editing it.":"Gatavs. Pārlasiet tekstu augšā, to var labot arī tālāk.","The recording is ready (# KB) and travels with your order.":"Ieraksts ir gatavs (# KB), mēs to saņemsim kopā ar pasūtījumu.","Dictation isn't allowed, but we are recording. Or just type it.":"Diktēšana nav atļauta, bet ieraksts notiek. Vai vienkārši uzrakstiet.","Listening… take your time. Tap “Stop recording” when you're done.":"Klausāmies, nesteidzieties. Kad esat pabeiguši, pieskarieties „Beigt ierakstu”.","Recording your voice. For automatic text use Chrome — or type the story.":"Ierakstām jūsu balsi. Automātiskais teksts darbojas pārlūkā Chrome, vai uzrakstiet stāstu paši.","Stop recording":"Beigt ierakstu","No access to the microphone. Allow it in your browser or type the story.":"Nav piekļuves mikrofonam. Atļaujiet to pārlūkā vai uzrakstiet stāstu.","Recording deleted. Record again or type the story.":"Ieraksts izdzēsts. Ierakstiet no jauna vai uzrakstiet stāstu.","Photo ":"Foto ","Remove photo ":"Noņemt foto ","# photo, # KB — they travel with your order.":"# foto, # KB, nosūtīsim kopā ar pasūtījumu.","# photos, # KB — they travel with your order.":"# foto, # KB, nosūtīsim kopā ar pasūtījumu.","JPG or PNG from your phone — we resize them for you.":"JPG vai PNG no telefona, samazināsim paši.","Add more":"Pievienot vēl","Add photos":"Pievienot foto","Up to # photos — we took the first #.":"Ne vairāk kā # foto. Paņēmām pirmos #.","“{f}” won't open or is over # MB — try another one.":"Fails „{f}” neatveras vai ir lielāks par # MB. Pamēģiniet citu foto.","Sending…":"Sūtām…","We couldn't send your request. Please try again in a moment, or email sales@pesenta.bg.":"Neizdevās nosūtīt pieprasījumu. Pēc brīža mēģiniet vēlreiz vai rakstiet uz sales@pesenta.bg.","Uploading photos…":"Augšupielādējam foto…","Uploading photos… ":"Augšupielādējam foto… ","Uploading your recording…":"Augšupielādējam ierakstu…","We can't reach the order server. Your answers are saved on this device — try again in a minute.":"Serveris pašlaik neatbild. Jūsu atbildes ir saglabātas šajā ierīcē, mēģiniet vēlreiz pēc minūtes.","Or send the order from your email app →":"Vai nosūtīt pasūtījumu no e-pasta lietotnes →","Download your recording to send it yourself →":"Lejupielādēt ierakstu un nosūtīt to pašiem →","Received":"Saņemts","other":"cita","\u003cb>€19.90\u003c/b> · ready within 24 hours or your money back":"\u003cb>19,90 €\u003c/b> · 24 stundu laikā pēc apmaksas vai atmaksāsim naudu","A song for ":"Dziesma: {x}","A song for you":"Dziesma jums","Your song":"Jūsu dziesma","It comes together as you answer":"Top no jūsu atbildēm","What's your name?":"Kā jūs sauc?","What's their name?":"Kā šo cilvēku sauc?","Tell us about ":"{x}: pastāstiet vairāk","Tell us about yourself":"Pastāstiet par sevi","Tell us about them":"Pastāstiet par šo cilvēku"," of ":" no ","style of our choice":"stils pēc mūsu izvēles","For":"Kam","Occasion":"Notikums","Sound":"Skanējums","Next":"Tālāk","Pay ":"Samaksāt {x}","Skip":"Izlaist","Secure payment by Stripe. We never see your card details.":"Droša apmaksa ar Stripe. Jūsu kartes datus mēs neredzam."}}</script>
+<script src="../assets/js/main.js" defer></script>
+<script src="../assets/js/payments.js" defer></script>
+<script src="../assets/js/order.js" defer></script>
+<script src="../assets/js/forma.js" defer></script>
+</body>
+</html>
