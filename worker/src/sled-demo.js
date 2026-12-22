@@ -14,6 +14,8 @@
 import { ezikOtVid } from "./ezici.js";
 import { kamKasata } from "./kasa.js";
 import { demoPlatena } from "./telegram.js";
+import { toploPismo, toploKarta, toploAbzac as A, toploMalko, toploVrazka } from "./pismo-toplo.js";
+import { esc } from "./vaucher.js";
 import { NAP_DNI, NAP_NA_DEN, napomnyaniaDnes } from "./brif.js";
 
 /* Откъсите преди този час не се закачат: 76 от хората получиха на 22.12 сутринта писмо с 20 %. */
@@ -21,36 +23,50 @@ export const SLED_DEMO_OT = "2026-12-22T07:00:00.000Z";
 const OT_CH = 24, DO_CH = 72;
 const KASA = /^https:\/\/(buy\.stripe\.com\/|pesenta-nap\.pesenta-nap\.workers\.dev\/kasa\/)/;
 
-/* pom = { brandPismo, pismoAbzac, pismoButon, napomnyaneIme, esc, sofiaParts, bezPisma, VATRESHNI } от index.js */
-export function sledDemoPismo(pom, d) {
-  const { brandPismo, pismoAbzac: A, pismoButon, esc } = pom;
+/* Снимката на писмото (assets/img). Празно = писмото е без снимка. */
+export const SLED_DEMO_SNIMKA = "https://pesenta.bg/assets/img/mail-slushat-pesenta.jpg";
+const BEZ_PISMA = "mailto:sales@pesenta.bg?subject=";
+
+/* Видът е топлият от pismo-toplo.js; какво има вътре, е тук. */
+export function sledDemoPismo(d) {
   const en = d.ezik === "en";
-  const za = String(d.zaKogo || "").trim(), ime = d.ime ? esc(d.ime) : "";
-  const vrazka = (t) => '<a href="' + esc(d.plashtane) + '" style="color:#F4F2FF;">' + t + "</a>";
-  const malko = "font-size:13px;color:#A9A4C9;";
+  const za = String(d.zaKogo || "").trim(), zaH = esc(za), ime = d.ime ? esc(d.ime) : "";
+  const cena = esc(d.cena).replace(/ /g, "&nbsp;"), snimka = d.snimka === undefined ? SLED_DEMO_SNIMKA : d.snimka;
   if (en) {
     const subject = za ? "What should we add to the song for " + za + "?" : "What should we add to your song?";
-    return { subject, html: brandPismo(subject, "Hi" + (ime ? " " + ime : "") + ",", [
-      A("We sent you the chorus of " + (za ? "the song for " + esc(za) : "your song") + ". Here it is again:"),
-      pismoButon(d.stranica, "Play the chorus"),
-      A("The chorus is only the start. The verses are about your story: one funny moment, a favourite saying, something only the two of you know."),
-      A("<strong>Reply to this email with a sentence or two</strong> and we'll put it in the song. If you'd like something changed, tell us that too."),
-      A("Happy with it already? " + vrazka("Order the whole song here") + " for " + esc(d.cena) + ". It is with you within 24 hours after payment, or you get your money back."),
-      A("If you no longer need the song, there is nothing you need to do. We won't write about this order again.", malko)
-    ], "en") };
+    return { subject, html: toploPismo({
+      lang: "en", subject, snimka, alt: "Two people listening to their song on a phone, laughing through tears", url: d.stranica,
+      nadzaglavie: "Your song", zaglavie: esc(subject),
+      redove: [
+        A("Hi" + (ime ? " " + ime : "") + "!"),
+        A("We sent you the chorus. That is only the start: the verses are about your story. A funny moment, a favourite saying, something only the two of you know."),
+        A('<b style="color:#2B211C;">Reply to this email with a sentence or two</b> and we\'ll put it in the song. If you\'d like something changed, tell us that too.'),
+        toploKarta({ nadpis: "First listen", zaglavie: za ? "The song for " + zaH : "Your chorus", url: d.stranica, buton: "&#9654;&nbsp; Play the chorus",
+          dolu: "Happy with it already? " + toploVrazka(d.plashtane, "Order the whole song") + " for " + cena + "." }),
+        toploMalko("The song is with you within 24 hours after payment, or you get your money back.")
+      ],
+      zashto: "We're writing because you started a song with us. This is the last email about this order. Don't want emails like this? " +
+        toploVrazka(BEZ_PISMA + "No%20emails", "Tell us") + " and we'll stop."
+    }) };
   }
   const subject = za ? "Какво да добавим в песента за " + za + "?" : "Какво да добавим в песента ти?";
-  return { subject, html: brandPismo(subject, "Здравей" + (ime ? ", " + ime : "") + ",", [
-    A("Пратихме ти припева на песента" + (za ? " за " + esc(za) : " ти") + ". Ето го пак:"),
-    pismoButon(d.stranica, "Пусни припева"),
-    A("Припевът е само началото. Куплетите са за вашата история: смешна случка, любима дума, нещо, което само вие си знаете."),
-    A("<strong>Отговори на това писмо с едно-две изречения</strong> и ще ги сложим в песента. Ако искаш нещо да е различно, кажи ни и това."),
-    A("Харесва ти и така? " + vrazka("Поръчай цялата песен" + (d.video ? " с видеото" : "")) + " за " + esc(d.cena) + ". " +
-      (d.video ? "Песента и видеото са" : "Тя е") + " при теб до 24 часа след плащането — или ти връщаме парите."),
-    A("Ако вече не ти трябва, не е нужно да правиш нищо. Повече няма да ти пишем за тази поръчка.", malko)
-  ], "bg") };
+  return { subject, html: toploPismo({
+    lang: "bg", subject, snimka, alt: "Двама слушат песента на телефона и се смеят през сълзи", url: d.stranica,
+    nadzaglavie: "Твоята песен", zaglavie: esc(subject),
+    redove: [
+      A("Здравей" + (ime ? ", " + ime : "") + "!"),
+      A("Пратихме ти припева. Той е само началото: куплетите са за вашата история. Смешна случка, любима дума, нещо, което само вие си знаете."),
+      A('<b style="color:#2B211C;">Отговори на това писмо с едно-две изречения</b> и ще ги сложим в песента. Ако искаш нещо да е различно, кажи ни и това.'),
+      toploKarta({ nadpis: "Първо слушане", zaglavie: za ? "Песента за " + zaH : "Твоят припев", url: d.stranica, buton: "&#9654;&nbsp; Пусни припева",
+        dolu: "Харесва ти и така? " + toploVrazka(d.plashtane, "Поръчай цялата песен" + (d.video ? " с видеото" : "")) + " за " + cena + "." }),
+      toploMalko((d.video ? "Песента и видеото са" : "Песента е") + " при теб до 24 часа след плащането — или ти връщаме парите.")
+    ],
+    zashto: "Пишем ти, защото започна поръчка на песен при нас. Това е последното писмо за нея. Не искаш такива писма? " +
+      toploVrazka(BEZ_PISMA + encodeURIComponent("Без писма"), "Кажи ни") + " и спираме."
+  }) };
 }
 
+/* pom = { napomnyaneIme, sofiaParts, bezPisma, brevo, VATRESHNI } от index.js */
 export async function sledDemoCron(env, pom, sega) {
   sega = sega || new Date();
   const nishto = (prichina) => ({ prateni: 0, prichina });
@@ -101,7 +117,7 @@ export async function sledDemoCron(env, pom, sega) {
     if (prichina || !(z.meta && z.meta.changes > 0)) continue;
 
     const plashtane = kamKasata(env, meta.plashtane);
-    const m = sledDemoPismo(pom, {
+    const m = sledDemoPismo({
       ezik, ime: pom.napomnyaneIme(p), zaKogo: meta.ime, stranica: env.PUBLIC_BASE + "/demo/" + r.token,
       plashtane: plashtane + (plashtane.includes("?") ? "&" : "?") + "prefilled_email=" + encodeURIComponent(email),
       cena: meta.novaCena || meta.staraCena || (String(p.plan) === "pesenVideo" ? "24,90 €" : "19,90 €"),

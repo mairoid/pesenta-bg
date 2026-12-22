@@ -342,8 +342,7 @@ export function napomnyaneIme(p) {
 
 /* Помощните функции за писмото на другия ден след откъса (sled-demo.js, 22.12.2026). */
 export const SLED_DEMO_POM = {
-  brandPismo: (...a) => brandPismo(...a), pismoAbzac: (...a) => pismoAbzac(...a), pismoButon: (...a) => pismoButon(...a),
-  napomnyaneIme, esc, sofiaParts, bezPisma, brevo, VATRESHNI
+  napomnyaneIme, sofiaParts, bezPisma, brevo, VATRESHNI
 };
 
 /* Общият вид на писмата до клиента (18.11.2026): същият тъмен шаблон с логото

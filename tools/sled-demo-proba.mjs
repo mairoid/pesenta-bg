@@ -1,5 +1,5 @@
 // Писмото на другия ден след откъса. Нищо не се праща: fetch, базата и R2 са подменени.
-// node tools/sled-demo-proba.mjs [папка за прегледа]
+// node tools/sled-demo-proba.mjs [папка за прегледа] [снимка]
 import { DatabaseSync } from "node:sqlite";
 import { readFileSync, writeFileSync } from "node:fs";
 const { SLED_DEMO_POM: pom } = await import("../worker/src/index.js");
@@ -37,7 +37,7 @@ const e = (r, x) => sveta([{ no: "A", email: "k@example.com", demo: D, ...r }], 
 let w = e({ za: "Мария", ime: "Петя Иванова" }), z = await pusni(w);
 t("праща едно", z.prateni === 1 && prateni.length === 1, z);
 t("тема", prateni[0]?.subject === "Какво да добавим в песента за Мария?", prateni[0]?.subject);
-t("обръщение, цена, страница, каса с код и имейл", ["Здравей, Петя,", "17,91 €", "https://proba.test/demo/" + T(0), "prefilled_promo_code=PESEN10", "prefilled_email=k%40example.com"].every((x) => prateni[0].htmlContent.includes(x)));
+t("обръщение, цена, страница, каса с код и имейл", ["Здравей, Петя!", "17,91&nbsp;€", "https://proba.test/demo/" + T(0), "prefilled_promo_code=PESEN10", "prefilled_email=k%40example.com"].every((x) => prateni[0].htmlContent.includes(x)));
 t("само до клиента", prateni[0].to.length === 1 && !prateni[0].bcc && prateni[0].replyTo.email === "sales@pesenta.bg");
 z = await pusni(w); t("втори път не", prateni.length === 0, z);
 for (const [ime, svyat, kogaE] of [
@@ -57,6 +57,7 @@ w = e({}); brevoOk = false; await pusni(w); const br1 = prateni.length; brevoOk 
 t("при грешка не опитва втори път и я пише", br1 === 1 && prateni.length === 0 && /Brevo HTTP 500/.test(w.s.prepare("SELECT error FROM napomnyania3").get().error));
 await pusni(e({ vid: "пълна форма (EN)", za: "Anna" })); t("английско", prateni[0]?.subject === "What should we add to the song for Anna?" && prateni[0].sender.name === "Pesenta");
 await pusni(e({ plan: "pesenVideo" })); t("с видео", prateni[0]?.htmlContent.includes("Песента и видеото са при теб"));
-await pusni(e({ za: '<b>x</b>"' })); t("екраниране", !prateni[0].htmlContent.includes("<b>x</b>"));
-if (process.argv[2]) for (const ezik of ["bg", "en"]) writeFileSync(process.argv[2] + "/sled-demo-" + ezik + ".html", sledDemoPismo(pom, { ezik, ime: ezik === "bg" ? "Петя" : "Anna", zaKogo: ezik === "bg" ? "Мария" : "Tom", stranica: "https://pesenta.bg", plashtane: "https://pesenta.bg", cena: "17,91 €" }).html);
+await pusni(e({ za: '<b>x</b>"' })); t("без коледни думи", !/коле|christmas|празни/i.test(prateni[0].htmlContent));
+t("екраниране", !prateni[0].htmlContent.includes("<b>x</b>"));
+if (process.argv[2]) for (const ezik of ["bg", "en"]) writeFileSync(process.argv[2] + "/sled-demo-" + ezik + ".html", sledDemoPismo({ snimka: process.argv[3], ezik, ime: ezik === "bg" ? "Петя" : "Anna", zaKogo: ezik === "bg" ? "Мария" : "Tom", stranica: "https://pesenta.bg", plashtane: "https://pesenta.bg", cena: "17,91 €" }).html);
 console.log(ok + " минаха, " + padna + " паднаха"); process.exit(padna ? 1 : 0);
