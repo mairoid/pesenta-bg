@@ -182,7 +182,7 @@ export async function seriyaImaVeche(db, vtoro, email, orderNo, sega) {
 }
 export async function napomnyaniaDnes(db, sega) {
   let n = 0;
-  for (const t of ["napomnyania", "napomnyania2"]) {
+  for (const t of ["napomnyania", "napomnyania2", "napomnyania3"]) {
     try {
       const r = await db.prepare("SELECT COUNT(*) AS n FROM " + t + " WHERE ok = 1 AND created_at >= ?").bind(den(sega.toISOString())).first();
       n += Number(r && r.n) || 0;

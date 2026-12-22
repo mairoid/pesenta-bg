@@ -41,6 +41,7 @@ import {
 } from "./brif.js";
 import { handleSnimki, handleSnimkiPregled } from "./snimki.js";
 import { handleOtkaz, otkazCron } from "./otkaz.js";
+import { sledDemoCron } from "./sled-demo.js";
 import { handleMagnit } from "./magnit.js";
 import { handleTelegram, handleGotova, handlePesenFail, handlePismoPregled } from "./telegram.js";
 import { demoMatch, handleDemo } from "./demo.js";
@@ -182,6 +183,7 @@ export default {
      waitUntil — за да не прекъсне пращането, ако часовникът реши, че е свършил. */
   async scheduled(event, env, ctx) {
     ctx.waitUntil(napomniNeplateni(env).catch(() => {}));
+    ctx.waitUntil(sledDemoCron(env, SLED_DEMO_POM).catch(() => {}));
     ctx.waitUntil(vaucherCron(env).catch(() => {}));
     ctx.waitUntil(otkazCron(env, { brevo, pratiVatreshno }).catch(() => {}));
   }
@@ -337,6 +339,12 @@ export function napomnyaneIme(p) {
   if (parvo.length < 2 || parvo.length > 24) return "";
   return parvo;
 }
+
+/* Помощните функции за писмото на другия ден след откъса (sled-demo.js, 22.12.2026). */
+export const SLED_DEMO_POM = {
+  brandPismo: (...a) => brandPismo(...a), pismoAbzac: (...a) => pismoAbzac(...a), pismoButon: (...a) => pismoButon(...a),
+  napomnyaneIme, esc, sofiaParts, bezPisma, brevo, VATRESHNI
+};
 
 /* Общият вид на писмата до клиента (18.11.2026): същият тъмен шаблон с логото
    като писмото за ваучера. redove са готови HTML абзаци/бутони. */
