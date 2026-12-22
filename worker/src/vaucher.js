@@ -13,6 +13,8 @@
      GET  /vaucher/pdf/<ref>?t= — PDF-ът, подписан адрес (index.js)
    ───────────────────────────────────────────────────────────────────── */
 
+import { toploAbzac, toploMalko, toploButon, toploVrazka, kodKupon } from "./pismo-toplo.js";
+
 export const REF_RE = /^VCH-\d{6}-\d{4}$/;
 export const DUMI = ["SERENADA", "PESEN", "KUPLET", "MELODIA", "NAZDRAVE", "HIMN", "PRIPEV"];
 /* Без 0/O, 1/I/L — по телефона и на ръка се бъркат. 31 знака → 31^5 ≈ 28,6 млн. на дума. */
@@ -245,33 +247,18 @@ export function vaucherLink(kod) {
 }
 
 export function vaucherBlokHtml(v) {
-  const F = "font-family:'Segoe UI','Helvetica Neue',Arial,sans-serif;";
+  const F = "font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Helvetica Neue',Arial,sans-serif;", S = "font-family:Georgia,'Times New Roman',serif;";
   const link = vaucherLink(v.kod);
   const posl = v.poslanie ? esc(v.poslanie).replace(/\n/g, "<br>") : "";
-  return (
-    '<tr><td bgcolor="#12101F" style="background-color:#12101F;padding:0;">' +
-      '<img src="https://pesenta.bg/assets/img/vaucher-mail.jpg" width="600" alt="Ваучер за песен по поръчка" ' +
-      'style="display:block;width:100%;max-width:600px;height:auto;border:0;' + F + 'font-size:18px;color:#F4F2FF;">' +
-    "</td></tr>" +
-    '<tr><td bgcolor="#12101F" align="center" style="background-color:#12101F;padding:28px 32px 6px 32px;">' +
-      '<p style="margin:0 0 4px 0;' + F + 'font-size:12px;letter-spacing:0.18em;text-transform:uppercase;color:#A9A4C9;">Подарък: песен по поръчка</p>' +
-      (v.za_kogo ? '<p style="margin:0 0 6px 0;' + F + 'font-size:24px;line-height:1.3;font-weight:bold;color:#F4F2FF;">За ' + esc(v.za_kogo) + "</p>" : "") +
-      (v.ot_kogo ? '<p style="margin:0 0 18px 0;' + F + 'font-size:15px;color:#D9D5EE;">От ' + esc(v.ot_kogo) + "</p>" : "") +
-      (posl ? '<p style="margin:0 0 22px 0;font-family:Georgia,\'Times New Roman\',serif;font-size:17px;line-height:1.6;font-style:italic;color:#F4F2FF;">' + posl + "</p>" : "") +
-      '<p style="margin:0 0 6px 0;' + F + 'font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:#A9A4C9;">Кодът</p>' +
-      '<p style="margin:0 0 22px 0;font-family:Consolas,\'Courier New\',monospace;font-size:26px;line-height:1.2;font-weight:bold;letter-spacing:0.06em;color:#FFA14D;">' + esc(v.kod) + "</p>" +
-      '<table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center"><tr>' +
-        '<td bgcolor="#FF4D8D" style="background-color:#FF4D8D;border-radius:999px;">' +
-          '<a href="' + esc(link) + '" style="display:inline-block;padding:13px 26px;' + F + 'font-size:15px;font-weight:bold;color:#FFFFFF;text-decoration:none;">Осребри подаръка</a>' +
-        "</td></tr></table>" +
-      '<p style="margin:10px 0 0 0;' + F + 'font-size:12px;color:#A9A4C9;">Не се отваря? <a href="' + esc(link) + '" style="color:#A9A4C9;">' + esc(link) + "</a></p>" +
-    "</td></tr>" +
-    '<tr><td bgcolor="#12101F" style="background-color:#12101F;padding:22px 32px 8px 32px;">' +
-      '<p style="margin:0 0 8px 0;' + F + 'font-size:14px;font-weight:bold;color:#F4F2FF;">Как се ползва</p>' +
-      '<p style="margin:0;' + F + 'font-size:14px;line-height:1.62;color:#D9D5EE;">' +
-        "1. Подари ваучера — препрати писмото или дай прикачения PDF.<br>" +
-        "2. Който го получи, натиска „Осребри подаръка“ (кодът е вече попълнен) и разказва историята си.<br>" +
-        "3. Важи за една песен, веднъж. Без срок.</p>" +
-    "</td></tr>"
-  );
+  return '<p style="margin:4px 0 20px 0;"><img src="https://pesenta.bg/assets/img/vaucher-mail.jpg" width="510" alt="Ваучер за песен по поръчка" ' +
+      'style="display:block;width:100%;max-width:510px;height:auto;border:0;border-radius:18px;' + F + 'font-size:18px;color:#F4F2FF;"></p>' +
+    (v.za_kogo ? '<p style="margin:0 0 4px 0;text-align:center;' + S + 'font-size:24px;line-height:1.3;color:#F4F2FF;">За ' + esc(v.za_kogo) + "</p>" : "") +
+    (v.ot_kogo ? toploAbzac("От " + esc(v.ot_kogo), "text-align:center;") : "") +
+    (posl ? '<p style="margin:0 0 20px 0;text-align:center;' + S + 'font-size:18px;line-height:1.6;font-style:italic;color:#F4F2FF;">' + posl + "</p>" : "") +
+    kodKupon({ kod: v.kod, belezhka: "Кодът важи за една песен, веднъж. Без срок." }) +
+    toploButon(link, "Осребри подаръка") +
+    toploMalko('Не се отваря? <span style="word-break:break-all;">' + toploVrazka(link, esc(link)) + "</span>") +
+    toploAbzac('<strong style="color:#F4F2FF;">Как се ползва</strong><br>' +
+      "1. Подари ваучера — препрати писмото или дай прикачения PDF.<br>" +
+      "2. Който го получи, натиска „Осребри подаръка“ (кодът е вече попълнен) и разказва историята си.");
 }

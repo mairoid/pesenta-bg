@@ -4,7 +4,7 @@
 
 import { IME_NA_EZIK, ezikOtVid, imaDemo, imeNaEzika, tekstoveDemo } from "../worker/src/ezici.js";
 import { langKod, naglasiEzik } from "../worker/src/ezik-html.js";
-import { malakPleyar, kodKupon, saytVrazka, parviRed, NADPIS } from "../worker/src/pismo-toplo.js";
+import { malakPleyar, kodKupon, parviRed, NADPIS } from "../worker/src/pismo-toplo.js";
 import { novKlyuch } from "../worker/src/nastroyki.js";
 
 export const DEMO_MIN_MIN = 15;         // толкова минути след брифа не се пипа: клиентът може още да плаща
@@ -193,7 +193,6 @@ export async function demoPismo(d) {
     '<tr><td style="padding:22px 24px 12px 24px;">' + sadarzhanie + "</td></tr>" +
     podpis +
     "</table>" +
-    '<p style="margin:18px 0 0 0;' + F + 'font-size:12px;line-height:1.5;letter-spacing:0.16em;text-transform:uppercase;color:#8F8AB0;">' + saytVrazka(D ? D.lozung : "pesenta.bg · песни с история", "#8F8AB0") + '</p>' +
     "</td></tr></table></body></html>", ezik);
 
   const fail = d.slug + "-pripev.mp3";

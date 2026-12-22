@@ -41,7 +41,7 @@ import {
 } from "./brif.js";
 import { handleSnimki, handleSnimkiPregled } from "./snimki.js";
 import { handleOtkaz, otkazCron } from "./otkaz.js";
-import { toploPismo, toploAbzac, toploButon, toploVrazka, tekstOt, malakPleyar } from "./pismo-toplo.js";
+import { toploPismo, toploAbzac, toploMalko, toploButon, toploVrazka, tekstOt, malakPleyar } from "./pismo-toplo.js";
 import { bezPismaMatch, bezPismaTekst, handleBezPisma, vrazkaBezPisma } from "./bez-pisma.js";
 import { sledDemoCron } from "./sled-demo.js";
 import { handleMagnit } from "./magnit.js";
@@ -358,52 +358,15 @@ export const SLED_DEMO_POM = {
 
 /* Общият вид на писмата до клиента (18.11.2026): същият тъмен шаблон с логото
    като писмото за ваучера. redove са готови HTML абзаци/бутони. */
-const PISMO_F = "font-family:'Segoe UI','Helvetica Neue',Arial,sans-serif;";
-export function pismoAbzac(t, st) {
-  return '<p style="margin:0 0 14px 0;' + PISMO_F + 'font-size:15px;line-height:1.62;color:#D9D5EE;' + (st || "") + '">' + t + "</p>";
-}
-export function pismoButon(url, tekst) {
-  return '<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:6px 0 20px 0;"><tr>' +
-    '<td bgcolor="#FF4D8D" style="background-color:#FF4D8D;border-radius:999px;">' +
-    '<a href="' + xmlEscape(url) + '" style="display:inline-block;padding:13px 26px;' + PISMO_F +
-    'font-size:16px;font-weight:bold;color:#FFFFFF;text-decoration:none;border-radius:999px;">' + tekst + "</a></td></tr></table>";
-}
-export function brandPismo(zaglavie, obrashtenie, redove, lang) {
-  const td = (vatre, pad) => '<tr><td bgcolor="#12101F" style="background-color:#12101F;padding:' + pad + ';">' + vatre + "</td></tr>";
-  return naglasiEzik('<!DOCTYPE html><html lang="' + langKod(lang || "bg") + '"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">' +
-    '<meta name="color-scheme" content="dark light"><title>' + xmlEscape(zaglavie) + "</title></head>" +
-    '<body style="margin:0;padding:0;background-color:#0B0A1A;" bgcolor="#0B0A1A">' +
-    '<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" bgcolor="#0B0A1A" style="background-color:#0B0A1A;">' +
-    '<tr><td align="center" bgcolor="#0B0A1A" style="background-color:#0B0A1A;padding:28px 12px;">' +
-    '<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="600" bgcolor="#12101F" style="width:600px;max-width:600px;background-color:#12101F;">' +
-      '<tr><td bgcolor="#0B0A1A" style="background-color:#0B0A1A;padding:26px 32px 22px 32px;">' +
-        '<a href="https://pesenta.bg" style="text-decoration:none;"><img src="https://pesenta.bg/assets/img/logo-mail-v1.png" width="230" height="44" alt="pesenta.bg" ' +
-        'style="display:block;width:230px;height:44px;border:0;' + PISMO_F + 'font-size:22px;font-weight:bold;color:#F4F2FF;"></a>' +
-        '<p style="margin:10px 0 0 0;' + PISMO_F + 'font-size:11px;line-height:1.4;color:#8F8AB0;letter-spacing:0.18em;text-transform:uppercase;">' +
-        (lang === "en" ? "A song made for you" : imaPrevod(lang) ? tekstove(lang).podzaglavie : "Песен по поръчка") + "</p>" +
-      "</td></tr>" +
-      '<tr><td bgcolor="#D2577F" height="3" style="background-color:#D2577F;height:3px;font-size:0;line-height:0;">&nbsp;</td></tr>' +
-      td('<p style="margin:0 0 14px 0;' + PISMO_F + 'font-size:20px;line-height:1.3;font-weight:bold;color:#F4F2FF;">' + obrashtenie + "</p>" +
-         redove.join(""), "32px 32px 6px 32px") +
-      pismoPodpis(lang) +
-    "</table></td></tr></table></body></html>", lang);
-}
-/* Подписът е същият като в писмото за готова песен (imeyl-stelche.html), 18.11.2026.
-   Връща цял ред <tr> за тъмната таблица 600 px — ползват го brandPismo и ваучерът. */
-export function pismoPodpis(lang) {
-  return '<tr><td bgcolor="#12101F" style="background-color:#12101F;padding:20px 32px 30px 32px;">' +
-    '<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">' +
-    '<tr><td bgcolor="#2A2640" height="1" style="background-color:#2A2640;height:1px;font-size:0;line-height:0;">&nbsp;</td></tr>' +
-    '<tr><td bgcolor="#12101F" style="background-color:#12101F;padding-top:24px;">' +
-    '<p style="margin:0 0 14px 0;' + PISMO_F + 'font-size:15px;line-height:1.6;color:#D9D5EE;">' + (lang === "en" ? "Best," : imaPrevod(lang) ? tekstove(lang).pozdrav : "Поздрави,") + "</p>" +
-    '<p style="margin:0 0 3px 0;' + PISMO_F + 'font-size:19px;line-height:1.25;color:#F4F2FF;font-weight:bold;">' + (lang === "en" ? "Miro" : imaPrevod(lang) ? tekstove(lang).podpis : "Миро") + "</p>" +
-    '<a href="https://pesenta.bg" style="text-decoration:none;"><img src="https://pesenta.bg/assets/img/logo-mail-v1-podpis.png" width="150" height="29" alt="pesenta.bg" ' +
-    'style="display:block;width:150px;height:29px;border:0;outline:none;text-decoration:none;margin:4px 0 14px 0;' + PISMO_F + 'font-size:12px;color:#8F8AB0;"></a>' +
-    '<p style="margin:0;' + PISMO_F + 'font-size:14px;line-height:1.85;color:#A9A4C9;">' +
-    '<a href="tel:+359899456326" style="color:#D2577F;text-decoration:none;font-weight:bold;">+359 899 456 326</a><br>' +
-    '<a href="mailto:sales@pesenta.bg" style="color:#A9A4C9;text-decoration:none;">sales@pesenta.bg</a>&nbsp;&middot;&nbsp;' +
-    '<a href="https://pesenta.bg" style="color:#A9A4C9;text-decoration:none;">pesenta.bg</a></p>' +
-    "</td></tr></table></td></tr>";
+/* Документът за продажба и върнатата сума: същият вид като всички писма (pismo-toplo.js, 22.12.2026).
+   Заглавието е темата без подателя в края. */
+export function brandPismo(tema, obrashtenie, redove, lang, predi) {
+  return toploPismo({
+    lang: lang || "bg", subject: tema, predi,
+    nadzaglavie: lang === "en" ? "A song made for you" : imaPrevod(lang) ? tekstove(lang).podzaglavie : "Песен по поръчка",
+    zaglavie: xmlEscape(tema.replace(/\s*[—–-]\s*(Песента|Pesenta)\s*$/, "")).replace(/((?:PSN|VCH)-[\d-]+|\d{10})/, '<span style="white-space:nowrap;">$1</span>'),
+    redove: [toploAbzac(obrashtenie), ...redove]
+  });
 }
 
 /* Видът на двете напомняния (22.12.2026, Мирослав: „Направи и двете напомняния в златния вид“): като
@@ -848,7 +811,7 @@ export async function sendRefundEmail(env, sale, amountC, natrupanoC) {
 
   const subject = L ? L.vrTema(sale.order_no, full) : (full ? "Върнахме плащането" : "Върнахме част от плащането") +
              " по поръчка " + sale.order_no + " — Песента";
-  const A = pismoAbzac;
+  const A = toploAbzac;
   const body = {
     sender: { name: L ? L.podatel : (env.MAIL_SENDER_NAME || "Песента"), email: env.MAIL_SENDER },
     to: [{ email: sale.customer_email, name: sale.customer_name || undefined }],
@@ -856,7 +819,7 @@ export async function sendRefundEmail(env, sale, amountC, natrupanoC) {
     /* Брандираният шаблон с подписа от писмото за готова песен (18.11.2026). */
     htmlContent: L ? brandPismo(subject, L.zdravey(sale.customer_name ? xmlEscape(sale.customer_name) : ""), [
       A(L.vr1(xmlEscape(sale.order_no), full)), A(L.vr2(sum, padDoc(sale.doc_n))), A(L.vr3), (full ? A(L.vr4) : "")
-    ], klient) : brandPismo(subject, "Здравей" + (sale.customer_name ? ", " + xmlEscape(sale.customer_name) : "") + ",", [
+    ], klient, L.vr3) : brandPismo(subject, "Здравей" + (sale.customer_name ? ", " + xmlEscape(sale.customer_name) : "") + ",", [
       A(full
         ? "Плащането по поръчка <strong>" + xmlEscape(sale.order_no) + "</strong> е върнато изцяло."
         : "Част от плащането по поръчка <strong>" + xmlEscape(sale.order_no) + "</strong> е върната."),
@@ -866,8 +829,9 @@ export async function sendRefundEmail(env, sale, amountC, natrupanoC) {
         "Банката обикновено я отразява до няколко работни дни — при някои издатели отнема " +
         "малко повече, затова не се притеснявай, ако не се появи веднага."),
       (full ? A("Ако връщането е по недоразумение или искаме да опитаме пак — просто отговори на това писмо.") : "")
-    ])
+    ], "bg", "Върнатата сума е " + sum + ". Банката я отразява до няколко работни дни.")
   };
+  body.textContent = tekstOt(body.htmlContent);
 
   try {
     const res = await fetch("https://api.brevo.com/v3/smtp/email", {
@@ -1297,7 +1261,7 @@ export function ezikNaKlienta(vidBrif, darzhava) {
    Чужд клиент: на английски, без картичката (тя е на български). Самият документ
    остава български — той е по Наредба Н-18. Чиста функция, за проверката в tools/. */
 export function beleshkaPismo(sale, url, kart) {
-  const A = pismoAbzac;
+  const A = toploAbzac;
   const doc = padDoc(sale.doc_n);
   const nomer = xmlEscape(sale.order_no);
   const ime = sale.customer_name ? xmlEscape(sale.customer_name) : "";
@@ -1305,26 +1269,26 @@ export function beleshkaPismo(sale, url, kart) {
     const subject = "Sales receipt " + doc + " — Pesenta";
     return { subject, html: brandPismo(subject, "Hi" + (ime ? " " + ime : "") + ",", [
       A("We've received your payment. Here is the sales receipt <strong>" + doc + "</strong> for order <strong>" + nomer + "</strong>:"),
-      pismoButon(url, "Open the receipt"),
-      A("The receipt is a Bulgarian fiscal document, so it is in Bulgarian.", "font-size:13px;color:#A9A4C9;"),
+      toploButon(url, "Open the receipt"),
+      toploMalko("The receipt is a Bulgarian fiscal document, so it is in Bulgarian."),
       A("Your song will arrive at this email within 24 hours, together with the lyrics.")
-    ], "en") };
+    ], "en", "Your song will arrive within 24 hours, together with the lyrics.") };
   }
   if (imaPrevod(sale.ezik)) {
     const L = tekstove(sale.ezik), subject = L.dokTema(doc);
     return { subject, html: brandPismo(subject, L.zdravey(ime), [
-      A(L.dok1(doc, nomer)), pismoButon(url, L.dokButon), A(L.dok2, "font-size:13px;color:#A9A4C9;"), A(L.dok3)
-    ], sale.ezik) };
+      A(L.dok1(doc, nomer)), toploButon(url, L.dokButon), toploMalko(L.dok2), A(L.dok3)
+    ], sale.ezik, L.dok3) };
   }
   const subject = "Документ за продажба " + doc + " — Песента";
   return { subject, html: brandPismo(subject, "Здравей" + (ime ? ", " + ime : "") + ",", [
     A("Плащането е получено. Ето документа за продажбата <strong>" + doc + "</strong> по поръчка <strong>" + nomer + "</strong>:"),
-    pismoButon(url, "Отвори документа"),
+    toploButon(url, "Отвори документа"),
     A("Песента пристига до 24 часа на този имейл, заедно с текста."),
-    (kart ? A('Подаръкът е за днес? <a href="' + xmlEscape(kart) + '" style="color:#FFA14D;">Ето картичката</a> — за печат на А6 или ' +
+    (kart ? A('Подаръкът е за днес? ' + toploVrazka(kart, "Ето картичката") + ' — за печат на А6 или ' +
               'направо на телефона: „Песента ти пътува. Утре е при теб.“, с името на човека и QR код, ' +
               'който води към песента, щом е готова.') : "")
-  ]) };
+  ], "bg", "Песента пристига до 24 часа на този имейл, заедно с текста.") };
 }
 
 async function sendBeleshkaEmail(env, sale) {
@@ -1340,7 +1304,8 @@ async function sendBeleshkaEmail(env, sale) {
     sender: { name: sale.ezik && sale.ezik !== "bg" ? "Pesenta" : (env.MAIL_SENDER_NAME || "Песента"), email: env.MAIL_SENDER },
     to: [{ email: sale.customer_email, name: sale.customer_name || undefined }],
     subject: m.subject,
-    htmlContent: m.html
+    htmlContent: m.html,
+    textContent: tekstOt(m.html)
   };
 
   try {
@@ -1661,6 +1626,7 @@ export async function pratiVaucherPismo(env, ref) {
 }
 
 async function brevo(env, body) {
+  if (body.htmlContent && !body.textContent) body = Object.assign({}, body, { textContent: tekstOt(body.htmlContent) });
   try {
     const res = await fetch("https://api.brevo.com/v3/smtp/email", {
       method: "POST",
@@ -1707,36 +1673,23 @@ async function sendVaucherEmail(env, sale, v) {
 /* По образеца на писмото при доставка: тъмно, таблици, лого-картинка. Без
    „Песента пристига до 24 часа“ и без картичката — песента още не е поръчана. */
 export function vaucherPismoHtml(sale, v, belUrl, sPdf) {
-  const F = "font-family:'Segoe UI','Helvetica Neue',Arial,sans-serif;";
-  const td = (vatre, pad) => '<tr><td bgcolor="#12101F" style="background-color:#12101F;padding:' + pad + ';">' + vatre + "</td></tr>";
-  const p = (t, st) => '<p style="margin:0 0 14px 0;' + F + 'font-size:15px;line-height:1.62;color:#D9D5EE;' + (st || "") + '">' + t + "</p>";
-  return '<!DOCTYPE html><html lang="bg"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">' +
-    '<meta name="color-scheme" content="dark light"><title>Ваучер за песен</title></head>' +
-    '<body style="margin:0;padding:0;background-color:#0B0A1A;" bgcolor="#0B0A1A">' +
-    '<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" bgcolor="#0B0A1A" style="background-color:#0B0A1A;">' +
-    '<tr><td align="center" bgcolor="#0B0A1A" style="background-color:#0B0A1A;padding:28px 12px;">' +
-    '<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="600" bgcolor="#12101F" style="width:600px;max-width:600px;background-color:#12101F;">' +
-      '<tr><td bgcolor="#0B0A1A" style="background-color:#0B0A1A;padding:26px 32px 22px 32px;">' +
-        '<a href="https://pesenta.bg" style="text-decoration:none;"><img src="https://pesenta.bg/assets/img/logo-mail-v1.png" width="230" height="44" alt="pesenta.bg" ' +
-        'style="display:block;width:230px;height:44px;border:0;' + F + 'font-size:22px;font-weight:bold;color:#F4F2FF;"></a>' +
-      "</td></tr>" +
-      '<tr><td bgcolor="#D2577F" height="3" style="background-color:#D2577F;height:3px;font-size:0;line-height:0;">&nbsp;</td></tr>' +
-      td('<p style="margin:0 0 14px 0;' + F + 'font-size:20px;line-height:1.3;font-weight:bold;color:#F4F2FF;">Здравей' +
-           (sale.customer_name ? ", " + esc(sale.customer_name) : "") + ",</p>" +
-         p("Плащането е получено и ваучерът е готов. " + (sPdf
-           ? "Прикачен е и като PDF — за печат или за препращане."
-           : "Ако искаш да го препратиш, просто препрати това писмо.")), "32px 32px 10px 32px") +
-      vaucherBlokHtml(v) +
-      td('<p style="margin:0 0 8px 0;' + F + 'font-size:14px;font-weight:bold;color:#F4F2FF;">Документ за продажбата</p>' +
-         p("Документ <strong>" + esc(padDoc(sale.doc_n)) + "</strong> по поръчка <strong>" + esc(sale.order_no) + "</strong>: " +
-           '<a href="' + esc(belUrl) + '" style="color:#FFA14D;">Отвори документа</a>', "font-size:14px;"),
-         "22px 32px 8px 32px") +
+  return toploPismo({
+    lang: "bg", subject: "Ваучер за песен", nadzaglavie: "Подарък: песен по поръчка",
+    predi: sPdf ? "Кодът и бутонът са вътре, ваучерът е прикачен и като PDF." : "Кодът и бутонът са вътре.",
+    zaglavie: v.za_kogo ? "Ваучерът за песен за " + esc(v.za_kogo) + " е готов" : "Ваучерът за песен е готов",
+    redove: [
+      toploAbzac("Здравей" + (sale.customer_name ? ", " + esc(sale.customer_name) : "") + ","),
+      toploAbzac("Плащането е получено и ваучерът е готов. " + (sPdf
+        ? "Прикачен е и като PDF — за печат или за препращане."
+        : "Ако искаш да го препратиш, просто препрати това писмо.")),
+      vaucherBlokHtml(v),
+      toploAbzac("Документ за продажбата <strong>" + esc(padDoc(sale.doc_n)) + "</strong> по поръчка <strong>" + esc(sale.order_no) + "</strong>: " +
+        toploVrazka(belUrl, "Отвори документа")),
       /* чл. 52а ЗЗП (03.11.2026): пътят към отказа стои и в писмото, не само на сайта. */
-      td(p("Можеш да се откажеш от ваучера в 14 дни от покупката, докато кодът не е използван: " +
-           '<a href="https://pesenta.bg/otkaz.html?kod=' + encodeURIComponent(v.kod || "") + '" style="color:#A9A4C9;">откажете се от договора тук</a>.', "font-size:13px;color:#A9A4C9;"),
-         "4px 32px 0 32px") +
-      pismoPodpis("bg") +
-    "</table></td></tr></table></body></html>";
+      toploMalko("Можеш да се откажеш от ваучера в 14 дни от покупката, докато кодът не е използван: " +
+        toploVrazka("https://pesenta.bg/otkaz.html?kod=" + encodeURIComponent(v.kod || ""), "откажете се от договора тук") + ".")
+    ]
+  });
 }
 
 /* POST /vaucher/izpolzvai — осребряване. UPDATE … WHERE status = 'aktiven' е

@@ -54,8 +54,8 @@ export function malakPleyar({ url, zaglavie, pripev, dalzh, pusni }) {
 export function kodKupon({ kod, pct, belezhka }) {
   const c = { ramka: ZLATO, fon: "#1A1830", kod: "#FFFFFF", pct: ZLATO, t: TEKST };
   return '<table ' + TBL + ' width="100%" style="margin:0 0 18px 0;"><tr><td align="center" bgcolor="' + c.fon + '" style="background-color:' + c.fon + ";border:2px dashed " + c.ramka + ';border-radius:12px;padding:14px 12px;">' +
-    '<p style="margin:0;white-space:nowrap;' + F + 'line-height:1.2;"><span style="font-size:24px;font-weight:800;letter-spacing:0.1em;color:' + c.kod + ';">' + esc(kod) + "</span>" +
-    '<span style="font-size:16px;font-weight:700;color:' + c.pct + ';">&nbsp;&nbsp;−' + Number(pct) + "&nbsp;%</span></p>" +
+    '<p style="margin:0;white-space:nowrap;' + F + 'line-height:1.2;"><span style="font-size:' + (String(kod).length > 12 ? 18 : 24) + 'px;font-weight:800;letter-spacing:0.1em;color:' + c.kod + ';">' + esc(kod) + "</span>" +
+    (pct ? '<span style="font-size:16px;font-weight:700;color:' + c.pct + ';">&nbsp;&nbsp;−' + Number(pct) + "&nbsp;%</span>" : "") + "</p>" +
     (belezhka ? '<p style="margin:6px 0 0 0;' + F + "font-size:14px;line-height:1.5;color:" + c.t + ';">' + belezhka + "</p>" : "") + "</td></tr></table>";
 }
 /* „pesenta.bg“ в текста като наша връзка: без нея Gmail слага своя, синя, и на тъмното не се чете. */

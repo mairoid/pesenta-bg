@@ -21,7 +21,7 @@ export const B = (t) => '<b style="color:#F4F2FF;">' + t + "</b>";
 const TBL = 'role="presentation" cellpadding="0" cellspacing="0" border="0"', F = "font-family:'Segoe UI',Arial,sans-serif;";
 
 export const kolazh = (url, src, alt) => {
-  const img = '<img src="' + esc(src) + '" width="510" alt="' + esc(alt) + '" style="display:block;width:100%;max-width:510px;height:auto;border:0;border-radius:14px;">';
+  const img = '<img src="' + esc(src) + '" width="510" alt="' + esc(alt) + '" style="display:block;font-size:15px;color:#F4F2FF;width:100%;max-width:510px;height:auto;border:0;border-radius:14px;">';
   return '<table ' + TBL + ' width="100%" style="margin:6px 0 22px 0;"><tr><td>' + '<a href="' + url + '" style="text-decoration:none;">' + img + "</a>" + "</td></tr></table>";
 };
 
