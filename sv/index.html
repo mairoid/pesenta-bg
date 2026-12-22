@@ -74,6 +74,11 @@
     .ez-forma .btn + .btn { margin-top: var(--sp-3); }
     .ez-forma .hint { color: var(--muted); font-size: var(--fs-sm); margin: var(--sp-3) 0 0; }
     .hero-grid.ez { align-items: start; }
+    .ez-forma.nachalo { margin: 0; }
+    .ez-forma .nachalo-zag { margin: 0 0 var(--sp-1); }
+    .ez-forma .nachalo-plochki { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: none; }
+    .ez-forma .nachalo-plochka { min-height: 88px; font-size: var(--fs-sm); padding: 10px 4px; hyphens: auto; }
+    .nachalo-cena { margin: var(--sp-5) 0 0; text-align: center; }
     .ez-kraj { text-align: center; }
     .ez-povodi { display: flex; flex-wrap: wrap; gap: var(--sp-3); justify-content: center; margin: var(--sp-5) 0 0; }
     .ez-tekst { max-width: 760px; }
@@ -282,38 +287,23 @@
           </div>
         </div>
       </div>
-      <div class="ez-forma" id="order">
-        <form id="forma-ezik" novalidate>
-          <h2>Berätta om låten</h2>
-          <div class="field">
-            <label for="f-razkaz">Din berättelse * <span class="hint">Vem är personen, vad firar ni, vilka vanor, favorituttryck och roliga stunder finns det? Ju fler detaljer, desto mer personlig blir låten.</span></label>
-            <textarea id="f-razkaz" rows="6" maxlength="7500" aria-describedby="f-err" placeholder="Till exempel: Pappa Lasse fyller 60. Han grillar i alla väder, klipper gräset klockan sju på lördagsmorgonen och lagar allt med silvertejp …" required></textarea>
-          </div>
-          <div class="field-row">
-            <div class="field"><label for="f-za">Vem är låten till <span class="hint">Namnet så som det ska sjungas</span></label><input type="text" id="f-za" maxlength="120" placeholder="Lasse" autocomplete="off"></div>
-            <div class="field"><label for="f-data">Datum för firandet <span class="hint">Frivilligt</span></label><input type="date" id="f-data"></div>
-          </div>
-          <div class="field-row">
-            <div class="field"><label for="f-povod">Tillfälle</label><select id="f-povod"><option value="">Välj …</option><option value="Рожден ден">Födelsedag</option><option value="Юбилей">Jämn födelsedag / jubileum</option><option value="Сватба">Bröllop</option><option value="Годишнина">Årsdag / bröllopsdag</option><option value="Кръщене">Dop</option><option value="За мама">Till mamma</option><option value="За татко">Till pappa</option><option value="Друг повод">Annat tillfälle</option></select></div>
-            <div class="field"><label for="f-stil">Musikstil</label><select id="f-stil"><option value="">Välj åt mig</option><option value="Поп">Svensk pop</option><option value="Шведски шлагер">Schlager / Mello</option><option value="Рок">Rock</option><option value="Балада">Ballad</option><option value="Шведска „виса“ (тиха песен с акустична китара)">Visa med akustisk gitarr</option><option value="Шведски дансбанд (танцувална музика с акордеон, саксофон и китара)">Dansband</option><option value="Рап / Хип-хоп">Rap / hiphop</option><option value="Денс / Диско (танцувална поп музика)">Dance / disco</option><option value="Шведски епадънк (младежка парти музика с тежък бас)">Epadunk</option><option value="Детска песен">Barnvisa</option></select></div>
-          </div>
-          <div class="field"><label for="f-email">E-postadress som vi skickar låten till *</label><input type="email" id="f-email" autocomplete="email" inputmode="email" maxlength="200" aria-describedby="f-err" placeholder="you@example.com" required></div>
-          <div class="field"><label for="f-ime">Ditt namn <span class="hint">Frivilligt</span></label><input type="text" id="f-ime" autocomplete="given-name" maxlength="80"></div>
-          <label class="consent"><input type="checkbox" id="f-saglasie" aria-describedby="f-err"><span>Jag har läst <a href="../en/terms.html" target="_blank" rel="noopener" style="color:var(--orange);text-decoration:underline;">villkoren</a> och <a href="../en/privacy.html" target="_blank" rel="noopener" style="color:var(--orange);text-decoration:underline;">integritetspolicyn</a> (på engelska) och godkänner att mina uppgifter används för att göra låten. Jag begär att ni börjar arbeta direkt efter betalningen och är medveten om att jag därmed <strong>förlorar min ångerrätt på 14 dagar</strong> (artikel 16 m i direktiv 2011/83/EU): låten görs personligen för mig.</span></label>
-          <div class="form-error" id="f-err" role="alert"></div>
-          <button type="submit" class="btn btn-primary btn-lg" id="f-plati">Till betalningen · 19,90 €</button>
-          <button type="button" class="btn btn-ghost btn-lg" id="f-otkas">Lyssna på ett gratis smakprov först</button>
-          <p class="hint">Du betalar på Stripes säkra sida. Smakprovet är refrängen i din låt, upp till 30 sekunder, ett per adress, och det kostar ingenting. Behöver du en faktura till ett företag? Skriv till oss före betalningen på <a href="mailto:sales@pesenta.bg" style="color:var(--orange);text-decoration:underline;">sales@pesenta.bg</a>.</p>
-          <p class="hint">När du ber om smakprovet godkänner du att vi använder din berättelse och din e-postadress för att göra det och för att skriva till dig om beställningen (<a href="../en/privacy.html" target="_blank" rel="noopener" style="color:var(--orange);text-decoration:underline;">integritetspolicy, på engelska</a>).</p>
-        </form>
-        <div id="f-gotovo" tabindex="-1" hidden>
-          <h2>Vi har fått din berättelse 🎶</h2>
-          <p>Smakprovet av refrängen skickar vi till <strong id="f-gotovo-email"></strong>. Om det inte kommer något mejl, titta gärna i skräpposten också.</p>
-          <p>Vill du inte vänta på smakprovet? Betala nu, så har du hela låten inom 24 timmar.</p>
-          <a class="btn btn-primary btn-lg" id="f-gotovo-kasa" href="#order">Till betalningen · 19,90 €</a>
-          <p class="hint">Genom att betala begär du att vi börjar direkt och förlorar din ångerrätt på 14 dagar (<a href="../en/terms.html" target="_blank" rel="noopener" style="color:var(--orange);text-decoration:underline;">villkor, på engelska</a>).</p>
+      <div class="ez-forma nachalo" id="order">
+        <h2 class="nachalo-zag" id="nachalo-zag">Vem är låten till?</h2>
+        <p class="nachalo-pod">Välj en så går vi vidare.</p>
+        <svg class="ikona-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs><linearGradient id="ikona-grad" gradientUnits="userSpaceOnUse" x1="4" y1="3" x2="20" y2="21"><stop offset="0" stop-color="#ff4d8d"/><stop offset="1" stop-color="#ffa14d"/></linearGradient></defs></svg>
+        <div class="nachalo-plochki" role="group" aria-labelledby="nachalo-zag">
+          <a class="nachalo-plochka" href="order.html?za=polovinka"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="g" d="M12 20.6c-.3 0-.56-.1-.78-.3C7.4 17 3.6 13.9 3.6 10.1 3.6 7.5 5.6 5.4 8.1 5.4c1.55 0 2.95.78 3.9 2.05.95-1.27 2.35-2.05 3.9-2.05 2.5 0 4.5 2.1 4.5 4.7 0 3.8-3.8 6.9-7.62 10.2-.22.2-.48.3-.78.3z"/><path class="h" d="M7.9 8.3c-1 .15-1.75.95-1.8 2"/></svg><span>Partner</span></a>
+          <a class="nachalo-plochka" href="order.html?za=roditel"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="g" d="M5.6 10.7 12 5.3l6.4 5.4v7.8a1.5 1.5 0 0 1-1.5 1.5H7.1a1.5 1.5 0 0 1-1.5-1.5z"/><path class="t" d="M3.2 11.1 12 3.6l8.8 7.5"/><path class="w" d="M12 17.3c-.13 0-.26-.04-.36-.13-1.45-1.2-2.8-2.27-2.8-3.72a1.7 1.7 0 0 1 3.16-.9 1.7 1.7 0 0 1 3.16.9c0 1.45-1.35 2.52-2.8 3.72-.1.09-.23.13-.36.13z"/></svg><span>Mamma / pappa</span></a>
+          <a class="nachalo-plochka" href="order.html?za=priyatel"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="t" cx="16.9" cy="8.6" r="2.7"/><path class="t" d="M17.3 14c2.3.25 3.9 2.1 4.1 4.7"/><circle class="g" cx="9" cy="8" r="3.5"/><path class="g" d="M2.8 19.2c.25-3.5 2.9-5.9 6.2-5.9s5.95 2.4 6.2 5.9c.03.45-.32.8-.75.8H3.55c-.43 0-.78-.35-.75-.8z"/></svg><span>Vän</span></a>
+          <a class="nachalo-plochka" href="order.html?za=brat"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="t" cx="16.6" cy="13.2" r="4.9"/><path class="t" d="M15 14.6c.45.7 1.05 1.05 1.75 1.05s1.3-.35 1.75-1.05"/><circle class="w" cx="15" cy="12" r=".8"/><circle class="w" cx="18.5" cy="12" r=".8"/><circle class="g" cx="7.7" cy="10.8" r="5.5"/><path class="d" d="M5.7 12.3c.5.85 1.2 1.25 2 1.25s1.5-.4 2-1.25"/><circle class="df" cx="5.9" cy="9.5" r=".9"/><circle class="df" cx="9.5" cy="9.5" r=".9"/></svg><span>Syskon</span></a>
+          <a class="nachalo-plochka" href="order.html?za=baba"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="t" d="M4.3 11.5 5.5 7.1c.2-.7.8-1.15 1.5-1.15M19.7 11.5l-1.2-4.4c-.2-.7-.8-1.15-1.5-1.15"/><circle class="g" cx="6.9" cy="14.8" r="3.9"/><circle class="g" cx="17.1" cy="14.8" r="3.9"/><path class="t" d="M10.7 14.1c.75-.8 1.85-.8 2.6 0"/><path class="h" d="M5 13.4c.3-.7.9-1.15 1.6-1.25M15.2 13.4c.3-.7.9-1.15 1.6-1.25"/></svg><span>Mormor / farfar</span></a>
+          <a class="nachalo-plochka" href="order.html?za=dete"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="g" d="M12 2.8c3.3 0 6 2.6 6 5.9 0 3.5-2.8 6.5-6 6.5s-6-3-6-6.5c0-3.3 2.7-5.9 6-5.9z"/><path class="h" d="M9.2 6.3c-.75.65-1.15 1.5-1.2 2.5"/><path class="t" d="M11 15.3h2l-1 1.5z"/><path class="t" d="M12 16.8c-1.6 1.5 1.6 2.7 0 4.4"/></svg><span>Son / dotter</span></a>
+          <a class="nachalo-plochka" href="order.html?za=kolega"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="t" d="M9 7.5V6.2c0-.94.76-1.7 1.7-1.7h2.6c.94 0 1.7.76 1.7 1.7v1.3"/><path class="t" d="M3.3 12.6v-2.5a2.6 2.6 0 0 1 2.6-2.6h12.2a2.6 2.6 0 0 1 2.6 2.6v2.5"/><path class="g" d="M2.5 12.6h19v4.5a2.9 2.9 0 0 1-2.9 2.9H5.4a2.9 2.9 0 0 1-2.9-2.9z"/><rect class="w" x="10.4" y="11.1" width="3.2" height="3.4" rx="1"/></svg><span>Kollega</span></a>
+          <a class="nachalo-plochka" href="order.html?za=men"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="g" cx="11" cy="8.2" r="3.7"/><path class="g" d="M4 19.6c.3-3.7 3.2-6.2 7-6.2s6.7 2.5 7 6.2c.03.22-.15.4-.37.4H4.37c-.22 0-.4-.18-.37-.4z"/><path class="t" d="M19.3 2.8l.55 1.65 1.65.55-1.65.55-.55 1.65-.55-1.65L17.1 5l1.65-.55z"/></svg><span>Mig själv</span></a>
+          <a class="nachalo-plochka" href="order.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="g" cx="5.3" cy="12" r="2.2"/><circle class="g" cx="12" cy="12" r="2.2"/><circle class="g" cx="18.7" cy="12" r="2.2"/></svg><span>Någon annan</span></a>
         </div>
-        <script type="application/json" id="forma-tekst">{"razkaz":"Skriv ett par meningar: vem är låten till och vad firar ni?","email":"Kontrollera e-postadressen: det är dit vi skickar låten.","saglasie":"Godkänn villkoren för att gå vidare till betalningen.","mrezha":"Berättelsen kunde inte skickas. Din text finns kvar i formuläret. Försök gärna igen eller skriv till sales@pesenta.bg.","otvaryam":"Öppnar betalningen …","prashtam":"Skickar …"}</script>
+        <p class="nachalo-cena"><b>19,90 €</b> · klar inom 24 timmar efter betalning eller pengarna tillbaka</p>
+        <p class="hint">Du betalar på Stripes säkra sida. Smakprovet är refrängen i din låt, upp till 30 sekunder, ett per adress, och det kostar ingenting. Behöver du en faktura till ett företag? Skriv till oss före betalningen på <a href="mailto:sales@pesenta.bg" style="color:var(--orange);text-decoration:underline;">sales@pesenta.bg</a>.</p>
       </div>
     </div>
   </section>
@@ -395,7 +385,8 @@
   <section class="section">
     <div class="container ez-kraj reveal">
       <h2>En låt för varje tillfälle</h2>
-      <p class="ez-povodi"><a class="btn btn-ghost" href="personlig-fodelsedagssang.html">Födelsedagssång</a></p>
+      <p class="ez-povodi"><a class="btn btn-ghost" href="personlig-fodelsedagssang.html">Födelsedagssång</a>
+      <a class="btn btn-ghost" href="lat-till-alla-hjartans-dag.html">Låt till alla hjärtans dag</a></p>
     </div>
   </section>
 
@@ -438,6 +429,5 @@
 </footer>
 
 <script src="../assets/js/main.js" defer></script>
-<script src="../assets/js/forma-ezik.js" defer></script>
 </body>
 </html>

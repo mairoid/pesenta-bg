@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="el">
+<!-- Прави се от tools/ezici/forma.mjs (en/order.html + tools/ezici/forma/el.mjs) — промените се правят там. -->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#0b0a1a">
+  <meta name="application-name" content="Pesenta">
+  <meta name="apple-mobile-web-app-title" content="Pesenta">
+  <title>Παραγγελία τραγουδιού | Pesenta</title>
+  <meta name="description" content="Λίγες σύντομες ερωτήσεις και το τραγούδι σας παραγγέλθηκε: 19,90 €, έτοιμο σε 24 ώρες από την πληρωμή ή επιστροφή χρημάτων.">
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://pesenta.bg/el/">
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+
+  <link rel="stylesheet" href="../assets/css/fonts.css">
+  <link rel="stylesheet" href="../assets/css/forma.css">
+  <style>
+    :root { --font-display: system-ui, "Segoe UI", Roboto, sans-serif; --font-body: system-ui, "Segoe UI", Roboto, sans-serif; }
+    h1, h2, h3 { font-weight: 800; line-height: 1.2; letter-spacing: -0.01em; }
+  </style>
+
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon='{"token": "902a1340b733442da0ef0ebfe90903dc"}'></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Στο περιεχόμενο</a>
+
+<header class="glava">
+  <a href="./" aria-label="Pesenta – αρχική"><img src="../assets/img/logo-en.svg" alt="Pesenta" width="190" height="44"></a>
+  <a class="pr" href="./#primer">Ακούστε ένα δείγμα</a>
+</header>
+
+<main id="main" class="app golyam" data-stapka="1">
+
+  <div class="top">
+    <a class="back" id="zatvori" href="./" aria-label="Αρχική σελίδα" data-i="x"></a>
+    <button type="button" class="back" id="btn-back" aria-label="Πίσω" data-i="left"></button>
+    <div class="prog wizard-progress" role="progressbar" aria-label="Πρόοδος" aria-valuemin="1" aria-valuemax="9" aria-valuenow="1"><i id="prog"></i></div>
+    <span class="broi" id="stapka-broi" aria-live="polite">1 από 9</span>
+  </div>
+
+  <div class="hero" aria-hidden="true">
+    <div class="plocha" id="plocha"><div class="disk"></div><div class="kor" id="kor"></div></div>
+    <div class="nadpis"><b id="h-zag">Το τραγούδι σας</b><span id="h-pod">Παίρνει μορφή με κάθε απάντηση</span></div>
+    <ul class="hero-dop">
+      <li>Έτοιμο σε 24 ώρες από την πληρωμή, αλλιώς επιστροφή χρημάτων</li>
+      <li>Μία διόρθωση δωρεάν</li>
+      <li>Δώρο ένα κολάζ φωτογραφιών με το τραγούδι</li>
+    </ul>
+  </div>
+
+    <form id="order-form" novalidate data-napravo-kasa>
+    <div class="sreda" id="sreda">
+
+            <section class="wizard-step current" data-step="1">
+        <h1 class="step-title" tabindex="-1" id="relation-etiket">Για ποιον είναι το τραγούδι;</h1>
+        <p class="pod">Πατήστε ένα και συνεχίζουμε.</p>
+        <div class="chips plochki chetiri" id="relation-chips" data-single data-auto aria-labelledby="relation-etiket">
+          <button type="button" class="chip tile" data-i="heart" data-value="Половинка / Партньор"><span class="lb">Το ταίρι μου</span></button>
+          <button type="button" class="chip tile" data-i="home" data-value="Майка / Баща"><span class="lb">Μαμά / μπαμπάς</span></button>
+          <button type="button" class="chip tile" data-i="friends" data-value="Приятел / Приятелка"><span class="lb">Φίλος / φίλη</span></button>
+          <button type="button" class="chip tile" data-i="link" data-value="Брат / Сестра"><span class="lb">Αδελφός / αδελφή</span></button>
+          <button type="button" class="chip tile" data-i="glasses" data-value="Баба / Дядо"><span class="lb">Παππούς / γιαγιά</span></button>
+          <button type="button" class="chip tile" data-i="balloon" data-value="Син / Дъщеря"><span class="lb">Γιος / κόρη</span></button>
+          <button type="button" class="chip tile" data-i="case" data-value="Колега"><span class="lb">Συνάδελφος</span></button>
+          <button type="button" class="chip tile" data-i="me" data-value="Песента е за мен"><span class="lb">Για μένα</span></button>
+          <button type="button" class="chip tile" data-i="tie" data-value="Шеф"><span class="lb">Αφεντικό</span></button>
+          <button type="button" class="chip tile" data-i="cross" data-value="Кръстник / Кръстница"><span class="lb">Νονός / νονά</span></button>
+          <button type="button" class="chip tile" data-i="book" data-value="Учител"><span class="lb">Δάσκαλος / δασκάλα</span></button>
+                    <button type="button" class="chip tile ryadak" data-value="Кумове"><span class="lb">Κουμπάρος / κουμπάρα</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Ловец"><span class="lb">Κυνηγός</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Треньор"><span class="lb">Προπονητής</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Друго"><span class="lb">Κάποιος άλλος</span></button>
+          <button type="button" class="tile oshte" data-i="dots" data-za="relation-chips" data-zag="Για ποιον είναι;" data-nadpis="Κάποιος άλλος"><span class="lb">Κάποιος άλλος</span></button>
+        </div>
+        <select id="relation" name="relation" hidden aria-hidden="true" tabindex="-1">
+          <option value="">Избери…</option>
+          <option>Приятел / Приятелка</option>
+          <option>Брат / Сестра</option>
+          <option>Половинка / Партньор</option>
+          <option>Майка / Баща</option>
+          <option>Син / Дъщеря</option>
+          <option>Баба / Дядо</option>
+          <option>Кръстник / Кръстница</option>
+          <option>Треньор</option>
+          <option>Колега</option>
+          <option>Шеф</option>
+          <option>Учител</option>
+          <option>Кумове</option>
+          <option>Ловец</option>
+          <option>Песента е за мен</option>
+          <option>Друго</option>
+        </select>
+      </section>
+
+            <section class="wizard-step" data-step="2">
+        <h2 class="step-title" tabindex="-1" id="zagl-ime">Ποιο είναι το όνομα;</h2>
+        <p class="pod">Όνομα ή παρατσούκλι, όπως θέλετε να τραγουδηθεί.</p>
+        <input class="pole" type="text" id="recipient" name="recipient" autocomplete="off" enterkeyhint="next" placeholder="π.χ. Γιάννης, γιαγιά Ελένη" aria-labelledby="zagl-ime">
+      </section>
+
+            <section class="wizard-step" data-step="3">
+        <h2 class="step-title" tabindex="-1" id="povod-etiket">Ποια είναι η περίσταση;</h2>
+        <p class="pod">Πατήστε ένα και συνεχίζουμε.</p>
+        <div class="chips plochki chetiri" id="occasion-chips" data-single data-auto aria-labelledby="povod-etiket">
+          <button type="button" class="chip tile" data-i="cake" data-value="Рожден ден" data-en="Γενέθλια"><span class="lb">Γενέθλια</span></button>
+          <button type="button" class="chip tile" data-i="gift" data-value="Имен ден" data-en="Ονομαστική εορτή"><span class="lb">Ονομαστική εορτή</span></button>
+          <button type="button" class="chip tile" data-i="ring" data-value="Сватба" data-en="Γάμος"><span class="lb">Γάμος</span></button>
+          <button type="button" class="chip tile" data-i="hearts" data-value="Годишнина" data-en="Επέτειος"><span class="lb">Επέτειος</span></button>
+          <button type="button" class="chip tile" data-i="pram" data-value="Кръщене" data-en="Βάφτιση"><span class="lb">Βάφτιση</span></button>
+          <button type="button" class="chip tile" data-i="letter" data-value="Признание в любов" data-en="Ερωτική εξομολόγηση"><span class="lb">Ερωτική εξομολόγηση</span></button>
+          <button type="button" class="chip tile" data-i="cupid" data-value="Свети Валентин" data-en="Αγίου Βαλεντίνου"><span class="lb">Αγίου Βαλεντίνου</span></button>
+          <button type="button" class="chip tile" data-i="pram" data-value="Бебе" data-en="Γέννηση μωρού"><span class="lb">Γέννηση μωρού</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Коледа" data-en="Χριστούγεννα"><span class="lb">Χριστούγεννα</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Юбилей" data-en="Γενέθλια σταθμός"><span class="lb">Γενέθλια σταθμός</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Шега / Изненада" data-en="Έτσι, για πλάκα / έκπληξη"><span class="lb">Έτσι, για πλάκα</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Нова година" data-en="Πρωτοχρονιά"><span class="lb">Πρωτοχρονιά</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Дипломиране" data-en="Πτυχίο"><span class="lb">Πτυχίο</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Ергенско" data-en="Μπάτσελορ γαμπρού"><span class="lb">Μπάτσελορ γαμπρού</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Моминско" data-en="Μπάτσελορ νύφης"><span class="lb">Μπάτσελορ νύφης</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Пенсиониране" data-en="Σύνταξη"><span class="lb">Σύνταξη</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Годеж" data-en="Αρραβώνας"><span class="lb">Αρραβώνας</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Абитуриентски бал" data-en="Αποφοίτηση Λυκείου"><span class="lb">Αποφοίτηση Λυκείου</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Пълнолетие" data-en="18α γενέθλια"><span class="lb">18α γενέθλια</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Фирмено събитие" data-en="Εταιρική γιορτή"><span class="lb">Εταιρική γιορτή</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Нов дом" data-en="Νέο σπίτι"><span class="lb">Νέο σπίτι</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Друго" data-en="Άλλη περίσταση"><span class="lb">Άλλη περίσταση</span></button>
+          <button type="button" class="tile oshte" data-i="dots" data-za="occasion-chips" data-zag="Κι άλλες περιστάσεις" data-nadpis="Κι άλλες περιστάσεις"><span class="lb">Κι άλλες περιστάσεις</span></button>
+        </div>
+      </section>
+
+            <section class="wizard-step" data-step="4">
+        <h2 class="step-title" tabindex="-1" id="nastr-etiket">Τι διάθεση να έχει;</h2>
+        <p class="pod">Τι θέλετε να νιώσει όποιος το ακούει;</p>
+        <div class="chips plochki" id="mood-chips" data-single data-auto aria-labelledby="nastr-etiket">
+          <button type="button" class="chip tile" data-i="sun" data-value="Весело и енергично" data-kratko="Χαρούμενη" data-kg="linear-gradient(135deg,#ff4d8d,#ffa14d)"><span class="lb">Χαρούμενη</span></button>
+          <button type="button" class="chip tile" data-i="drop" data-value="Трогателно" data-kratko="Συγκινητική" data-kg="linear-gradient(135deg,#9d7bff,#ff8fb8)"><span class="lb">Συγκινητική</span></button>
+          <button type="button" class="chip tile" data-i="rose" data-value="Романтично" data-kratko="Ρομαντική" data-kg="linear-gradient(135deg,#ff5a6e,#ff9ec0)"><span class="lb">Ρομαντική</span></button>
+          <button type="button" class="chip tile" data-i="wink" data-value="Шеговито" data-kratko="Αστεία" data-kg="linear-gradient(135deg,#ffd24d,#ff944d)"><span class="lb">Αστεία</span></button>
+          <button type="button" class="chip tile" data-i="peak" data-value="Епично" data-kratko="Επική" data-kg="linear-gradient(135deg,#6b7bff,#5fd4e6)"><span class="lb">Επική</span></button>
+          <button type="button" class="chip tile" data-i="tape" data-value="Носталгично" data-kratko="Νοσταλγική" data-kg="linear-gradient(135deg,#ffc46b,#d98a5a)"><span class="lb">Νοσταλγική</span></button>
+        </div>
+      </section>
+
+                  <section class="wizard-step" data-step="5">
+        <h2 class="step-title" tabindex="-1" id="glas-etiket">Ποιος θα τραγουδήσει;</h2>
+        <p class="pod">Μπορείτε απλώς να συνεχίσετε και θα διαλέξουμε εμείς.</p>
+        <div class="chips plochki dve" id="voice-chips" data-single aria-labelledby="glas-etiket">
+          <button type="button" class="chip tile" data-i="wand" data-value="Без значение"><span class="lb">Δεν έχει σημασία</span></button>
+          <button type="button" class="chip tile" data-i="male" data-value="Мъжки"><span class="lb">Ανδρική φωνή</span></button>
+          <button type="button" class="chip tile" data-i="female" data-value="Женски"><span class="lb">Γυναικεία φωνή</span></button>
+          <button type="button" class="chip tile" data-i="note" data-value="Дует"><span class="lb">Ντουέτο</span></button>
+        </div>
+        <input type="hidden" id="language" name="language" value="Гръцки">
+        <input type="checkbox" id="explicit" name="explicit" hidden tabindex="-1" aria-hidden="true">
+      </section>
+
+            <section class="wizard-step" data-step="6">
+        <h2 class="step-title" tabindex="-1" id="stil-etiket">Τι στιλ μουσικής;</h2>
+        <p class="pod">Έως δύο στιλ. Δεν είστε σίγουροι; Αφήστε το σε εμάς.</p>
+        <div class="chips plochki chetiri" id="style-chips" aria-labelledby="stil-etiket">
+          <button type="button" class="tile" id="stil-nie" data-i="wand"><span class="lb">Δεν έχει σημασία</span></button>
+          <button type="button" class="chip tile" data-i="note" data-value="Гръцко лаико (бузуки)" data-en="Λαϊκό με μπουζούκι"><span class="lb">Λαϊκό</span></button>
+          <button type="button" class="chip tile" data-i="mic" data-value="Гръцко лаико-поп (съвременно, бузуки и модерен ритъм)" data-en="Λαϊκοπόπ"><span class="lb">Λαϊκοπόπ</span></button>
+          <button type="button" class="chip tile" data-i="mic" data-value="Поп" data-en="Ποπ"><span class="lb">Ποπ</span></button>
+          <button type="button" class="chip tile" data-i="phones" data-value="Рап / Хип-хоп" data-en="Ραπ / Τραπ"><span class="lb">Ραπ / Τραπ</span></button>
+          <button type="button" class="chip tile" data-i="piano" data-value="Балада" data-en="Μπαλάντα"><span class="lb">Μπαλάντα</span></button>
+          <button type="button" class="chip tile" data-i="note" data-value="Гръцко ентехно" data-en="Έντεχνο"><span class="lb">Έντεχνο</span></button>
+          <button type="button" class="chip tile" data-i="note" data-value="Зейбекико (бузуки, бавно 9/8)" data-en="Ζεϊμπέκικο"><span class="lb">Ζεϊμπέκικο</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Гръцка островна музика (нисиотика, цигулка и лауто)" data-en="Νησιώτικο"><span class="lb">Νησιώτικο</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Гръцка народна музика (кларино и лауто)" data-en="Παραδοσιακό, δημοτικό"><span class="lb">Παραδοσιακό</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Рок" data-en="Ροκ"><span class="lb">Ροκ</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Акустична китара" data-en="Με κιθάρα"><span class="lb">Με κιθάρα</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Детска песен" data-en="Παιδικό τραγούδι"><span class="lb">Παιδικό</span></button>
+          <button type="button" class="tile oshte" data-i="dots" data-za="style-chips" data-zag="Κι άλλα στιλ" data-nadpis="Κι άλλα στιλ"><span class="lb">Κι άλλα στιλ</span></button>
+        </div>
+      </section>
+
+            <section class="wizard-step" data-step="7">
+        <h2 class="step-title" tabindex="-1" id="zagl-razkaz">Πείτε μας για τον άνθρωπο</h2>
+        <p class="pod">Τρεις, τέσσερις προτάσεις φτάνουν. Γράψτε όπως μιλάτε.</p>
+        <div class="podskazki">
+          <button type="button" class="podskazka" data-nachalo="Γνωριστήκαμε ">Πώς γνωριστήκατε</button>
+          <button type="button" class="podskazka" data-nachalo="Πιο πολύ απ’ όλα αγαπάει ">Τι αγαπάει</button>
+          <button type="button" class="podskazka" data-nachalo="Το πιο αστείο που μας έχει συμβεί: ">Μια αστεία στιγμή</button>
+          <button type="button" class="podskazka" data-nachalo="Όλοι ξέρουν την ατάκα: ">Παρατσούκλι ή ατάκα</button>
+          <button type="button" class="podskazka" data-nachalo="Θέλω να πω ευχαριστώ για ">Για τι λέτε ευχαριστώ</button>
+          <button type="button" class="podskazka" data-nachalo="Αναφέρετε οπωσδήποτε: ">Να αναφερθεί οπωσδήποτε</button>
+          <button type="button" class="podskazka" data-nachalo="Παρακαλώ μην αναφέρετε: ">Να μην αναφερθεί</button>
+        </div>
+        <textarea class="pole" id="story" name="story" placeholder="Στιγμές, δικά σας αστεία, αναμνήσεις…" aria-labelledby="zagl-razkaz"></textarea>
+
+        <div id="voice-box"><button type="button" class="kopche voice-btn" id="voice-rec"><span id="voice-btn-label">Πείτε το με τη φωνή σας</span></button></div>
+        <span class="voice-status" id="voice-status" aria-live="polite">Εσείς μιλάτε και τα λόγια σας εμφανίζονται στο πεδίο επάνω.</span>
+        <div class="voice-play" id="voice-play" hidden>
+          <audio controls id="voice-audio"></audio>
+          <button type="button" class="link-btn" id="voice-del">Διαγραφή ηχογράφησης</button>
+        </div>
+
+        </section>
+
+            <section class="wizard-step" data-step="8">
+        <h2 class="step-title" tabindex="-1" id="zagl-snimki">Έχετε φωτογραφίες;</h2>
+        <p class="pod">Κάθε τραγούδι συνοδεύεται από ένα δωρεάν κολάζ. Με τις δικές σας φωτογραφίες γίνεται προσωπικό.</p>
+        <div class="snimki-karta" id="snimki-box">
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect class="g" x="2.900" y="4.300" width="18.200" height="15.400" rx="3"/><circle class="w" cx="8.700" cy="9.500" r="2"/><path class="o" d="M3.600 17.200l4.900-4.400 3.500 3 3.100-2.600 5.300 4.300"/></svg>
+          <button type="button" class="kopche snimki-btn" id="snimki-add">Προσθήκη φωτογραφιών</button>
+          <span class="dreben">Έως 30 φωτογραφίες από το κινητό, του ανθρώπου ή της παρέας. Προαιρετικά.</span>
+        </div>
+        <input type="file" id="snimki" name="snimki" accept="image/*" multiple hidden>
+        <span class="voice-status" id="snimki-status" aria-live="polite"></span>
+        <div class="snimki-preview" id="snimki-preview" aria-live="polite"></div>
+      </section>
+
+            <section class="wizard-step" data-step="9">
+        <h2 class="step-title" tabindex="-1">Πού να το στείλουμε;</h2>
+        <p class="pod">Το τραγούδι έρχεται με email.</p>
+        <div class="garancia">
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          <p><strong>Στο email σας σε 24 ώρες από την πληρωμή, αλλιώς επιστροφή χρημάτων.</strong> Κάτι δεν σας ταιριάζει; Μία διόρθωση είναι δωρεάν.</p>
+        </div>
+
+        <div id="razkaz-kraj" hidden>
+          <label class="razkaz-kraj-etiket" for="story-kraj">Και κάτι τελευταίο: τι να λέει το τραγούδι;</label>
+          <textarea class="pole" id="story-kraj" rows="3" placeholder="Μία, δύο προτάσεις φτάνουν."></textarea>
+        </div>
+        <label class="sr" for="cust-email">Email</label>
+        <input class="pole" type="email" id="cust-email" name="email" autocomplete="email" inputmode="email" enterkeyhint="next" placeholder="Email">
+        <div class="red">
+          <label class="sr" for="cust-name">Το όνομά σας (προαιρετικά)</label>
+          <input class="pole" type="text" id="cust-name" name="name" autocomplete="name" enterkeyhint="done" placeholder="Το όνομά σας (προαιρετικά)">
+        </div>
+                <label class="otmetka-red" for="consent">
+          <input type="checkbox" id="consent" name="consent">
+          <span>Διάβασα τους <a href="../en/terms.html" target="_blank" rel="noopener">όρους</a> και την <a href="../en/privacy.html" target="_blank" rel="noopener">πολιτική απορρήτου</a> (στα αγγλικά) και συμφωνώ να χρησιμοποιηθούν τα στοιχεία μου για τη δημιουργία του τραγουδιού. Ζητώ να ξεκινήσει η δουλειά αμέσως μετά την πληρωμή και γνωρίζω ότι <strong>χάνω το δικαίωμα υπαναχώρησης των 14 ημερών</strong> (άρθρο 16 στοιχείο ιγ΄ της Οδηγίας 2011/83/ΕΕ): το τραγούδι φτιάχνεται προσωπικά για μένα.</span>
+        </label>
+        <div class="form-error" id="form-error" role="alert"></div>
+
+        <div class="obobshtenie">
+          <div id="moe-obobshtenie"></div>
+          <div class="order-summary" id="order-summary" aria-live="polite"></div>
+        </div>
+
+                <div hidden>
+          <input type="text" id="promo" name="promo" autocomplete="off" tabindex="-1" aria-hidden="true">
+          <button type="button" id="promo-apply" tabindex="-1" aria-hidden="true">Apply</button>
+          <div class="promo-msg" id="promo-msg"></div>
+        </div>
+        <div id="review-box" hidden></div>
+        <p class="dreben">Ζητώντας το απόσπασμα, συμφωνείτε να χρησιμοποιήσουμε την ιστορία και το email σας για να το φτιάξουμε και να σας γράψουμε για την παραγγελία (<a href="../en/privacy.html" target="_blank" rel="noopener">απόρρητο, στα αγγλικά</a>).</p>
+
+        <p class="dreben">Τη μουσική και τη φωνή τις δημιουργεί τεχνητή νοημοσύνη, και μας βοηθά και στους στίχους. Η βάση είναι η δική σας ιστορία.</p>
+        <p class="dreben">Pesenta.bg – BAUFIZIK EOOD („БАУФИЗИК“ ЕООД), αρ. μητρώου 207427793, Βελίκο Τάρνοβο, Βουλγαρία · <a href="mailto:sales@pesenta.bg">sales@pesenta.bg</a> · <a href="/en/privacy.html#cookies">Cookies</a></p>
+      </section>
+
+    </div>
+
+    <div class="dolu">
+      <button type="button" class="napred" id="btn-next">Συνέχεια</button>
+      <button type="button" class="napred tih" id="btn-otkas" style="margin-top:10px;" hidden>Θέλω πρώτα ένα δωρεάν απόσπασμα</button>
+      <p class="cena" id="cena"><b>19,90 €</b> · σε 24 ώρες από την πληρωμή ή επιστροφή χρημάτων</p>
+    </div>
+  </form>
+
+    <div class="success-box" id="otkas-gotovo" tabindex="-1" hidden>
+    <h2>Λάβαμε την ιστορία σας</h2>
+    <p>Φτιάχνουμε το τραγούδι σας και στέλνουμε το ρεφρέν, έως 30 δευτερόλεπτα, στο <strong id="otkas-email"></strong>. Αν δεν το βρείτε, κοιτάξτε και στα ανεπιθύμητα.</p>
+    <p style="margin-top:0.8rem;">Δεν θέλετε να περιμένετε; Πληρώστε τώρα και ολόκληρο το τραγούδι θα είναι κοντά σας σε 24 ώρες.</p>
+    <p style="margin-top:1rem;"><a class="btn btn-primary" id="otkas-kasa" href="./">Στην πληρωμή · 19,90 €</a></p>
+    <p class="hint">Με την πληρωμή ζητάτε να ξεκινήσουμε αμέσως και χάνετε το δικαίωμα υπαναχώρησης των 14 ημερών (<a href="../en/terms.html" target="_blank" rel="noopener">όροι, στα αγγλικά</a>).</p>
+    <p class="hint" style="margin-top:0.8rem;">Το δωρεάν απόσπασμα είναι το ρεφρέν του δικού σας τραγουδιού, ένα ανά διεύθυνση email. Ερωτήσεις; Γράψτε μας στο <a href="mailto:sales@pesenta.bg">sales@pesenta.bg</a>.</p>
+  </div>
+
+    <div class="success-box" id="success-box" hidden>
+    <div class="check">
+      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#16091c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+    </div>
+    <h2>Λάβαμε την ιστορία σας</h2>
+    <div class="order-no" id="success-no">PSN-000000-0000</div>
+    <p>Η ιστορία σας έφτασε. Η πληρωμή δεν είναι διαθέσιμη αυτή τη στιγμή, θα σας στείλουμε σύντομα με email έναν σύνδεσμο πληρωμής. Το τραγούδι είναι έτοιμο σε 24 ώρες από την πληρωμή.<span id="success-eta" hidden></span></p>
+    <p class="hint" style="margin-top:0.8rem;">Ερωτήσεις; Γράψτε μας στο <a href="mailto:sales@pesenta.bg">sales@pesenta.bg</a>.</p>
+    <p style="margin-top:1rem;"><a class="btn btn-ghost" href="./">← Αρχική σελίδα</a></p>
+  </div>
+
+  <section class="my-orders" id="my-orders" hidden>
+    <h2>Οι παραγγελίες μου</h2>
+    <div id="orders-list"></div>
+  </section>
+
+  <div class="zavesa" id="zavesa">
+    <div class="list" role="dialog" aria-modal="true" aria-labelledby="list-zag">
+      <header><h2 id="list-zag"></h2><button type="button" class="back" id="list-x" aria-label="Κλείσιμο" data-i="x"></button></header>
+      <div class="telo" id="list-telo"></div>
+      <button type="button" class="napred gotovo" id="list-gotovo" hidden>Έτοιμο</button>
+    </div>
+  </div>
+</main>
+
+<script type="application/json" id="forma-tekst">{"ezik":"Гръцки","locale":"el-GR","cena":"# €","t":{"Custom song":"Τραγούδι κατά παραγγελία","Continue to payment":"Στην πληρωμή","Total":"Σύνολο","Paid when you order — receipt by email right away":"Πληρωμή με την παραγγελία, το παραστατικό έρχεται αμέσως με email","Next →":"Συνέχεια →","Write at least one sentence about them, so we have something to sing about.":"Γράψτε τουλάχιστον μία πρόταση για τον άνθρωπο, για να έχουμε κάτι να τραγουδήσουμε.","Write at least one sentence about them. If you'd rather send it later, tap the payment button again.":"Γράψτε τουλάχιστον μία πρόταση για τον άνθρωπο. Αν προτιμάτε να τη στείλετε αργότερα, πατήστε ξανά το κουμπί πληρωμής.","Enter a valid email — that's where the song arrives.":"Ελέγξτε το email: εκεί θα έρθει το τραγούδι.","Please tick the box to agree to the Terms — we can't start without it.":"Σημειώστε ότι συμφωνείτε με τους όρους για να συνεχίσετε στην πληρωμή.","Record again":"Νέα ηχογράφηση","Say it out loud":"Πείτε το με τη φωνή σας","Done. Check the text above — you can keep editing it.":"Έτοιμο. Ελέγξτε το κείμενο επάνω, μπορείτε να το αλλάξετε κι άλλο.","The recording is ready (# KB) and travels with your order.":"Η ηχογράφηση είναι έτοιμη (# KB) και θα σταλεί μαζί με την παραγγελία.","Dictation isn't allowed, but we are recording. Or just type it.":"Η υπαγόρευση δεν επιτρέπεται, αλλά η ηχογράφηση συνεχίζεται. Ή απλώς γράψτε το.","Listening… take your time. Tap “Stop recording” when you're done.":"Σας ακούμε, με την ησυχία σας. Όταν τελειώσετε, πατήστε «Τέλος ηχογράφησης».","Recording your voice. For automatic text use Chrome — or type the story.":"Ηχογραφούμε τη φωνή σας. Για αυτόματο κείμενο χρησιμοποιήστε Chrome ή γράψτε την ιστορία.","Stop recording":"Τέλος ηχογράφησης","No access to the microphone. Allow it in your browser or type the story.":"Δεν υπάρχει πρόσβαση στο μικρόφωνο. Επιτρέψτε την στον browser ή γράψτε την ιστορία.","Recording deleted. Record again or type the story.":"Η ηχογράφηση διαγράφηκε. Ηχογραφήστε ξανά ή γράψτε την ιστορία.","Photo ":"Φωτογραφία ","Remove photo ":"Αφαίρεση φωτογραφίας ","# photo, # KB — they travel with your order.":"# φωτογραφία, # KB, θα σταλεί μαζί με την παραγγελία.","# photos, # KB — they travel with your order.":"# φωτογραφίες, # KB, θα σταλούν μαζί με την παραγγελία.","JPG or PNG from your phone — we resize them for you.":"JPG ή PNG από το κινητό, τις μικραίνουμε εμείς.","Add more":"Προσθέστε κι άλλες","Add photos":"Προσθήκη φωτογραφιών","Up to # photos — we took the first #.":"Έως # φωτογραφίες. Κρατήσαμε τις πρώτες #.","“{f}” won't open or is over # MB — try another one.":"Το αρχείο «{f}» δεν ανοίγει ή ξεπερνά τα # MB. Δοκιμάστε άλλη φωτογραφία.","Sending…":"Στέλνουμε…","We couldn't send your request. Please try again in a moment, or email sales@pesenta.bg.":"Δεν καταφέραμε να στείλουμε το αίτημα. Δοκιμάστε ξανά σε λίγο ή γράψτε μας στο sales@pesenta.bg.","Uploading photos…":"Ανεβάζουμε τις φωτογραφίες…","Uploading photos… ":"Ανεβάζουμε τις φωτογραφίες… ","Uploading your recording…":"Ανεβάζουμε την ηχογράφηση…","We can't reach the order server. Your answers are saved on this device — try again in a minute.":"Ο διακομιστής δεν απαντά αυτή τη στιγμή. Οι απαντήσεις σας έχουν αποθηκευτεί σε αυτή τη συσκευή, δοκιμάστε ξανά σε ένα λεπτό.","Or send the order from your email app →":"Ή στείλτε την παραγγελία από την εφαρμογή email →","Download your recording to send it yourself →":"Κατεβάστε την ηχογράφηση για να τη στείλετε εσείς →","Received":"Ελήφθη","other":"άλλη","\u003cb>€19.90\u003c/b> · ready within 24 hours or your money back":"\u003cb>19,90 €\u003c/b> · σε 24 ώρες από την πληρωμή ή επιστροφή χρημάτων","A song for ":"Τραγούδι: {x}","A song for you":"Ένα τραγούδι για εσάς","Your song":"Το τραγούδι σας","It comes together as you answer":"Παίρνει μορφή με κάθε απάντηση","What's your name?":"Πώς σας λένε;","What's their name?":"Ποιο είναι το όνομα;","Tell us about ":"{x}: πείτε μας περισσότερα","Tell us about yourself":"Πείτε μας για εσάς","Tell us about them":"Πείτε μας για τον άνθρωπο"," of ":" από ","style of our choice":"στιλ της επιλογής μας","For":"Για","Occasion":"Περίσταση","Sound":"Ήχος","Next":"Συνέχεια","Pay ":"Πληρωμή {x}","Skip":"Παράλειψη","Secure payment by Stripe. We never see your card details.":"Ασφαλής πληρωμή μέσω Stripe. Δεν βλέπουμε ποτέ τα στοιχεία της κάρτας σας."}}</script>
+<script src="../assets/js/main.js" defer></script>
+<script src="../assets/js/payments.js" defer></script>
+<script src="../assets/js/order.js" defer></script>
+<script src="../assets/js/forma.js" defer></script>
+</body>
+</html>

@@ -18,8 +18,12 @@
      (data-value) и там са българските — те отиват в брифа до нас. Което се показва на
      клиента, идва от data-en на плочката, а надписите тук — от T(). */
   var EN = document.documentElement.lang === "en";
-  function T(bg, en) { return EN ? en : bg; }
-  function pokaz(c) { return (EN && c.getAttribute("data-en")) || c.getAttribute("data-value"); }
+  var CHUZHD = document.documentElement.lang !== "bg";
+  /* Другите езици (22.12.2026): преводът е в order.js — виж t2 там. */
+  function T(bg, en) { return window.PSN_T ? window.PSN_T(bg, en) : (EN ? en : bg); }
+  /* Името може да е насред изречението („Kerem için şarkı“) — тогава преводът носи {x}. */
+  function sas(bg, en, x) { var v = T(bg, en); return v.indexOf("{x}") > -1 ? v.replace("{x}", function () { return x; }) : v + x; }
+  function pokaz(c) { return (CHUZHD && c.getAttribute("data-en")) || c.getAttribute("data-value"); }
 
   /* ---------- Икони: рисувани, 24×24, една линия; .a е розовият акцент ----------
      Стоят тук, а не в HTML-а: една и съща икона влиза в плочката и в обложката горе. */
@@ -474,14 +478,14 @@
     plocha.style.setProperty("--p", ((n - 1) / (OBSHTO - 1)).toFixed(2));
     var ime = imeEl.value.trim();
     var zaMen = relSelect.value === "Песента е за мен";
-    slozhi($("h-zag"), ime ? T("Песен за ", "A song for ") + ime : (zaMen ? T("Песен за теб", "A song for you") : T("Твоята песен", "Your song")));
+    slozhi($("h-zag"), ime ? sas("Песен за ", "A song for ", ime) : (zaMen ? T("Песен за теб", "A song for you") : T("Твоята песен", "Your song")));
     var red = [];
     if (povod) red.push(pokaz(povod));
     if (nastr) red.push(nastr.getAttribute("data-kratko") || pokaz(nastr));
     if (stilove.length) red.push(stilove.map(function (c) { return c.querySelector(".lb").textContent; }).join(" + "));
     slozhi($("h-pod"), red.length ? red.join(" · ") : T("Сглобява се, докато отговаряш", "It comes together as you answer"));
     slozhi($("zagl-ime"), zaMen ? T("Как се казваш?", "What's your name?") : T("Как се казва?", "What's their name?"));
-    slozhi($("zagl-razkaz"), ime ? T("Разкажи ни за ", "Tell us about ") + ime : (EN && zaMen ? "Tell us about yourself" : T("Разкажи ни за човека", "Tell us about them")));
+    slozhi($("zagl-razkaz"), ime ? sas("Разкажи ни за ", "Tell us about ", ime) : (CHUZHD && zaMen ? T("", "Tell us about yourself") : T("Разкажи ни за човека", "Tell us about them")));
 
     /* лентата горе */
     if (app.getAttribute("data-stapka") !== String(n)) app.setAttribute("data-stapka", n);
@@ -521,7 +525,7 @@
         /* order.js пише „€19,90“; навсякъде другаде в сайта е „19,90 €“ (на английски остава „€19.90“) */
         var st = suma ? suma.textContent.trim() : "";
         if (!EN) st = st.replace(/^€\s*([\d.,]+)$/, "$1 €");
-        nadpis = st ? T("Плати ", "Pay ") + st : T("Продължи към плащане", "Continue to payment");
+        nadpis = st ? sas("Плати ", "Pay ", st) : T("Продължи към плащане", "Continue to payment");
       } else if (prazenEkran(n)) { nadpis = T("Пропусни", "Skip"); tih = true; }
       slozhi(btnNext, nadpis);
       btnNext.classList.toggle("tih", tih);

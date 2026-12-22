@@ -122,6 +122,7 @@
 
 - [Песня на заказ на русском](https://pesenta.bg/ru/): пример, цена, вопросы и форма заказа.
 - [Песня на день рождения](https://pesenta.bg/ru/pesnya-na-den-rozhdeniya-na-zakaz.html): Песня на день рождения с именем и семейными историями, на русском языке. 19,90 €, готова за 24 часа после оплаты или вернём деньги. Припев бесплатно.
+- [Песня на День святого Валентина](https://pesenta.bg/ru/pesnya-dlya-lyubimogo-na-14-fevralya.html): Песня для любимого или любимой ко Дню святого Валентина, по вашей истории. 19,90 €, готова за 24 часа после оплаты. Отрывок припева бесплатно.
 - До оплаты можно бесплатно получить отрывок припева своей песни, до 30 секунд, один на email.
 - Музыку и голос создаёт ИИ, об этом говорится открыто. Одна правка бесплатно, в том числе ударения и имена.
 - Оплата картой через Stripe, в евро. Продавец: BAUFIZIK EOOD, Велико-Тырново, Болгария. Email sales@pesenta.bg.
@@ -132,6 +133,7 @@
 
 - [Τραγούδι κατά παραγγελία στα ελληνικά](https://pesenta.bg/el/): παράδειγμα, τιμή, ερωτήσεις και φόρμα παραγγελίας.
 - [Τραγούδι γενεθλίων](https://pesenta.bg/el/tragoudi-genethlion-me-onoma.html): Τραγούδι γενεθλίων με το όνομα και τις ιστορίες του ανθρώπου σας. 19,90 €, έτοιμο σε 24 ώρες από την πληρωμή ή επιστροφή χρημάτων.
+- [Τραγούδι για του Αγίου Βαλεντίνου](https://pesenta.bg/el/tragoudi-agiou-valentinou.html): Τραγούδι για τον άνθρωπό σας, με το όνομα και την ιστορία σας. 19,90 €, έτοιμο σε 24 ώρες από την πληρωμή. Ακούτε πρώτα δωρεάν ένα απόσπασμα.
 - Πριν από την πληρωμή ο πελάτης μπορεί να λάβει δωρεάν το ρεφρέν του τραγουδιού του, έως 30 δευτερόλεπτα, ένα ανά email.
 - Τη μουσική και τη φωνή τις δημιουργεί τεχνητή νοημοσύνη, και αυτό λέγεται ανοιχτά. Μία δωρεάν διόρθωση, και για τόνους και ονόματα.
 - Πληρωμή με κάρτα μέσω Stripe, σε ευρώ. Πωλητής: BAUFIZIK EOOD, Βελίκο Τάρνοβο, Βουλγαρία. Email sales@pesenta.bg.
@@ -147,6 +149,7 @@
 - [Lied zum Hochzeitstag](https://pesenta.bg/de/lied-zum-hochzeitstag.html): Persönliches Lied zum Hochzeitstag, zur Silberhochzeit oder goldenen Hochzeit: mit Namen und gemeinsamen Jahren. 19,90 €, in 24 Stunden.
 - [Lied für Mama](https://pesenta.bg/de/lied-fuer-mama.html): Ein persönliches Lied für Mama mit ihren Sprüchen und Ihren Erinnerungen. Zum Muttertag oder einfach so. 19,90 €, in 24 Stunden nach Zahlung.
 - [Lied für Papa](https://pesenta.bg/de/lied-fuer-papa.html): Ein persönliches Lied für Papa: seine Werkstatt, seine Sprüche, Ihre Geschichten. Zum Vatertag oder Geburtstag, 19,90 €, in 24 Stunden.
+- [Lied zum Valentinstag](https://pesenta.bg/de/lied-zum-valentinstag.html): Ein Liebeslied zum Valentinstag, mit Namen und Ihrer eigenen Geschichte. 19,90 €, fertig in 24 Stunden nach Zahlung. Den Refrain hören Sie vorher gratis.
 
 ## Daina pagal užsakymą lietuviškai
 
@@ -154,6 +157,7 @@
 
 - [Daina pagal užsakymą lietuviškai](https://pesenta.bg/lt/): pavyzdys, kaina, klausimai ir užsakymo forma
 - [Daina gimtadieniui](https://pesenta.bg/lt/daina-gimtadieniui.html): Daina gimtadieniui su sukaktuvininko vardu ir tikromis istorijomis. 19,90 €, paruošiame per 24 valandas nuo apmokėjimo arba grąžiname pinigus.
+- [Daina Valentino dienai](https://pesenta.bg/lt/daina-valentino-dienai.html): Daina antrajai pusei su vardu ir judviejų istorija. 19,90 €, paruošiame per 24 valandas nuo apmokėjimo arba grąžiname pinigus. Ištrauka nemokama.
 
 ## Eestikeelne laul tellimisel
 
@@ -161,6 +165,7 @@
 
 - [Eestikeelne laul tellimisel](https://pesenta.bg/et/): näide, hind, küsimused ja tellimisvorm
 - [Sünnipäevalaul](https://pesenta.bg/et/sunnipaevalaul-tellimisel.html): Sünnipäevalaul sünnipäevalapse nime ja teie lugudega. 19,90 €, valmis 24 tunni jooksul pärast maksmist või tagastame raha. Refrääni katkend tasuta.
+- [Sõbrapäevalaul](https://pesenta.bg/et/laul-sobrapaevaks.html): Laul sõbrapäevaks nime ja teie ühise looga. 19,90 €, valmis 24 tunni jooksul pärast maksmist või tagastame raha. Refrääni katkend tasuta.
 
 ## Dziesma pēc pasūtījuma latviešu valodā
 
@@ -168,6 +173,7 @@
 
 - [Dziesma pēc pasūtījuma latviešu valodā](https://pesenta.bg/lv/): piemērs, cena, jautājumi un pasūtījuma forma
 - [Dziesma dzimšanas dienā](https://pesenta.bg/lv/dziesma-dzimsanas-diena.html): Dziesma dzimšanas dienā ar gaviļnieka vārdu un jūsu stāstiem. 19,90 €, gatava 24 stundu laikā pēc apmaksas vai atmaksāsim naudu. Fragments bez maksas.
+- [Dziesma Valentīndienā](https://pesenta.bg/lv/dziesma-valentindiena.html): Dziesma mīļotajam cilvēkam ar vārdu un jūsu abu stāstu. 19,90 €, gatava 24 stundu laikā pēc apmaksas vai atmaksāsim naudu. Fragments bez maksas.
 
 ## Pieseň na mieru po slovensky
 
@@ -175,6 +181,7 @@
 
 - [Pieseň na mieru po slovensky](https://pesenta.bg/sk/): ukážka, cena, otázky a objednávkový formulár
 - [Pieseň k narodeninám](https://pesenta.bg/sk/piesen-k-narodeninam-na-mieru.html): Pieseň k narodeninám s menom oslávenca a príhodami, ktoré poznáte len vy. 19,90 €, hotová do 24 hodín od zaplatenia, úryvok refrénu zadarmo.
+- [Pieseň na Valentína](https://pesenta.bg/sk/piesen-na-valentina.html): Pieseň na Valentína s menom vašej lásky a príbehom, ktorý poznáte len vy dvaja. 19,90 €, hotová do 24 hodín od zaplatenia, úryvok zadarmo.
 
 ## Pjesma po narudžbi na hrvatskom
 
@@ -182,6 +189,7 @@
 
 - [Pjesma po narudžbi na hrvatskom](https://pesenta.bg/hr/): primjer, cijena, pitanja i obrazac za narudžbu
 - [Pjesma za rođendan](https://pesenta.bg/hr/pjesma-za-rodendan-po-narudzbi.html): Pjesma za rođendan s imenom slavljenika i zgodama koje zna samo obitelj. 19,90 €, gotova za 24 sata nakon plaćanja, isječak refrena besplatan.
+- [Pjesma za Valentinovo](https://pesenta.bg/hr/pjesma-za-valentinovo.html): Pjesma za Valentinovo s imenom voljene osobe i vašom zgodom. 19,90 €, gotova za 24 sata nakon plaćanja. Isječak refrena čujete besplatno.
 
 ## Cântec personalizat în română
 
@@ -189,6 +197,7 @@
 
 - [Cântec personalizat în română](https://pesenta.bg/ro/): Exemplu, preț, întrebări și formular de comandă.
 - [Cântec de ziua de naștere](https://pesenta.bg/ro/cantec-personalizat-zi-de-nastere.html): Un cântec de ziua de naștere cu numele și poveștile sărbătoritului. 19,90 €, gata în 24 de ore de la plată. Ascultați întâi gratuit un fragment din refren.
+- [Cântec de Valentine's Day și Dragobete](https://pesenta.bg/ro/cantec-valentines-day-dragobete.html): Cântec pentru iubit sau iubită, de Valentine's Day ori de Dragobete, cu povestea dumneavoastră. 19,90 €, gata în 24 de ore de la plată. Fragment gratuit.
 
 ## Személyre szóló dal magyarul
 
@@ -196,6 +205,7 @@
 
 - [Személyre szóló dal magyarul](https://pesenta.bg/hu/): Példa, ár, kérdések és megrendelőűrlap.
 - [Születésnapi dal](https://pesenta.bg/hu/szuletesnapi-dal-rendelesre.html): Születésnapi dal az ünnepelt nevével és a közös történeteikkel. 19,90 €, a fizetéstől számított 24 órán belül elkészül, a refrénrészlet ingyenes.
+- [Valentin-napi dal](https://pesenta.bg/hu/valentin-napi-dal-rendelesre.html): Valentin-napi dal a párja nevével és a közös történetükkel. 19,90 €, a fizetéstől számított 24 órán belül elkészül, a refrénrészlet ingyenes.
 
 ## Piosenka na zamówienie po polsku
 
@@ -207,6 +217,7 @@
 - [Piosenka na rocznicę ślubu](https://pesenta.bg/pl/piosenka-na-rocznice-slubu.html): Piosenka na rocznicę ślubu: srebrne i złote gody albo pierwszy wspólny rok, opowiedziane w refrenie. 19,90 €, gotowa w 24 godziny od zapłaty.
 - [Piosenka dla mamy](https://pesenta.bg/pl/piosenka-dla-mamy.html): Piosenka dla mamy na Dzień Matki, urodziny lub bez okazji: o jej słoikach, powiedzonkach i telefonach. 19,90 €, w 24 godziny od zapłaty.
 - [Piosenka dla taty](https://pesenta.bg/pl/piosenka-dla-taty.html): Piosenka dla taty na Dzień Ojca lub urodziny: garaż, działka, jego żarty i dobre rady. 19,90 €, gotowa w 24 godziny od zapłaty albo zwrot pieniędzy.
+- [Piosenka na walentynki](https://pesenta.bg/pl/piosenka-na-walentynki.html): Piosenka na walentynki z imieniem i historią, którą znają tylko dwie osoby. 19,90 €, gotowa w 24 godziny od zapłaty, fragment refrenu za darmo.
 
 ## Písnička na míru česky
 
@@ -214,6 +225,7 @@
 
 - [Písnička na míru česky](https://pesenta.bg/cs/): ukázka, cena, otázky a objednávkový formulář
 - [Písnička k narozeninám](https://pesenta.bg/cs/pisnicka-k-narozeninam-na-miru.html): Písnička k narozeninám se jménem oslavence a historkami, které zná jen rodina. 19,90 €, do 24 hodin od zaplacení, ukázka refrénu zdarma.
+- [Písnička na Valentýna](https://pesenta.bg/cs/pisnicka-na-valentyna.html): Písnička na Valentýna se jménem vaší lásky a historkou, kterou znáte jen vy dva. 19,90 €, do 24 hodin od zaplacení, ukázka refrénu zdarma.
 
 ## Pesem po naročilu v slovenščini
 
@@ -221,6 +233,7 @@
 
 - [Pesem po naročilu v slovenščini](https://pesenta.bg/sl/): Primer, cena, vprašanja in obrazec za naročilo.
 - [Pesem za rojstni dan](https://pesenta.bg/sl/pesem-za-rojstni-dan-po-narocilu.html): Pesem za rojstni dan z imenom slavljenca in zgodbami, ki jih poznate samo vi. 19,90 €, v 24 urah po plačilu, odlomek refrena je brezplačen.
+- [Pesem za valentinovo](https://pesenta.bg/sl/pesem-za-valentinovo.html): Pesem za valentinovo z imenom vaše drage ali dragega in vajino zgodbo. 19,90 €, v 24 urah po plačilu. Odlomek refrena je brezplačen.
 
 ## Oma laulu lahjaksi suomeksi
 
@@ -228,6 +241,7 @@
 
 - [Oma laulu lahjaksi suomeksi](https://pesenta.bg/fi/): Esimerkki, hinta, kysymykset ja tilauslomake.
 - [Syntymäpäivälaulu](https://pesenta.bg/fi/syntymapaivalaulu-lahjaksi.html): Syntymäpäivälaulu, jossa ovat päivänsankarin nimi ja teidän tarinanne. 19,90 €, valmis 24 tunnissa maksusta tai rahat takaisin. Näyte ilmaiseksi.
+- [Ystävänpäivälaulu](https://pesenta.bg/fi/ystavanpaivalahja-oma-laulu.html): Laulu ystävänpäiväksi nimellä ja yhteisellä tarinallanne. 19,90 €, valmis 24 tunnissa maksusta tai rahat takaisin. Näyte kertosäkeestä ilmaiseksi.
 
 ## Canção personalizada em português
 
@@ -235,6 +249,7 @@
 
 - [Canção personalizada em português](https://pesenta.bg/pt/): Exemplo, preço, perguntas e formulário de encomenda.
 - [Música de aniversário](https://pesenta.bg/pt/musica-aniversario-personalizada.html): Uma canção de aniversário com o nome e as histórias de quem faz anos. 19,90 €, pronta em 24 horas após o pagamento. Ouça primeiro uma amostra grátis.
+- [Música para o Dia dos Namorados](https://pesenta.bg/pt/musica-dia-dos-namorados.html): Uma canção de amor com o nome e a história dos dois, para o 14 de fevereiro. 19,90 €, pronta em 24 horas após o pagamento. Amostra grátis do refrão.
 
 ## Canzone personalizzata in italiano
 
@@ -246,6 +261,7 @@
 - [Canzone per anniversario](https://pesenta.bg/it/canzone-anniversario-matrimonio.html): Nozze d’argento, nozze d’oro o i primi dieci anni insieme: una canzone con i vostri ricordi. 19,90 €, entro 24 ore dal pagamento o rimborso.
 - [Canzone per la mamma](https://pesenta.bg/it/canzone-per-la-mamma.html): Una canzone per la mamma con le sue frasi e i suoi ricordi, per la festa della mamma o il compleanno. 19,90 €, entro 24 ore dal pagamento o rimborso.
 - [Canzone per il papà](https://pesenta.bg/it/canzone-festa-del-papa.html): Una canzone per il papà con le sue manie e le sue frasi, per il 19 marzo o il compleanno. 19,90 €, pronta entro 24 ore dal pagamento o rimborso.
+- [Canzone di San Valentino](https://pesenta.bg/it/canzone-san-valentino-personalizzata.html): Una canzone d’amore con il suo nome e la vostra storia, per il 14 febbraio. 19,90 €, pronta entro 24 ore dal pagamento o rimborso. Anteprima gratis.
 
 ## Canción personalizada en español
 
@@ -257,6 +273,7 @@
 - [Canción de aniversario](https://pesenta.bg/es/cancion-aniversario-boda.html): Una canción para su aniversario, sus bodas de plata o las de oro de sus padres, con nombres y recuerdos. 19,90 €, lista en 24 horas tras el pago.
 - [Canción para mamá](https://pesenta.bg/es/cancion-para-mama.html): Una canción para mamá con su nombre, sus frases y lo que hace por todos. Para el Día de la Madre o su cumpleaños. 19,90 €, en 24 horas tras el pago.
 - [Canción para papá](https://pesenta.bg/es/cancion-para-papa.html): Una canción para papá con sus manías, sus frases y sus arreglos caseros. Para el 19 de marzo o su cumpleaños. 19,90 €, en 24 horas tras el pago.
+- [Canción de San Valentín](https://pesenta.bg/es/cancion-san-valentin-personalizada.html): Una canción de amor con su nombre y la historia de los dos, para el 14 de febrero. 19,90 €, lista en 24 horas tras el pago. Estribillo gratis antes.
 
 ## Chanson personnalisée en français
 
@@ -264,6 +281,7 @@
 
 - [Chanson personnalisée en français](https://pesenta.bg/fr/): Exemple, prix, questions et formulaire de commande.
 - [Chanson d’anniversaire](https://pesenta.bg/fr/chanson-anniversaire-personnalisee.html): Une chanson d’anniversaire avec son prénom, ses manies et vos souvenirs. 19,90 €, prête dans les 24 heures après le paiement. Extrait du refrain gratuit.
+- [Chanson de Saint-Valentin](https://pesenta.bg/fr/chanson-saint-valentin-personnalisee.html): Une chanson d’amour avec son prénom et votre histoire, pour le 14 février. 19,90 €, prête dans les 24 heures après le paiement. Extrait du refrain gratuit.
 
 ## Persoonlijk lied in het Nederlands
 
@@ -271,6 +289,7 @@
 
 - [Persoonlijk lied in het Nederlands](https://pesenta.bg/nl/): Voorbeeld, prijs, vragen en bestelformulier.
 - [Verjaardagslied](https://pesenta.bg/nl/verjaardagslied-laten-maken.html): Een eigen verjaardagslied met de naam, de grapjes en de verhalen van de jarige. € 19,90, klaar binnen 24 uur na betaling. Het refrein hoort u eerst gratis.
+- [Valentijnslied](https://pesenta.bg/nl/valentijnslied-laten-maken.html): Een liefdesliedje voor Valentijnsdag, met de naam en uw eigen verhaal. € 19,90, klaar binnen 24 uur na betaling. Het refrein hoort u eerst gratis.
 
 ## Personlig låt på svenska
 
@@ -278,6 +297,7 @@
 
 - [Personlig låt på svenska](https://pesenta.bg/sv/): Exempel, pris, frågor och beställningsformulär.
 - [Födelsedagssång](https://pesenta.bg/sv/personlig-fodelsedagssang.html): En födelsedagssång med namn och era egna historier, på svenska. 19,90 €, klar inom 24 timmar efter betalning eller pengarna tillbaka. Lyssna gratis först.
+- [Låt till alla hjärtans dag](https://pesenta.bg/sv/lat-till-alla-hjartans-dag.html): En kärlekslåt med namn och er egen historia till alla hjärtans dag. 19,90 €, klar inom 24 timmar efter betalning. Lyssna gratis på refrängen först.
 
 ## Personlig sang på dansk
 
@@ -285,6 +305,7 @@
 
 - [Personlig sang på dansk](https://pesenta.bg/da/): Eksempel, pris, spørgsmål og bestillingsformular.
 - [Fødselsdagssang](https://pesenta.bg/da/personlig-foedselsdagssang.html): En fødselsdagssang med navn og jeres egne historier. 19,90 €, klar senest 24 timer efter betaling – ellers får du pengene tilbage. Hør omkvædet gratis.
+- [Sang til valentinsdag](https://pesenta.bg/da/sang-til-valentinsdag.html): En kærlighedssang med navn og jeres egen historie til valentinsdag. 19,90 €, klar senest 24 timer efter betaling. Hør omkvædet gratis først.
 
 ## Kişiye özel Türkçe şarkı
 
@@ -292,6 +313,7 @@
 
 - [Kişiye özel Türkçe şarkı](https://pesenta.bg/tr/): Örnek, fiyat, sorular ve sipariş formu.
 - [Doğum günü şarkısı](https://pesenta.bg/tr/kisiye-ozel-dogum-gunu-sarkisi.html): İsmiyle, huylarıyla ve anılarınızla bir doğum günü şarkısı. 19,90 €, ödemeden sonra 24 saat içinde hazır. Nakarattan kısa bir bölüm ücretsiz.
+- [Sevgililer Günü şarkısı](https://pesenta.bg/tr/sevgiliye-ozel-sarki.html): Tanışma hikâyenizle, onun adıyla sevgiliye özel şarkı. 19,90 €, ödemeden sonra 24 saat içinde hazır. Nakarattan kısa bir bölüm ücretsiz.
 
 ## Пісня на замовлення українською
 
@@ -299,6 +321,7 @@
 
 - [Пісня на замовлення українською](https://pesenta.bg/uk/): Приклад, ціна, запитання і форма замовлення.
 - [Пісня на день народження](https://pesenta.bg/uk/pisnya-na-den-narodzhennya.html): Пісня на день народження з ім’ям, звичками й родинними історіями. 19,90 €, готова за 24 години після оплати. Уривок приспіву безкоштовно.
+- [Пісня на День закоханих](https://pesenta.bg/uk/pisnya-dlya-kokhanoyi-na-14-lyutoho.html): Пісня для коханої чи коханого на День закоханих, за вашою історією. 19,90 €, готова за 24 години після оплати. Уривок приспіву безкоштовно.
 
 ## أغنية خاصة بالعربية
 
@@ -313,6 +336,7 @@
 
 - [中文客製化歌曲（繁體中文）](https://pesenta.bg/zh/): 範例、價格、常見問題和訂購表單。
 - [客製化生日歌](https://pesenta.bg/zh/shengri-ge.html): 把壽星的名字、口頭禪和糗事寫成一首國語生日歌。19.90 歐元，付款後 24 小時內完成，付款前可免費試聽副歌，附 MP3 和歌詞。
+- [情人節情歌](https://pesenta.bg/zh/qingrenjie-qingge.html): 把你們的相遇和只有兩人懂的笑話，寫成送給另一半的情歌。19.90 歐元，付款後 24 小時內完成，付款前可免費試聽副歌，附 MP3 和歌詞。
 
 ## Música personalizada em português do Brasil
 

@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<!-- Прави се от tools/ezici/forma.mjs (en/order.html + tools/ezici/forma/zh.mjs) — промените се правят там. -->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#0b0a1a">
+  <meta name="application-name" content="Pesenta">
+  <meta name="apple-mobile-web-app-title" content="Pesenta">
+  <title>訂製歌曲 | Pesenta</title>
+  <meta name="description" content="回答幾個簡短的問題，就能訂好一首歌：19.90 歐元，付款後 24 小時內完成，否則全額退款。">
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://pesenta.bg/zh/">
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+
+  <link rel="stylesheet" href="../assets/css/fonts.css">
+  <link rel="stylesheet" href="../assets/css/forma.css">
+  <style>
+    :root { --font-display: "PingFang TC", "Microsoft JhengHei UI", "Microsoft JhengHei", "Noto Sans TC", "Noto Sans CJK TC", system-ui, sans-serif; --font-body: var(--font-display); }
+    h1, h2, h3 { font-weight: 700; line-height: 1.35; letter-spacing: 0; text-wrap: balance; }
+    body { line-height: 1.75; }
+  </style>
+
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon='{"token": "902a1340b733442da0ef0ebfe90903dc"}'></script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主要內容</a>
+
+<header class="glava">
+  <a href="./" aria-label="Pesenta 首頁"><img src="../assets/img/logo-en.svg" alt="Pesenta" width="190" height="44"></a>
+  <a class="pr" href="./#primer">聽聽範例</a>
+</header>
+
+<main id="main" class="app golyam" data-stapka="1">
+
+  <div class="top">
+    <a class="back" id="zatvori" href="./" aria-label="回首頁" data-i="x"></a>
+    <button type="button" class="back" id="btn-back" aria-label="上一步" data-i="left"></button>
+    <div class="prog wizard-progress" role="progressbar" aria-label="進度" aria-valuemin="1" aria-valuemax="9" aria-valuenow="1"><i id="prog"></i></div>
+    <span class="broi" id="stapka-broi" aria-live="polite">1 / 9</span>
+  </div>
+
+  <div class="hero" aria-hidden="true">
+    <div class="plocha" id="plocha"><div class="disk"></div><div class="kor" id="kor"></div></div>
+    <div class="nadpis"><b id="h-zag">您的歌</b><span id="h-pod">每回答一題，就更完整一點</span></div>
+    <ul class="hero-dop">
+      <li>付款後 24 小時內完成，否則全額退款</li>
+      <li>一次免費修改</li>
+      <li>隨歌附贈照片拼貼</li>
+    </ul>
+  </div>
+
+    <form id="order-form" novalidate data-napravo-kasa>
+    <div class="sreda" id="sreda">
+
+            <section class="wizard-step current" data-step="1">
+        <h1 class="step-title" tabindex="-1" id="relation-etiket">這首歌要送給誰？</h1>
+        <p class="pod">點選一項，就會進入下一題。</p>
+        <div class="chips plochki chetiri" id="relation-chips" data-single data-auto aria-labelledby="relation-etiket">
+          <button type="button" class="chip tile" data-i="heart" data-value="Половинка / Партньор"><span class="lb">另一半</span></button>
+          <button type="button" class="chip tile" data-i="home" data-value="Майка / Баща"><span class="lb">媽媽／爸爸</span></button>
+          <button type="button" class="chip tile" data-i="friends" data-value="Приятел / Приятелка"><span class="lb">朋友</span></button>
+          <button type="button" class="chip tile" data-i="link" data-value="Брат / Сестра"><span class="lb">兄弟姊妹</span></button>
+          <button type="button" class="chip tile" data-i="glasses" data-value="Баба / Дядо"><span class="lb">爺爺奶奶</span></button>
+          <button type="button" class="chip tile" data-i="balloon" data-value="Син / Дъщеря"><span class="lb">兒子／女兒</span></button>
+          <button type="button" class="chip tile" data-i="case" data-value="Колега"><span class="lb">同事</span></button>
+          <button type="button" class="chip tile" data-i="me" data-value="Песента е за мен"><span class="lb">送給自己</span></button>
+          <button type="button" class="chip tile" data-i="tie" data-value="Шеф"><span class="lb">主管／老闆</span></button>
+          <button type="button" class="chip tile" data-i="cross" data-value="Кръстник / Кръстница"><span class="lb">乾爹／乾媽</span></button>
+          <button type="button" class="chip tile" data-i="book" data-value="Учител"><span class="lb">老師</span></button>
+                    <button type="button" class="chip tile ryadak" data-value="Кумове"><span class="lb">伴郎／伴娘</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Ловец"><span class="lb">獵人</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Треньор"><span class="lb">教練</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Друго"><span class="lb">其他人</span></button>
+          <button type="button" class="tile oshte" data-i="dots" data-za="relation-chips" data-zag="要送給誰？" data-nadpis="其他人"><span class="lb">其他人</span></button>
+        </div>
+        <select id="relation" name="relation" hidden aria-hidden="true" tabindex="-1">
+          <option value="">Избери…</option>
+          <option>Приятел / Приятелка</option>
+          <option>Брат / Сестра</option>
+          <option>Половинка / Партньор</option>
+          <option>Майка / Баща</option>
+          <option>Син / Дъщеря</option>
+          <option>Баба / Дядо</option>
+          <option>Кръстник / Кръстница</option>
+          <option>Треньор</option>
+          <option>Колега</option>
+          <option>Шеф</option>
+          <option>Учител</option>
+          <option>Кумове</option>
+          <option>Ловец</option>
+          <option>Песента е за мен</option>
+          <option>Друго</option>
+        </select>
+      </section>
+
+            <section class="wizard-step" data-step="2">
+        <h2 class="step-title" tabindex="-1" id="zagl-ime">要怎麼稱呼這個人？</h2>
+        <p class="pod">名字或小名都可以，請寫歌裡要唱的稱呼。</p>
+        <input class="pole" type="text" id="recipient" name="recipient" autocomplete="off" enterkeyhint="next" placeholder="例如：媽媽淑芬、阿明" aria-labelledby="zagl-ime">
+      </section>
+
+            <section class="wizard-step" data-step="3">
+        <h2 class="step-title" tabindex="-1" id="povod-etiket">是什麼場合？</h2>
+        <p class="pod">點選一項，就會進入下一題。</p>
+        <div class="chips plochki chetiri" id="occasion-chips" data-single data-auto aria-labelledby="povod-etiket">
+          <button type="button" class="chip tile" data-i="cake" data-value="Рожден ден" data-en="生日"><span class="lb">生日</span></button>
+          <button type="button" class="chip tile" data-i="hearts" data-value="Годишнина" data-en="紀念日"><span class="lb">紀念日</span></button>
+          <button type="button" class="chip tile" data-i="cupid" data-value="Свети Валентин" data-en="情人節"><span class="lb">情人節</span></button>
+          <button type="button" class="chip tile" data-i="letter" data-value="Признание в любов" data-en="告白"><span class="lb">告白</span></button>
+          <button type="button" class="chip tile" data-i="ring" data-value="Предложение за брак" data-en="求婚"><span class="lb">求婚</span></button>
+          <button type="button" class="chip tile" data-i="ring" data-value="Сватба" data-en="婚禮"><span class="lb">婚禮</span></button>
+          <button type="button" class="chip tile" data-i="glass" data-value="Юбилей" data-en="大壽／整數生日"><span class="lb">大壽／整數生日</span></button>
+          <button type="button" class="chip tile" data-i="pram" data-value="Бебе на един месец (мануюе)" data-en="寶寶滿月"><span class="lb">寶寶滿月</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Коледа" data-en="聖誕節"><span class="lb">聖誕節</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Бебе" data-en="寶寶出生"><span class="lb">寶寶出生</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Шега / Изненада" data-en="純粹好玩／驚喜"><span class="lb">純粹好玩</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Нова година" data-en="新年"><span class="lb">新年</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Дипломиране" data-en="畢業"><span class="lb">畢業</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Ергенско" data-en="新郎單身派對"><span class="lb">新郎單身派對</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Моминско" data-en="新娘單身派對"><span class="lb">新娘單身派對</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Пенсиониране" data-en="退休"><span class="lb">退休</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Годеж" data-en="訂婚"><span class="lb">訂婚</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Абитуриентски бал" data-en="高中畢業"><span class="lb">高中畢業</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Пълнолетие" data-en="18 歲生日"><span class="lb">18 歲生日</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Фирмено събитие" data-en="公司活動"><span class="lb">公司活動</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Нов дом" data-en="搬新家"><span class="lb">搬新家</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Друго" data-en="其他場合"><span class="lb">其他場合</span></button>
+          <button type="button" class="tile oshte" data-i="dots" data-za="occasion-chips" data-zag="更多場合" data-nadpis="更多場合"><span class="lb">更多場合</span></button>
+        </div>
+      </section>
+
+            <section class="wizard-step" data-step="4">
+        <h2 class="step-title" tabindex="-1" id="nastr-etiket">想要什麼氣氛？</h2>
+        <p class="pod">希望聽的人有什麼感覺？</p>
+        <div class="chips plochki" id="mood-chips" data-single data-auto aria-labelledby="nastr-etiket">
+          <button type="button" class="chip tile" data-i="sun" data-value="Весело и енергично" data-kratko="歡樂" data-kg="linear-gradient(135deg,#ff4d8d,#ffa14d)"><span class="lb">歡樂</span></button>
+          <button type="button" class="chip tile" data-i="drop" data-value="Трогателно" data-kratko="感人" data-kg="linear-gradient(135deg,#9d7bff,#ff8fb8)"><span class="lb">感人</span></button>
+          <button type="button" class="chip tile" data-i="rose" data-value="Романтично" data-kratko="浪漫" data-kg="linear-gradient(135deg,#ff5a6e,#ff9ec0)"><span class="lb">浪漫</span></button>
+          <button type="button" class="chip tile" data-i="wink" data-value="Шеговито" data-kratko="搞笑" data-kg="linear-gradient(135deg,#ffd24d,#ff944d)"><span class="lb">搞笑</span></button>
+          <button type="button" class="chip tile" data-i="peak" data-value="Епично" data-kratko="磅礴" data-kg="linear-gradient(135deg,#6b7bff,#5fd4e6)"><span class="lb">磅礴</span></button>
+          <button type="button" class="chip tile" data-i="tape" data-value="Носталгично" data-kratko="懷舊" data-kg="linear-gradient(135deg,#ffc46b,#d98a5a)"><span class="lb">懷舊</span></button>
+        </div>
+      </section>
+
+                  <section class="wizard-step" data-step="5">
+        <h2 class="step-title" tabindex="-1" id="glas-etiket">想要誰來唱？</h2>
+        <p class="pod">不選也可以直接繼續，由我們決定。</p>
+        <div class="chips plochki dve" id="voice-chips" data-single aria-labelledby="glas-etiket">
+          <button type="button" class="chip tile" data-i="wand" data-value="Без значение"><span class="lb">都可以</span></button>
+          <button type="button" class="chip tile" data-i="male" data-value="Мъжки"><span class="lb">男聲</span></button>
+          <button type="button" class="chip tile" data-i="female" data-value="Женски"><span class="lb">女聲</span></button>
+          <button type="button" class="chip tile" data-i="note" data-value="Дует"><span class="lb">對唱</span></button>
+        </div>
+        <input type="hidden" id="language" name="language" value="Китайски">
+        <input type="checkbox" id="explicit" name="explicit" hidden tabindex="-1" aria-hidden="true">
+      </section>
+
+            <section class="wizard-step" data-step="6">
+        <h2 class="step-title" tabindex="-1" id="stil-etiket">想要什麼曲風？</h2>
+        <p class="pod">最多選兩種。不確定的話，交給我們就好。</p>
+        <div class="chips plochki chetiri" id="style-chips" aria-labelledby="stil-etiket">
+          <button type="button" class="tile" id="stil-nie" data-i="wand"><span class="lb">都可以</span></button>
+          <button type="button" class="chip tile" data-i="piano" data-value="Мандопоп балада (пиано и струнни)" data-en="華語抒情"><span class="lb">華語抒情</span></button>
+          <button type="button" class="chip tile" data-i="note" data-value="Мандопоп" data-en="華語流行"><span class="lb">華語流行</span></button>
+          <button type="button" class="chip tile" data-i="tape" data-value="Ретро мандарин поп (стари златни песни, 70-те и 80-те)" data-en="懷舊國語老歌"><span class="lb">懷舊國語老歌</span></button>
+          <button type="button" class="chip tile" data-i="drum" data-value="Акустична китара (тайвански кампус фолк)" data-en="民謠吉他"><span class="lb">民謠吉他</span></button>
+          <button type="button" class="chip tile" data-i="pick" data-value="Рок (тайванска група)" data-en="樂團搖滾"><span class="lb">樂團搖滾</span></button>
+          <button type="button" class="chip tile" data-i="phones" data-value="Рап / Хип-хоп" data-en="饒舌／嘻哈"><span class="lb">饒舌／嘻哈</span></button>
+          <button type="button" class="chip tile" data-i="gem" data-value="Мандарин R&amp;B" data-en="R&amp;B"><span class="lb">R&amp;B</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Китайски стил „джунгуофън“ (гуджън, ерху и поп)" data-en="中國風"><span class="lb">中國風</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Сити поп" data-en="City Pop"><span class="lb">City Pop</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Денс / електронна" data-en="電子舞曲"><span class="lb">電子舞曲</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Джаз" data-en="爵士"><span class="lb">爵士</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Детска песен" data-en="兒歌"><span class="lb">兒歌</span></button>
+          <button type="button" class="tile oshte" data-i="dots" data-za="style-chips" data-zag="更多曲風" data-nadpis="更多曲風"><span class="lb">更多曲風</span></button>
+        </div>
+      </section>
+
+            <section class="wizard-step" data-step="7">
+        <h2 class="step-title" tabindex="-1" id="zagl-razkaz">說說這個人的故事</h2>
+        <p class="pod">三、四句話就夠了，平常怎麼說就怎麼寫。</p>
+        <div class="podskazki">
+          <button type="button" class="podskazka" data-nachalo="我們是這樣認識的： ">怎麼認識的</button>
+          <button type="button" class="podskazka" data-nachalo="這個人最愛的是： ">最愛什麼</button>
+          <button type="button" class="podskazka" data-nachalo="我們之間最好笑的事是： ">好笑的往事</button>
+          <button type="button" class="podskazka" data-nachalo="大家都知道這句口頭禪： ">綽號或口頭禪</button>
+          <button type="button" class="podskazka" data-nachalo="我想說聲謝謝，因為 ">想感謝的事</button>
+          <button type="button" class="podskazka" data-nachalo="請一定要提到： ">一定要提到</button>
+          <button type="button" class="podskazka" data-nachalo="請不要提到： ">請別提到</button>
+        </div>
+        <textarea class="pole" id="story" name="story" placeholder="往事、只有你們懂的笑點、回憶……" aria-labelledby="zagl-razkaz"></textarea>
+
+        <div id="voice-box"><button type="button" class="kopche voice-btn" id="voice-rec"><span id="voice-btn-label">用說的</span></button></div>
+        <span class="voice-status" id="voice-status" aria-live="polite">您說話，文字會出現在上面的欄位裡。</span>
+        <div class="voice-play" id="voice-play" hidden>
+          <audio controls id="voice-audio"></audio>
+          <button type="button" class="link-btn" id="voice-del">刪除錄音</button>
+        </div>
+
+        </section>
+
+            <section class="wizard-step" data-step="8">
+        <h2 class="step-title" tabindex="-1" id="zagl-snimki">有照片嗎？</h2>
+        <p class="pod">每首歌都附贈照片拼貼。放上您的照片，會更有意義。</p>
+        <div class="snimki-karta" id="snimki-box">
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect class="g" x="2.900" y="4.300" width="18.200" height="15.400" rx="3"/><circle class="w" cx="8.700" cy="9.500" r="2"/><path class="o" d="M3.600 17.200l4.900-4.400 3.500 3 3.100-2.600 5.300 4.300"/></svg>
+          <button type="button" class="kopche snimki-btn" id="snimki-add">加入照片</button>
+          <span class="dreben">最多 30 張手機裡的照片，獨照或合照都可以。可不附。</span>
+        </div>
+        <input type="file" id="snimki" name="snimki" accept="image/*" multiple hidden>
+        <span class="voice-status" id="snimki-status" aria-live="polite"></span>
+        <div class="snimki-preview" id="snimki-preview" aria-live="polite"></div>
+      </section>
+
+            <section class="wizard-step" data-step="9">
+        <h2 class="step-title" tabindex="-1">歌曲要寄到哪裡？</h2>
+        <p class="pod">歌曲會寄到您的電子信箱。</p>
+        <div class="garancia">
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          <p><strong>付款後 24 小時內寄達，否則全額退款。</strong>有哪裡不對嗎？可以免費修改一次。</p>
+        </div>
+
+        <div id="razkaz-kraj" hidden>
+          <label class="razkaz-kraj-etiket" for="story-kraj">最後一個問題：這首歌要唱些什麼？</label>
+          <textarea class="pole" id="story-kraj" rows="3" placeholder="一、兩句話就夠了。"></textarea>
+        </div>
+        <label class="sr" for="cust-email">電子信箱</label>
+        <input class="pole" type="email" id="cust-email" name="email" autocomplete="email" inputmode="email" enterkeyhint="next" placeholder="電子信箱">
+        <div class="red">
+          <label class="sr" for="cust-name">您的稱呼（可不填）</label>
+          <input class="pole" type="text" id="cust-name" name="name" autocomplete="name" enterkeyhint="done" placeholder="您的稱呼（可不填）">
+        </div>
+                <label class="otmetka-red" for="consent">
+          <input type="checkbox" id="consent" name="consent">
+          <span>我已閱讀<a href="../en/terms.html" target="_blank" rel="noopener">服務條款</a>和<a href="../en/privacy.html" target="_blank" rel="noopener">隱私權政策</a>（英文），並同意將我提供的內容用於製作這首歌。我要求在付款後立即開始製作，也了解我會因此<strong>喪失 14 天內無條件解約的權利</strong>（歐盟指令 2011/83/EU 第 16 條 (m) 款），因為這首歌是專為我製作的。</span>
+        </label>
+        <div class="form-error" id="form-error" role="alert"></div>
+
+        <div class="obobshtenie">
+          <div id="moe-obobshtenie"></div>
+          <div class="order-summary" id="order-summary" aria-live="polite"></div>
+        </div>
+
+                <div hidden>
+          <input type="text" id="promo" name="promo" autocomplete="off" tabindex="-1" aria-hidden="true">
+          <button type="button" id="promo-apply" tabindex="-1" aria-hidden="true">Apply</button>
+          <div class="promo-msg" id="promo-msg"></div>
+        </div>
+        <div id="review-box" hidden></div>
+        <p class="dreben">索取試聽即表示您同意我們使用您的故事和電子信箱來製作試聽，並就這筆訂單與您聯絡（<a href="../en/privacy.html" target="_blank" rel="noopener">隱私權政策，英文</a>）。</p>
+
+        <p class="dreben">音樂和歌聲由 AI 生成，歌詞也有 AI 協助。歌的內容來自您的故事。</p>
+        <p class="dreben">Pesenta.bg – BAUFIZIK EOOD（„БАУФИЗИК“ ЕООД），公司編號 207427793，保加利亞大特爾諾沃 · <a href="mailto:sales@pesenta.bg">sales@pesenta.bg</a> · <a href="/en/privacy.html#cookies">Cookies</a></p>
+      </section>
+
+    </div>
+
+    <div class="dolu">
+      <button type="button" class="napred" id="btn-next">下一步</button>
+      <button type="button" class="napred tih" id="btn-otkas" style="margin-top:10px;" hidden>先免費試聽</button>
+      <p class="cena" id="cena"><b>19.90 歐元</b> · 付款後 24 小時內完成，否則全額退款</p>
+    </div>
+  </form>
+
+    <div class="success-box" id="otkas-gotovo" tabindex="-1" hidden>
+    <h2>我們收到您的故事了</h2>
+    <p>我們會製作您的歌，並把副歌（最長 30 秒）寄到 <strong id="otkas-email"></strong>。如果沒看到信，請也檢查一下垃圾郵件匣。</p>
+    <p style="margin-top:0.8rem;">不想等？現在付款，整首歌會在 24 小時內寄給您。</p>
+    <p style="margin-top:1rem;"><a class="btn btn-primary" id="otkas-kasa" href="./">前往付款 · 19.90 歐元</a></p>
+    <p class="hint">付款即表示您要求我們立即開始製作，並喪失 14 天內無條件解約的權利（<a href="../en/terms.html" target="_blank" rel="noopener">服務條款，英文</a>）。</p>
+    <p class="hint" style="margin-top:0.8rem;">免費試聽的是您這首歌的副歌，每個電子信箱限一次。有問題嗎？請來信 <a href="mailto:sales@pesenta.bg">sales@pesenta.bg</a>。</p>
+  </div>
+
+    <div class="success-box" id="success-box" hidden>
+    <div class="check">
+      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#16091c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+    </div>
+    <h2>我們收到您的故事了</h2>
+    <div class="order-no" id="success-no">PSN-000000-0000</div>
+    <p>您的故事已經送達。目前暫時無法付款，我們會盡快把付款連結寄到您的信箱。歌曲會在付款後 24 小時內完成。<span id="success-eta" hidden></span></p>
+    <p class="hint" style="margin-top:0.8rem;">有問題嗎？請來信 <a href="mailto:sales@pesenta.bg">sales@pesenta.bg</a>。</p>
+    <p style="margin-top:1rem;"><a class="btn btn-ghost" href="./">← 回首頁</a></p>
+  </div>
+
+  <section class="my-orders" id="my-orders" hidden>
+    <h2>我的訂單</h2>
+    <div id="orders-list"></div>
+  </section>
+
+  <div class="zavesa" id="zavesa">
+    <div class="list" role="dialog" aria-modal="true" aria-labelledby="list-zag">
+      <header><h2 id="list-zag"></h2><button type="button" class="back" id="list-x" aria-label="關閉" data-i="x"></button></header>
+      <div class="telo" id="list-telo"></div>
+      <button type="button" class="napred gotovo" id="list-gotovo" hidden>完成</button>
+    </div>
+  </div>
+</main>
+
+<script type="application/json" id="forma-tekst">{"ezik":"Китайски","locale":"zh-TW","cena":"# 歐元","tochka":true,"t":{"Custom song":"專屬歌曲","Continue to payment":"前往付款","Total":"總計","Paid when you order — receipt by email right away":"訂購時付款，憑證會立即寄到您的信箱","Next →":"下一步 →","Write at least one sentence about them, so we have something to sing about.":"請至少寫一句關於這個人的話，我們才知道要唱什麼。","Write at least one sentence about them. If you'd rather send it later, tap the payment button again.":"請至少寫一句關於這個人的話。如果想之後再補，請再按一次付款按鈕。","Enter a valid email — that's where the song arrives.":"請檢查電子信箱：歌曲會寄到這裡。","Please tick the box to agree to the Terms — we can't start without it.":"請先勾選同意服務條款，再前往付款。","Record again":"重新錄音","Say it out loud":"用說的","Done. Check the text above — you can keep editing it.":"完成了。請看一下上面的文字，還可以繼續修改。","The recording is ready (# KB) and travels with your order.":"錄音完成（# KB），會隨訂單一起送出。","Dictation isn't allowed, but we are recording. Or just type it.":"語音輸入未獲允許，但錄音仍在進行。您也可以直接打字。","Listening… take your time. Tap “Stop recording” when you're done.":"正在聽您說，慢慢來。說完後請按「停止錄音」。","Recording your voice. For automatic text use Chrome — or type the story.":"正在錄音。想自動轉成文字請使用 Chrome，或直接打字寫下故事。","Stop recording":"停止錄音","No access to the microphone. Allow it in your browser or type the story.":"無法使用麥克風。請在瀏覽器中允許存取，或直接打字寫下故事。","Recording deleted. Record again or type the story.":"錄音已刪除。請重新錄音，或直接打字寫下故事。","Photo ":"照片 ","Remove photo ":"移除照片 ","# photo, # KB — they travel with your order.":"# 張照片，# KB，會隨訂單一起送出。","# photos, # KB — they travel with your order.":"# 張照片，共 # KB，會隨訂單一起送出。","JPG or PNG from your phone — we resize them for you.":"手機裡的 JPG 或 PNG 都可以，我們會自動縮小。","Add more":"再加幾張","Add photos":"加入照片","Up to # photos — we took the first #.":"最多 # 張照片，已加入前 # 張。","“{f}” won't open or is over # MB — try another one.":"「{f}」無法開啟，或超過 # MB。請換一張照片。","Sending…":"傳送中……","We couldn't send your request. Please try again in a moment, or email sales@pesenta.bg.":"資料沒有送出。請稍後再試一次，或來信 sales@pesenta.bg。","Uploading photos…":"照片上傳中……","Uploading photos… ":"照片上傳中…… ","Uploading your recording…":"錄音上傳中……","We can't reach the order server. Your answers are saved on this device — try again in a minute.":"目前無法連線到訂單伺服器。您的回答已儲存在這台裝置上，請過一分鐘再試。","Or send the order from your email app →":"或用您的郵件應用程式寄出訂單 →","Download your recording to send it yourself →":"下載錄音，自行寄給我們 →","Received":"已收到","other":"其他","\u003cb>€19.90\u003c/b> · ready within 24 hours or your money back":"\u003cb>19.90 歐元\u003c/b> · 付款後 24 小時內完成，否則全額退款","A song for ":"送給{x}的歌","A song for you":"送給您的歌","Your song":"您的歌","It comes together as you answer":"每回答一題，就更完整一點","What's your name?":"請問怎麼稱呼您？","What's their name?":"要怎麼稱呼這個人？","Tell us about ":"說說{x}的故事","Tell us about yourself":"說說您自己的故事","Tell us about them":"說說這個人的故事"," of ":" / ","style of our choice":"曲風由我們決定","For":"送給","Occasion":"場合","Sound":"音樂","Next":"下一步","Pay ":"付款 {x}","Skip":"略過","Secure payment by Stripe. We never see your card details.":"透過 Stripe 安全付款。我們不會看到您的卡片資料。"}}</script>
+<script src="../assets/js/main.js" defer></script>
+<script src="../assets/js/payments.js" defer></script>
+<script src="../assets/js/order.js" defer></script>
+<script src="../assets/js/forma.js" defer></script>
+</body>
+</html>

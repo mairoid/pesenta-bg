@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="nl">
+<!-- Прави се от tools/ezici/forma.mjs (en/order.html + tools/ezici/forma/nl.mjs) — промените се правят там. -->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#0b0a1a">
+  <meta name="application-name" content="Pesenta">
+  <meta name="apple-mobile-web-app-title" content="Pesenta">
+  <title>Lied bestellen | Pesenta</title>
+  <meta name="description" content="Een paar korte vragen en uw lied is besteld: € 19,90, klaar binnen 24 uur na betaling of geld terug.">
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://pesenta.bg/nl/">
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+
+  <link rel="preload" href="../assets/fonts/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/fonts.css">
+  <link rel="stylesheet" href="../assets/css/forma.css">
+
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon='{"token": "902a1340b733442da0ef0ebfe90903dc"}'></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Naar de inhoud</a>
+
+<header class="glava">
+  <a href="./" aria-label="Pesenta – startpagina"><img src="../assets/img/logo-en.svg" alt="Pesenta" width="190" height="44"></a>
+  <a class="pr" href="./#primer">Voorbeeld horen</a>
+</header>
+
+<main id="main" class="app golyam" data-stapka="1">
+
+  <div class="top">
+    <a class="back" id="zatvori" href="./" aria-label="Terug naar de startpagina" data-i="x"></a>
+    <button type="button" class="back" id="btn-back" aria-label="Terug" data-i="left"></button>
+    <div class="prog wizard-progress" role="progressbar" aria-label="Voortgang" aria-valuemin="1" aria-valuemax="9" aria-valuenow="1"><i id="prog"></i></div>
+    <span class="broi" id="stapka-broi" aria-live="polite">1 van 9</span>
+  </div>
+
+  <div class="hero" aria-hidden="true">
+    <div class="plocha" id="plocha"><div class="disk"></div><div class="kor" id="kor"></div></div>
+    <div class="nadpis"><b id="h-zag">Uw lied</b><span id="h-pod">Groeit met elk antwoord</span></div>
+    <ul class="hero-dop">
+      <li>Klaar binnen 24 uur na betaling, anders geld terug</li>
+      <li>Eén correctie is gratis</li>
+      <li>Gratis fotocollage bij het lied</li>
+    </ul>
+  </div>
+
+    <form id="order-form" novalidate data-napravo-kasa>
+    <div class="sreda" id="sreda">
+
+            <section class="wizard-step current" data-step="1">
+        <h1 class="step-title" tabindex="-1" id="relation-etiket">Voor wie is het lied?</h1>
+        <p class="pod">Kies er een en we gaan verder.</p>
+        <div class="chips plochki chetiri" id="relation-chips" data-single data-auto aria-labelledby="relation-etiket">
+          <button type="button" class="chip tile" data-i="heart" data-value="Половинка / Партньор"><span class="lb">Partner</span></button>
+          <button type="button" class="chip tile" data-i="home" data-value="Майка / Баща"><span class="lb">Mama / papa</span></button>
+          <button type="button" class="chip tile" data-i="friends" data-value="Приятел / Приятелка"><span class="lb">Vriend(in)</span></button>
+          <button type="button" class="chip tile" data-i="link" data-value="Брат / Сестра"><span class="lb">Broer / zus</span></button>
+          <button type="button" class="chip tile" data-i="glasses" data-value="Баба / Дядо"><span class="lb">Opa / oma</span></button>
+          <button type="button" class="chip tile" data-i="balloon" data-value="Син / Дъщеря"><span class="lb">Zoon / dochter</span></button>
+          <button type="button" class="chip tile" data-i="case" data-value="Колега"><span class="lb">Collega</span></button>
+          <button type="button" class="chip tile" data-i="me" data-value="Песента е за мен"><span class="lb">Voor mezelf</span></button>
+          <button type="button" class="chip tile" data-i="tie" data-value="Шеф"><span class="lb">Baas</span></button>
+          <button type="button" class="chip tile" data-i="cross" data-value="Кръстник / Кръстница"><span class="lb">Peetouder</span></button>
+          <button type="button" class="chip tile" data-i="book" data-value="Учител"><span class="lb">Juf / meester</span></button>
+                    <button type="button" class="chip tile ryadak" data-value="Кумове"><span class="lb">Getuige (bruiloft)</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Ловец"><span class="lb">Jager</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Треньор"><span class="lb">Trainer / coach</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Друго"><span class="lb">Iemand anders</span></button>
+          <button type="button" class="tile oshte" data-i="dots" data-za="relation-chips" data-zag="Voor wie is het?" data-nadpis="Iemand anders"><span class="lb">Iemand anders</span></button>
+        </div>
+        <select id="relation" name="relation" hidden aria-hidden="true" tabindex="-1">
+          <option value="">Избери…</option>
+          <option>Приятел / Приятелка</option>
+          <option>Брат / Сестра</option>
+          <option>Половинка / Партньор</option>
+          <option>Майка / Баща</option>
+          <option>Син / Дъщеря</option>
+          <option>Баба / Дядо</option>
+          <option>Кръстник / Кръстница</option>
+          <option>Треньор</option>
+          <option>Колега</option>
+          <option>Шеф</option>
+          <option>Учител</option>
+          <option>Кумове</option>
+          <option>Ловец</option>
+          <option>Песента е за мен</option>
+          <option>Друго</option>
+        </select>
+      </section>
+
+            <section class="wizard-step" data-step="2">
+        <h2 class="step-title" tabindex="-1" id="zagl-ime">Hoe heet deze persoon?</h2>
+        <p class="pod">Naam of bijnaam, zoals die in het lied gezongen moet worden.</p>
+        <input class="pole" type="text" id="recipient" name="recipient" autocomplete="off" enterkeyhint="next" placeholder="bijv. Sanne, oma Riet" aria-labelledby="zagl-ime">
+      </section>
+
+            <section class="wizard-step" data-step="3">
+        <h2 class="step-title" tabindex="-1" id="povod-etiket">Wat is de gelegenheid?</h2>
+        <p class="pod">Kies er een en we gaan verder.</p>
+        <div class="chips plochki chetiri" id="occasion-chips" data-single data-auto aria-labelledby="povod-etiket">
+          <button type="button" class="chip tile" data-i="cake" data-value="Рожден ден" data-en="Verjaardag"><span class="lb">Verjaardag</span></button>
+          <button type="button" class="chip tile" data-i="glass" data-value="Юбилей" data-en="Kroonjaar"><span class="lb">Kroonjaar</span></button>
+          <button type="button" class="chip tile" data-i="ring" data-value="Сватба" data-en="Bruiloft"><span class="lb">Bruiloft</span></button>
+          <button type="button" class="chip tile" data-i="hearts" data-value="Годишнина" data-en="Trouwdag / jubileum"><span class="lb">Trouwdag / jubileum</span></button>
+          <button type="button" class="chip tile" data-i="letter" data-value="Признание в любов" data-en="Liefdesverklaring"><span class="lb">Ik hou van jou</span></button>
+          <button type="button" class="chip tile" data-i="cupid" data-value="Свети Валентин" data-en="Valentijnsdag"><span class="lb">Valentijn</span></button>
+          <button type="button" class="chip tile" data-i="pram" data-value="Бебе" data-en="Geboorte"><span class="lb">Geboorte</span></button>
+          <button type="button" class="chip tile" data-i="smile" data-value="Шега / Изненада" data-en="Zomaar / verrassing"><span class="lb">Zomaar</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Коледа" data-en="Kerst"><span class="lb">Kerst</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Нова година" data-en="Oud en nieuw"><span class="lb">Oud en nieuw</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Дипломиране" data-en="Afstuderen"><span class="lb">Afstuderen</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Ергенско" data-en="Bachelorparty"><span class="lb">Bachelorparty</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Моминско" data-en="Bachelorette"><span class="lb">Bachelorette</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Кръщене" data-en="Doop"><span class="lb">Doop</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Пенсиониране" data-en="Pensioen"><span class="lb">Pensioen</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Годеж" data-en="Verloving"><span class="lb">Verloving</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Абитуриентски бал" data-en="Eindexamen"><span class="lb">Eindexamen</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Пълнолетие" data-en="18e verjaardag"><span class="lb">18e verjaardag</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Фирмено събитие" data-en="Bedrijfsfeest"><span class="lb">Bedrijfsfeest</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Нов дом" data-en="Housewarming"><span class="lb">Housewarming</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Друго" data-en="Andere gelegenheid"><span class="lb">Andere gelegenheid</span></button>
+          <button type="button" class="tile oshte" data-i="dots" data-za="occasion-chips" data-zag="Meer gelegenheden" data-nadpis="Meer gelegenheden"><span class="lb">Meer gelegenheden</span></button>
+        </div>
+      </section>
+
+            <section class="wizard-step" data-step="4">
+        <h2 class="step-title" tabindex="-1" id="nastr-etiket">Welke sfeer?</h2>
+        <p class="pod">Wat moet het lied oproepen?</p>
+        <div class="chips plochki" id="mood-chips" data-single data-auto aria-labelledby="nastr-etiket">
+          <button type="button" class="chip tile" data-i="sun" data-value="Весело и енергично" data-kratko="Vrolijk" data-kg="linear-gradient(135deg,#ff4d8d,#ffa14d)"><span class="lb">Vrolijk</span></button>
+          <button type="button" class="chip tile" data-i="drop" data-value="Трогателно" data-kratko="Ontroerend" data-kg="linear-gradient(135deg,#9d7bff,#ff8fb8)"><span class="lb">Ontroerend</span></button>
+          <button type="button" class="chip tile" data-i="rose" data-value="Романтично" data-kratko="Romantisch" data-kg="linear-gradient(135deg,#ff5a6e,#ff9ec0)"><span class="lb">Romantisch</span></button>
+          <button type="button" class="chip tile" data-i="wink" data-value="Шеговито" data-kratko="Grappig" data-kg="linear-gradient(135deg,#ffd24d,#ff944d)"><span class="lb">Grappig</span></button>
+          <button type="button" class="chip tile" data-i="peak" data-value="Епично" data-kratko="Episch" data-kg="linear-gradient(135deg,#6b7bff,#5fd4e6)"><span class="lb">Episch</span></button>
+          <button type="button" class="chip tile" data-i="tape" data-value="Носталгично" data-kratko="Nostalgisch" data-kg="linear-gradient(135deg,#ffc46b,#d98a5a)"><span class="lb">Nostalgisch</span></button>
+        </div>
+      </section>
+
+                  <section class="wizard-step" data-step="5">
+        <h2 class="step-title" tabindex="-1" id="glas-etiket">Wie moet er zingen?</h2>
+        <p class="pod">U kunt gewoon doorgaan, dan kiezen wij.</p>
+        <div class="chips plochki dve" id="voice-chips" data-single aria-labelledby="glas-etiket">
+          <button type="button" class="chip tile" data-i="wand" data-value="Без значение"><span class="lb">Maakt niet uit</span></button>
+          <button type="button" class="chip tile" data-i="male" data-value="Мъжки"><span class="lb">Een man</span></button>
+          <button type="button" class="chip tile" data-i="female" data-value="Женски"><span class="lb">Een vrouw</span></button>
+          <button type="button" class="chip tile" data-i="note" data-value="Дует"><span class="lb">Duet</span></button>
+        </div>
+        <input type="hidden" id="language" name="language" value="Нидерландски">
+        <input type="checkbox" id="explicit" name="explicit" hidden tabindex="-1" aria-hidden="true">
+      </section>
+
+            <section class="wizard-step" data-step="6">
+        <h2 class="step-title" tabindex="-1" id="stil-etiket">Welke muziekstijl?</h2>
+        <p class="pod">Maximaal twee stijlen. Twijfelt u? Laat het dan aan ons over.</p>
+        <div class="chips plochki chetiri" id="style-chips" aria-labelledby="stil-etiket">
+          <button type="button" class="tile" id="stil-nie" data-i="wand"><span class="lb">Maakt niet uit</span></button>
+          <button type="button" class="chip tile" data-i="mic" data-value="Поп" data-en="Nederlandstalige pop"><span class="lb">Pop</span></button>
+          <button type="button" class="chip tile" data-i="mic" data-value="Нидерландска парти музика за пеене заедно (весел поп с акордеон)" data-en="Feestmuziek / meezinger"><span class="lb">Meezinger</span></button>
+          <button type="button" class="chip tile" data-i="note" data-value="Нидерландски левенслид (сърдечна песен на нидерландски с акордеон)" data-en="Levenslied"><span class="lb">Levenslied</span></button>
+          <button type="button" class="chip tile" data-i="piano" data-value="Балада" data-en="Ballade"><span class="lb">Ballade</span></button>
+          <button type="button" class="chip tile" data-i="pick" data-value="Рок" data-en="Rock"><span class="lb">Rock</span></button>
+          <button type="button" class="chip tile" data-i="phones" data-value="Рап / Хип-хоп" data-en="Rap / hiphop"><span class="lb">Rap / hiphop</span></button>
+          <button type="button" class="chip tile" data-i="disco" data-value="Денс / Диско (танцувална поп музика)" data-en="Dance / disco"><span class="lb">Dance / disco</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Акустична китара" data-en="Met akoestische gitaar"><span class="lb">Akoestisch</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Нидерландска песен с разказ (клейнкунст, пиано и китара)" data-en="Luisterlied / kleinkunst"><span class="lb">Luisterlied</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Детска песен" data-en="Kinderliedje"><span class="lb">Kinderliedje</span></button>
+          <button type="button" class="tile oshte" data-i="dots" data-za="style-chips" data-zag="Meer stijlen" data-nadpis="Meer stijlen"><span class="lb">Meer stijlen</span></button>
+        </div>
+      </section>
+
+            <section class="wizard-step" data-step="7">
+        <h2 class="step-title" tabindex="-1" id="zagl-razkaz">Vertel ons over deze persoon</h2>
+        <p class="pod">Drie of vier zinnen zijn genoeg. Schrijf zoals u praat.</p>
+        <div class="podskazki">
+          <button type="button" class="podskazka" data-nachalo="We hebben elkaar leren kennen ">Hoe u elkaar kent</button>
+          <button type="button" class="podskazka" data-nachalo="De grootste passie: ">Grootste passie</button>
+          <button type="button" class="podskazka" data-nachalo="Het grappigste wat we samen hebben meegemaakt: ">Iets grappigs</button>
+          <button type="button" class="podskazka" data-nachalo="Iedereen kent de uitspraak: ">Bijnaam of vaste uitspraak</button>
+          <button type="button" class="podskazka" data-nachalo="Ik wil graag bedanken voor ">Waar u dankbaar voor bent</button>
+          <button type="button" class="podskazka" data-nachalo="Noem in elk geval: ">Zeker noemen</button>
+          <button type="button" class="podskazka" data-nachalo="Noem alstublieft niet: ">Niet noemen</button>
+        </div>
+        <textarea class="pole" id="story" name="story" placeholder="Belevenissen, onderonsjes, herinneringen …" aria-labelledby="zagl-razkaz"></textarea>
+
+        <div id="voice-box"><button type="button" class="kopche voice-btn" id="voice-rec"><span id="voice-btn-label">Liever vertellen</span></button></div>
+        <span class="voice-status" id="voice-status" aria-live="polite">U praat en uw woorden verschijnen hierboven in het veld.</span>
+        <div class="voice-play" id="voice-play" hidden>
+          <audio controls id="voice-audio"></audio>
+          <button type="button" class="link-btn" id="voice-del">Opname verwijderen</button>
+        </div>
+
+        </section>
+
+            <section class="wizard-step" data-step="8">
+        <h2 class="step-title" tabindex="-1" id="zagl-snimki">Hebt u foto's?</h2>
+        <p class="pod">Bij elk lied krijgt u gratis een fotocollage. Met uw foto's wordt die persoonlijk.</p>
+        <div class="snimki-karta" id="snimki-box">
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect class="g" x="2.900" y="4.300" width="18.200" height="15.400" rx="3"/><circle class="w" cx="8.700" cy="9.500" r="2"/><path class="o" d="M3.600 17.200l4.900-4.400 3.500 3 3.100-2.600 5.300 4.300"/></svg>
+          <button type="button" class="kopche snimki-btn" id="snimki-add">Foto's toevoegen</button>
+          <span class="dreben">Maximaal 30 foto's van uw telefoon, van de persoon of de hele groep. Niet verplicht.</span>
+        </div>
+        <input type="file" id="snimki" name="snimki" accept="image/*" multiple hidden>
+        <span class="voice-status" id="snimki-status" aria-live="polite"></span>
+        <div class="snimki-preview" id="snimki-preview" aria-live="polite"></div>
+      </section>
+
+            <section class="wizard-step" data-step="9">
+        <h2 class="step-title" tabindex="-1">Waar mogen we het naartoe sturen?</h2>
+        <p class="pod">U krijgt het lied per e-mail.</p>
+        <div class="garancia">
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          <p><strong>Binnen 24 uur na betaling in uw mailbox, anders geld terug.</strong> Klopt er iets niet? Eén correctie is gratis.</p>
+        </div>
+
+        <div id="razkaz-kraj" hidden>
+          <label class="razkaz-kraj-etiket" for="story-kraj">Nog één ding: waar moet het lied over gaan?</label>
+          <textarea class="pole" id="story-kraj" rows="3" placeholder="Een of twee zinnen zijn genoeg."></textarea>
+        </div>
+        <label class="sr" for="cust-email">E-mailadres</label>
+        <input class="pole" type="email" id="cust-email" name="email" autocomplete="email" inputmode="email" enterkeyhint="next" placeholder="E-mailadres">
+        <div class="red">
+          <label class="sr" for="cust-name">Uw naam (niet verplicht)</label>
+          <input class="pole" type="text" id="cust-name" name="name" autocomplete="name" enterkeyhint="done" placeholder="Uw naam (niet verplicht)">
+        </div>
+                <label class="otmetka-red" for="consent">
+          <input type="checkbox" id="consent" name="consent">
+          <span>Ik heb de <a href="../en/terms.html" target="_blank" rel="noopener">algemene voorwaarden</a> en de <a href="../en/privacy.html" target="_blank" rel="noopener">privacyverklaring</a> (in het Engels) gelezen en ga ermee akkoord dat mijn gegevens worden gebruikt om het lied te maken. Ik verzoek u direct na de betaling met het werk te beginnen en weet dat ik daarmee <strong>mijn herroepingsrecht van 14 dagen verlies</strong> (artikel 16, onder m), van Richtlijn 2011/83/EU): het lied wordt persoonlijk voor mij gemaakt.</span>
+        </label>
+        <div class="form-error" id="form-error" role="alert"></div>
+
+        <div class="obobshtenie">
+          <div id="moe-obobshtenie"></div>
+          <div class="order-summary" id="order-summary" aria-live="polite"></div>
+        </div>
+
+                <div hidden>
+          <input type="text" id="promo" name="promo" autocomplete="off" tabindex="-1" aria-hidden="true">
+          <button type="button" id="promo-apply" tabindex="-1" aria-hidden="true">Apply</button>
+          <div class="promo-msg" id="promo-msg"></div>
+        </div>
+        <div id="review-box" hidden></div>
+        <p class="dreben">Als u het fragment aanvraagt, gaat u ermee akkoord dat we uw verhaal en uw e-mailadres gebruiken om het te maken en u over de bestelling te schrijven (<a href="../en/privacy.html" target="_blank" rel="noopener">privacy, in het Engels</a>).</p>
+
+        <p class="dreben">De muziek en de stem worden door AI gemaakt, en ook bij de tekst helpt AI ons. De basis is uw verhaal.</p>
+        <p class="dreben">Pesenta.bg – BAUFIZIK EOOD („БАУФИЗИК“ ЕООД), ondernemingsnr. 207427793, Veliko Tarnovo, Bulgarije · <a href="mailto:sales@pesenta.bg">sales@pesenta.bg</a> · <a href="/en/privacy.html#cookies">Cookies</a></p>
+      </section>
+
+    </div>
+
+    <div class="dolu">
+      <button type="button" class="napred" id="btn-next">Verder</button>
+      <button type="button" class="napred tih" id="btn-otkas" style="margin-top:10px;" hidden>Eerst gratis het refrein horen</button>
+      <p class="cena" id="cena"><b>€ 19,90</b> · klaar binnen 24 uur na betaling of geld terug</p>
+    </div>
+  </form>
+
+    <div class="success-box" id="otkas-gotovo" tabindex="-1" hidden>
+    <h2>We hebben uw verhaal ontvangen</h2>
+    <p>We maken uw lied en sturen het refrein, maximaal 30 seconden, naar <strong id="otkas-email"></strong>. Komt er geen e-mail aan? Kijk dan ook even in de map met spam.</p>
+    <p style="margin-top:0.8rem;">Wilt u niet wachten? Betaal nu, en het hele lied is binnen 24 uur bij u.</p>
+    <p style="margin-top:1rem;"><a class="btn btn-primary" id="otkas-kasa" href="./">Naar de betaling · € 19,90</a></p>
+    <p class="hint">Met de betaling verzoekt u ons direct te beginnen en verliest u uw herroepingsrecht van 14 dagen (<a href="../en/terms.html" target="_blank" rel="noopener">algemene voorwaarden, in het Engels</a>).</p>
+    <p class="hint" style="margin-top:0.8rem;">Het gratis fragment is het refrein van uw eigen lied, één per e-mailadres. Vragen? Schrijf naar <a href="mailto:sales@pesenta.bg">sales@pesenta.bg</a>.</p>
+  </div>
+
+    <div class="success-box" id="success-box" hidden>
+    <div class="check">
+      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#16091c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+    </div>
+    <h2>We hebben uw verhaal ontvangen</h2>
+    <div class="order-no" id="success-no">PSN-000000-0000</div>
+    <p>Uw verhaal is aangekomen. Betalen is nu even niet mogelijk; we sturen u binnenkort een betaallink per e-mail. Het lied is binnen 24 uur na betaling klaar.<span id="success-eta" hidden></span></p>
+    <p class="hint" style="margin-top:0.8rem;">Vragen? Schrijf naar <a href="mailto:sales@pesenta.bg">sales@pesenta.bg</a>.</p>
+    <p style="margin-top:1rem;"><a class="btn btn-ghost" href="./">← Terug naar de startpagina</a></p>
+  </div>
+
+  <section class="my-orders" id="my-orders" hidden>
+    <h2>Mijn bestellingen</h2>
+    <div id="orders-list"></div>
+  </section>
+
+  <div class="zavesa" id="zavesa">
+    <div class="list" role="dialog" aria-modal="true" aria-labelledby="list-zag">
+      <header><h2 id="list-zag"></h2><button type="button" class="back" id="list-x" aria-label="Sluiten" data-i="x"></button></header>
+      <div class="telo" id="list-telo"></div>
+      <button type="button" class="napred gotovo" id="list-gotovo" hidden>Klaar</button>
+    </div>
+  </div>
+</main>
+
+<script type="application/json" id="forma-tekst">{"ezik":"Нидерландски","locale":"nl-NL","cena":"€ #","t":{"Custom song":"Persoonlijk lied","Continue to payment":"Naar de betaling","Total":"Totaal","Paid when you order — receipt by email right away":"U betaalt bij de bestelling, het aankoopbewijs komt direct per e-mail","Next →":"Verder →","Write at least one sentence about them, so we have something to sing about.":"Schrijf minstens één zin over deze persoon, dan hebben we iets om over te zingen.","Write at least one sentence about them. If you'd rather send it later, tap the payment button again.":"Schrijf minstens één zin over deze persoon. Stuurt u die liever later? Tik dan nog een keer op de betaalknop.","Enter a valid email — that's where the song arrives.":"Controleer het e-mailadres: daar sturen we het lied naartoe.","Please tick the box to agree to the Terms — we can't start without it.":"Bevestig de algemene voorwaarden om naar de betaling te gaan.","Record again":"Opnieuw opnemen","Say it out loud":"Liever vertellen","Done. Check the text above — you can keep editing it.":"Klaar. Lees de tekst hierboven nog even na, u kunt hem gewoon aanpassen.","The recording is ready (# KB) and travels with your order.":"De opname is klaar (# KB) en wordt met de bestelling meegestuurd.","Dictation isn't allowed, but we are recording. Or just type it.":"Dicteren is niet toegestaan, maar de opname loopt wel. Of typ het gewoon.","Listening… take your time. Tap “Stop recording” when you're done.":"We luisteren. Neem rustig de tijd en tik op “Opname stoppen” als u klaar bent.","Recording your voice. For automatic text use Chrome — or type the story.":"Uw stem wordt opgenomen. Automatisch uitschrijven werkt in Chrome, of typ het verhaal zelf.","Stop recording":"Opname stoppen","No access to the microphone. Allow it in your browser or type the story.":"Geen toegang tot de microfoon. Sta die toe in uw browser of typ het verhaal.","Recording deleted. Record again or type the story.":"Opname verwijderd. Neem opnieuw op of typ het verhaal.","Photo ":"Foto ","Remove photo ":"Verwijderen: foto ","# photo, # KB — they travel with your order.":"# foto, # KB, wordt met de bestelling meegestuurd.","# photos, # KB — they travel with your order.":"# foto's, # KB, worden met de bestelling meegestuurd.","JPG or PNG from your phone — we resize them for you.":"JPG of PNG van uw telefoon, wij verkleinen ze voor u.","Add more":"Meer toevoegen","Add photos":"Foto's toevoegen","Up to # photos — we took the first #.":"Maximaal # foto's. We hebben de eerste # genomen.","“{f}” won't open or is over # MB — try another one.":"“{f}” kan niet worden geopend of is groter dan # MB. Kies een andere foto.","Sending…":"Wordt verzonden …","We couldn't send your request. Please try again in a moment, or email sales@pesenta.bg.":"De aanvraag kon niet worden verzonden. Probeer het zo nog een keer of schrijf naar sales@pesenta.bg.","Uploading photos…":"Foto's worden geüpload …","Uploading photos… ":"Foto's worden geüpload … ","Uploading your recording…":"Opname wordt geüpload …","We can't reach the order server. Your answers are saved on this device — try again in a minute.":"De server is even niet bereikbaar. Uw antwoorden zijn op dit apparaat bewaard, probeer het over een minuut opnieuw.","Or send the order from your email app →":"Of stuur de bestelling via uw e-mailapp →","Download your recording to send it yourself →":"Opname downloaden en zelf versturen →","Received":"Ontvangen","other":"andere","\u003cb>€19.90\u003c/b> · ready within 24 hours or your money back":"\u003cb>€ 19,90\u003c/b> · klaar binnen 24 uur na betaling of geld terug","A song for ":"Een lied voor {x}","A song for you":"Een lied voor u","Your song":"Uw lied","It comes together as you answer":"Groeit met elk antwoord","What's your name?":"Hoe heet u?","What's their name?":"Hoe heet deze persoon?","Tell us about ":"Vertel ons over {x}","Tell us about yourself":"Vertel ons over uzelf","Tell us about them":"Vertel ons over deze persoon"," of ":" van ","style of our choice":"stijl naar onze keuze","For":"Voor","Occasion":"Gelegenheid","Sound":"Muziek","Next":"Verder","Pay ":"{x} betalen","Skip":"Overslaan","Secure payment by Stripe. We never see your card details.":"Veilig betalen via Stripe. Uw kaartgegevens krijgen wij nooit te zien."}}</script>
+<script src="../assets/js/main.js" defer></script>
+<script src="../assets/js/payments.js" defer></script>
+<script src="../assets/js/order.js" defer></script>
+<script src="../assets/js/forma.js" defer></script>
+</body>
+</html>

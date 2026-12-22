@@ -74,6 +74,11 @@
     .ez-forma .btn + .btn { margin-top: var(--sp-3); }
     .ez-forma .hint { color: var(--muted); font-size: var(--fs-sm); margin: var(--sp-3) 0 0; }
     .hero-grid.ez { align-items: start; }
+    .ez-forma.nachalo { margin: 0; }
+    .ez-forma .nachalo-zag { margin: 0 0 var(--sp-1); }
+    .ez-forma .nachalo-plochki { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: none; }
+    .ez-forma .nachalo-plochka { min-height: 88px; font-size: var(--fs-sm); padding: 10px 4px; hyphens: auto; }
+    .nachalo-cena { margin: var(--sp-5) 0 0; text-align: center; }
     .ez-kraj { text-align: center; }
     .ez-povodi { display: flex; flex-wrap: wrap; gap: var(--sp-3); justify-content: center; margin: var(--sp-5) 0 0; }
     .ez-tekst { max-width: 760px; }
@@ -302,38 +307,23 @@
           </div>
         </div>
       </div>
-      <div class="ez-forma" id="order">
-        <form id="forma-ezik" novalidate>
-          <h2>احكوا لنا عن الأغنية</h2>
-          <div class="field">
-            <label for="f-razkaz">قصتكم * <span class="hint">من هو الشخص، وما المناسبة، وما عاداته وعباراته المحببة والمواقف التي تضحككم؟ كلما زادت التفاصيل صارت الأغنية أقرب إليه. وإن أردتم لهجة بعينها فاذكروها هنا.</span></label>
-            <textarea id="f-razkaz" rows="6" maxlength="7500" aria-describedby="f-err" placeholder="مثلًا: كريم يُتمّ الأربعين. يصلّح كل شيء في البيت بنفسه، وفي كل مرة يبقى معه مسمار زائد لا يعرف أحد من أين جاء…" required></textarea>
-          </div>
-          <div class="field-row">
-            <div class="field"><label for="f-za">لمن الأغنية <span class="hint">الاسم كما تنطقونه</span></label><input type="text" dir="auto" id="f-za" maxlength="120" placeholder="كريم" autocomplete="off"></div>
-            <div class="field"><label for="f-data">تاريخ المناسبة <span class="hint">اختياري</span></label><input type="date" dir="ltr" id="f-data"></div>
-          </div>
-          <div class="field-row">
-            <div class="field"><label for="f-povod">المناسبة</label><select id="f-povod"><option value="">اختاروا…</option><option value="Рожден ден">عيد ميلاد</option><option value="Сватба">زفاف</option><option value="Годеж">خطوبة</option><option value="Годишнина">ذكرى زواج</option><option value="Дипломиране">تخرّج</option><option value="Бебе">مولود جديد</option><option value="За мама">لأمي</option><option value="За татко">لأبي</option><option value="Друг повод">مناسبة أخرى</option></select></div>
-            <div class="field"><label for="f-stil">الموسيقى واللهجة</label><select id="f-stil"><option value="">اختاروا أنتم الأنسب</option><option value="Египетски поп (египетски диалект)">بوب مصري – باللهجة المصرية</option><option value="Халиджи поп (диалект от Залива)">خليجي – باللهجة الخليجية</option><option value="Ливански поп (ливански диалект)">بوب لبناني – باللهجة اللبنانية</option><option value="Арабска романтична балада (египетски диалект)">رومانسي هادئ – باللهجة المصرية</option><option value="Египетска шаби (весела народна градска музика, египетски диалект)">شعبي – باللهجة المصرية</option><option value="Дабке (левантинска танцова музика, левантински диалект)">دبكة – باللهجة الشامية</option><option value="Арабска сватбена зафа (шествие с барабани, левантински диалект)">زفّة – باللهجة الشامية</option><option value="Шейла (напевна поезия с ритъм, диалект от Залива)">شيلة – باللهجة الخليجية</option><option value="Тараб (класическа арабска песен с уд и канун, книжовен арабски)">طرب – بالعربية الفصحى</option><option value="Рап / Хип-хоп (египетски диалект)">راب – باللهجة المصرية</option><option value="Махраганат (египетска електронна парти музика, египетски диалект)">مهرجانات – باللهجة المصرية</option><option value="Детска песен (лек книжовен арабски)">أغنية أطفال – بالفصحى المبسّطة</option></select></div>
-          </div>
-          <div class="field"><label for="f-email">البريد الإلكتروني الذي نرسل إليه الأغنية *</label><input type="email" dir="ltr" id="f-email" autocomplete="email" inputmode="email" maxlength="200" aria-describedby="f-err" placeholder="you@example.com" required></div>
-          <div class="field"><label for="f-ime">اسمكم <span class="hint">اختياري</span></label><input type="text" dir="auto" id="f-ime" autocomplete="given-name" maxlength="80"></div>
-          <label class="consent"><input type="checkbox" id="f-saglasie" aria-describedby="f-err"><span>قرأت <a href="../en/terms.html" target="_blank" rel="noopener" style="color:var(--orange);text-decoration:underline;">الشروط</a> و<a href="../en/privacy.html" target="_blank" rel="noopener" style="color:var(--orange);text-decoration:underline;">سياسة الخصوصية</a> (بالإنجليزية)، وأوافق على استخدام بياناتي لإعداد الأغنية. أطلب بدء العمل فور الدفع، وأعلم أنني بذلك <strong>أفقد حق الانسحاب خلال 14 يومًا</strong> (المادة 16، البند (م)، من التوجيه الأوروبي <bdi dir="ltr">2011/83/EU</bdi>)، لأن الأغنية تُعدّ خصيصًا لي.</span></label>
-          <div class="form-error" id="f-err" role="alert"></div>
-          <button type="submit" class="btn btn-primary btn-lg" id="f-plati">إلى الدفع · ⁦<bdi dir="ltr">19,90 €</bdi>⁩</button>
-          <button type="button" class="btn btn-ghost btn-lg" id="f-otkas">أريد أولًا مقطعًا مجانيًا</button>
-          <p dir="rtl" class="hint">الدفع في صفحة Stripe الآمنة، وباليورو. المقطع المجاني هو لازمة أغنيتكم، حتى 30 ثانية، ومقطع واحد لكل بريد إلكتروني، ولا تدفعون مقابله شيئًا. هل تحتاجون إلى فاتورة باسم شركة؟ راسلونا قبل الدفع على <bdi><a href="mailto:sales@pesenta.bg" style="color:var(--orange);text-decoration:underline;">sales@pesenta.bg</a></bdi>.</p>
-          <p dir="rtl" class="hint">بطلب المقطع توافقون على أن نستخدم قصتكم وبريدكم الإلكتروني لإعداده ولمراسلتكم بشأن الطلب (<a href="../en/privacy.html" target="_blank" rel="noopener" style="color:var(--orange);text-decoration:underline;">سياسة الخصوصية بالإنجليزية</a>).</p>
-        </form>
-        <div id="f-gotovo" tabindex="-1" hidden>
-          <h2>وصلتنا قصتكم 🎶</h2>
-          <p dir="rtl">سنرسل مقطع اللازمة إلى <strong id="f-gotovo-email" dir="ltr"></strong>. إن لم تجدوا الرسالة فابحثوا أيضًا في مجلد الرسائل غير المرغوب فيها.</p>
-          <p dir="rtl">لا تريدون انتظار المقطع؟ ادفعوا الآن، وستصلكم الأغنية كاملة خلال 24 ساعة.</p>
-          <a class="btn btn-primary btn-lg" id="f-gotovo-kasa" href="#order">إلى الدفع · ⁦<bdi dir="ltr">19,90 €</bdi>⁩</a>
-          <p dir="rtl" class="hint">بالدفع تطلبون أن نبدأ فورًا، وتفقدون حق الانسحاب خلال 14 يومًا (<a href="../en/terms.html" target="_blank" rel="noopener" style="color:var(--orange);text-decoration:underline;">الشروط بالإنجليزية</a>).</p>
+      <div class="ez-forma nachalo" id="order">
+        <h2 class="nachalo-zag" id="nachalo-zag">لمن الأغنية؟</h2>
+        <p dir="rtl" class="nachalo-pod">اختاروا واحدًا لننتقل إلى السؤال التالي.</p>
+        <svg class="ikona-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs><linearGradient id="ikona-grad" gradientUnits="userSpaceOnUse" x1="4" y1="3" x2="20" y2="21"><stop offset="0" stop-color="#ff4d8d"/><stop offset="1" stop-color="#ffa14d"/></linearGradient></defs></svg>
+        <div class="nachalo-plochki" role="group" aria-labelledby="nachalo-zag">
+          <a class="nachalo-plochka" href="order.html?za=polovinka"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="g" d="M12 20.6c-.3 0-.56-.1-.78-.3C7.4 17 3.6 13.9 3.6 10.1 3.6 7.5 5.6 5.4 8.1 5.4c1.55 0 2.95.78 3.9 2.05.95-1.27 2.35-2.05 3.9-2.05 2.5 0 4.5 2.1 4.5 4.7 0 3.8-3.8 6.9-7.62 10.2-.22.2-.48.3-.78.3z"/><path class="h" d="M7.9 8.3c-1 .15-1.75.95-1.8 2"/></svg><span>زوج / زوجة</span></a>
+          <a class="nachalo-plochka" href="order.html?za=roditel"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="g" d="M5.6 10.7 12 5.3l6.4 5.4v7.8a1.5 1.5 0 0 1-1.5 1.5H7.1a1.5 1.5 0 0 1-1.5-1.5z"/><path class="t" d="M3.2 11.1 12 3.6l8.8 7.5"/><path class="w" d="M12 17.3c-.13 0-.26-.04-.36-.13-1.45-1.2-2.8-2.27-2.8-3.72a1.7 1.7 0 0 1 3.16-.9 1.7 1.7 0 0 1 3.16.9c0 1.45-1.35 2.52-2.8 3.72-.1.09-.23.13-.36.13z"/></svg><span>أمي / أبي</span></a>
+          <a class="nachalo-plochka" href="order.html?za=priyatel"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="t" cx="16.9" cy="8.6" r="2.7"/><path class="t" d="M17.3 14c2.3.25 3.9 2.1 4.1 4.7"/><circle class="g" cx="9" cy="8" r="3.5"/><path class="g" d="M2.8 19.2c.25-3.5 2.9-5.9 6.2-5.9s5.95 2.4 6.2 5.9c.03.45-.32.8-.75.8H3.55c-.43 0-.78-.35-.75-.8z"/></svg><span>صديق / صديقة</span></a>
+          <a class="nachalo-plochka" href="order.html?za=brat"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="t" cx="16.6" cy="13.2" r="4.9"/><path class="t" d="M15 14.6c.45.7 1.05 1.05 1.75 1.05s1.3-.35 1.75-1.05"/><circle class="w" cx="15" cy="12" r=".8"/><circle class="w" cx="18.5" cy="12" r=".8"/><circle class="g" cx="7.7" cy="10.8" r="5.5"/><path class="d" d="M5.7 12.3c.5.85 1.2 1.25 2 1.25s1.5-.4 2-1.25"/><circle class="df" cx="5.9" cy="9.5" r=".9"/><circle class="df" cx="9.5" cy="9.5" r=".9"/></svg><span>أخ / أخت</span></a>
+          <a class="nachalo-plochka" href="order.html?za=baba"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="t" d="M4.3 11.5 5.5 7.1c.2-.7.8-1.15 1.5-1.15M19.7 11.5l-1.2-4.4c-.2-.7-.8-1.15-1.5-1.15"/><circle class="g" cx="6.9" cy="14.8" r="3.9"/><circle class="g" cx="17.1" cy="14.8" r="3.9"/><path class="t" d="M10.7 14.1c.75-.8 1.85-.8 2.6 0"/><path class="h" d="M5 13.4c.3-.7.9-1.15 1.6-1.25M15.2 13.4c.3-.7.9-1.15 1.6-1.25"/></svg><span>جدّي / جدّتي</span></a>
+          <a class="nachalo-plochka" href="order.html?za=dete"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="g" d="M12 2.8c3.3 0 6 2.6 6 5.9 0 3.5-2.8 6.5-6 6.5s-6-3-6-6.5c0-3.3 2.7-5.9 6-5.9z"/><path class="h" d="M9.2 6.3c-.75.65-1.15 1.5-1.2 2.5"/><path class="t" d="M11 15.3h2l-1 1.5z"/><path class="t" d="M12 16.8c-1.6 1.5 1.6 2.7 0 4.4"/></svg><span>ابن / ابنة</span></a>
+          <a class="nachalo-plochka" href="order.html?za=kolega"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="t" d="M9 7.5V6.2c0-.94.76-1.7 1.7-1.7h2.6c.94 0 1.7.76 1.7 1.7v1.3"/><path class="t" d="M3.3 12.6v-2.5a2.6 2.6 0 0 1 2.6-2.6h12.2a2.6 2.6 0 0 1 2.6 2.6v2.5"/><path class="g" d="M2.5 12.6h19v4.5a2.9 2.9 0 0 1-2.9 2.9H5.4a2.9 2.9 0 0 1-2.9-2.9z"/><rect class="w" x="10.4" y="11.1" width="3.2" height="3.4" rx="1"/></svg><span>زميل / زميلة</span></a>
+          <a class="nachalo-plochka" href="order.html?za=men"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="g" cx="11" cy="8.2" r="3.7"/><path class="g" d="M4 19.6c.3-3.7 3.2-6.2 7-6.2s6.7 2.5 7 6.2c.03.22-.15.4-.37.4H4.37c-.22 0-.4-.18-.37-.4z"/><path class="t" d="M19.3 2.8l.55 1.65 1.65.55-1.65.55-.55 1.65-.55-1.65L17.1 5l1.65-.55z"/></svg><span>لي أنا</span></a>
+          <a class="nachalo-plochka" href="order.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="g" cx="5.3" cy="12" r="2.2"/><circle class="g" cx="12" cy="12" r="2.2"/><circle class="g" cx="18.7" cy="12" r="2.2"/></svg><span>شخص آخر</span></a>
         </div>
-        <script type="application/json" id="forma-tekst">{"razkaz":"اكتبوا لنا بضع جمل: لمن الأغنية، وما المناسبة؟","email":"يُرجى التحقق من البريد الإلكتروني، فإليه سنرسل الأغنية.","saglasie":"يُرجى الموافقة على الشروط للانتقال إلى الدفع.","mrezha":"تعذّر إرسال القصة. النص ما زال في النموذج، فحاولوا مرة أخرى أو راسلونا على sales@pesenta.bg.","otvaryam":"جارٍ فتح صفحة الدفع…","prashtam":"جارٍ الإرسال…"}</script>
+        <p dir="rtl" class="nachalo-cena"><b>⁦<bdi dir="ltr">19,90 €</bdi>⁩</b> · خلال 24 ساعة من الدفع أو نعيد إليكم المبلغ</p>
+        <p dir="rtl" class="hint">الدفع في صفحة Stripe الآمنة، وباليورو. المقطع المجاني هو لازمة أغنيتكم، حتى 30 ثانية، ومقطع واحد لكل بريد إلكتروني، ولا تدفعون مقابله شيئًا. هل تحتاجون إلى فاتورة باسم شركة؟ راسلونا قبل الدفع على <bdi><a href="mailto:sales@pesenta.bg" style="color:var(--orange);text-decoration:underline;">sales@pesenta.bg</a></bdi>.</p>
       </div>
     </div>
   </section>
@@ -459,6 +449,5 @@
 </footer>
 
 <script src="../assets/js/main.js" defer></script>
-<script src="../assets/js/forma-ezik.js" defer></script>
 </body>
 </html>

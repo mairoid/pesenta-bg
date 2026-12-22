@@ -1,0 +1,96 @@
+// Румънски (22.12.2026): формата с плочки, /ro/order.html. На „dumneavoastră“, като останалата част от /ro/.
+// Ключът е английският надпис от en/order.html или от order.js / forma.js; „#“ е число, „{x}“ — името или цената.
+export default {
+  ezik: "Румънски", locale: "ro-RO", cena: "# €",
+  kusi: { "Ретро / естрада": "Muzică ușoară", "Имен ден": "Onomastică" },
+  t: {
+    "Order a song | Pesenta": "Comandați un cântec | Pesenta",
+    "A few short questions and your song is ordered: €19.90, ready within 24 hours or your money back.": "Câteva întrebări scurte și cântecul este comandat: 19,90 €, gata în 24 de ore de la plată sau primiți banii înapoi.",
+    "Skip to content": "Salt la conținut", "Hear samples": "Ascultați un exemplu", "Pesenta — home": "Pesenta – pagina principală",
+    "Back to the home page": "Înapoi la pagina principală", "Back": "Înapoi", "Progress": "Progres", "1 of 9": "1 din 9", "of": "din",
+    "Ready within 24 hours — or your money back": "Gata în 24 de ore de la plată sau primiți banii înapoi",
+    "One revision is free": "O corectură este gratuită",
+    "A free photo collage with the song": "Un colaj foto cadou, împreună cu cântecul",
+    "Your song": "Cântecul dumneavoastră", "It comes together as you answer": "Prinde contur cu fiecare răspuns",
+
+    "Who is the song for?": "Pentru cine este cântecul?", "Who is it for?": "Pentru cine este?", "Pick one and we'll go on.": "Alegeți o variantă și mergem mai departe.",
+    "Partner": "Partener / Parteneră", "Mom / Dad": "Mama / Tata", "Friend": "Prieten / Prietenă", "Sibling": "Frate / Soră", "Grandparent": "Bunica / Bunicul",
+    "Son / Daughter": "Fiu / Fiică", "Coworker": "Coleg / Colegă", "For me": "Pentru mine", "Boss": "Șef / Șefă", "Godparent": "Naș / Nașă de botez",
+    "Teacher": "Profesor / Profesoară", "Best man / Maid of honour": "Nași de cununie", "Hunter": "Vânător", "Coach": "Antrenor / Antrenoare", "Someone else": "Altcineva",
+
+    "What's their name?": "Cum se numește persoana?", "What's your name?": "Cum vă numiți?",
+    "A name or a nickname — the way it should sound in the song.": "Numele sau porecla, așa cum trebuie să se audă în cântec.",
+    "e.g. Sam, Grandma Rose": "de ex. Nelu, bunica Maria",
+
+    "What's the occasion?": "Care este ocazia?",
+    "Christmas": "Crăciun", "Birthday": "Zi de naștere", "Anniversary": "Aniversarea căsătoriei", "Wedding": "Nuntă", "Milestone": "Vârstă rotundă", "Milestone birthday": "Vârstă rotundă",
+    "Love": "Declarație de dragoste", "Declaration of love": "Declarație de dragoste", "New baby": "Nou-născut", "Just for fun": "Pur și simplu", "Just for fun / surprise": "Pur și simplu / surpriză",
+    "New Year": "Anul Nou", "Valentine's": "Valentine’s Day", "Valentine's Day": "Valentine’s Day", "Graduation": "Absolvire", "Bachelor party": "Petrecerea burlacilor", "Bachelorette party": "Petrecerea burlăcițelor",
+    "Christening": "Botez", "Retirement": "Pensionare", "Engagement": "Logodnă", "Prom / school graduation": "Final de liceu", "18th birthday": "Majorat (18 ani)",
+    "Company event": "Petrecere de firmă", "Housewarming": "Casă nouă", "Something else": "Altă ocazie", "More occasions": "Mai multe ocazii",
+
+    "What mood?": "Ce atmosferă să aibă?", "How it should feel when they hear it.": "Ce ar trebui să simtă cine îl ascultă?",
+    "Upbeat": "Vesel", "Touching": "Emoționant", "Romantic": "Romantic", "Funny": "Amuzant", "Epic": "Epic", "Nostalgic": "Nostalgic",
+
+    "Who should sing?": "Cine să cânte?", "You can just go on — we'll choose.": "Puteți merge mai departe, iar atunci alegem noi.",
+    "You choose": "Indiferent", "Male voice": "Un bărbat", "Female voice": "O femeie", "Duet": "Duet",
+
+    "What style of music?": "Ce stil muzical?", "Up to two styles. Not sure? Leave it to us.": "Cel mult două stiluri. Nu știți sigur? Lăsați alegerea în seama noastră.", "More styles": "Mai multe stiluri",
+
+    "Tell us about them": "Povestiți-ne despre persoană", "Tell us about": "Povestiți-ne despre {x}", "Tell us about yourself": "Povestiți-ne despre dumneavoastră",
+    "Three or four sentences are enough. Write the way you talk.": "Trei-patru propoziții sunt de ajuns. Scrieți așa cum vorbiți.",
+    "How you met": "Cum v-ați cunoscut", "What they love": "Ce îi place", "A funny moment": "Un moment amuzant", "Nickname or catchphrase": "Poreclă sau vorbă preferată",
+    "What you're thankful for": "Pentru ce îi mulțumiți", "Be sure to mention": "De menționat neapărat", "Don't mention": "De evitat",
+    "We met …": "Ne-am cunoscut", "More than anything they love …": "Cel mai mult îi place", "The funniest thing that happened to us was …": "Cel mai amuzant lucru care ni s-a întâmplat a fost",
+    "Everyone knows them for …": "Toată lumea îi știe vorba:", "I want to say thank you for …": "Vreau să îi mulțumesc pentru", "Be sure to mention …": "Vă rog să menționați neapărat", "Please don't mention …": "Vă rog să nu menționați",
+    "Moments, in-jokes, memories…": "Întâmplări, glume numai de voi știute, amintiri…",
+    "Say it out loud": "Povestiți cu voce tare", "You talk — your words appear in the box above.": "Dumneavoastră vorbiți, iar cuvintele apar în câmpul de mai sus.", "Delete the recording": "Ștergeți înregistrarea",
+    "Record again": "Înregistrați din nou", "Stop recording": "Opriți înregistrarea",
+    "Done. Check the text above — you can keep editing it.": "Gata. Recitiți textul de mai sus, îl puteți modifica în continuare.",
+    "The recording is ready (# KB) and travels with your order.": "Înregistrarea este gata (# KB) și se trimite împreună cu comanda.",
+    "Dictation isn't allowed, but we are recording. Or just type it.": "Dictarea nu este permisă, dar înregistrarea merge. Sau scrieți pur și simplu.",
+    "Listening… take your time. Tap “Stop recording” when you're done.": "Vă ascultăm. Vorbiți în ritmul dumneavoastră, iar la final apăsați pe „Opriți înregistrarea”.",
+    "Recording your voice. For automatic text use Chrome — or type the story.": "Vă înregistrăm vocea. Pentru text automat folosiți Chrome sau scrieți povestea.",
+    "No access to the microphone. Allow it in your browser or type the story.": "Nu avem acces la microfon. Permiteți accesul în browser sau scrieți povestea.",
+    "Recording deleted. Record again or type the story.": "Înregistrarea a fost ștearsă. Înregistrați din nou sau scrieți povestea.",
+
+    "Got any photos?": "Aveți fotografii?", "Every song comes with a free photo collage. With your photos it becomes personal.": "Fiecare cântec vine cu un colaj foto gratuit. Cu fotografiile dumneavoastră devine personal.",
+    "Add photos": "Adăugați fotografii", "Add more": "Adăugați altele", "Up to 30 photos from your phone — of the person or the group. Optional.": "Cel mult 30 de fotografii din telefon, cu persoana sau cu grupul. Opțional.",
+    "Photo": "Fotografia", "Remove photo": "Eliminați fotografia", "# photo, # KB — they travel with your order.": "Fotografii: #, # KB, se trimit împreună cu comanda.", "# photos, # KB — they travel with your order.": "Fotografii: #, # KB, se trimit împreună cu comanda.",
+    "JPG or PNG from your phone — we resize them for you.": "JPG sau PNG din telefon, le micșorăm noi.", "Up to # photos — we took the first #.": "Cel mult # de fotografii. Le-am păstrat pe primele #.",
+    "“{f}” won't open or is over # MB — try another one.": "„{f}” nu se deschide sau depășește # MB. Încercați, vă rugăm, altă fotografie.",
+
+    "Where should we send it?": "Unde trimitem cântecul?", "The song arrives in your inbox.": "Cântecul vine pe e-mail.",
+    "<strong>In your inbox within 24 hours — or your money back.</strong> Not quite right? One revision is free.": "<strong>Ajunge la dumneavoastră în 24 de ore de la plată sau primiți banii înapoi.</strong> Ceva nu se potrivește? O corectură este gratuită.",
+    "One last thing: what should we sing about?": "Încă un singur lucru: despre ce să fie cântecul?", "One or two sentences are enough.": "Una sau două propoziții sunt de ajuns.",
+    "Email": "Adresa de e-mail", "Your name (optional)": "Numele dumneavoastră (opțional)",
+    "Write at least one sentence about them, so we have something to sing about.": "Scrieți, vă rugăm, cel puțin o propoziție despre persoană, ca să avem ce cânta.",
+    "Write at least one sentence about them. If you'd rather send it later, tap the payment button again.": "Scrieți, vă rugăm, cel puțin o propoziție despre persoană. Dacă preferați să o trimiteți mai târziu, apăsați încă o dată pe butonul de plată.",
+    "Enter a valid email — that's where the song arrives.": "Verificați, vă rugăm, adresa de e-mail: acolo trimitem cântecul.",
+    "Please tick the box to agree to the Terms — we can't start without it.": "Bifați, vă rugăm, acordul cu Termenii și condițiile, ca să ajungeți la plată.",
+    "We write the lyrics ourselves, from your story. The music and the voice are generated from them with music software.": "Muzica și vocea sunt create de inteligența artificială, care ne ajută și la versuri. La bază stă povestea dumneavoastră.",
+    "Pesenta.bg — BAUFIZIK EOOD („БАУФИЗИК“ ЕООД), company no. 207427793, Veliko Tarnovo, Bulgaria · <a href=\"mailto:sales@pesenta.bg\">sales@pesenta.bg</a> · <a href=\"tel:+359899456326\">+359 899 456 326</a> · <a href=\"/en/privacy.html#cookies\">Cookies</a>": "Pesenta.bg – BAUFIZIK EOOD („БАУФИЗИК“ ЕООД), nr. de înregistrare 207427793, Veliko Tărnovo, Bulgaria · <a href=\"mailto:sales@pesenta.bg\">sales@pesenta.bg</a> · <a href=\"/en/privacy.html#cookies\">Cookies</a>",
+    "For": "Pentru", "Occasion": "Ocazia", "Sound": "Muzica", "style of our choice": "stil la alegerea noastră", "other": "altceva",
+    "Custom song": "Cântec personalizat", "Total": "Total", "Paid when you order — receipt by email right away": "Plata se face la comandă, bonul vine imediat pe e-mail",
+
+    "Next": "Continuați", "Next →": "Continuați →", "Skip": "Omiteți", "Pay": "Plătiți {x}", "Continue to payment": "Spre plată", "Send me a free sample first": "Întâi ascult gratuit un fragment",
+    "<b>€19.90</b> · ready within 24 hours or your money back": "<b>19,90 €</b> · în 24 de ore de la plată sau banii înapoi",
+    "Secure payment by Stripe. We never see your card details.": "Plată securizată prin Stripe. Nu vedem niciodată datele cardului dumneavoastră.",
+    "Sending…": "Se trimite…", "Uploading photos…": "Se încarcă fotografiile…", "Uploading your recording…": "Se încarcă înregistrarea…",
+    "We couldn't send your request. Please try again in a moment, or email sales@pesenta.bg.": "Cererea nu a putut fi trimisă. Încercați, vă rugăm, din nou peste câteva momente sau scrieți-ne la sales@pesenta.bg.",
+    "We can't reach the order server. Your answers are saved on this device — try again in a minute.": "Serverul de comenzi nu răspunde acum. Răspunsurile sunt salvate pe acest dispozitiv, încercați din nou peste un minut.",
+    "Or send the order from your email app →": "Sau trimiteți comanda din aplicația de e-mail →", "Download your recording to send it yourself →": "Descărcați înregistrarea și trimiteți-o chiar dumneavoastră →",
+
+    "Your request is in": "Am primit povestea dumneavoastră",
+    "We'll make your song and email the chorus, up to 30 seconds, to <strong id=\"otkas-email\"></strong>. If you can't find it, check your spam folder.": "Facem cântecul și trimitem refrenul, până la 30 de secunde, la <strong id=\"otkas-email\"></strong>. Dacă nu primiți niciun e-mail, verificați, vă rugăm, și dosarul Spam.",
+    "Don't want to wait? Pay now and the full song is yours within 24 hours.": "Nu vreți să așteptați? Plătiți acum, iar cântecul întreg ajunge la dumneavoastră în 24 de ore.",
+    "<a class=\"btn btn-primary\" id=\"otkas-kasa\" href=\"./\">Pay now · €19.90</a>": "<a class=\"btn btn-primary\" id=\"otkas-kasa\" href=\"./\">Spre plată · 19,90 €</a>",
+    "The free sample is the chorus of your own song, one per email address. Questions? Email <a href=\"mailto:sales@pesenta.bg\">sales@pesenta.bg</a>.": "Fragmentul gratuit este refrenul cântecului dumneavoastră, unul singur pentru fiecare adresă de e-mail. Întrebări? Scrieți-ne la <a href=\"mailto:sales@pesenta.bg\">sales@pesenta.bg</a>.",
+    "We've got your story": "Am primit povestea dumneavoastră",
+    "Your story reached us. Card payment isn't available right now — we'll email you a payment link shortly. The song is ready within 24 hours after payment.<span id=\"success-eta\" hidden></span>": "Povestea dumneavoastră a ajuns la noi. Plata nu este posibilă în acest moment, vă trimitem în scurt timp un link de plată pe e-mail. Cântecul este gata în 24 de ore de la plată.<span id=\"success-eta\" hidden></span>",
+    "Questions? Email <a href=\"mailto:sales@pesenta.bg\">sales@pesenta.bg</a>.": "Întrebări? Scrieți-ne la <a href=\"mailto:sales@pesenta.bg\">sales@pesenta.bg</a>.",
+    "<a class=\"btn btn-ghost\" href=\"./\">← Back to the home page</a>": "<a class=\"btn btn-ghost\" href=\"./\">← Înapoi la pagina principală</a>",
+    "My orders": "Comenzile mele", "Received": "Primită", "Done": "Gata", "Close": "Închideți",
+    "A song for": "Un cântec pentru {x}", "A song for you": "Un cântec pentru dumneavoastră"
+  }
+};

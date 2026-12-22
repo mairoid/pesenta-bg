@@ -137,9 +137,35 @@
      това, което вижда клиентът; брифът и писмото до нас остават на български — стойностите
      на плочките (data-value) са българските и там. */
   var EN = document.documentElement.lang === "en";
-  function t2(bg, en) { return EN ? en : bg; }
+  /* Другите езици (22.12.2026): <код>/order.html се прави от en/order.html с tools/ezici/forma.mjs.
+     Преводът е в #forma-tekst и се търси по АНГЛИЙСКИЯ надпис; числата в него са „#“ и се връщат
+     по ред. Липсва ли превод, остава английският — генераторът обаче спира, ако има такъв. */
+  var EZ = document.documentElement.lang.toLowerCase().replace("zh-hant", "zh");
+  var DRUG = EZ !== "bg" && EZ !== "en";
+  var RECHNIK = {}, OT_STR = {};
+  if (DRUG) try {
+    var paket = JSON.parse(document.getElementById("forma-tekst").textContent);
+    RECHNIK = paket.t; OT_STR = paket;
+  } catch (e) { /* остава английски */ }
+  function t2(bg, en) {
+    if (!DRUG) return EN ? en : bg;
+    if (RECHNIK[en]) return RECHNIK[en];
+    var ch = [], v = RECHNIK[en.replace(/\d+/g, function (n) { ch.push(n); return "#"; })];
+    return v ? v.replace(/#/g, function () { return ch.shift(); }) : en;
+  }
+  window.PSN_T = t2;   /* forma.js се зарежда след този файл */
+  /* Касата на същия език е на Worker-а, както във forma-ezik.js. */
+  function kasaDrug(orderNo, email) {
+    return "https://pesenta-nap.pesenta-nap.workers.dev/kasa/pesen?client_reference_id=" + encodeURIComponent(orderNo) +
+      (email ? "&prefilled_email=" + encodeURIComponent(email) : "") + "&locale=" + EZ;
+  }
+  var VID = "пълна форма" + (EN || DRUG ? " (" + EZ.toUpperCase() + ")" : "");   /* по наставката Worker-ът пише на езика на клиента */
+  var ZA_EZIK = DRUG ? " · " + EZ : "";
+  /* Другите езици пазят своя чернова и номер — чисти ги <код>/thank-you.html след плащане. */
+  var K_CHERNOVA = DRUG ? "pesenta_draft_" + EZ : "pesenta_draft";
+  var K_NOMER = DRUG ? "psn_ez_no_" + EZ : "psn_ranno_no";
   var PLAN_EN = { pesen: "Custom song", pesenVideo: "Song + personalised video" };
-  function planNadpis() { return EN ? PLAN_EN[state.plan] : PLANS[state.plan].label; }
+  function planNadpis() { return EN || DRUG ? t2("", PLAN_EN[state.plan]) : PLANS[state.plan].label; }
   function posledenNadpis() { return NAPRAVO_KASA ? t2("Продължи към плащане", "Continue to payment") : "Изпрати заявката"; }
 
   /* Записано гласово съобщение (Blob) — прикача се към заявката */
@@ -158,13 +184,14 @@
   var orderForm = document.getElementById("order-form");
   if (orderForm) {
     ["focusin", "change"].forEach(function (ev) {
-      orderForm.addEventListener(ev, function () { funiya("Order Form Open", "poruchka"); }, true);
+      orderForm.addEventListener(ev, function () { funiya("Order Form Open", "poruchka" + ZA_EZIK); }, true);
     });
   }
 
   /* ============ Помощни ============ */
 
   function eur(n) {
+    if (DRUG) return (OT_STR.cena || "# €").replace("#", n.toFixed(2).replace(".", OT_STR.tochka ? "." : ","));
     return "€" + (EN ? n.toFixed(2) : n.toFixed(2).replace(".", ","));
   }
   function val(id) {
@@ -425,18 +452,18 @@
     if (!lipsva) return null;
     if (!zaOtkas) razkazNapomnen = true;
     razkazKraj.hidden = false;
-    return { msg: zaOtkas ? "Напиши поне едно изречение за човека, за да има какво да изпеем."
-                          : "Напиши поне едно изречение за човека. Ако предпочиташ да ни го пратиш после, натисни пак „Плати“.", field: "story-kraj" };
+    return { msg: zaOtkas ? t2("Напиши поне едно изречение за човека, за да има какво да изпеем.", "Write at least one sentence about them, so we have something to sing about.")
+                          : t2("Напиши поне едно изречение за човека. Ако предпочиташ да ни го пратиш после, натисни пак „Плати“.", "Write at least one sentence about them. If you'd rather send it later, tap the payment button again."), field: "story-kraj" };
   }
 
-  function validateStep(step) {
+  function validateStep(step, zaOtkas) {
     if (step === TOTAL_STEPS) {
       /* 10.12.2026: името е по желание. Документът за продажбата взима името от касата
          (Stripe, customer_details.name), не оттук — а празното поле спря бутона 12 пъти
          за пет дни (sabitiya, „спира: cust-name“). Важи само за poruchay.html (там полето
          казва „по желание“ и стои редът #ranno-red); английската форма и старият съветник
          още го искат, както пише на тях. */
-      if (!document.getElementById("ranno-red") && !val("cust-name")) {
+      if (!DRUG && !document.getElementById("ranno-red") && !val("cust-name")) {
         return { msg: t2("Напиши името си — трябва ни за фактурата.", "Add your name — we need it for the receipt."), field: "cust-name" };
       }
       var email = val("cust-email");
@@ -445,7 +472,8 @@
       }
       /* poruchay.html няма отметка от 16.11.2026 (решение на Мирослав): там съгласието е с изпращането. */
       var otmetka = document.getElementById("consent");
-      if (otmetka && !otmetka.checked) {
+      /* Другите езици: отказът от 14-те дни се дава само при плащане, за безплатния откъс не се иска. */
+      if (otmetka && !otmetka.checked && !(DRUG && zaOtkas)) {
         return { msg: t2("Моля, потвърди съгласието с Общите условия, за да изпратим заявката.", "Please tick the box to agree to the Terms — we can't start without it."), field: "consent" };
       }
     }
@@ -601,7 +629,7 @@
         finalText = "";
         if (SR) {
           recognition = new SR();
-          recognition.lang = EN ? (navigator.language && /^en/i.test(navigator.language) ? navigator.language : "en-US") : "bg-BG";
+          recognition.lang = DRUG ? (OT_STR.locale || EZ) : EN ? (navigator.language && /^en/i.test(navigator.language) ? navigator.language : "en-US") : "bg-BG";
           recognition.continuous = true;
           recognition.interimResults = true;
           recognition.onresult = function (ev) {
@@ -660,7 +688,8 @@
     var t = calcTotal();
     return [
       "# Бриф за песен — " + orderNo +
-        (EN ? "\n\n(!) КЛИЕНТЪТ Е ОТ АНГЛИЙСКИЯ САЙТ (en/order.html) — писмото и страницата на песента на английски." : ""),
+        (EN ? "\n\n(!) КЛИЕНТЪТ Е ОТ АНГЛИЙСКИЯ САЙТ (en/order.html) — писмото и страницата на песента на английски." : "") +
+        (DRUG ? "\n\n(!) КЛИЕНТЪТ Е ОТ СТРАНИЦАТА НА " + String(OT_STR.ezik).toUpperCase() + " (" + EZ + "/order.html) — писмото и страницата на песента са на този език." : ""),
       "",
       "## Повод и получател",
       "- Повод: " + (d.occasion || "не е посочен"),
@@ -784,7 +813,7 @@
       Promise.all(files.map(function (f) {
         return smaliSnimka(f).then(function (b) {
           if (!b && f.size <= SNIMKI_MB * 1048576) b = f;
-          if (!b) { if (st) { st.textContent = t2("„" + f.name + "“ не се отваря или е над " + SNIMKI_MB + " MB — пробвай друга.", "“" + f.name + "” won't open or is over " + SNIMKI_MB + " MB — try another one."); st.classList.add("err"); } return; }
+          if (!b) { if (st) { st.textContent = t2("„{f}“ не се отваря или е над " + SNIMKI_MB + " MB — пробвай друга.", "“{f}” won't open or is over " + SNIMKI_MB + " MB — try another one.").replace("{f}", function () { return f.name; }); st.classList.add("err"); } return; }
           snimki.push({ blob: b, name: f.name, url: URL.createObjectURL(b) });
         });
       })).then(function () {
@@ -881,13 +910,13 @@
     var orderNo = rannoNo || genOrderNo();
     var brief = buildBrief(d, orderNo);
 
-    pratiBrifa(d, orderNo, EN ? "пълна форма (EN)" : "пълна форма", brief);
+    pratiBrifa(d, orderNo, VID, brief);
     /* Следващата поръчка от същия раздел е нова — не бива да презапише тази. Контактът се
        помни, за да не тръгне „започната“ поръчка за човек, който току-що е изпратил тази. */
     if (rannoChasovnik) { clearTimeout(rannoChasovnik); rannoChasovnik = null; }
     rannoNo = null; rannoPrateno = kontaktOtpechatak(d);
     try {
-      sessionStorage.removeItem("psn_ranno_no");
+      sessionStorage.removeItem(K_NOMER);
       sessionStorage.setItem("psn_ranno_prateno", rannoPrateno);
     } catch (e) { /* без запис */ }
     /* 20.12.2026: при право на касата номерът остава. Който натисне „назад“ в Stripe и
@@ -895,7 +924,7 @@
        blagodarim.html го чисти след плащане — следващата поръчка там вече е нова. */
     if (imaDirektnaKasa()) {
       rannoNo = orderNo;
-      try { sessionStorage.setItem("psn_ranno_no", orderNo); } catch (e) { /* без запис */ }
+      try { sessionStorage.setItem(K_NOMER, orderNo); } catch (e) { /* без запис */ }
     }
 
     var payload = podgotviPismo(d, orderNo, t, brief);
@@ -969,18 +998,18 @@
     if (ac) chas = setTimeout(function () { ac.abort(); }, 15000);
     fetch(BRIEF_ENDPOINT, {
       method: "POST", headers: { "Content-Type": "text/plain;charset=UTF-8" },
-      body: JSON.stringify(brifTyalo(d, orderNo, (EN ? "пълна форма (EN)" : "пълна форма") + " · иска откъс", brief)),
+      body: JSON.stringify(brifTyalo(d, orderNo, VID + " · иска откъс", brief)),
       signal: ac ? ac.signal : undefined
     }).then(function (r) { clearTimeout(chas); if (!r.ok) throw new Error("HTTP " + r.status); })
       .then(function () {
-        trackPlausible("Sample Requested", { plan: planNadpis(), method: "wizard" });
+        trackPlausible("Sample Requested", { plan: planNadpis(), method: "wizard" + ZA_EZIK });
         if (rannoChasovnik) { clearTimeout(rannoChasovnik); rannoChasovnik = null; }
         rannoNo = null; rannoPrateno = kontaktOtpechatak(d);
         try {
-          sessionStorage.removeItem("psn_ranno_no");
+          sessionStorage.removeItem(K_NOMER);
           sessionStorage.setItem("psn_ranno_prateno", rannoPrateno);
-          localStorage.setItem("pesenta_lang", EN ? "en" : "bg");
-          localStorage.removeItem("pesenta_draft");
+          if (!DRUG) localStorage.setItem("pesenta_lang", EN ? "en" : "bg");
+          localStorage.removeItem(K_CHERNOVA);
         } catch (e) { /* без запис */ }
         try {
           var payload = podgotviPismo(d, orderNo, t, brief);
@@ -993,7 +1022,8 @@
         var em = document.getElementById("otkas-email"), ka = document.getElementById("otkas-kasa");
         if (em) em.textContent = d.email || "";
         if (ka) {
-          if (link) ka.href = link + (link.indexOf("?") === -1 ? "?" : "&") + "client_reference_id=" + encodeURIComponent(orderNo) +
+          if (DRUG) ka.href = kasaDrug(orderNo, d.email);
+          else if (link) ka.href = link + (link.indexOf("?") === -1 ? "?" : "&") + "client_reference_id=" + encodeURIComponent(orderNo) +
             (d.email ? "&prefilled_email=" + encodeURIComponent(d.email) : "") +
             (state.promoCode && (EN || promoVazhi()) ? "&prefilled_promo_code=" + encodeURIComponent(state.promoCode) : "") +
             "&locale=" + (EN ? "auto" : "bg");
@@ -1012,7 +1042,7 @@
   }
   if (btnOtkas && otkasGotovo) btnOtkas.addEventListener("click", function () {
     clearError();
-    var err = validateStep(TOTAL_STEPS) || razkazGreshka(true);
+    var err = validateStep(TOTAL_STEPS, true) || razkazGreshka(true);
     if (err) { funiya("Order Step", "откъс спира: " + err.field); showError(err.msg, err.field); return; }
     otkasIzprati();
   });
@@ -1043,11 +1073,11 @@
     /* Номерът се пази за раздела: презареди ли страницата и напише ли пак имейла, остава
        същата поръчка — иначе всяко презареждане е нов ред в базата, а с него второ известие,
        втори чифт напомняния и второ демо за същия човек. Трие се при изпращането (submitOrder). */
-    try { sessionStorage.setItem("psn_ranno_no", rannoNo); } catch (e) { /* без запис */ }
+    try { sessionStorage.setItem(K_NOMER, rannoNo); } catch (e) { /* без запис */ }
     pratiBrifa(d, rannoNo, "пълна форма · започната");
   }
   try {
-    var zapazenNo = sessionStorage.getItem("psn_ranno_no");
+    var zapazenNo = sessionStorage.getItem(K_NOMER);
     if (/^PSN-\d{6}-\d{4}$/.test(zapazenNo || "")) rannoNo = zapazenNo;
     /* Контактът на вече изпратена поръчка: върне ли се от касата и мине ли пак през полето,
        без да го смени, втора (започната) поръчка за същия човек не се записва. */
@@ -1070,10 +1100,10 @@
 
   function podgotviPismo(d, orderNo, t, brief) {
     return {
-      _subject: "Нова заявка за песен — " + orderNo + (EN ? " (EN)" : ""),
+      _subject: "Нова заявка за песен — " + orderNo + (EN || DRUG ? " (" + EZ.toUpperCase() + ")" : ""),
       _template: "box",
       "Номер на заявка": orderNo,
-      "Език на сайта": EN ? "английски — пиши на клиента на английски" : "български",
+      "Език на сайта": DRUG ? OT_STR.ezik + " — пиши на клиента на този език" : EN ? "английски — пиши на клиента на английски" : "български",
       "Клиент": d.name,
       "Имейл": d.email,
       "Телефон": d.phone || "—",
@@ -1102,7 +1132,7 @@
   function izpratiSled(orderNo, t, d, brief, payload) {
     /* blagodarim.html е една за двата езика (там връща Stripe) — по този запис праща
        английския клиент на en/thank-you.html. Същото прави text-order.js. */
-    try { localStorage.setItem("pesenta_lang", EN ? "en" : "bg"); } catch (e) { /* без запис */ }
+    if (!DRUG) try { localStorage.setItem("pesenta_lang", EN ? "en" : "bg"); } catch (e) { /* без запис */ }
 
     btnNext.disabled = true;
     btnNext.textContent = snimki.length ? t2("Качваме снимките…", "Uploading photos…") : t2("Изпращане…", "Sending…");
@@ -1180,7 +1210,7 @@
       snimki.forEach(function (s, i) { var n = s.n || i + 1; files.push({ blob: s.blob, name: "snimka-" + orderNo + "-" + n + ".jpg", pole: "snimka_" + n }); });
       payload["_captcha"] = "false";
       payload["_next"] = THANKS_URL;
-      trackPlausible("Order Submitted", { plan: payload["Пакет"], method: voiceBlob ? "voice-attachment" : "photo-attachment" });
+      trackPlausible("Order Submitted", { plan: payload["Пакет"], method: (voiceBlob ? "voice-attachment" : "photo-attachment") + ZA_EZIK });
       /* 17.11.2026: преди тук страницата отиваше на blagodarim.html и клиентът
          не стигаше до касата. Сега писмото с файловете тръгва във фон, а след
          него (или след 20 s) — onSuccess → Stripe, като при обикновената форма. */
@@ -1212,7 +1242,7 @@
     var svarshi = false;
     function kamKasata(nachin) {
       if (svarshi) return; svarshi = true;
-      trackPlausible("Order Submitted", { plan: payload["Пакет"], method: nachin });
+      trackPlausible("Order Submitted", { plan: payload["Пакет"], method: nachin + ZA_EZIK });
       onSuccess(orderNo, t);
     }
     fetchOpts.keepalive = true;
@@ -1279,7 +1309,7 @@
       localStorage.setItem("pesenta_orders", JSON.stringify(orders));
       /* 20.12.2026: при право на касата черновата ОСТАВА — „назад“ от Stripe връщаше
          празна форма на първия въпрос. Трие я страницата „Благодарим“ след плащане. */
-      if (!imaDirektnaKasa()) localStorage.removeItem("pesenta_draft");
+      if (!imaDirektnaKasa()) localStorage.removeItem(K_CHERNOVA);
     } catch (e) { /* localStorage недостъпен — не е фатално */ }
 
     /* Право на касата (poruchay.html). Само при пълна цена: връзката на Stripe е за
@@ -1298,6 +1328,7 @@
     var kasaLink = NAPRAVO_KASA && kasaCfg && kasaCfg.enabled && kasaCfg.paymentLinks &&
                    (state.plan === "pesenVideo" ? kasaCfg.paymentLinks.pesenVideo
                      : ((EN && kasaCfg.paymentLinks.pesenEn) || kasaCfg.paymentLinks.pesen));
+    if (DRUG) { window.location.href = kasaDrug(orderNo, val("cust-email")); return; }
     if (kasaLink) {
       var kasaEmail = val("cust-email");
       window.location.href = kasaLink + (kasaLink.indexOf("?") === -1 ? "?" : "&") +
@@ -1366,13 +1397,13 @@
       var draft = { fields: {}, chips: {}, plan: state.plan, explicit: document.getElementById("explicit").checked };
       DRAFT_FIELDS.forEach(function (id) { draft.fields[id] = val(id); });
       CHIP_GROUPS.forEach(function (id) { draft.chips[id] = chipValues(id); });
-      localStorage.setItem("pesenta_draft", JSON.stringify(draft));
+      localStorage.setItem(K_CHERNOVA, JSON.stringify(draft));
     } catch (e) { /* ок */ }
   }
 
   function restoreDraft() {
     var raw;
-    try { raw = localStorage.getItem("pesenta_draft"); } catch (e) { return; }
+    try { raw = localStorage.getItem(K_CHERNOVA); } catch (e) { return; }
     if (!raw) return;
     try {
       var draft = JSON.parse(raw);
@@ -1526,7 +1557,7 @@
   try {
     var navVid = (performance.getEntriesByType("navigation")[0] || {}).type;
     var stapkaPredi = Number(sessionStorage.getItem("psn_stapka"));
-    var imaChernova = !!localStorage.getItem("pesenta_draft");
+    var imaChernova = !!localStorage.getItem(K_CHERNOVA);
     if ((navVid === "reload" || navVid === "back_forward") && imaChernova &&
         stapkaPredi > 1 && stapkaPredi <= TOTAL_STEPS && state.step === 1) goTo(stapkaPredi);
   } catch (e) { /* остава на първия въпрос */ }

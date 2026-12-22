@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ru">
+<!-- Прави се от tools/ezici/forma.mjs (en/order.html + tools/ezici/forma/ru.mjs) — промените се правят там. -->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#0b0a1a">
+  <meta name="application-name" content="Pesenta">
+  <meta name="apple-mobile-web-app-title" content="Pesenta">
+  <title>Заказать песню | Pesenta</title>
+  <meta name="description" content="Несколько коротких вопросов, и песня заказана: 19,90 €, готова за 24 часа после оплаты или вернём деньги.">
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://pesenta.bg/ru/">
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+
+  <link rel="preload" href="../assets/fonts/unbounded-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/fonts.css">
+  <link rel="stylesheet" href="../assets/css/forma.css">
+
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon='{"token": "902a1340b733442da0ef0ebfe90903dc"}'></script>
+</head>
+<body>
+<a class="skip-link" href="#main">К содержанию</a>
+
+<header class="glava">
+  <a href="./" aria-label="Pesenta – главная"><img src="../assets/img/logo-en.svg" alt="Pesenta" width="190" height="44"></a>
+  <a class="pr" href="./#primer">Послушать пример</a>
+</header>
+
+<main id="main" class="app golyam" data-stapka="1">
+
+  <div class="top">
+    <a class="back" id="zatvori" href="./" aria-label="На главную" data-i="x"></a>
+    <button type="button" class="back" id="btn-back" aria-label="Назад" data-i="left"></button>
+    <div class="prog wizard-progress" role="progressbar" aria-label="Ход заказа" aria-valuemin="1" aria-valuemax="9" aria-valuenow="1"><i id="prog"></i></div>
+    <span class="broi" id="stapka-broi" aria-live="polite">1 из 9</span>
+  </div>
+
+  <div class="hero" aria-hidden="true">
+    <div class="plocha" id="plocha"><div class="disk"></div><div class="kor" id="kor"></div></div>
+    <div class="nadpis"><b id="h-zag">Ваша песня</b><span id="h-pod">Складывается из ваших ответов</span></div>
+    <ul class="hero-dop">
+      <li>Готова за 24 часа после оплаты, иначе вернём деньги</li>
+      <li>Одна правка бесплатно</li>
+      <li>Фотоколлаж к песне в подарок</li>
+    </ul>
+  </div>
+
+    <form id="order-form" novalidate data-napravo-kasa>
+    <div class="sreda" id="sreda">
+
+            <section class="wizard-step current" data-step="1">
+        <h1 class="step-title" tabindex="-1" id="relation-etiket">Для кого песня?</h1>
+        <p class="pod">Нажмите, и пойдём дальше.</p>
+        <div class="chips plochki chetiri" id="relation-chips" data-single data-auto aria-labelledby="relation-etiket">
+          <button type="button" class="chip tile" data-i="heart" data-value="Половинка / Партньор"><span class="lb">Вторая половинка</span></button>
+          <button type="button" class="chip tile" data-i="home" data-value="Майка / Баща"><span class="lb">Мама / папа</span></button>
+          <button type="button" class="chip tile" data-i="friends" data-value="Приятел / Приятелка"><span class="lb">Друг / подруга</span></button>
+          <button type="button" class="chip tile" data-i="link" data-value="Брат / Сестра"><span class="lb">Брат / сестра</span></button>
+          <button type="button" class="chip tile" data-i="glasses" data-value="Баба / Дядо"><span class="lb">Бабушка / дедушка</span></button>
+          <button type="button" class="chip tile" data-i="balloon" data-value="Син / Дъщеря"><span class="lb">Сын / дочь</span></button>
+          <button type="button" class="chip tile" data-i="case" data-value="Колега"><span class="lb">Коллега</span></button>
+          <button type="button" class="chip tile" data-i="me" data-value="Песента е за мен"><span class="lb">Для меня</span></button>
+          <button type="button" class="chip tile" data-i="tie" data-value="Шеф"><span class="lb">Шеф</span></button>
+          <button type="button" class="chip tile" data-i="cross" data-value="Кръстник / Кръстница"><span class="lb">Крёстный / крёстная</span></button>
+          <button type="button" class="chip tile" data-i="book" data-value="Учител"><span class="lb">Учитель</span></button>
+                    <button type="button" class="chip tile ryadak" data-value="Кумове"><span class="lb">Свидетели на свадьбе</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Ловец"><span class="lb">Охотник</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Треньор"><span class="lb">Тренер</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Друго"><span class="lb">Другой человек</span></button>
+          <button type="button" class="tile oshte" data-i="dots" data-za="relation-chips" data-zag="Для кого она?" data-nadpis="Другой человек"><span class="lb">Другой человек</span></button>
+        </div>
+        <select id="relation" name="relation" hidden aria-hidden="true" tabindex="-1">
+          <option value="">Избери…</option>
+          <option>Приятел / Приятелка</option>
+          <option>Брат / Сестра</option>
+          <option>Половинка / Партньор</option>
+          <option>Майка / Баща</option>
+          <option>Син / Дъщеря</option>
+          <option>Баба / Дядо</option>
+          <option>Кръстник / Кръстница</option>
+          <option>Треньор</option>
+          <option>Колега</option>
+          <option>Шеф</option>
+          <option>Учител</option>
+          <option>Кумове</option>
+          <option>Ловец</option>
+          <option>Песента е за мен</option>
+          <option>Друго</option>
+        </select>
+      </section>
+
+            <section class="wizard-step" data-step="2">
+        <h2 class="step-title" tabindex="-1" id="zagl-ime">Как зовут этого человека?</h2>
+        <p class="pod">Имя или прозвище, так, как его надо спеть.</p>
+        <input class="pole" type="text" id="recipient" name="recipient" autocomplete="off" enterkeyhint="next" placeholder="например, Серёжа, бабушка Нина" aria-labelledby="zagl-ime">
+      </section>
+
+            <section class="wizard-step" data-step="3">
+        <h2 class="step-title" tabindex="-1" id="povod-etiket">Какой повод?</h2>
+        <p class="pod">Нажмите, и пойдём дальше.</p>
+        <div class="chips plochki chetiri" id="occasion-chips" data-single data-auto aria-labelledby="povod-etiket">
+          <button type="button" class="chip tile" data-i="cake" data-value="Рожден ден" data-en="День рождения"><span class="lb">День рождения</span></button>
+          <button type="button" class="chip tile" data-i="glass" data-value="Юбилей" data-en="Юбилей"><span class="lb">Юбилей</span></button>
+          <button type="button" class="chip tile" data-i="ring" data-value="Сватба" data-en="Свадьба"><span class="lb">Свадьба</span></button>
+          <button type="button" class="chip tile" data-i="hearts" data-value="Годишнина" data-en="Годовщина"><span class="lb">Годовщина</span></button>
+          <button type="button" class="chip tile" data-i="letter" data-value="Признание в любов" data-en="Признание в любви"><span class="lb">Признание в любви</span></button>
+          <button type="button" class="chip tile" data-i="cupid" data-value="Свети Валентин" data-en="День влюблённых"><span class="lb">День влюблённых</span></button>
+          <button type="button" class="chip tile" data-i="pram" data-value="Бебе" data-en="Рождение малыша"><span class="lb">Рождение малыша</span></button>
+          <button type="button" class="chip tile" data-i="smile" data-value="Шега / Изненада" data-en="Просто так / сюрприз"><span class="lb">Просто так</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Коледа" data-en="Рождество"><span class="lb">Рождество</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Нова година" data-en="Новый год"><span class="lb">Новый год</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Дипломиране" data-en="Диплом"><span class="lb">Диплом</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Ергенско" data-en="Мальчишник"><span class="lb">Мальчишник</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Моминско" data-en="Девичник"><span class="lb">Девичник</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Кръщене" data-en="Крестины"><span class="lb">Крестины</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Пенсиониране" data-en="Выход на пенсию"><span class="lb">Выход на пенсию</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Годеж" data-en="Помолвка"><span class="lb">Помолвка</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Абитуриентски бал" data-en="Школьный выпускной"><span class="lb">Школьный выпускной</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Пълнолетие" data-en="18-летие"><span class="lb">18-летие</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Фирмено събитие" data-en="Корпоратив"><span class="lb">Корпоратив</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Нов дом" data-en="Новоселье"><span class="lb">Новоселье</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Друго" data-en="Другой повод"><span class="lb">Другой повод</span></button>
+          <button type="button" class="tile oshte" data-i="dots" data-za="occasion-chips" data-zag="Ещё поводы" data-nadpis="Ещё поводы"><span class="lb">Ещё поводы</span></button>
+        </div>
+      </section>
+
+            <section class="wizard-step" data-step="4">
+        <h2 class="step-title" tabindex="-1" id="nastr-etiket">Какое настроение?</h2>
+        <p class="pod">Что хочется почувствовать, когда звучит песня?</p>
+        <div class="chips plochki" id="mood-chips" data-single data-auto aria-labelledby="nastr-etiket">
+          <button type="button" class="chip tile" data-i="sun" data-value="Весело и енергично" data-kratko="Весёлое" data-kg="linear-gradient(135deg,#ff4d8d,#ffa14d)"><span class="lb">Весёлое</span></button>
+          <button type="button" class="chip tile" data-i="drop" data-value="Трогателно" data-kratko="Трогательное" data-kg="linear-gradient(135deg,#9d7bff,#ff8fb8)"><span class="lb">Трогательное</span></button>
+          <button type="button" class="chip tile" data-i="rose" data-value="Романтично" data-kratko="Романтичное" data-kg="linear-gradient(135deg,#ff5a6e,#ff9ec0)"><span class="lb">Романтичное</span></button>
+          <button type="button" class="chip tile" data-i="wink" data-value="Шеговито" data-kratko="Шутливое" data-kg="linear-gradient(135deg,#ffd24d,#ff944d)"><span class="lb">Шутливое</span></button>
+          <button type="button" class="chip tile" data-i="peak" data-value="Епично" data-kratko="Эпичное" data-kg="linear-gradient(135deg,#6b7bff,#5fd4e6)"><span class="lb">Эпичное</span></button>
+          <button type="button" class="chip tile" data-i="tape" data-value="Носталгично" data-kratko="Ностальгичное" data-kg="linear-gradient(135deg,#ffc46b,#d98a5a)"><span class="lb">Ностальгичное</span></button>
+        </div>
+      </section>
+
+                  <section class="wizard-step" data-step="5">
+        <h2 class="step-title" tabindex="-1" id="glas-etiket">Кто будет петь?</h2>
+        <p class="pod">Можно просто идти дальше, тогда выберем мы.</p>
+        <div class="chips plochki dve" id="voice-chips" data-single aria-labelledby="glas-etiket">
+          <button type="button" class="chip tile" data-i="wand" data-value="Без значение"><span class="lb">Неважно</span></button>
+          <button type="button" class="chip tile" data-i="male" data-value="Мъжки"><span class="lb">Мужской голос</span></button>
+          <button type="button" class="chip tile" data-i="female" data-value="Женски"><span class="lb">Женский голос</span></button>
+          <button type="button" class="chip tile" data-i="note" data-value="Дует"><span class="lb">Дуэт</span></button>
+        </div>
+        <input type="hidden" id="language" name="language" value="Руски">
+        <input type="checkbox" id="explicit" name="explicit" hidden tabindex="-1" aria-hidden="true">
+      </section>
+
+            <section class="wizard-step" data-step="6">
+        <h2 class="step-title" tabindex="-1" id="stil-etiket">Какой стиль музыки?</h2>
+        <p class="pod">До двух стилей. Не уверены? Доверьте выбор нам.</p>
+        <div class="chips plochki chetiri" id="style-chips" aria-labelledby="stil-etiket">
+          <button type="button" class="tile" id="stil-nie" data-i="wand"><span class="lb">Неважно</span></button>
+          <button type="button" class="chip tile" data-i="mic" data-value="Поп" data-en="Поп"><span class="lb">Поп</span></button>
+          <button type="button" class="chip tile" data-i="phones" data-value="Рап / Хип-хоп" data-en="Рэп"><span class="lb">Рэп</span></button>
+          <button type="button" class="chip tile" data-i="rose" data-value="Шансон" data-en="Шансон"><span class="lb">Шансон</span></button>
+          <button type="button" class="chip tile" data-i="piano" data-value="Балада" data-en="Лирическая баллада"><span class="lb">Баллада</span></button>
+          <button type="button" class="chip tile" data-i="disco" data-value="Руска дискотека от 90-те (евроденс, синтезатори)" data-en="Дискотека 90-х"><span class="lb">Дискотека 90-х</span></button>
+          <button type="button" class="chip tile" data-i="tape" data-value="Ретро / естрада" data-en="Ретро, эстрада"><span class="lb">Ретро, эстрада</span></button>
+          <button type="button" class="chip tile" data-i="pick" data-value="Рок" data-en="Рок"><span class="lb">Рок</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Весела песен за трапеза (застолна)" data-en="Застольная"><span class="lb">Застольная</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Руска народна (гармошка, баян)" data-en="Народная, под гармонь"><span class="lb">Народная</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Авторска песен с китара (бардове)" data-en="Бардовская, под гитару"><span class="lb">Бардовская</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Руски романс" data-en="Романс"><span class="lb">Романс</span></button>
+          <button type="button" class="chip tile ryadak" data-value="Детска песен" data-en="Детская песня"><span class="lb">Детская песня</span></button>
+          <button type="button" class="tile oshte" data-i="dots" data-za="style-chips" data-zag="Ещё стили" data-nadpis="Ещё стили"><span class="lb">Ещё стили</span></button>
+        </div>
+      </section>
+
+            <section class="wizard-step" data-step="7">
+        <h2 class="step-title" tabindex="-1" id="zagl-razkaz">Расскажите об этом человеке</h2>
+        <p class="pod">Хватит трёх-четырёх предложений. Пишите так, как говорите.</p>
+        <div class="podskazki">
+          <button type="button" class="podskazka" data-nachalo="Мы познакомились ">Как познакомились</button>
+          <button type="button" class="podskazka" data-nachalo="Больше всего на свете любит ">Что любит</button>
+          <button type="button" class="podskazka" data-nachalo="Самое смешное, что с нами случилось: ">Смешной случай</button>
+          <button type="button" class="podskazka" data-nachalo="Все знают коронную фразу: ">Прозвище или любимая фраза</button>
+          <button type="button" class="podskazka" data-nachalo="Хочу сказать спасибо за ">За что вы благодарны</button>
+          <button type="button" class="podskazka" data-nachalo="Обязательно упомяните: ">Обязательно упомянуть</button>
+          <button type="button" class="podskazka" data-nachalo="Пожалуйста, не упоминайте: ">Не упоминать</button>
+        </div>
+        <textarea class="pole" id="story" name="story" placeholder="Случаи из жизни, ваши шутки, воспоминания…" aria-labelledby="zagl-razkaz"></textarea>
+
+        <div id="voice-box"><button type="button" class="kopche voice-btn" id="voice-rec"><span id="voice-btn-label">Рассказать голосом</span></button></div>
+        <span class="voice-status" id="voice-status" aria-live="polite">Вы говорите, а слова появляются в поле выше.</span>
+        <div class="voice-play" id="voice-play" hidden>
+          <audio controls id="voice-audio"></audio>
+          <button type="button" class="link-btn" id="voice-del">Удалить запись</button>
+        </div>
+
+        </section>
+
+            <section class="wizard-step" data-step="8">
+        <h2 class="step-title" tabindex="-1" id="zagl-snimki">Есть фотографии?</h2>
+        <p class="pod">К каждой песне мы бесплатно делаем фотоколлаж. С вашими снимками он станет личным.</p>
+        <div class="snimki-karta" id="snimki-box">
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect class="g" x="2.900" y="4.300" width="18.200" height="15.400" rx="3"/><circle class="w" cx="8.700" cy="9.500" r="2"/><path class="o" d="M3.600 17.200l4.900-4.400 3.500 3 3.100-2.600 5.300 4.300"/></svg>
+          <button type="button" class="kopche snimki-btn" id="snimki-add">Добавить фото</button>
+          <span class="dreben">До 30 фото с телефона: сам человек или вся компания. Необязательно.</span>
+        </div>
+        <input type="file" id="snimki" name="snimki" accept="image/*" multiple hidden>
+        <span class="voice-status" id="snimki-status" aria-live="polite"></span>
+        <div class="snimki-preview" id="snimki-preview" aria-live="polite"></div>
+      </section>
+
+            <section class="wizard-step" data-step="9">
+        <h2 class="step-title" tabindex="-1">Куда прислать песню?</h2>
+        <p class="pod">Песня придёт на email.</p>
+        <div class="garancia">
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          <p><strong>У вас за 24 часа после оплаты, иначе вернём деньги.</strong> Что-то не так? Одна правка бесплатно.</p>
+        </div>
+
+        <div id="razkaz-kraj" hidden>
+          <label class="razkaz-kraj-etiket" for="story-kraj">И последнее: о чём будет песня?</label>
+          <textarea class="pole" id="story-kraj" rows="3" placeholder="Хватит одного-двух предложений."></textarea>
+        </div>
+        <label class="sr" for="cust-email">Email</label>
+        <input class="pole" type="email" id="cust-email" name="email" autocomplete="email" inputmode="email" enterkeyhint="next" placeholder="Email">
+        <div class="red">
+          <label class="sr" for="cust-name">Ваше имя (необязательно)</label>
+          <input class="pole" type="text" id="cust-name" name="name" autocomplete="name" enterkeyhint="done" placeholder="Ваше имя (необязательно)">
+        </div>
+                <label class="otmetka-red" for="consent">
+          <input type="checkbox" id="consent" name="consent">
+          <span>Я прочитал(а) <a href="../en/terms.html" target="_blank" rel="noopener">условия</a> и <a href="../en/privacy.html" target="_blank" rel="noopener">политику конфиденциальности</a> (на английском) и согласен(на), что мои данные используются для создания песни. Прошу начать работу сразу после оплаты и понимаю, что <strong>теряю право на отказ в течение 14 дней</strong> (ст. 16(м) Директивы 2011/83/ЕС): песня делается лично для меня.</span>
+        </label>
+        <div class="form-error" id="form-error" role="alert"></div>
+
+        <div class="obobshtenie">
+          <div id="moe-obobshtenie"></div>
+          <div class="order-summary" id="order-summary" aria-live="polite"></div>
+        </div>
+
+                <div hidden>
+          <input type="text" id="promo" name="promo" autocomplete="off" tabindex="-1" aria-hidden="true">
+          <button type="button" id="promo-apply" tabindex="-1" aria-hidden="true">Apply</button>
+          <div class="promo-msg" id="promo-msg"></div>
+        </div>
+        <div id="review-box" hidden></div>
+        <p class="dreben">Запрашивая отрывок, вы соглашаетесь, что мы используем историю и email, чтобы сделать его и написать вам о заказе (<a href="../en/privacy.html" target="_blank" rel="noopener">конфиденциальность, на английском</a>).</p>
+
+        <p class="dreben">Музыку и голос создаёт ИИ, при написании слов он нам тоже помогает. Основа песни: ваша история.</p>
+        <p class="dreben">Pesenta.bg – BAUFIZIK EOOD („БАУФИЗИК“ ЕООД), рег. № 207427793, Велико-Тырново, Болгария · <a href="mailto:sales@pesenta.bg">sales@pesenta.bg</a> · <a href="/en/privacy.html#cookies">Cookies</a></p>
+      </section>
+
+    </div>
+
+    <div class="dolu">
+      <button type="button" class="napred" id="btn-next">Дальше</button>
+      <button type="button" class="napred tih" id="btn-otkas" style="margin-top:10px;" hidden>Сначала послушать отрывок бесплатно</button>
+      <p class="cena" id="cena"><b>19,90 €</b> · за 24 часа после оплаты или вернём деньги</p>
+    </div>
+  </form>
+
+    <div class="success-box" id="otkas-gotovo" tabindex="-1" hidden>
+    <h2>Мы получили вашу историю</h2>
+    <p>Мы сделаем песню и пришлём припев, до 30 секунд, на <strong id="otkas-email"></strong>. Если письма нет, проверьте папку «Спам».</p>
+    <p style="margin-top:0.8rem;">Не хотите ждать? Оплатите сейчас, и целая песня будет у вас за 24 часа.</p>
+    <p style="margin-top:1rem;"><a class="btn btn-primary" id="otkas-kasa" href="./">К оплате · 19,90 €</a></p>
+    <p class="hint">Оплачивая, вы просите начать работу сразу и теряете право на отказ в течение 14 дней (<a href="../en/terms.html" target="_blank" rel="noopener">условия, на английском</a>).</p>
+    <p class="hint" style="margin-top:0.8rem;">Бесплатный отрывок: это припев вашей собственной песни, один на адрес. Есть вопросы? Напишите на <a href="mailto:sales@pesenta.bg">sales@pesenta.bg</a>.</p>
+  </div>
+
+    <div class="success-box" id="success-box" hidden>
+    <div class="check">
+      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#16091c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+    </div>
+    <h2>Мы получили вашу историю</h2>
+    <div class="order-no" id="success-no">PSN-000000-0000</div>
+    <p>Ваша история у нас. Оплата сейчас недоступна, скоро пришлём ссылку на оплату на ваш email. Песня будет готова за 24 часа после оплаты.<span id="success-eta" hidden></span></p>
+    <p class="hint" style="margin-top:0.8rem;">Есть вопросы? Напишите на <a href="mailto:sales@pesenta.bg">sales@pesenta.bg</a>.</p>
+    <p style="margin-top:1rem;"><a class="btn btn-ghost" href="./">← На главную</a></p>
+  </div>
+
+  <section class="my-orders" id="my-orders" hidden>
+    <h2>Мои заказы</h2>
+    <div id="orders-list"></div>
+  </section>
+
+  <div class="zavesa" id="zavesa">
+    <div class="list" role="dialog" aria-modal="true" aria-labelledby="list-zag">
+      <header><h2 id="list-zag"></h2><button type="button" class="back" id="list-x" aria-label="Закрыть" data-i="x"></button></header>
+      <div class="telo" id="list-telo"></div>
+      <button type="button" class="napred gotovo" id="list-gotovo" hidden>Готово</button>
+    </div>
+  </div>
+</main>
+
+<script type="application/json" id="forma-tekst">{"ezik":"Руски","locale":"ru-RU","cena":"# €","t":{"Custom song":"Песня на заказ","Continue to payment":"К оплате","Total":"Итого","Paid when you order — receipt by email right away":"Оплата при заказе, документ о продаже сразу придёт на email","Next →":"Дальше →","Write at least one sentence about them, so we have something to sing about.":"Напишите об этом человеке хотя бы одно предложение, чтобы нам было о чём петь.","Write at least one sentence about them. If you'd rather send it later, tap the payment button again.":"Напишите об этом человеке хотя бы одно предложение. Если удобнее прислать позже, нажмите кнопку оплаты ещё раз.","Enter a valid email — that's where the song arrives.":"Проверьте email: на него придёт песня.","Please tick the box to agree to the Terms — we can't start without it.":"Отметьте согласие с условиями, чтобы перейти к оплате.","Record again":"Записать заново","Say it out loud":"Рассказать голосом","Done. Check the text above — you can keep editing it.":"Готово. Проверьте текст выше, его можно править дальше.","The recording is ready (# KB) and travels with your order.":"Запись готова (# КБ), мы получим её вместе с заказом.","Dictation isn't allowed, but we are recording. Or just type it.":"Диктовка не разрешена, но запись идёт. Или просто напишите текст.","Listening… take your time. Tap “Stop recording” when you're done.":"Слушаем вас, не торопитесь. Когда закончите, нажмите «Остановить запись».","Recording your voice. For automatic text use Chrome — or type the story.":"Записываем ваш голос. Автоматический текст работает в Chrome, или напишите историю сами.","Stop recording":"Остановить запись","No access to the microphone. Allow it in your browser or type the story.":"Нет доступа к микрофону. Разрешите его в браузере или напишите историю.","Recording deleted. Record again or type the story.":"Запись удалена. Запишите заново или напишите историю.","Photo ":"Фото ","Remove photo ":"Удалить фото ","# photo, # KB — they travel with your order.":"# фото, # КБ, отправим вместе с заказом.","# photos, # KB — they travel with your order.":"# фото, # КБ, отправим вместе с заказом.","JPG or PNG from your phone — we resize them for you.":"JPG или PNG с телефона, уменьшим их сами.","Add more":"Добавить ещё","Add photos":"Добавить фото","Up to # photos — we took the first #.":"Не больше # фото. Мы взяли первые #.","“{f}” won't open or is over # MB — try another one.":"Файл «{f}» не открывается или больше # МБ. Попробуйте другое фото.","Sending…":"Отправляем…","We couldn't send your request. Please try again in a moment, or email sales@pesenta.bg.":"Не получилось отправить заявку. Попробуйте ещё раз чуть позже или напишите на sales@pesenta.bg.","Uploading photos…":"Загружаем фото…","Uploading photos… ":"Загружаем фото… ","Uploading your recording…":"Загружаем запись…","We can't reach the order server. Your answers are saved on this device — try again in a minute.":"Сервер сейчас не отвечает. Ваши ответы сохранены на этом устройстве, попробуйте ещё раз через минуту.","Or send the order from your email app →":"Или отправить заказ из почтового приложения →","Download your recording to send it yourself →":"Скачать запись и отправить её самостоятельно →","Received":"Получен","other":"другой","\u003cb>€19.90\u003c/b> · ready within 24 hours or your money back":"\u003cb>19,90 €\u003c/b> · за 24 часа после оплаты или вернём деньги","A song for ":"Песня: {x}","A song for you":"Песня для вас","Your song":"Ваша песня","It comes together as you answer":"Складывается из ваших ответов","What's your name?":"Как вас зовут?","What's their name?":"Как зовут этого человека?","Tell us about ":"{x}: расскажите нам больше","Tell us about yourself":"Расскажите о себе","Tell us about them":"Расскажите об этом человеке"," of ":" из ","style of our choice":"стиль на наш выбор","For":"Для кого","Occasion":"Повод","Sound":"Звучание","Next":"Дальше","Pay ":"Оплатить {x}","Skip":"Пропустить","Secure payment by Stripe. We never see your card details.":"Безопасная оплата через Stripe. Данных вашей карты мы не видим."}}</script>
+<script src="../assets/js/main.js" defer></script>
+<script src="../assets/js/payments.js" defer></script>
+<script src="../assets/js/order.js" defer></script>
+<script src="../assets/js/forma.js" defer></script>
+</body>
+</html>

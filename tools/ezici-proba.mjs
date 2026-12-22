@@ -111,8 +111,11 @@ glava("новите езици (20.12.2026)");
     proveri(usp && sess.get("locale") === stripeEzik(e) && sess.get("success_url").startsWith("https://pesenta.bg/" + e + "/thank-you.html") && sess.get("custom_text[submit][message]") === L.kasaTekst && L.kasaTekst.includes("Песен по поръчка") && sess.get("adaptive_pricing[enabled]") === "false", e + " касата: език, „Благодарим“, обяснение, само евро", usp);
     const str = path.join(KOREN, e, "index.html"), bl = path.join(KOREN, e, "thank-you.html");
     const h = fs.existsSync(str) ? fs.readFileSync(str, "utf8") : "";
-    proveri(h.includes('<html lang="' + langKod(e) + '"') && h.includes('id="forma-ezik"') && h.includes('hreflang="' + langKod(e) + '" href="https://pesenta.bg/' + e + '/"') && h.includes('"priceCurrency": "EUR"') && fs.existsSync(bl), e + " страницата: език, форма, hreflang, цена в евро");
-    proveri(new RegExp("[ \"]" + e + '"?: "' + bgIme.replace(/[()]/g, "\\$&") + '"').test(formaJs), e + " формата праща песен на " + IME_NA_EZIK[e]);
+    proveri(h.includes('<html lang="' + langKod(e) + '"') && (h.includes('id="forma-ezik"') || h.includes('href="order.html?za=polovinka"')) && h.includes('hreflang="' + langKod(e) + '" href="https://pesenta.bg/' + e + '/"') && h.includes('"priceCurrency": "EUR"') && fs.existsSync(bl), e + " страницата: език, форма, hreflang, цена в евро");
+    /* с плочки (22.12.2026): <код>/order.html; виж и tools/forma-proba.mjs */
+    const porachka = path.join(KOREN, e, "order.html");
+    if (fs.existsSync(porachka)) proveri(fs.readFileSync(porachka, "utf8").includes('name="language" value="' + bgIme + '"') && ezikOtVid("пълна форма (" + e.toUpperCase() + ") · иска откъс") === e, e + " формата с плочки праща песен на " + IME_NA_EZIK[e]);
+    else proveri(new RegExp("[ \"]" + e + '"?: "' + bgIme.replace(/[()]/g, "\\$&") + '"').test(formaJs), e + " формата праща песен на " + IME_NA_EZIK[e]);
     proveri(!/на слух|by ear/i.test(h), e + " страницата не обещава проверка на слух");
   }
   proveri(ezikOtVid("пълна форма (XX)") === "bg" && ezikNaPesenta("Японски") === null && ezikNaPesenta("Български + Немски") === null, "непознат и смесен език остават както преди");

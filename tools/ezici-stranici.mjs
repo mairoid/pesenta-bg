@@ -11,6 +11,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { NOVI, hreflangRedove, ezikoviVrazki, povodHreflang, POVODI, POVODI_EN } from "./ezici/spisak.mjs";
 import { langKod, naglasiEzik } from "../worker/src/ezik-html.js";
 import { ZAGLAVIYA } from "./ezici/zaglaviya.mjs";
+import { FORMI, forma as formaPlochki, nachalo } from "./ezici/forma.mjs";
 
 const R = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const KARTA = new Map(JSON.parse(fs.readFileSync(path.join(R, "tools/en/karta.json"), "utf8")).map((x) => [x.en, x.bg]));
@@ -296,6 +297,11 @@ const STIL = `  <style>
     .ez-forma .btn + .btn { margin-top: var(--sp-3); }
     .ez-forma .hint { color: var(--muted); font-size: var(--fs-sm); margin: var(--sp-3) 0 0; }
     .hero-grid.ez { align-items: start; }
+    .ez-forma.nachalo { margin: 0; }
+    .ez-forma .nachalo-zag { margin: 0 0 var(--sp-1); }
+    .ez-forma .nachalo-plochki { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: none; }
+    .ez-forma .nachalo-plochka { min-height: 88px; font-size: var(--fs-sm); padding: 10px 4px; hyphens: auto; }
+    .nachalo-cena { margin: var(--sp-5) 0 0; text-align: center; }
     .ez-kraj { text-align: center; }
     .ez-povodi { display: flex; flex-wrap: wrap; gap: var(--sp-3); justify-content: center; margin: var(--sp-5) 0 0; }
     .ez-tekst { max-width: 760px; }
@@ -317,7 +323,8 @@ const pleyar = (L) => `        <div class="ez-pleyar">
             <span class="time">${L.pesenVreme}</span>
           </div>
         </div>`;
-const forma = (L, p = {}) => `      <div class="ez-forma" id="order">
+/* 22.12.2026: език с превод в tools/ezici/forma/ има формата с плочки (<код>/order.html); другите — късата. */
+const forma = (z, L, p = {}) => FORMI[z] ? nachalo(z, L, FORMI[z], p) : `      <div class="ez-forma" id="order">
         <form id="forma-ezik" novalidate>
           <h2>${L.formaZag}</h2>
           <div class="field">
@@ -329,7 +336,7 @@ const forma = (L, p = {}) => `      <div class="ez-forma" id="order">
             <div class="field"><label for="f-data">${L.data} <span class="hint">${L.dataHint}</span></label><input type="date" id="f-data"></div>
           </div>
           <div class="field-row">
-            <div class="field"><label for="f-povod">${L.povod}</label><select id="f-povod">${opcii(L, L.povodi, p.povod)}</select></div>
+            <div class="field"><label for="f-povod">${L.povod}</label><select id="f-povod">${opcii(L, p.povodIme ? [[p.povod, p.povodIme], ...L.povodi] : L.povodi, p.povod)}</select></div>
             <div class="field"><label for="f-stil">${L.stil}</label><select id="f-stil">${opcii({ izberi: L.neznam }, L.stilove)}</select></div>
           </div>
           <div class="field"><label for="f-email">${L.email}</label><input type="email" id="f-email" autocomplete="email" inputmode="email" maxlength="200" aria-describedby="f-err" placeholder="you@example.com" required></div>
@@ -376,7 +383,7 @@ ${zaglavka(L, "", L.navv)}
         <p class="lead">${L.lead}</p>
 ${pleyar(L)}
       </div>
-${forma(L)}
+${forma(z, L)}
     </div>
   </section>
 
@@ -431,8 +438,7 @@ ${povodiVrazki(z)}
 ${podval(z, L)}
 
 <script src="../assets/js/main.js" defer></script>
-<script src="../assets/js/forma-ezik.js" defer></script>
-</body>
+${FORMI[z] ? "" : `<script src="../assets/js/forma-ezik.js" defer></script>\n`}</body>
 </html>
 `;
 }
@@ -473,7 +479,7 @@ ${zaglavka(L, "", L.navv.map(([h, t]) => ["./" + h, t]))}
         <p class="lead">${p.lead}</p>
 ${pleyar(L)}
       </div>
-${forma(L, p)}
+${forma(z, L, p)}
     </div>
   </section>
 ${chast(p.uvod.h2, ps(p.uvod.p))}${chast(p.kakvo.h2, ul(p.kakvo.tochki))}${chast(p.stihove.h2, `      <p class="ez-stih">${p.stihove.red.join("<br>")}</p>\n      <p class="hint">${p.stihove.belezhka}</p>`)}${chast(p.stil.h2, ul(p.stil.tochki.map(([s, t]) => `<strong>${s}</strong>: ${t}`)))}${chast(p.koga.h2, ps(p.koga.p))}
@@ -496,8 +502,7 @@ ${povodiVrazki(z, p.key)}
 ${podval(z, L)}
 
 <script src="../assets/js/main.js" defer></script>
-<script src="../assets/js/forma-ezik.js" defer></script>
-</body>
+${FORMI[z] ? "" : `<script src="../assets/js/forma-ezik.js" defer></script>\n`}</body>
 </html>
 `;
 }
@@ -570,8 +575,14 @@ for (const [z, L] of Object.entries(EZICI)) {
   fs.mkdirSync(path.join(R, z), { recursive: true });
   fs.writeFileSync(path.join(R, z, "index.html"), naglasiEzik(nachalna(z, L), z));
   fs.writeFileSync(path.join(R, z, "thank-you.html"), naglasiEzik(blagodarim(z, L), z));
+  if (FORMI[z]) {
+    const lipsvat = new Set();
+    const h = formaPlochki(z, L, FORMI[z], z === "el" ? SHRIFT_EL : z === "zh" ? SHRIFT_ZH : z === "ar" ? `  <link rel="stylesheet" href="../assets/css/rtl.css">\n` : "", lipsvat);
+    if (lipsvat.size) throw new Error(`tools/ezici/forma/${z}.mjs: няма превод за:\n` + [...lipsvat].join("\n"));
+    fs.writeFileSync(path.join(R, z, "order.html"), naglasiEzik(h, z));
+  }
   for (const p of POVODI[z] || []) {
-    if (!L.povodi.some(([v]) => v === p.povod)) throw new Error(z + ": няма повод " + p.povod);
+    if (!p.povodIme && !L.povodi.some(([v]) => v === p.povod)) throw new Error(z + ": няма повод " + p.povod);
     if (p.title.length > 60 || p.opis.length > 155) throw new Error(`${z}/${p.fail}: ${p.title.length}/60, ${p.opis.length}/155`);
     fs.writeFileSync(path.join(R, z, p.fail), naglasiEzik(povodna(z, L, p), z));
   }
