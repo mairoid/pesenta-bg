@@ -17,3 +17,4 @@
   [dir="rtl"] .nav-cta { margin-left: 0; margin-right: auto; }
 }
 @media (max-width: 520px) { [dir="rtl"] .podarak-svali { margin: 0 68px 0 0; } }
+[dir="rtl"] .nav-cta { white-space: nowrap; }
