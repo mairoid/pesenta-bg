@@ -15,12 +15,10 @@ export default {
 
   nap1Tema: "Państwa piosenka wciąż czeka 🎶",
   nap1: (nomer, tel) => [
-    "Przeczytaliśmy Państwa historię i już się uśmiechamy: z tego będzie naprawdę piękna piosenka. 🙂",
     "Zamówienie <strong>" + nomer + "</strong> nie zostało jeszcze opłacone, dlatego nie zaczęliśmy pracy.",
     "Czy przy płatności coś poszło nie tak? Jeśli karta nie zadziałała, strona się nie otworzyła albo coś było niejasne, " +
       "wystarczy odpowiedzieć jednym zdaniem na tę wiadomość, a zajmiemy się tym. Można też do nas zadzwonić: " + tel + "."
   ],
-  nap1Kasa: (cena) => "Jeśli wszystko jest w porządku, zapłacić można tutaj – " + cena + ":",
   nap1Data: (d) => "Data uroczystości: " + d + ". Jeśli zapłacą Państwo dzisiaj, piosenka dotrze na czas.",
   nap2Tema: (nomer) => "Czy mamy zacząć Państwa piosenkę? – " + nomer,
   nap2: (nomer) => "Piszemy po raz ostatni w sprawie zamówienia <strong>" + nomer + "</strong>: Państwa historię już mamy, brakuje tylko płatności.",

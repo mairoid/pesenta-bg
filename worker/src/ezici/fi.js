@@ -17,12 +17,10 @@ export default {
 
   nap1Tema: "Laulunne odottaa vielä 🎶",
   nap1: (nomer, tel) => [
-    "Luimme tarinanne ja hymyilemme jo: tästä tulee todella hyvä laulu. 🙂",
     "Tilausta <strong>" + nomer + "</strong> ei ole vielä maksettu, joten emme ole vielä aloittaneet.",
     "Tuliko maksamisessa ongelma? Jos kortti ei toiminut, sivu ei auennut tai jokin jäi epäselväksi, " +
       "vastatkaa tähän viestiin yhdellä rivillä, niin hoidamme asian. Voitte myös soittaa: " + tel + "."
   ],
-  nap1Kasa: (cena) => "Jos kaikki on kunnossa, voitte maksaa tästä – " + cena + ":",
   nap1Data: (d) => "Juhlapäivä on " + d + ". Jos maksatte tänään, laulu ehtii ajoissa.",
   nap2Tema: (nomer) => "Aloitammeko laulunne? – " + nomer,
   nap2: (nomer) => "Kirjoitamme viimeisen kerran tilauksesta <strong>" + nomer + "</strong>: tarinanne meillä jo on, vain maksu puuttuu.",

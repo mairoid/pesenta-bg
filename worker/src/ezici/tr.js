@@ -19,12 +19,10 @@ export default {
 
   nap1Tema: "Şarkınız sizi bekliyor 🎶",
   nap1: (nomer, tel) => [
-    "Hikâyenizi okuduk ve şimdiden gülümsüyoruz: Bundan çok güzel bir şarkı çıkar. 🙂",
     "<strong>" + nomer + "</strong> numaralı siparişin ödemesi henüz yapılmadı, bu yüzden çalışmaya başlamadık.",
     "Ödemede bir sorun mu oldu? Kart kabul edilmediyse, sayfa açılmadıysa ya da anlaşılmayan bir şey varsa " +
       "bu e-postayı tek satırla yanıtlamanız yeterli, hemen ilgileniriz. Bizi arayabilirsiniz de: " + tel + "."
   ],
-  nap1Kasa: (cena) => "Her şey yolundaysa buradan ödeyebilirsiniz – " + cena + ":",
   nap1Data: (d) => "Kutlama tarihi: " + d + ". Bugün öderseniz şarkı zamanında gelir.",
   nap2Tema: (nomer) => "Şarkınıza başlayalım mı? – " + nomer,
   nap2: (nomer) => "<strong>" + nomer + "</strong> numaralı sipariş için size son kez yazıyoruz: Hikâyeniz bizde, eksik olan yalnızca ödeme.",

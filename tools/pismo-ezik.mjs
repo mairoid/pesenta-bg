@@ -24,7 +24,7 @@ export function pismoEzik(d) {
   const kav = (t) => D.kav[0] + esc(t) + D.kav[1];
   const tema = mn ? D.temaMn(d.zaKogo) : D.tema(d.zaKogo, prva.zaglavie);
   const html = toploPismo({
-    lang: d.ezik, subject: tema, nadzaglavie: L.podzaglavie, zaglavie: mn ? esc(tema) : kav(prva.zaglavie),
+    lang: d.ezik, subject: tema, predi: d.lichno || (mn ? D.prikachenoMn : D.prikacheno), nadzaglavie: L.podzaglavie, zaglavie: mn ? esc(tema) : kav(prva.zaglavie),
     redove: [
       A(L.zdravey(esc(d.ime))),
       A(mn ? D.gotoviMn(esc(d.zaKogo)) : D.gotova(esc(d.zaKogo), B(kav(prva.zaglavie)))),
