@@ -19,7 +19,7 @@ export default ({ MEIL, VR }) => ({
   povod: "Příležitost", data: "Datum oslavy", dataHint: "Nepovinné",
   stil: "Hudební styl", izberi: "Vyberte…", neznam: "Vyberte za mě",
   povodi: [["Рожден ден", "Narozeniny"], ["Юбилей", "Kulatiny, jubileum"], ["Имен ден", "Svátek"], ["Сватба", "Svatba"], ["Годишнина", "Výročí"], ["За мама", "Pro mámu"], ["За татко", "Pro tátu"], ["Друг повод", "Jiná příležitost"]],
-  stilove: [["Поп", "Pop"], ["Чешка трампска и кънтри песен (китара край огъня)", "Trampská, country"], ["Чешка духова музика (полка)", "Dechovka"], ["Балада", "Balada"], ["Рок", "Rock"], ["Акустична китара", "S kytarou"], ["Ретро / естрада", "Retro"], ["Рап / Хип-хоп", "Rap"]],
+  stilove: [["Поп", "Pop"], ["Рок", "Rock"], ["Чешка трампска и кънтри песен (китара край огъня)", "Country a trampská"], ["Балада", "Balada"], ["Диско", "Disco"], ["Рап / Хип-хоп", "Rap"], ["Ретро / естрада", "Retro hity"], ["Акустична китара", "S kytarou"], ["Чешка духова музика (полка)", "Dechovka"], ["Моравска народна музика (цимбал и цигулки)", "Lidová s cimbálem"], ["Детска песен", "Dětská písnička"]],
   ime: "Vaše jméno", imeHint: "Nepovinné", email: "E-mail, na který pošleme písničku *",
   saglasie: `Přečetl(a) jsem si ${VR("../en/terms.html", "obchodní podmínky")} a ${VR("../en/privacy.html", "zásady ochrany osobních údajů")} (v angličtině) a souhlasím, aby se moje údaje použily k vytvoření písničky. Žádám, aby práce začala hned po zaplacení, a beru na vědomí, že tím <strong>ztrácím právo odstoupit od smlouvy do 14 dnů</strong> (čl. 16 písm. m) směrnice 2011/83/EU): písnička se dělá osobně pro mě.`,
   butonPlati: "K platbě · 19,90 €", butonOtkas: "Nejdřív si chci zdarma poslechnout ukázku",

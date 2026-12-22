@@ -9,6 +9,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { NOVI, hreflangRedove, ezikoviVrazki, povodHreflang, POVODI, POVODI_EN } from "./ezici/spisak.mjs";
+import { langKod, naglasiEzik } from "../worker/src/ezik-html.js";
 import { ZAGLAVIYA } from "./ezici/zaglaviya.mjs";
 
 const R = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -37,7 +38,7 @@ const EZICI = {
     povod: "Повод", data: "Дата праздника", dataHint: "Необязательно",
     stil: "Стиль музыки", izberi: "Выбрать…", neznam: "Выберите за меня",
     povodi: [["Рожден ден", "День рождения"], ["Юбилей", "Юбилей"], ["Сватба", "Свадьба"], ["Годишнина", "Годовщина"], ["За мама", "Для мамы"], ["За татко", "Для папы"], ["Нова година", "Новый год"], ["Друг повод", "Другой повод"]],
-    stilove: [["Поп", "Поп"], ["Балада", "Баллада"], ["Шансон", "Шансон"], ["Ретро / естрада", "Ретро, эстрада"], ["Руска народна (гармошка, баян)", "Народная, под гармонь"], ["Авторска песен с китара (бардове)", "Бардовская, под гитару"], ["Руски романс", "Романс"], ["Рок", "Рок"], ["Рап / Хип-хоп", "Рэп"], ["Диско", "Диско"], ["Весела песен за трапеза (застолна)", "Застольная"], ["Детска песен", "Детская песня"]],
+    stilove: [["Поп", "Поп"], ["Шансон", "Шансон"], ["Руска дискотека от 90-те (евроденс, синтезатори)", "Дискотека 90-х"], ["Балада", "Лирическая баллада"], ["Ретро / естрада", "Ретро, эстрада"], ["Рок", "Рок"], ["Рап / Хип-хоп", "Рэп"], ["Весела песен за трапеза (застолна)", "Застольная"], ["Руска народна (гармошка, баян)", "Народная, под гармонь"], ["Авторска песен с китара (бардове)", "Бардовская, под гитару"], ["Руски романс", "Романс"], ["Детска песен", "Детская песня"]],
     ime: "Ваше имя", imeHint: "Необязательно", email: "Email, на который прислать песню *",
     saglasie: `Я прочитал(а) ${VR("../en/terms.html", "условия")} и ${VR("../en/privacy.html", "политику конфиденциальности")} (на английском) и согласен(на), что мои данные используются для создания песни. Прошу начать работу сразу после оплаты и понимаю, что <strong>теряю право на отказ в течение 14 дней</strong> (ст. 16(м) Директивы 2011/83/ЕС): песня делается лично для меня.`,
     butonPlati: "К оплате · 19,90 €", butonOtkas: "Сначала послушать отрывок бесплатно",
@@ -97,7 +98,7 @@ const EZICI = {
     povod: "Περίσταση", data: "Ημερομηνία", dataHint: "Προαιρετικά",
     stil: "Στιλ μουσικής", izberi: "Επιλέξτε…", neznam: "Διαλέξτε εσείς",
     povodi: [["Рожден ден", "Γενέθλια"], ["Имен ден", "Ονομαστική εορτή"], ["Сватба", "Γάμος"], ["Годишнина", "Επέτειος"], ["Кръщене", "Βάφτιση"], ["За мама", "Για τη μαμά"], ["За татко", "Για τον μπαμπά"], ["Друг повод", "Άλλη περίσταση"]],
-    stilove: [["Гръцко лаико (бузуки)", "Λαϊκό με μπουζούκι"], ["Поп", "Ποπ"], ["Балада", "Μπαλάντα"], ["Гръцко ентехно", "Έντεχνο"], ["Зейбекико (бузуки, бавно 9/8)", "Ζεϊμπέκικο"], ["Ребетико", "Ρεμπέτικο"], ["Гръцка островна музика (нисиотика, цигулка и лауто)", "Νησιώτικο"], ["Рок", "Ροκ"], ["Рап / Хип-хоп", "Ραπ"], ["Акустична китара", "Με κιθάρα"], ["Диско", "Ντίσκο"], ["Детска песен", "Παιδικό τραγούδι"]],
+    stilove: [["Гръцко лаико (бузуки)", "Λαϊκό με μπουζούκι"], ["Гръцко лаико-поп (съвременно, бузуки и модерен ритъм)", "Λαϊκοπόπ"], ["Поп", "Ποπ"], ["Балада", "Μπαλάντα"], ["Гръцко ентехно", "Έντεχνο"], ["Зейбекико (бузуки, бавно 9/8)", "Ζεϊμπέκικο"], ["Гръцка островна музика (нисиотика, цигулка и лауто)", "Νησιώτικο"], ["Гръцка народна музика (кларино и лауто)", "Παραδοσιακό, δημοτικό"], ["Рап / Хип-хоп", "Ραπ / Τραπ"], ["Рок", "Ροκ"], ["Акустична китара", "Με κιθάρα"], ["Детска песен", "Παιδικό τραγούδι"]],
     ime: "Το όνομά σας", imeHint: "Προαιρετικά", email: "Email για να σας στείλουμε το τραγούδι *",
     saglasie: `Διάβασα τους ${VR("../en/terms.html", "όρους")} και την ${VR("../en/privacy.html", "πολιτική απορρήτου")} (στα αγγλικά) και συμφωνώ να χρησιμοποιηθούν τα στοιχεία μου για τη δημιουργία του τραγουδιού. Ζητώ να ξεκινήσει η δουλειά αμέσως μετά την πληρωμή και γνωρίζω ότι <strong>χάνω το δικαίωμα υπαναχώρησης των 14 ημερών</strong> (άρθρο 16 στοιχείο ιγ΄ της Οδηγίας 2011/83/ΕΕ): το τραγούδι φτιάχνεται προσωπικά για μένα.`,
     butonPlati: "Στην πληρωμή · 19,90 €", butonOtkas: "Θέλω πρώτα ένα δωρεάν απόσπασμα",
@@ -153,7 +154,7 @@ ${hreflangRedove().join("\n")}
 for (const k of NOVI) {
   const f = path.join(R, "tools/ezici", k + ".mjs");
   const L = (await import(pathToFileURL(f).href)).default({ MEIL, VR });
-  EZICI[k] = { shrift: ["unbounded-latin", "manrope-latin"], ...L };
+  EZICI[k] = { shrift: k === "ar" || k === "zh" ? [] : ["unbounded-latin", "manrope-latin"], ...L };
 }
 for (const [k, [title, opis]] of Object.entries(ZAGLAVIYA)) {
   if (title.length > 60 || opis.length > 155) throw new Error(`zaglaviya.mjs ${k}: ${title.length}/60, ${opis.length}/155`);
@@ -161,7 +162,7 @@ for (const [k, [title, opis]] of Object.entries(ZAGLAVIYA)) {
 }
 
 const glava = (z, L, o) => `<!DOCTYPE html>
-<html lang="${z}">
+<html lang="${langKod(z)}">
 <head>
   <meta charset="UTF-8">
   <!-- Прави се от tools/ezici-stranici.mjs — промените се правят там. -->
@@ -188,7 +189,7 @@ ${o.noindex ? '  <meta name="robots" content="noindex">' : o.hreflang || HREFLAN
 ${L.shrift.map((s) => `  <link rel="preload" href="../assets/fonts/${s}.woff2" as="font" type="font/woff2" crossorigin>`).join("\n")}
   <link rel="stylesheet" href="../assets/css/fonts.css">
   <link rel="stylesheet" href="../assets/css/style.css">
-${z === "el" ? SHRIFT_EL : ""}${o.dop || ""}  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js"
+${z === "el" ? SHRIFT_EL : z === "zh" ? SHRIFT_ZH : z === "ar" ? `  <link rel="stylesheet" href="../assets/css/rtl.css">\n` : ""}${o.dop || ""}  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js"
           data-cf-beacon='{"token": "902a1340b733442da0ef0ebfe90903dc"}'></script>
 </head>`;
 
@@ -238,9 +239,10 @@ const podval = (z, L) => `<footer class="site-footer">
 
 /* В кои държави се търси на този език; availableLanguage е на какво пишем и отговаряме. */
 const DARZHAVI = { ru: ["BG", "DE", "EE", "LV", "LT", "CY"], el: ["GR", "CY"], de: ["DE", "AT", "CH", "LI", "LU"], lt: ["LT"], et: ["EE"], lv: ["LV"], sk: ["SK"], hr: ["HR"],
-  ro: ["RO", "MD"], hu: ["HU"], pl: ["PL"], cs: ["CZ"], sl: ["SI"], fi: ["FI"], pt: ["PT"], it: ["IT", "CH", "SM"], es: ["ES"], fr: ["FR", "BE", "CH", "LU"], nl: ["NL", "BE"], sv: ["SE", "FI"], da: ["DK"] };
+  ro: ["RO", "MD"], hu: ["HU"], pl: ["PL"], cs: ["CZ"], sl: ["SI"], fi: ["FI"], pt: ["PT"], it: ["IT", "CH", "SM"], es: ["ES"], fr: ["FR", "BE", "CH", "LU"], nl: ["NL", "BE"], sv: ["SE", "FI"], da: ["DK"],
+  tr: ["TR", "DE", "BG"], uk: ["UA", "PL", "DE", "CZ", "BG"], ar: ["AE", "SA", "EG", "LB", "JO"], zh: ["TW"], "pt-br": ["BR", "PT", "DE", "IE", "US"] };
 const usluga = (z, L) => ({ "@type": "Service", "@id": `https://pesenta.bg/${z}/#service`, name: L.usluga, serviceType: L.usluga, provider: { "@id": "https://pesenta.bg/#org" }, description: L.uslugaOpis, url: `https://pesenta.bg/${z}/`,
-      areaServed: DARZHAVI[z].map((name) => ({ "@type": "Country", name })), availableLanguage: z,
+      areaServed: DARZHAVI[z].map((name) => ({ "@type": "Country", name })), availableLanguage: langKod(z),
       offers: { "@type": "Offer", price: "19.90", priceCurrency: "EUR", url: `https://pesenta.bg/${z}/#order`, availability: "https://schema.org/InStock" } });
 const jsonld = (z, L) => JSON.stringify({
   "@context": "https://schema.org",
@@ -248,11 +250,11 @@ const jsonld = (z, L) => JSON.stringify({
     { "@type": "Organization", "@id": "https://pesenta.bg/#org", name: "Pesenta", alternateName: "Песента", url: "https://pesenta.bg/", email: "sales@pesenta.bg",
       logo: { "@type": "ImageObject", url: "https://pesenta.bg/assets/img/favicon-512.png", width: 512, height: 512 },
       sameAs: ["https://www.tiktok.com/@pesentabg", "https://www.instagram.com/pesenta.bg/", "https://www.facebook.com/pesenta.bg", "https://www.youtube.com/@pesenta", "https://www.trustpilot.com/review/pesenta.bg"] },
-    { "@type": "WebPage", "@id": `https://pesenta.bg/${z}/#page`, url: `https://pesenta.bg/${z}/`, name: L.title, description: L.opis, inLanguage: z, publisher: { "@id": "https://pesenta.bg/#org" } },
+    { "@type": "WebPage", "@id": `https://pesenta.bg/${z}/#page`, url: `https://pesenta.bg/${z}/`, name: L.title, description: L.opis, inLanguage: langKod(z), publisher: { "@id": "https://pesenta.bg/#org" } },
     usluga(z, L),
     { "@type": "AudioObject", "@id": `https://pesenta.bg/${z}/#primer`, name: L.pesenIme, description: L.pesenPod, contentUrl: `https://pesenta.bg/assets/audio/${L.audio}`, encodingFormat: "audio/mpeg",
-      duration: "PT" + L.pesenVreme.split(":").map((n, i) => Number(n) + "MS"[i]).join(""), inLanguage: z, creator: { "@id": "https://pesenta.bg/#org" } },
-    { "@type": "FAQPage", inLanguage: z, mainEntity: L.vaprosi.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: bezTagove(a) } })) }
+      duration: "PT" + L.pesenVreme.split(":").map((n, i) => Number(n) + "MS"[i]).join(""), inLanguage: langKod(z), creator: { "@id": "https://pesenta.bg/#org" } },
+    { "@type": "FAQPage", inLanguage: langKod(z), mainEntity: L.vaprosi.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: bezTagove(a) } })) }
   ]
 }, null, 1).replace(/</g, "\\u003c");
 
@@ -269,6 +271,12 @@ const sekciya = (id, kicker, h2, p) => `<section class="section" id="${id}">
 const SHRIFT_EL = `  <style>
     :root { --font-display: system-ui, "Segoe UI", Roboto, sans-serif; --font-body: system-ui, "Segoe UI", Roboto, sans-serif; }
     h1, h2, h3 { font-weight: 800; line-height: 1.2; letter-spacing: -0.01em; }
+  </style>
+`;
+const SHRIFT_ZH = `  <style>
+    :root { --font-display: "PingFang TC", "Microsoft JhengHei UI", "Microsoft JhengHei", "Noto Sans TC", "Noto Sans CJK TC", system-ui, sans-serif; --font-body: var(--font-display); }
+    h1, h2, h3 { font-weight: 700; line-height: 1.35; letter-spacing: 0; text-wrap: balance; }
+    body { line-height: 1.75; }
   </style>
 `;
 const STIL = `  <style>
@@ -292,7 +300,7 @@ const STIL = `  <style>
     .ez-tekst { max-width: 760px; }
     .ez-tekst h2 { margin: 0 0 var(--sp-4); }
     .ez-tekst p, .ez-tekst ul { margin: 0 0 var(--sp-4); }
-    .ez-tekst ul { padding-left: 1.25em; }
+    .ez-tekst ul { padding-inline-start: 1.25em; }
     .ez-tekst li + li { margin-top: var(--sp-2); }
     .ez-tekst .ez-stih { margin: 0 0 var(--sp-3); }
     @media (max-width: 768px) { .ez-primer { grid-template-columns: 1fr; } .ez-forma { padding: var(--sp-5) var(--sp-4); } }
@@ -432,12 +440,12 @@ ${podval(z, L)}
 function povodna(z, L, p) {
   const adres = `https://pesenta.bg/${z}/${p.fail}`, en = POVODI_EN[p.key];
   const ld = JSON.stringify({ "@context": "https://schema.org", "@graph": [
-    { "@type": "WebPage", "@id": adres + "#page", url: adres, name: p.title, description: p.opis, inLanguage: z, publisher: { "@id": "https://pesenta.bg/#org" }, about: { "@id": `https://pesenta.bg/${z}/#service` } },
+    { "@type": "WebPage", "@id": adres + "#page", url: adres, name: p.title, description: p.opis, inLanguage: langKod(z), publisher: { "@id": "https://pesenta.bg/#org" }, about: { "@id": `https://pesenta.bg/${z}/#service` } },
     usluga(z, L),
     { "@type": "BreadcrumbList", itemListElement: [
       { "@type": "ListItem", position: 1, name: L.usluga, item: `https://pesenta.bg/${z}/` },
       { "@type": "ListItem", position: 2, name: p.ime, item: adres }] },
-    { "@type": "FAQPage", inLanguage: z, mainEntity: p.vaprosi.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: bezTagove(a) } })) }
+    { "@type": "FAQPage", inLanguage: langKod(z), mainEntity: p.vaprosi.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: bezTagove(a) } })) }
   ] }, null, 1).replace(/</g, "\\u003c");
   const hreflang = ["  <!-- hreflang -->", `  <link rel="alternate" hreflang="bg" href="https://pesenta.bg/${KARTA.get(en)}">`, `  <link rel="alternate" hreflang="en" href="https://pesenta.bg/en/${en}">`,
     ...povodHreflang(en), `  <link rel="alternate" hreflang="x-default" href="https://pesenta.bg/en/${en}">`, "  <!-- /hreflang -->"].join("\n");
@@ -559,12 +567,12 @@ for (const [z, L] of Object.entries(EZICI)) {
   const mp3 = path.join(R, "assets/audio", L.audio);
   if (!fs.existsSync(mp3) && process.env.BEZ_AUDIO !== "1") throw new Error("липсва " + mp3);
   fs.mkdirSync(path.join(R, z), { recursive: true });
-  fs.writeFileSync(path.join(R, z, "index.html"), nachalna(z, L));
-  fs.writeFileSync(path.join(R, z, "thank-you.html"), blagodarim(z, L));
+  fs.writeFileSync(path.join(R, z, "index.html"), naglasiEzik(nachalna(z, L), z));
+  fs.writeFileSync(path.join(R, z, "thank-you.html"), naglasiEzik(blagodarim(z, L), z));
   for (const p of POVODI[z] || []) {
     if (!L.povodi.some(([v]) => v === p.povod)) throw new Error(z + ": няма повод " + p.povod);
     if (p.title.length > 60 || p.opis.length > 155) throw new Error(`${z}/${p.fail}: ${p.title.length}/60, ${p.opis.length}/155`);
-    fs.writeFileSync(path.join(R, z, p.fail), povodna(z, L, p));
+    fs.writeFileSync(path.join(R, z, p.fail), naglasiEzik(povodna(z, L, p), z));
   }
   console.log(`${z}/: начална, благодарим, поводи ${(POVODI[z] || []).length}`);
 }
@@ -576,12 +584,12 @@ for (const [z, L] of Object.entries(EZICI)) {
   const smPat = path.join(R, "sitemap.xml");
   let sm = fs.readFileSync(smPat, "utf8");
   const nl = sm.includes("\r\n") ? "\r\n" : "\n";
-  const stari = Object.fromEntries([...sm.matchAll(/<loc>https:\/\/pesenta\.bg\/([a-z]{2})\/<\/loc>\s*<lastmod>([0-9-]+)<\/lastmod>/g)].map((m) => [m[1], m[2]]));
+  const stari = Object.fromEntries([...sm.matchAll(/<loc>https:\/\/pesenta\.bg\/([a-z]{2}(?:-[a-z]{2})?)\/<\/loc>\s*<lastmod>([0-9-]+)<\/lastmod>/g)].map((m) => [m[1], m[2]]));
   const smeneni = new Set(String(process.env.SMENENI || "").split(",").filter(Boolean));
   const url = (k) => ["  <url>", "    <loc>https://pesenta.bg/" + k + "/</loc>", "    <lastmod>" + (smeneni.has(k) || !stari[k] ? dnes : stari[k]) + "</lastmod>",
     "    <changefreq>monthly</changefreq>", "    <priority>0.8</priority>", "  </url>"].join(nl);
   /* страниците по повод: датата е от първото им качване; при промяна — SMENENI=<код> */
-  const starP = Object.fromEntries([...sm.matchAll(/<loc>https:\/\/pesenta\.bg\/([a-z]{2}\/[^<]+\.html)<\/loc>\s*<lastmod>([0-9-]+)<\/lastmod>/g)].map((m) => [m[1], m[2]]));
+  const starP = Object.fromEntries([...sm.matchAll(/<loc>https:\/\/pesenta\.bg\/([a-z]{2}(?:-[a-z]{2})?\/[^<]+\.html)<\/loc>\s*<lastmod>([0-9-]+)<\/lastmod>/g)].map((m) => [m[1], m[2]]));
   const urlP = Object.entries(POVODI).flatMap(([k, sp]) => sp.map((p) => ["  <url>", `    <loc>https://pesenta.bg/${k}/${p.fail}</loc>`,
     "    <lastmod>" + (smeneni.has(k) ? dnes : starP[k + "/" + p.fail] || dnes) + "</lastmod>", "    <changefreq>monthly</changefreq>", "    <priority>0.7</priority>", "  </url>"].join(nl)));
   const blok = "  <!-- EZICI:SITEMAP — пише го tools/ezici-stranici.mjs; не пипай на ръка -->" + nl + [...NOVI.map(url), ...urlP].join(nl) + nl + "  <!-- /EZICI:SITEMAP -->" + nl;

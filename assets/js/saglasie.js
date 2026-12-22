@@ -45,7 +45,11 @@
     fr: ["Accepter", "Refuser", "Cookies publicitaires Meta", "Cookies"],
     nl: ["Accepteren", "Weigeren", "Advertentiecookies van Meta", "Cookies"],
     sv: ["Godkänn", "Neka", "Metas annonskakor", "Kakor"],
-    da: ["Accepter", "Afvis", "Metas annoncecookies", "Cookies"]
+    da: ["Accepter", "Afvis", "Metas annoncecookies", "Cookies"],
+    tr: ["Kabul et", "Reddet", "Meta reklam çerezleri", "Çerezler"],
+    uk: ["Прийняти", "Відхилити", "Рекламні cookie Meta", "Cookie"],
+    ar: ["موافقة", "رفض", "ملفات تعريف الارتباط الإعلانية من Meta", "ملفات تعريف الارتباط"],
+    zh: ["接受", "拒絕", "Meta 廣告 Cookie", "Cookie"]
   }[EZ];
   var EN = EZ === "en";
   var T = DRUGI ? {

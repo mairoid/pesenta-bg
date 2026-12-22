@@ -18,6 +18,7 @@
    Codes Read). Настройки: KASA_* в wrangler.toml. */
 
 import { EZICI_PREVOD, kasaTekstNa } from "./ezici.js";
+import { klyuchEzik, stripeEzik } from "./ezik-html.js";
 
 const STRIPE = "https://api.stripe.com/v1";
 /* Същата версия като webhook-а (we_1Tzd5c…), за да е ясно какво връщат обектите. */
@@ -75,7 +76,7 @@ export function kasaParametri(env, plan, vhod, promoId) {
   const cena = String(env[p.cena] || "");
   if (!/^price_[A-Za-z0-9]+$/.test(cena)) throw new Error("няма цена за " + plan + " (" + p.cena + ")");
   /* Страница „Благодарим“ на езика на клиента, щом я има: KASA_USPEH_PESEN_RU / _EL (17.12.2026). */
-  const uspeh = String((EZICI_PREVOD.includes(vhod.locale) && env[p.uspeh + "_" + vhod.locale.toUpperCase()]) || env[p.uspeh] || "");
+  const uspeh = String((EZICI_PREVOD.includes(vhod.locale) && env[p.uspeh + "_" + klyuchEzik(vhod.locale)]) || env[p.uspeh] || "");
   if (!uspeh.startsWith(SAYT + "/")) throw new Error("няма адрес след плащане за " + plan + " (" + p.uspeh + ")");
 
   const b = new URLSearchParams();
@@ -84,7 +85,7 @@ export function kasaParametri(env, plan, vhod, promoId) {
   b.set("line_items[0][quantity]", "1");
   /* Това е цялата промяна: само евро, без избор на валута. */
   b.set("adaptive_pricing[enabled]", "false");
-  b.set("locale", vhod.locale);
+  b.set("locale", stripeEzik(vhod.locale));
   b.set("success_url", uspeh + (uspeh.includes("?") ? "&" : "?") + "session_id={CHECKOUT_SESSION_ID}");
   b.set("metadata[pesenta_plan]", plan);
   const tk = TEKST_KASA[vhod.locale] || kasaTekstNa(vhod.locale);

@@ -41,6 +41,7 @@ import { handleMagnit } from "./magnit.js";
 import { handleTelegram, handleGotova, handlePesenFail, handlePismoPregled } from "./telegram.js";
 import { demoMatch, handleDemo } from "./demo.js";
 import { kasaMatch, handleKasa } from "./kasa.js";
+import { langKod, naglasiEzik } from "./ezik-html.js";
 
 export default {
   async fetch(request, env, ctx) {
@@ -328,7 +329,7 @@ export function pismoButon(url, tekst) {
 }
 export function brandPismo(zaglavie, obrashtenie, redove, lang) {
   const td = (vatre, pad) => '<tr><td bgcolor="#12101F" style="background-color:#12101F;padding:' + pad + ';">' + vatre + "</td></tr>";
-  return '<!DOCTYPE html><html lang="' + (lang || "bg") + '"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">' +
+  return naglasiEzik('<!DOCTYPE html><html lang="' + langKod(lang || "bg") + '"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">' +
     '<meta name="color-scheme" content="dark light"><title>' + xmlEscape(zaglavie) + "</title></head>" +
     '<body style="margin:0;padding:0;background-color:#0B0A1A;" bgcolor="#0B0A1A">' +
     '<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" bgcolor="#0B0A1A" style="background-color:#0B0A1A;">' +
@@ -344,7 +345,7 @@ export function brandPismo(zaglavie, obrashtenie, redove, lang) {
       td('<p style="margin:0 0 14px 0;' + PISMO_F + 'font-size:20px;line-height:1.3;font-weight:bold;color:#F4F2FF;">' + obrashtenie + "</p>" +
          redove.join(""), "32px 32px 6px 32px") +
       pismoPodpis(lang) +
-    "</table></td></tr></table></body></html>";
+    "</table></td></tr></table></body></html>", lang);
 }
 /* Подписът е същият като в писмото за готова песен (imeyl-stelche.html), 18.11.2026.
    Връща цял ред <tr> за тъмната таблица 600 px — ползват го brandPismo и ваучерът. */

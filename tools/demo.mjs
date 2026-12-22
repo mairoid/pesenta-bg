@@ -3,6 +3,7 @@
 // tools/demo-proba.mjs. Веригата е описана в worker/src/telegram.js.
 
 import { IME_NA_EZIK, ezikOtVid, imaDemo, imeNaEzika, tekstoveDemo } from "../worker/src/ezici.js";
+import { langKod, naglasiEzik } from "../worker/src/ezik-html.js";
 
 export const DEMO_MIN_MIN = 15;         // толкова минути след брифа не се пипа: клиентът може още да плаща
 export const DEMO_MAX_CH = 24;          // по-стар бриф не получава демо
@@ -193,7 +194,7 @@ export async function demoPismo(d) {
     '<a href="https://pesenta.bg" style="color:#8F8AB0;text-decoration:none;">pesenta.bg</a></p>' +
     "</td></tr>";
 
-  const html = '<!DOCTYPE html><html lang="' + ezik + '"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">' +
+  const html = naglasiEzik('<!DOCTYPE html><html lang="' + langKod(ezik) + '"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">' +
     '<meta name="color-scheme" content="dark"><meta name="supported-color-schemes" content="dark"><title>' + esc(subject) + "</title></head>" +
     '<body style="margin:0;padding:0;background-color:#0B0A1A;" bgcolor="#0B0A1A">' +
     '<table ' + TBL + ' width="100%" bgcolor="#0B0A1A" style="background-color:#0B0A1A;"><tr><td align="center" style="padding:20px 8px;">' +
@@ -204,7 +205,7 @@ export async function demoPismo(d) {
     podpis +
     "</table>" +
     '<p style="margin:18px 0 0 0;' + F + 'font-size:11px;line-height:1.5;letter-spacing:0.18em;text-transform:uppercase;color:#4E4A6E;">' + (D ? D.lozung : "pesenta.bg · песни с история") + '</p>' +
-    "</td></tr></table></body></html>";
+    "</td></tr></table></body></html>", ezik);
 
   const fail = d.slug + "-pripev.mp3";
   return {

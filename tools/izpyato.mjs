@@ -90,7 +90,7 @@ export function sravni(tekst, chasti, ezik) {
 export function chetiProverka(fail, ezik) {
   const p = typeof fail === "string" ? JSON.parse(fs.readFileSync(fail, "utf8")) : fail;
   // За руски и гръцки езикът трябва да съвпада; за друг език стига проверката да не е българска.
-  if ((imaPrevod(ezik) ? p.ezik !== ezik : !/^[a-z]{2}$/.test(p.ezik || "") || p.ezik === "bg") || !(p.redove > 0)) throw new Error("проверката на изпятото не е за този език");
+  if ((imaPrevod(ezik) ? p.ezik !== ezik : !/^[a-z]{2}(?:-[a-z]{2})?$/.test(p.ezik || "") || p.ezik === "bg") || !(p.redove > 0)) throw new Error("проверката на изпятото не е за този език");
   return "разпознати " + p.razpoznati + " от " + p.redove + " реда" +
     (p.neyasni.length ? "; неясни: " + p.neyasni.slice(0, 4).map((x) => "„" + x.red + "“").join(", ") + (p.neyasni.length > 4 ? " и още " + (p.neyasni.length - 4) : "") : "") +
     (p.udareniya.length ? "; съмнително ударение: " + p.udareniya.slice(0, 6).map((u) => u.duma + " (чува се " + (u.i_vyarno ? "и " : "") + u.chuto[0] + ")").join(", ") : "") +
@@ -120,7 +120,7 @@ function sluhay(mp3, ezik, chast) {
       ff(["-ss", String(s), "-t", String(chast), "-i", mp3, "-ac", "1", "-ar", "16000", f]);
       failove.push(f);
     }
-    execFileSync(WHISPER, ["-m", MODEL, "-l", ezik, "-mc", "0", "-otxt", ...failove], { stdio: ["ignore", "ignore", "ignore"], maxBuffer: 64 << 20 });
+    execFileSync(WHISPER, ["-m", MODEL, "-l", ezik.slice(0, 2), "-mc", "0", "-otxt", ...failove], { stdio: ["ignore", "ignore", "ignore"], maxBuffer: 64 << 20 });
     return failove.map((f) => (fs.existsSync(f + ".txt") ? fs.readFileSync(f + ".txt", "utf8").trim() : ""));
   } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
 }
@@ -128,7 +128,7 @@ function sluhay(mp3, ezik, chast) {
 if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename) {
   const [mp3, txt, ezik, izhod] = process.argv.slice(2);
   // Езикът е кодът на Whisper с две букви (ru, el, en, de, sr, tr…). Ударения се гледат само за гръцки.
-  if (!izhod || !/^[a-z]{2}$/.test(ezik || "") || ezik === "bg") { console.error("node tools/izpyato.mjs <песен.mp3> <текст.txt> <ru|el|en|de|…> <изход.json>"); process.exit(2); }
+  if (!izhod || !/^[a-z]{2}(?:-[a-z]{2})?$/.test(ezik || "") || ezik === "bg") { console.error("node tools/izpyato.mjs <песен.mp3> <текст.txt> <ru|el|en|de|…> <изход.json>"); process.exit(2); }
   // Whisper товари всички ядра; с нисък приоритет стражът и другите поръчки не чакат (наследява се).
   try { os.setPriority(os.constants.priority.PRIORITY_LOW); } catch { /* по желание */ }
   const tekst = fs.readFileSync(txt, "utf8");

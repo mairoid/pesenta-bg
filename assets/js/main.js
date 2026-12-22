@@ -388,7 +388,7 @@
       if (!bar) return;
       bar.setAttribute("aria-valuenow", String(Math.round(del * 100)));
       if (audio.duration) {
-        bar.setAttribute("aria-valuetext", fmt(del * audio.duration) + ({ en: " of ", ru: " из ", el: " από " }[document.documentElement.lang] || " от ") + fmt(audio.duration));
+        bar.setAttribute("aria-valuetext", fmt(del * audio.duration) + ({ en: " of ", ru: " из ", el: " από ", bg: " от " }[document.documentElement.lang] || " / ") + fmt(audio.duration));
       }
     }
 
@@ -430,7 +430,7 @@
     bar.setAttribute("aria-valuemin", "0");
     bar.setAttribute("aria-valuemax", "100");
     kazhiStoinost(0);
-    bar.setAttribute("aria-label", ({ en: "Seek the song", ru: "Перемотать песню", el: "Μετακίνηση στο τραγούδι" })[document.documentElement.lang] || "Превърти песента");
+    bar.setAttribute("aria-label", ({"en":"Seek the song", "ru":"Перемотать песню", "el":"Μετακίνηση στο τραγούδι", "de":"Position im Lied", "fr":"Position dans la chanson", "it":"Posizione nella canzone", "es":"Posición en la canción", "pt":"Posição na canção", "pt-BR":"Posição na música", "nl":"Positie in het lied", "pl":"Pozycja w piosence", "cs":"Pozice v písničce", "sk":"Pozícia v piesni", "hu":"Pozíció a dalban", "ro":"Poziția în cântec", "hr":"Položaj u pjesmi", "sl":"Položaj v pesmi", "lt":"Vieta dainoje", "lv":"Vieta dziesmā", "et":"Asukoht laulus", "fi":"Kohta laulussa", "sv":"Plats i låten", "da":"Sted i sangen", "tr":"Şarkıdaki konum", "uk":"Перемотати пісню", "ar":"الموضع في الأغنية", "zh-Hant":"播放進度"})[document.documentElement.lang] || "Превърти песента");
     bar.addEventListener("keydown", function (e) {
       if (!audio.duration) return;
       var stapka = e.shiftKey ? 30 : 5;
@@ -1071,7 +1071,8 @@
   if (!tesno.matches) return;
   var en = document.documentElement.lang === "en";
   /* /ru/ и /el/ (17.12.2026): цялата фраза, с числото отзад в скоби */
-  var oshte = { ru: "Ещё вопросы", el: "Περισσότερες ερωτήσεις", de: "Weitere Fragen", lt: "Daugiau klausimų", et: "Rohkem küsimusi", lv: "Vairāk jautājumu", sk: "Ďalšie otázky", hr: "Još pitanja", ro: "Mai multe întrebări", hu: "További kérdések", pl: "Więcej pytań", cs: "Další otázky", sl: "Več vprašanj", fi: "Lisää kysymyksiä", pt: "Mais perguntas", it: "Altre domande", es: "Más preguntas", fr: "Autres questions", nl: "Meer vragen", sv: "Fler frågor", da: "Flere spørgsmål" }[document.documentElement.lang];
+  var oshte = { ru: "Ещё вопросы", el: "Περισσότερες ερωτήσεις", de: "Weitere Fragen", lt: "Daugiau klausimų", et: "Rohkem küsimusi", lv: "Vairāk jautājumu", sk: "Ďalšie otázky", hr: "Još pitanja", ro: "Mai multe întrebări", hu: "További kérdések", pl: "Więcej pytań", cs: "Další otázky", sl: "Več vprašanj", fi: "Lisää kysymyksiä", pt: "Mais perguntas", it: "Altre domande", es: "Más preguntas", fr: "Autres questions", nl: "Meer vragen", sv: "Fler frågor", da: "Flere spørgsmål",
+    tr: "Diğer sorular", uk: "Більше запитань", ar: "أسئلة أخرى", "zh-Hant": "更多問題", "pt-BR": "Mais perguntas" }[document.documentElement.lang];
   [[".faq-list", "details", 5, oshte ? [oshte, oshte] : en ? ["more question", "more questions"] : ["въпрос", "въпроса"]],
    [".news-grid", ".news-card", 8, en ? ["more article", "more articles"] : ["статия", "статии"]]]
   .forEach(function (s) {

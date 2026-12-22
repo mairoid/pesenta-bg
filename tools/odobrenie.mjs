@@ -61,6 +61,7 @@ import { prochetiSpec, napraviVideo, KREDITI_LIST } from "./video.mjs";
 import { demoReshenie, demoPismo, demoCena, demoNadpis, brifEmail, DEMO_MAX_CH, DEMO_DNI_NA_IMEIL, DEMO_MIN_SEK, DEMO_MAX_SEK, SLUG_RE } from "./demo.mjs";
 import { IME_NA_EZIK, ezikNaPesenta, ezikOtVid, imaPrevod } from "../worker/src/ezici.js";
 import { chuzhdaPesen } from "./izpyato.mjs";
+import { langKod } from "../worker/src/ezik-html.js";
 
 const WORKER_DIR = path.resolve(import.meta.dirname, "../worker");
 const BASE = "https://pesenta-nap.pesenta-nap.workers.dev";
@@ -491,7 +492,7 @@ async function kachi(n, fail) {
   if (!mp3.length) throw new Error("няма MP3");
   // Клиент от /ru/ или /el/: писмото трябва да е на неговия език (tools/pismo-ezik.mjs).
   const klient = eziciNa(n).klient;
-  if (imaPrevod(klient) && !fs.readFileSync(d.html, "utf8").includes('<html lang="' + klient + '"')) {
+  if (imaPrevod(klient) && !fs.readFileSync(d.html, "utf8").includes('<html lang="' + langKod(klient) + '"')) {
     throw new Error("клиентът е поръчал на " + IME_NA_EZIK[klient] + ", а писмото не е на " + IME_NA_EZIK[klient] + " (tools/pismo-ezik.mjs)");
   }
   const pismo = {

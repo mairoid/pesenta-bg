@@ -137,6 +137,12 @@ KASA_USPEH_PESEN_FR = "https://pesenta.bg/fr/thank-you.html"
 KASA_USPEH_PESEN_NL = "https://pesenta.bg/nl/thank-you.html"
 KASA_USPEH_PESEN_SV = "https://pesenta.bg/sv/thank-you.html"
 KASA_USPEH_PESEN_DA = "https://pesenta.bg/da/thank-you.html"
+# Извън ЕС (22.12.2026)
+KASA_USPEH_PESEN_TR = "https://pesenta.bg/tr/thank-you.html"
+KASA_USPEH_PESEN_UK = "https://pesenta.bg/uk/thank-you.html"
+KASA_USPEH_PESEN_AR = "https://pesenta.bg/ar/thank-you.html"
+KASA_USPEH_PESEN_ZH = "https://pesenta.bg/zh/thank-you.html"
+KASA_USPEH_PESEN_PT_BR = "https://pesenta.bg/pt-br/thank-you.html"
 KASA_USPEH_VIDEO = "https://pesenta.bg/blagodarim.html"
 KASA_USPEH_VAUCHER = "https://pesenta.bg/vaucher-blagodarim.html"
 # video=1: текст за видеото вместо „песента пристига“, без нова покупка в пиксела.

@@ -30,17 +30,25 @@ import fr from "./ezici/fr.js";
 import nl from "./ezici/nl.js";
 import sv from "./ezici/sv.js";
 import da from "./ezici/da.js";
+import tr from "./ezici/tr.js";
+import uk from "./ezici/uk.js";
+import ar from "./ezici/ar.js";
+import zh from "./ezici/zh.js";
+import ptBr from "./ezici/pt-br.js";
 
 /* Нови езици (20.12.2026, „повече поръчки от европейски държави“): всеки е отделен файл в ezici/
    със същите ключове като T.ru плюс kasaTekst и imena. Нов език = нов файл + ред тук + ред в
    IME_NA_EZIK; страницата му е в tools/ezici/<код>.mjs. */
 const NOVI = { de, lt, et, lv, sk, hr,
   /* втора вълна, 21.12.2026 */
-  ro, hu, pl, cs, sl, fi, pt, it, es, fr, nl, sv, da };
+  ro, hu, pl, cs, sl, fi, pt, it, es, fr, nl, sv, da,
+  /* трета вълна, 22.12.2026: извън ЕС */
+  tr, uk, ar, zh, "pt-br": ptBr };
 
 export const IME_NA_EZIK = { bg: "български", ru: "руски", el: "гръцки", en: "английски",
   de: "немски", lt: "литовски", et: "естонски", lv: "латвийски", sk: "словашки", hr: "хърватски",
-  ro: "румънски", hu: "унгарски", pl: "полски", cs: "чешки", sl: "словенски", fi: "фински", pt: "португалски", it: "италиански", es: "испански", fr: "френски", nl: "нидерландски", sv: "шведски", da: "датски" };
+  ro: "румънски", hu: "унгарски", pl: "полски", cs: "чешки", sl: "словенски", fi: "фински", pt: "португалски", it: "италиански", es: "испански", fr: "френски", nl: "нидерландски", sv: "шведски", da: "датски",
+  tr: "турски", uk: "украински", ar: "арабски", zh: "китайски", "pt-br": "португалски (Бразилия)" };
 /* Езиците с пълен превод: страница, каса, писма, доставка. */
 export const EZICI_PREVOD = ["ru", "el", ...Object.keys(NOVI)];
 
@@ -52,13 +60,13 @@ export function ezikNaPesenta(ezik) {
   if (!s) return "bg";
   const stari = { "български": "bg", "руски": "ru", "русский": "ru", "гръцки": "el", "ελληνικά": "el" }[s];
   if (stari) return stari;
-  for (const k of Object.keys(NOVI)) if (IME_NA_EZIK[k] === s || (NOVI[k].imena || []).includes(s)) return k;
+  for (const k of Object.keys(NOVI)) if (IME_NA_EZIK[k].toLowerCase() === s || (NOVI[k].imena || []).includes(s)) return k;
   return null;
 }
 
 /* Език на клиента според формата, от която е поръчал. */
 export function ezikOtVid(vid) {
-  const m = /\(([A-Z]{2})\)/.exec(String(vid || ""));
+  const m = /\(([A-Z]{2}(?:-[A-Z]{2})?)\)/.exec(String(vid || ""));
   const k = m ? m[1].toLowerCase() : "bg";
   return k === "en" || EZICI_PREVOD.includes(k) ? k : "bg";
 }

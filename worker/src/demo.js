@@ -8,6 +8,7 @@
 
 import { kamKasata } from "./kasa.js";
 import { imaDemo, tekstoveDemo } from "./ezici.js";
+import { langKod, naglasiEzik } from "./ezik-html.js";
 const TOKEN_RE = /^\/demo\/([0-9a-f]{16})(\.mp3|\/pismo|\/pismo20|\/pismo0)?$/;
 
 export function demoMatch(pathname) {
@@ -90,7 +91,7 @@ export async function handleDemo(request, env, m) {
   const zaglavieGore = D.zaglavie(esc(d.ime));
   const VIS = [6, 10, 16, 22, 14, 8, 12, 20, 26, 18, 10, 6, 12, 18, 24, 16, 9, 14, 22, 26, 20, 12, 8, 14, 20, 16, 10, 6, 11, 17, 23, 15, 9, 13, 19, 24];
   const lenti = VIS.map((h) => '<i style="height:' + h + 'px"></i>').join("");
-  const html = `<!doctype html><html lang="${ezik}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  const html = `<!doctype html><html lang="${langKod(ezik)}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><title>${esc(d.zaglavie)} · ${D.naslov}</title>
 <style>
 :root{color-scheme:dark}
@@ -157,5 +158,5 @@ a.onloadedmetadata=()=>{if(!a.played.length)v.textContent=' · '+f(a.duration)};
 const br={},S=e=>{if(br[e])return;br[e]=1;try{navigator.sendBeacon('/sabitie',new Blob([JSON.stringify({e,p:'/demo',d:'${ezik}'})],{type:'text/plain;charset=UTF-8'}))}catch(x){}};
 S('Sample Open');a.addEventListener('playing',()=>S('Sample Play'));document.querySelector('.cta').addEventListener('click',()=>S('Sample Pay Click'));
 </script></body></html>`;
-  return new Response(html, { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "private, no-store", "X-Robots-Tag": "noindex" } });
+  return new Response(naglasiEzik(html, ezik), { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "private, no-store", "X-Robots-Tag": "noindex" } });
 }

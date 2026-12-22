@@ -11,6 +11,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { tekstove } from "../worker/src/ezici.js";
+import { langKod, naglasiEzik } from "../worker/src/ezik-html.js";
 
 const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const KLASOVE = ["", "pripev", "predpripev", "most", "tiho"];
@@ -34,7 +35,7 @@ export function stranicaEzik(d, obrazec) {
     h = h.replace(re, () => novo);
   };
   const meta = (ime, v) => smeni(new RegExp('<meta (name|property)="' + ime.replace(/[:.]/g, "\\$&") + '" content="[^"]*">'), '<meta ' + (/^og:/.test(ime) ? "property" : "name") + '="' + ime + '" content="' + esc(v) + '">');
-  smeni(/<html lang="bg">/, '<html lang="' + S.lang + '">');
+  smeni(/<html lang="bg">/, '<html lang="' + langKod(d.ezik) + '">');
   meta("application-name", S.marka); meta("apple-mobile-web-app-title", S.marka);
   smeni(/<title>[^<]*<\/title>/, "<title>" + za + " — " + zag + " | " + S.marka + "</title>");
   meta("description", S.opisanie);
@@ -44,7 +45,7 @@ export function stranicaEzik(d, obrazec) {
   meta("og:url", url); meta("og:image", d.og);
   smeni(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, '<script type="application/ld+json">\n' + JSON.stringify({
     "@context": "https://schema.org", "@type": "MusicRecording", name: d.zaglavie, byArtist: { "@type": "Organization", name: "Pesenta.bg" },
-    inLanguage: S.lang, duration: "PT" + Number(t[1]) + "M" + Number(t[2]) + "S", ...(d.janr ? { genre: d.janr } : {}),
+    inLanguage: langKod(d.ezik), duration: "PT" + Number(t[1]) + "M" + Number(t[2]) + "S", ...(d.janr ? { genre: d.janr } : {}),
     image: d.og, audio: "https://pesenta.bg/" + d.mp3.replace(/^\.\.\//, ""), url
   }, null, 2).replace(/</g, "\\u003c") + "\n  </script>");
   smeni(/<div class="podarak-posveshtenie">[\s\S]*?<\/div>/, '<div class="podarak-posveshtenie">\n    <h1>' + za + '</h1>\n    <p class="podarak-poslanie">' + zag + "</p>" +
@@ -65,7 +66,8 @@ export function stranicaEzik(d, obrazec) {
   smeni(/alt="Песента" width="120"/, 'alt="' + S.marka + '" width="120"');
   smeni(/>Песен по поръчка · pesenta\.bg</, ">" + S.znak + "<");
   for (const ostatak of ["za-odnim-stolom", "Настя", "Свитлана"]) if (!JSON.stringify(d).includes(ostatak) && h.includes(ostatak)) throw new Error("остана от образеца: " + ostatak);
-  return h;
+  if (d.ezik === "ar") smeni(/<\/head>/, '  <link rel="stylesheet" href="../assets/css/rtl.css">\n</head>');
+  return naglasiEzik(h, d.ezik);
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename) {
