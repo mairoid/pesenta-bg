@@ -4,6 +4,7 @@
    каквото идва от клиента, се екранира от този, който вика. */
 import { langKod, naglasiEzik } from "./ezik-html.js";
 import { esc } from "./vaucher.js";
+import { imaPrevod, tekstove } from "./ezici.js";
 
 const F = "font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Helvetica Neue',Arial,sans-serif;";
 const SERIF = "font-family:Georgia,'Times New Roman',serif;";
@@ -13,6 +14,13 @@ const TBL = 'role="presentation" cellpadding="0" cellspacing="0" border="0"';
 export const toploAbzac = (t, st) => '<p style="margin:0 0 16px 0;' + F + "font-size:16px;line-height:1.7;color:" + TEKST + ";" + (st || "") + '">' + t + "</p>";
 export const toploMalko = (t) => toploAbzac(t, "font-size:14px;color:" + SIVO + ";");
 export const toploVrazka = (url, t) => '<a href="' + esc(url) + '" style="color:' + CHERVENO + ';text-decoration:underline;">' + t + "</a>";
+
+/* Червеният бутон — един цвят за всичките топли писма. */
+export const toploButon = (url, t) => '<table ' + TBL + ' style="margin:0 0 24px 0;"><tr><td align="center" bgcolor="' + CHERVENO + '" style="background-color:' + CHERVENO + ';border-radius:6px;">' +
+  '<a href="' + esc(url) + '" style="display:inline-block;padding:17px 30px;' + F + 'font-size:16px;font-weight:700;letter-spacing:0.03em;text-decoration:none;color:#FFFFFF;">' + t + "</a></td></tr></table>";
+/* Тиха кремава рамка: думите в нея се четат отделно от писмото. */
+export const toplaRamka = (malko, golyamo) => '<table ' + TBL + ' width="100%" bgcolor="#FBF1E1" style="margin:0 0 24px 0;background-color:#FBF1E1;border:1px solid ' + RAMKA + ';border-radius:12px;"><tr><td style="padding:20px 22px;">' +
+  toploAbzac(malko, "font-size:15px;margin:0 0 10px 0;") + '<p style="margin:0;' + SERIF + 'font-size:23px;line-height:1.35;color:' + CHERVENO + ';">' + golyamo + "</p></td></tr></table>";
 
 /* Малкият плейър на писмото с откъса (22.12.2026, Мирослав за големия: „Много е огромен плейър“,
    „Тук е по-добре“). Един за двете писма. Писмата не пускат звук, затова целият е връзка към
@@ -35,7 +43,7 @@ export function malakPleyar({ url, zaglavie, pripev, dalzh, pusni }) {
     // Картинка, не знак ▶: Gmail рисува знака със свой шрифт и го слага встрани от центъра (12.12.2026).
     '<img src="https://pesenta.bg/assets/img/mail-play.png" width="56" height="56" alt="&#9654; ' + pusni + '" ' +
     'style="display:block;width:56px;min-width:56px;height:56px;border:0;border-radius:28px;background-color:#FF6F6E;' + F + 'font-size:14px;line-height:56px;color:#FFFFFF;text-align:center;"></td>' +
-    '<td valign="middle" style="padding-left:14px;">' +
+    '<td width="14" style="width:14px;font-size:0;">&nbsp;</td><td valign="middle">' +
     '<p style="margin:0;' + SERIF + 'font-size:18px;line-height:1.25;color:#F4F2FF;">' + zaglavie + "</p>" +
     '<p style="margin:4px 0 0 0;' + F + 'font-size:11px;line-height:1.3;letter-spacing:0.16em;text-transform:uppercase;color:#E8C27A;">' + pripev + (dalzh ? "&nbsp;·&nbsp;" + dalzh : "") + "</p>" +
     lenti + "</td></tr></table></a></td></tr></table>";
@@ -69,7 +77,7 @@ export function toploOferta({ nadpis, pct, stara, nova, kod, belezhka, url, buto
 }
 
 export function toploPismo({ lang, subject, nadzaglavie, zaglavie, gore, redove, zashto }) {
-  const en = lang === "en";
+  const en = lang === "en", L = imaPrevod(lang) ? tekstove(lang) : null;
   const linia = '<tr><td style="padding:0 28px;"><table ' + TBL + ' width="100%"><tr><td height="1" bgcolor="' + RAMKA + '" style="height:1px;background-color:' + RAMKA + ';font-size:0;line-height:0;">&nbsp;</td></tr></table></td></tr>';
   return naglasiEzik('<!DOCTYPE html><html lang="' + langKod(lang || "bg") + '"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">' +
     '<meta name="color-scheme" content="light"><meta name="supported-color-schemes" content="light"><title>' + esc(subject) + "</title></head>" +
@@ -82,8 +90,8 @@ export function toploPismo({ lang, subject, nadzaglavie, zaglavie, gore, redove,
     '<tr><td style="padding:26px 28px 8px 28px;">' +
     '<p style="margin:0 0 10px 0;' + F + 'font-size:11px;line-height:1.4;letter-spacing:0.22em;text-transform:uppercase;color:' + CHERVENO + ';">' + nadzaglavie + "</p>" +
     '<h1 style="margin:0 0 18px 0;' + SERIF + 'font-size:27px;line-height:1.25;font-weight:normal;color:' + TAMNO + ';">' + zaglavie + "</h1>" + redove.join("") + "</td></tr>" + linia +
-    '<tr><td style="padding:20px 28px 28px 28px;"><p style="margin:0 0 2px 0;' + F + 'font-size:15px;line-height:1.5;color:' + TEKST + ';">' + (en ? "Best," : "Поздрави,") + "</p>" +
-    '<p style="margin:0 0 8px 0;' + SERIF + 'font-size:21px;line-height:1.3;color:' + CHERVENO + ';">' + (en ? "Miro" : "Миро") + "</p>" +
+    '<tr><td style="padding:20px 28px 28px 28px;"><p style="margin:0 0 2px 0;' + F + 'font-size:15px;line-height:1.5;color:' + TEKST + ';">' + (en ? "Best," : L ? L.pozdrav : "Поздрави,") + "</p>" +
+    '<p style="margin:0 0 8px 0;' + SERIF + 'font-size:21px;line-height:1.3;color:' + CHERVENO + ';">' + (en ? "Miro" : L ? L.podpis : "Миро") + "</p>" +
     '<p style="margin:0;' + F + 'font-size:13px;line-height:1.7;color:' + SIVO + ';"><a href="tel:+359899456326" style="color:' + TEKST + ';text-decoration:none;white-space:nowrap;">+359 899 456 326</a>&nbsp;&middot; ' +
     '<a href="mailto:sales@pesenta.bg" style="color:' + SIVO + ';text-decoration:none;">sales@pesenta.bg</a>&nbsp;&middot; <a href="https://pesenta.bg" style="color:' + SIVO + ';text-decoration:none;">pesenta.bg</a></p></td></tr></table>' +
     (zashto ? '<p style="max-width:520px;margin:18px auto 0 auto;' + F + 'font-size:12px;line-height:1.6;color:' + SIVO + ';">' + zashto + "</p>" : "") +
