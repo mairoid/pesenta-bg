@@ -552,6 +552,24 @@
     var pSek = parseFloat(proba.getAttribute("data-len")) || 15;
     var pIkona = proba.querySelector(".hero-proba-ikona");
     var pTimer = null, pFade = null, pZaqvka = 0;
+    /* Сменящи се откъси (23.12.2026): само където има data-proba-spisak. Случаен при отваряне,
+       следващият — щом този свърши. Спре ли го човекът, остава същият. */
+    var pSpisak = (proba.getAttribute("data-proba-spisak") || "").split(";").filter(Boolean).map(function (r) { return r.split("|"); });
+    var pNomer = Math.floor(Math.random() * pSpisak.length);
+    function pPokazhi() {
+      var r = pSpisak[pNomer], img = proba.querySelector("img"), za = proba.querySelector(".hero-proba-za");
+      if (!r) return;
+      pSrc = "assets/audio/" + r[0] + ".mp3";
+      if (za) za.textContent = r[2];
+      if (img) img.src = "assets/img/cover-" + r[1] + "-112.jpg";
+    }
+    pPokazhi();
+    function pSvarshi() {
+      pSpri();
+      if (pSpisak.length < 2) return;
+      pNomer = (pNomer + 1) % pSpisak.length;
+      pPokazhi();
+    }
     function pChisto() { clearTimeout(pTimer); clearInterval(pFade); pTimer = pFade = null; }
     function pSpri() {
       pZaqvka++;
@@ -568,7 +586,7 @@
       pFade = setInterval(function () {
         i++;
         pAudio.volume = Math.max(0, 1 - i / n);
-        if (i >= n) pSpri();
+        if (i >= n) pSvarshi();
       }, 900 / n);
     }
     function pPusni() {
@@ -578,7 +596,7 @@
       proba.classList.add("playing");
       proba.setAttribute("aria-pressed", "true");
       if (pIkona) pIkona.innerHTML = ICON_PAUSE;
-      if (!pAudio.src) { pAudio.preload = "auto"; pAudio.src = pSrc; }
+      if (pAudio.getAttribute("src") !== pSrc) { pAudio.preload = "auto"; pAudio.src = pSrc; }
       try { pAudio.currentTime = pStart; } catch (e) {}
       pAudio.volume = 1;
       pChisto();
@@ -597,7 +615,7 @@
     pAudio.addEventListener("playing", function () {
       if (proba.getAttribute("aria-pressed") === "true" && !pTimer && !pFade) pTimer = setTimeout(pZatihni, pSek * 1000);
     });
-    pAudio.addEventListener("ended", pSpri);
+    pAudio.addEventListener("ended", pSvarshi);
   }
 
   /* ---------- Историята на основателя ----------

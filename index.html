@@ -323,9 +323,13 @@
                излизаше чак на втория екран. Файлът е отрязан припев (257 KB вместо 4 MB), за да
                тръгва веднага. Без скрипт е връзка към примерите. main.js. На компютър е скрита —
                там героят има видео със звук. -->
-          <a class="hero-proba" href="#demo" data-proba-src="assets/audio/chestit-krasi-15s.mp3" data-start="0" data-len="15">
+          <!-- Откъсът се сменя (23.12.2026): main.js избира един при отваряне и минава на следващия, щом
+               свърши. Звукът се тегли чак при натискане, и то само избраният. Списък: файл|корица|надпис.
+               Песен на клиент влиза тук само с неговото съгласие (Условия, т. 7). -->
+          <a class="hero-proba" href="#demo" data-proba-src="assets/audio/chestit-krasi-15s.mp3" data-start="0" data-len="25"
+             data-proba-spisak="otkas-zhelyazko|zhelyazko|от песен за колега;otkas-gligane|gligane|от песен за ловци;otkas-habibi|habibi|от песен за ергенско;otkas-rosen-abi|rosen-abi|от песен на турски;otkas-bratislava|bratislava|от песен за парти;otkas-nazdrave|nazdrave|от песен за рожден ден;chestit-krasi-15s|krasi|от песен за Краси">
             <span class="hero-proba-ikona" aria-hidden="true"></span>
-            <span class="hero-proba-tekst"><strong>Чуй 15 секунди</strong> от песен за Краси</span>
+            <span class="hero-proba-tekst"><strong>Чуй откъс</strong> <span class="hero-proba-za">от песен за Краси</span></span>
             <img src="assets/img/cover-krasi-112.jpg" width="56" height="56" alt="">
           </a>
           <div class="nachalo" id="order">
