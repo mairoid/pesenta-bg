@@ -3,15 +3,16 @@
    сме направили песен. Без цена и без бутон „Плати“: продава писмото с откъса.
    Включва се със самата таблица poluchihme (worker/migracii/2026-12-23-poluchihme.sql).
    Без нея не се праща нищо. Изключване: DROP TABLE poluchihme.
-   Адресът и текстът идват от публичен /brief, затова: по едно на поръчка, до NA_IMEIL на адрес за
-   7 дни, до NA_DEN на ден; връзките се махат, текстът се къси. */
+   Адресът и текстът идват от публичен /brief, затова: по едно на поръчка и на адрес за DNI дни
+   (автоматът прави по един откъс на адрес за 30 дни, DEMO_DNI_NA_IMEIL в tools/demo.mjs; второ писмо би
+   обещало откъс, който няма да дойде), до NA_DEN на ден; връзките се махат, текстът се къси. */
 import { ezikOtVid, imaPrevod, tekstove } from "./ezici.js";
 import { podatelMarka } from "./marka.js";
 import { toploPismo, toploAbzac as A, tekstOt } from "./pismo-toplo.js";
 import { esc } from "./vaucher.js";
 import { izvestiGreshenAdres } from "./telegram.js";
 
-const NA_IMEIL = 2, NA_DEN = 80, ETIKET = "poluchihme";
+const DNI = 30, NA_DEN = 80, ETIKET = "poluchihme";
 const IMEIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 /* [тема, заглавие, увод, въпрос, как да отговори, защо идва] */
@@ -85,10 +86,13 @@ export async function pratiPoluchihme(env, telo, pom, sega = new Date()) {
   if (!/· иска откъс/.test(vid) || !env.BREVO_API_KEY || !env.MAIL_SENDER) return { prateno: false };
   const email = String(telo.email || "").trim().toLowerCase(), db = env.DB, t = sega.toISOString();
   if (!IMEIL_RE.test(email) || pom.VATRESHNI.test(email) || await pom.bezPisma(db, email)) return { prateno: false };
+  const ot = new Date(sega - DNI * 864e5).toISOString();
   try {
     const n = await db.prepare("SELECT (SELECT COUNT(*) FROM poluchihme WHERE email = ? AND created_at >= ?) AS a, (SELECT COUNT(*) FROM poluchihme WHERE created_at >= ?) AS d")
-      .bind(email, new Date(sega - 7 * 864e5).toISOString(), t.slice(0, 10)).first();
-    if (n.a >= NA_IMEIL || n.d >= NA_DEN) return { prateno: false };
+      .bind(email, ot, t.slice(0, 10)).first();
+    if (n.a > 0 || n.d >= NA_DEN) return { prateno: false };
+    if (await db.prepare("SELECT 1 FROM demota WHERE lower(email) = ? AND order_no <> ? AND created_at >= ? AND status NOT IN ('propusnato','platena') LIMIT 1")
+      .bind(email, orderNo, ot).first()) return { prateno: false };
     /* Първият адрес се е върнал, а човекът прати поправен: започваме наново, и откъсът пак е разрешен. */
     const popr = await db.prepare("DELETE FROM poluchihme WHERE order_no = ? AND varnat_at IS NOT NULL AND email <> ?").bind(orderNo, email).run();
     if (popr.meta && popr.meta.changes > 0) await db.prepare("DELETE FROM demota WHERE order_no = ? AND status = 'propusnato' AND greshka LIKE 'грешен имейл%'").bind(orderNo).run();

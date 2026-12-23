@@ -52,9 +52,12 @@ w.s.prepare("INSERT INTO bez_pisma VALUES (?,?,?)").run("k5@example.com", "x", "
 for (const x of [T(4, { email: "a@pesenta.bg" }), T(5), T(6, { email: "" }), T(7, { email: "няма" })]) await pratiPoluchihme(w.env, x, pom);
 t("вътрешен, без писма, празен и счупен адрес → нищо", pisma.length === 0, pisma.length);
 for (let i = 10; i < 14; i++) await pratiPoluchihme(w.env, T(i, { email: "Edin@example.com" }), pom);
-t("до две на адрес", pisma.length === 2, pisma.length);
+t("едно на адрес", pisma.length === 1, pisma.length);
+w.s.prepare("INSERT INTO demota (order_no, status, email, created_at, updated_at) VALUES (?,?,?,?,?)").run(nomer(50), "izprateno", "ima@example.com", new Date().toISOString(), "x");
+pisma = []; await pratiPoluchihme(w.env, T(51, { email: "ima@example.com" }), pom);
+t("вече е получил откъс → не обещаваме втори", pisma.length === 0);
 pisma = []; for (let i = 100; i < 200; i++) await pratiPoluchihme(w.env, T(i), pom);
-t("дневен таван", pisma.length === 78, pisma.length);
+t("дневен таван", pisma.length === 79, pisma.length);
 w = sveta(); brevoOk = false; pisma = []; await pratiPoluchihme(w.env, T(1), pom); brevoOk = true;
 t("отказ от Brevo се записва", /Brevo HTTP 400/.test(w.s.prepare("SELECT error FROM poluchihme").get().error));
 
