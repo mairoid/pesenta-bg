@@ -5,13 +5,15 @@
    пуска пак припева, показва офертата и пита за още една случка. Без нова отстъпка: цената е тази от откъса.
 
    Праща се веднъж на поръчка и веднъж на имейл за NAP_DNI дни, 24–72 часа след откъса,
-   между 9:00 и 21:00. Само на клиенти от българската и английската форма.
+   между 9:00 и 21:00. На езика на формата; чуждите езици от 24.12.2026 (ezici/sled.js).
 
    КЛЮЧЪТ е таблицата napomnyania3 (migracii/2026-12-22-sled-demo.sql): няма ли я, не тръгва
    нищо. Спиране: DROP TABLE napomnyania3. Редът се записва ПРЕДИ пращането — при срив
    клиентът остава без писмо, но никога не получава две. */
 
-import { ezikOtVid } from "./ezici.js";
+import { ezikOtVid, imaPrevod, tekstove, podatelNa } from "./ezici.js";
+import { SLED } from "./ezici/sled.js";
+import { OTKAS } from "./ezici/otkas.js";
 import { kamKasata } from "./kasa.js";
 import { demoPlatena } from "./telegram.js";
 import { toploPismo, malakPleyar, toploOferta, toploAbzac as A, toploVrazka, tekstOt } from "./pismo-toplo.js";
@@ -30,9 +32,14 @@ const mss = (sek) => { const n = Math.round(Number(sek)); return n > 0 ? Math.fl
 
 /* Видът е от pismo-toplo.js, еднакъв с писмото с откъса: припевът, после офертата, после поканата за случка. */
 export function sledDemoPismo(d) {
-  const en = d.ezik === "en";
+  const en = d.ezik === "en", L = imaPrevod(d.ezik) && SLED[d.ezik] ? tekstove(d.ezik) : null;
   const za = String(d.zaKogo || "").trim(), zaH = esc(za), ime = d.ime ? esc(d.ime) : "", kod = d.kod ? esc(d.kod) : "";
-  const T = en ? {
+  const T = L ? {
+    subject: SLED[d.ezik][0], pleyar: L.demo.zaglavie(""), pripev: L.demo.pripev, pusni: L.demo.pusni, nad: L.podzaglavie,
+    zdravey: L.zdravey(ime), uvod: SLED[d.ezik][1], ostava: L.demo.samoPripev,
+    nadpis: OTKAS[d.ezik][6], buton: OTKAS[d.ezik][0], belezhka: OTKAS[d.ezik][2], dolu: L.garanciya, sluchka: L.demo.poveche,
+    zashto: SLED[d.ezik][2] + " " + toploVrazka(d.bez || BEZ_PISMA + encodeURIComponent(bezPismaTekst(d.ezik)[0]), bezPismaTekst(d.ezik)[0])
+  } : en ? {
     subject: za ? "Shall we finish the song for " + za + "?" : "Shall we finish your song?",
     pleyar: za ? "The song for " + zaH : "Your song", pripev: "Chorus", pusni: "Play the chorus", nad: "Your offer",
     zdravey: "Hi" + (ime ? " " + ime : "") + "!",
@@ -56,7 +63,7 @@ export function sledDemoPismo(d) {
     zashto: "Пишем ти, защото започна поръчка на песен при нас. " + toploVrazka(d.bez || BEZ_PISMA + encodeURIComponent("Без писма"), bezPismaTekst("bg")[0])
   };
   return { subject: T.subject, html: toploPismo({
-    lang: en ? "en" : "bg", subject: T.subject, nadzaglavie: T.nad, zaglavie: esc(T.subject), zashto: T.zashto, predi: T.ostava,
+    lang: L ? d.ezik : en ? "en" : "bg", subject: T.subject, nadzaglavie: T.nad, zaglavie: esc(T.subject), zashto: T.zashto, predi: T.ostava,
     redove: [A(T.zdravey), A(T.uvod), '<div style="margin:10px 0 24px 0;">' + malakPleyar({ url: d.stranica, zaglavie: T.pleyar, pripev: T.pripev, dalzh: mss(d.sek), pusni: T.pusni }) + "</div>", A(T.ostava),
       toploOferta({ nadpis: T.nadpis, pct: d.pct, stara: d.stara, nova: d.cena, kod: d.kod, belezhka: T.belezhka, url: d.plashtane, buton: T.buton, dolu: T.dolu }),
       ...(d.nastroyki ? [A(toploVrazka(d.nastroyki, T.nastr))] : []),
@@ -103,7 +110,7 @@ export async function sledDemoCron(env, pom, sega) {
     let meta = null, prichina = "";
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) prichina = "без имейл";
     else if (pom.VATRESHNI.test(email)) prichina = "вътрешен адрес";
-    else if (ezik !== "bg" && ezik !== "en") prichina = "няма текст на " + ezik;
+    else if (ezik !== "bg" && ezik !== "en" && !SLED[ezik]) prichina = "няма текст на " + ezik;
     else if (await pom.bezPisma(env.DB, email)) prichina = "без писма";
     else if (/^\d{4}-\d{2}-\d{2}$/.test(String(p.event_date || "")) && p.event_date < sofia.date) prichina = "поводът мина";
     else if (await env.DB.prepare("SELECT 1 FROM napomnyania3 WHERE email = ? AND created_at >= ? LIMIT 1")
@@ -134,7 +141,7 @@ export async function sledDemoCron(env, pom, sega) {
       video: String(p.plan || "") === "pesenVideo"
     });
     const rez = await pom.brevo(env, {
-      sender: { name: ezik === "en" ? "Pesenta" : (env.MAIL_SENDER_NAME || "Песента"), email: env.MAIL_SENDER },
+      sender: { name: ezik === "en" ? "Pesenta" : ezik !== "bg" ? podatelNa(ezik) : (env.MAIL_SENDER_NAME || "Песента"), email: env.MAIL_SENDER },
       replyTo: { email: env.MAIL_SENDER }, to: [{ email }], subject: m.subject, htmlContent: m.html, textContent: tekstOt(m.html), tags: ["sled-demo"]
     });
     await env.DB.prepare("UPDATE napomnyania3 SET ok = ?, error = ? WHERE order_no = ?")

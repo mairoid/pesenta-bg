@@ -49,7 +49,7 @@ for (const [ime, svyat, kogaE] of [
   ["платил с друга поръчка", e({}, { sales: [["B", "K@example.com", "2026-12-23T01:00:00.000Z"]] })],
   ["без писма", e({}, { bez: ["k@example.com"] })], ["вътрешен", e({ email: "a@pesenta.bg" })], ["без имейл", e({ email: "" })],
   ["сменил е настройките, чака нов откъс", e({ brif: "2026-12-22T12:00:00.000Z" })],
-  ["минал повод", e({ data: "2026-12-22" })], ["друг език", e({ vid: "пълна форма (DE)" })], ["няма страница", e({ bezStr: true })]
+  ["минал повод", e({ data: "2026-12-22" })], ["няма страница", e({ bezStr: true })]
 ]) { z = await pusni(svyat, kogaE); t("не праща: " + ime, prateni.length === 0 && z.prateni === 0, z); }
 z = await pusni(e({ data: "2026-12-23" })); t("поводът е днес → праща", prateni.length === 1);
 w = sveta([{ no: "A", email: "k@example.com", demo: D }, { no: "B", email: "K@example.com", demo: "2026-12-22T09:00:00.000Z" }]);
@@ -57,6 +57,13 @@ await pusni(w); t("две поръчки, един имейл → едно пи�
 w = e({}); brevoOk = false; await pusni(w); const br1 = prateni.length; brevoOk = true; await pusni(w);
 t("при грешка не опитва втори път и я пише", br1 === 1 && prateni.length === 0 && /Brevo HTTP 500/.test(w.s.prepare("SELECT error FROM napomnyania3").get().error));
 await pusni(e({ vid: "пълна форма (EN)", za: "Anna" })); t("английско", prateni[0]?.subject === "Shall we finish the song for Anna?" && prateni[0].sender.name === "Pesenta");
+const { SLED } = await import("../worker/src/ezici/sled.js"), { EZICI_PREVOD } = await import("../worker/src/ezici.js");
+for (const k of EZICI_PREVOD) {
+  await pusni(e({ vid: "пълна форма (" + k.toUpperCase() + ")", za: "Katrin", ime: "Anna" }));
+  const p = prateni[0], h = p ? p.htmlContent.replace(/<bdi dir="ltr">|<\/bdi>/g, "") : "", tyalo = h.replace(/<title>[\s\S]*?<\/title>|ЕИК|„?Бауфизик[^<]*/g, "");
+  t("на " + k, p && p.subject === SLED[k][0] && h.includes("17,91") && h.includes("PESEN10") && !/undefined|null/.test(h) && (["ru", "uk"].includes(k) || !/[а-яА-Я]/.test(tyalo)), p ? (tyalo.match(/[^<>]*[а-яА-Я][^<>]*/) || [p.subject])[0] : "няма писмо");
+  if (process.argv[2]) writeFileSync(process.argv[2] + "/sled-" + k + ".html", p.htmlContent);
+}
 await pusni(e({ plan: "pesenVideo" })); t("с видео", prateni[0]?.htmlContent.includes("Цялата песен с видео"));
 await pusni(e({ za: '<b>x</b>"' })); t("само логото и бутонът за пускане", (prateni[0].htmlContent.match(/<img/g) || []).length === 2);
 await pusni(e({ bezOts: true })); t("без отстъпка: само цената", !/−10|<s |>PESEN10</.test(prateni[0].htmlContent) && prateni[0].htmlContent.includes("19,90&nbsp;€"));
