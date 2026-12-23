@@ -290,6 +290,12 @@
        всички байтове), 11,8 MB на началната (77 %), без никой да е натиснал play.
        Времетраенето е в HTML-а (.time) за всеки ред и е сверено с файловете —
        loadedmetadata само го потвърждава, когато песента реално тръгне. */
+    /* Изключение (23.12.2026): личната страница. Там човек идва заради една песен, затова
+       началото ѝ се подготвя, щом страницата се зареди. Само първата, и не при пестене на данни. */
+    if (wrap === document.querySelector(".podarak-player") && !(navigator.connection && navigator.connection.saveData)) {
+      if (document.readyState === "complete") ensureSrc();
+      else window.addEventListener("load", ensureSrc);
+    }
 
     var btn = wrap.querySelector(".play-btn");
     var bar = wrap.querySelector(".progress");
