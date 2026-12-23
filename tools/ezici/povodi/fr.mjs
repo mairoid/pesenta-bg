@@ -67,5 +67,150 @@ export default [
     ],
     krajH2: "Qui souffle bientôt ses bougies ?",
     krajP: "Un prénom, deux ou trois anecdotes, et nous nous y mettons. Vous écoutez l’extrait du refrain avant de décider."
+  },
+  // Сватба и „За мама“ (24.12.2026). Claire и Antoine, Sylvie и припевите са измислени.
+  // Проверено с търсене: гражданският брак е в кметството и е преди църковния (paris.fr, чл. 433-21 от Наказателния кодекс);
+  // vin d’honneur, pièce montée, ouverture de bal — abcsalles.com, mariages.net.
+  {
+    key: "svatba",
+    fail: "chanson-mariage-personnalisee.html",
+    title: "Offrir une chanson de mariage personnalisée | {MARKA}",
+    opis: "Les prénoms des mariés, leur rencontre et une anecdote avouable, en chanson. 19,90 €, prête dans les 24 heures après le paiement. Refrain gratuit.",
+    ime: "Chanson de mariage",
+    h1: 'Une chanson de mariage personnalisée, <span class="grad-text">rien que pour ces deux-là</span>',
+    lead: 'Comment se sont-ils rencontrés, et lequel des deux a fait semblant de ne rien remarquer ? Écrivez-le-nous, et les mariés auront leur chanson, paroles et musique, <strong class="garancia">prête dans les 24 heures après le paiement, ou nous vous remboursons.</strong>',
+    povod: "Сватба",
+    razkazPh: "Par exemple : dans le train de Nantes, Antoine dormait à la place de Claire. Elle n’a pas osé le réveiller et a voyagé dans le couloir. Il s’est excusé à l’arrivée. Ils se marient en juin…",
+    zaPh: "Claire et Antoine",
+    uvod: {
+      h2: "Entre le « oui » à la mairie et la pièce montée",
+      p: [
+        "Un mariage commence à la mairie, continue parfois à l’église, puis tout le monde se retrouve au vin d’honneur, un petit four dans une main et une coupe dans l’autre. Plus tard, à table, viennent les discours. Certains sont formidables. D’autres durent vingt-cinq minutes et parlent surtout de celui qui tient le micro.",
+        "Si l’idée de prendre ce micro vous empêche déjà de dormir, une chanson peut raconter l’histoire à votre place. Elle convient aux témoins, aux frères et sœurs, aux parents, et aussi à l’un des mariés qui prépare une surprise à l’autre.",
+        "Les amis de la mariée ne connaissent pas toujours les histoires du marié, et inversement. Après le refrain, les deux moitiés de la salle ont au moins une anecdote en commun."
+      ]
+    },
+    kakvo: {
+      h2: "Ce que les témoins savent et que nous ignorons",
+      tochki: [
+        "Les deux prénoms, et celui qui vient en premier. Dans certains couples, la question n’est toujours pas réglée.",
+        "La rencontre, avec le lieu exact et celui des deux qui a parlé d’abord.",
+        "Ce qui a failli tout faire rater : un message resté sans réponse, une adresse mal notée.",
+        "La demande en mariage, si on peut la raconter devant les grands-parents.",
+        "Un désaccord qui dure, comme la température de la chambre ou l’itinéraire des vacances.",
+        "Qui offre la chanson, pour que l’on sache qui parle : « tes sœurs » ou « la bande de Rennes »."
+      ]
+    },
+    stihove: {
+      h2: "Et si Claire avait réveillé Antoine ?",
+      belezhka: "Claire, Antoine et leur train sont inventés, tout comme ces paroles. Les vôtres partiront d’une vraie rencontre.",
+      red: [
+        "Claire avait la place côté fenêtre,",
+        "Antoine y dormait comme un loir.",
+        "Elle aurait pu le réveiller, peut-être,",
+        "elle est restée dans le couloir.",
+        "Aujourd’hui, vous partez à deux,",
+        "cette fois assis côte à côte.",
+        "Antoine, ouvre donc grand les yeux :",
+        "si Claire sourit, c’est ta faute !"
+      ]
+    },
+    stil: {
+      h2: "Pour la cérémonie, le dîner ou la piste",
+      tochki: [
+        ["Ballade", "pendant une cérémonie laïque, ou pour ouvrir le bal en se serrant un peu."],
+        ["Chanson française", "avec accordéon et guitare, si la rencontre se raconte le sourire en coin."],
+        ["Variété française", "au dîner, pour que chaque table puisse reprendre le refrain."],
+        ["Disco / Funk", "pour passer du dessert à la piste sans discours de transition."]
+      ]
+    },
+    koga: {
+      h2: "À quel moment du mariage la passer ?",
+      p: [
+        "Commandez-la une à deux semaines avant la date. Il nous faut au plus 24 heures après le paiement, mais le DJ aimera peut-être boucler sa liste plus tôt. Envoyez-lui le MP3 et désignez un complice qui lui fera signe.",
+        "Au vin d’honneur, on bavarde et l’on n’entend pas grand-chose. Choisissez plutôt le dîner, entre deux plats, ou l’arrivée de la pièce montée. Pour l’ouverture de bal, parlez-en d’abord aux mariés : ils répètent peut-être une valse depuis des mois. À l’église, demandez au célébrant si l’on peut diffuser un enregistrement."
+      ]
+    },
+    vaprosi: [
+      ["Quel est le prix d’une chanson personnalisée pour un mariage ?", "Elle coûte 19,90 €, sans supplément. Pour ce prix, vous recevez par e-mail la chanson entière en MP3, les paroles et une page rien que pour elle, avec sa pochette, au plus tard 24 heures après le paiement. Une correction est comprise. Avant de payer, vous écoutez gratuitement le refrain, jusqu’à 30 secondes."],
+      ["Les mariés peuvent-ils ouvrir le bal sur cette chanson ?", "Oui. Précisez si vous voulez une danse lente ou un rythme plus vif. Pour les répétitions, attendez le MP3 complet : l’extrait ne contient que le refrain."],
+      ["Tous les témoins se cotisent. Peut-on citer tout le monde ?", "Trois ou quatre prénoms se chantent bien. Au-delà, trouvez un nom de groupe, par exemple « les cousins de Bretagne »."],
+      ["Et pour deux mariées ou deux mariés ?", "Donnez-nous les prénoms et les mots que le couple emploie. Nous ferons les accords en conséquence."],
+      ["Que remettre aux mariés, puisqu’il n’y a rien à déballer ?", "Glissez les paroles imprimées dans l’enveloppe des vœux, avec l’adresse de la page. Vous pouvez aussi en faire un QR code et le coller dans le livre d’or."]
+    ],
+    krajH2: "Vous étiez là quand tout a commencé ?",
+    krajP: "Alors vous tenez déjà le premier couplet. Racontez-nous la suite et écoutez le refrain sans rien payer."
+  },
+  // Fête des Mères: последната неделя на май; ако е Петдесетница — първата неделя на юни (закон от 24.05.1950,
+  // чл. R215-1 от Code de l’action sociale et des familles; laposte.fr, assemblee-nationale.fr). Colliers de nouilles: citizenkid.com, frenchtoday.com.
+  {
+    key: "mama",
+    fail: "chanson-pour-maman.html",
+    title: "Une chanson personnalisée pour maman à 19,90 € | {MARKA}",
+    opis: "Pour la fête des Mères ou son anniversaire : une chanson avec ses expressions, ses plats et vos souvenirs. Prête dans les 24 heures après le paiement.",
+    ime: "Chanson pour maman",
+    h1: 'Une chanson <span class="grad-text">pour maman</span>, avec les phrases qu’elle répète depuis toujours',
+    lead: 'Que dit-elle quand vous partez, et qu’avez-vous dans les mains à ce moment-là ? Vous nous le racontez, elle l’entend en musique. <strong class="garancia">Chanson prête dans les 24 heures après le paiement, ou nous vous remboursons.</strong>',
+    povod: "За мама",
+    razkazPh: "Par exemple : chez maman Sylvie, on ne repart jamais les mains vides. Elle nous donne du gratin pour trois jours, puis appelle le mardi pour savoir quand ses boîtes reviennent…",
+    zaPh: "Maman Sylvie",
+    uvod: {
+      h2: "Du collier de nouilles à la chanson",
+      p: [
+        "En France, la fête des Mères tombe le dernier dimanche de mai, ou le premier dimanche de juin si la Pentecôte occupe déjà la place. À l’école maternelle, le cadeau était tout trouvé : un collier de nouilles, une carte, un poème récité d’une traite. Depuis, c’est plus compliqué.",
+        "Demandez à votre mère ce qui lui ferait plaisir, et elle répondra peut-être : « Que vous soyez là. » Très bien, mais cela ne s’emballe pas. Une chanson peut parler de la table où vous vous retrouvez, du gratin et du coup de fil du mardi.",
+        "Elle se passe aussi de date officielle. Un anniversaire, un départ à la retraite ou un dimanche de novembre où vous passez la voir conviennent très bien."
+      ]
+    },
+    kakvo: {
+      h2: "Regardez dans sa cuisine, puis dans vos souvenirs",
+      tochki: [
+        "Le mot que vous employez pour l’appeler : maman, mam, ou un petit nom qui n’existe que chez vous.",
+        "Ce qu’elle dit sur le pas de la porte, comme « Envoie un message quand tu arrives ».",
+        "Le plat que vous avez essayé de refaire et qui n’a jamais le même goût.",
+        "Une chose qu’elle a faite pour vous et dont elle ne parle pas.",
+        "Sa vie à elle : la chorale, le vélo, les mots fléchés, les copines du jeudi.",
+        "Les prénoms de ceux qui signent la chanson, petits-enfants compris."
+      ]
+    },
+    stihove: {
+      h2: "Le gratin de Sylvie, version refrain",
+      belezhka: "Sylvie et ses boîtes sont inventées, et ce refrain aussi. Votre mère a sûrement une autre spécialité.",
+      red: [
+        "Maman, j’ai fini ton gratin,",
+        "tes trois boîtes sont dans l’entrée.",
+        "Je te les rends demain matin,",
+        "la bleue s’est encore égarée.",
+        "Tu dis : « Garde-les, ce n’est rien »,",
+        "mais tu sais bien qu’il en manque une.",
+        "Je repars, et le coffre est plein,",
+        "et tu fais signe sous la lune."
+      ]
+    },
+    stil: {
+      h2: "La musique qui lui ressemble",
+      tochki: [
+        ["Guitare acoustique", "pour lui parler à mi-voix, comme à la fin d’un repas."],
+        ["Variété française", "si elle chante en voiture et connaît tous les refrains."],
+        ["Ballade", "pour lui dire merci une bonne fois, avec un mouchoir à portée de main."],
+        ["Chanson pour enfant", "quand ce sont les petits qui offrent et qu’ils veulent chanter avec elle."]
+      ]
+    },
+    koga: {
+      h2: "Avant le dernier dimanche de mai",
+      p: [
+        "Essayez de nous écrire avant le mercredi qui précède la fête. Vous pourrez découvrir le refrain, régler, puis faire corriger un mot si nécessaire. Le samedi, c’est encore possible, puisque la chanson est prête dans les 24 heures après le paiement, mais il ne restera guère de marge.",
+        "Faites asseoir votre mère, ce qui est parfois le plus difficile, et lancez la chanson au café. Si vous habitez loin, appelez-la d’abord, envoyez le lien ensuite et restez en ligne. S’il y a un petit silence à la fin, laissez-le durer."
+      ]
+    },
+    vaprosi: [
+      ["Peut-on offrir une chanson personnalisée pour la fête des Mères ?", "Oui. Vous racontez vos souvenirs, nous en faisons des paroles et une musique. La chanson coûte 19,90 €, prix final, et arrive par e-mail dans les 24 heures après le paiement : le MP3 entier, les paroles, une page avec sa pochette et une correction gratuite. Le refrain, jusqu’à 30 secondes, s’écoute d’abord gratuitement."],
+      ["Et pour une grand-mère, une belle-mère ou une marraine ?", "C’est possible aussi. Dites-nous qui elle est pour vous et comment vous l’appelez : mamie, mémé ou par son prénom. Le mot « belle-mère » n’apparaîtra que si vous y tenez."],
+      ["Elle n’aime pas les grandes déclarations. Que faire ?", "Prévenez-nous. Le texte restera du côté du gratin, des manies et des fous rires, avec une seule phrase tendre vers la fin."],
+      ["Mes frères et sœurs n’ont pas les mêmes souvenirs que moi. Comment choisir ?", "Demandez à chacun une seule scène. Si deux versions se contredisent, envoyez-nous les deux : la dispute peut devenir un couplet."],
+      ["Ma mère est décédée. Peut-on lui dédier une chanson ?", "Oui. Choisissez « Autre occasion » dans le formulaire et racontez-nous ce que vous aimez vous rappeler d’elle. Dites-nous aussi ce que vous préférez ne pas entendre."]
+    ],
+    krajH2: "Quelle est sa phrase à elle ?",
+    krajP: "Notez-la comme elle la dit, sans la corriger. Nous partons de là, et vous écoutez le refrain avant de vous engager."
   }
 ];

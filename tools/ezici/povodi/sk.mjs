@@ -68,5 +68,144 @@ export default [
     ],
     krajH2: "Kto má u vás najbližšie narodeniny?",
     krajP: "Stačí meno a dve príhody. Refrén vám pošleme zadarmo, o zvyšku rozhodnete vy."
+  },
+  // Сватба (24.12.2026). Луцка, Матуш и чорапите са измислени. Чепчене в полунощ и днес: spectator.sme.sk/c/20565908 („What does a big fat
+  // Slovak wedding look like?“), sav.sk „Už sa chystá svadba istá“ (глава „Parta a čepčenie“).
+  {
+    key: "svatba",
+    fail: "piesen-na-svadbu.html",
+    title: "Pieseň na svadbu ako darček pre dvoch | {MARKA}",
+    opis: "Pieseň na svadbu s menami nevesty a ženícha a s príbehom, ktorý hostia ešte nepoznajú. 19,90 €, u vás do 24 hodín od zaplatenia.",
+    ime: "Pieseň na svadbu",
+    h1: 'Darujte mladomanželom pieseň na svadbu, <span class="grad-text">v ktorej spoznajú seba</span>',
+    lead: 'Obálku dá každý druhý. Vy viete, čo sa stalo na tej túre a prečo sa ženích dodnes červená. Napíšte nám to a my z toho zložíme svadobnú pieseň, <strong class="garancia">ktorú máte do 24 hodín od zaplatenia. Ak nie, peniaze vám vrátime.</strong>',
+    povod: "Сватба",
+    razkazPh: "Napríklad: Lucka a Matúš premokli na túre v Tatrách. On jej požičal suché ponožky, ona mu ich nikdy nevrátila. O tri roky neskôr je z toho svadba…",
+    zaPh: "Lucka a Matúš",
+    uvod: {
+      h2: "Od prvého prípitku po čepčenie",
+      p: [
+        "Slovenská svadba trvá dlho. Po obrade príde večera, prvý tanec, hry a na mnohých svadbách aj čepčenie, keď ženy o polnoci spievajú okolo nevesty. Medzi tým všetkým sa nájdu tri minúty, v ktorých môže zaznieť aj to, ako sa títo dvaja dostali až sem.",
+        "Svedkovia a súrodenci poznajú príbehy, ktoré sa do oficiálneho príhovoru nehodia, a predsa by bola škoda nechať si ich pre seba. V piesni prejdú ľahšie. Smejú sa aj svokrovci a nikto sa nemusí postaviť s mikrofónom v ruke.",
+        "Pieseň pritom nemusí byť pre plnú sálu. Ak sa berú potichu, v kruhu najbližších, napíšte nám to a text bude hovoriť k nim dvom, nie k stovke hostí."
+      ]
+    },
+    kakvo: {
+      h2: "Z čoho sa dá zložiť svadobná pieseň",
+      tochki: [
+        "Ako ich voláte vy: Lucia a Matúš, alebo Lucka a Maťo?",
+        "Deň, keď sa stretli, a či si hneď padli do oka.",
+        "Skúška, ktorú spolu prežili: sťahovanie, stavba, rok na diaľku.",
+        "Kto z nich plánuje a kto to potom všetko prerobí.",
+        "Veta zo zásnub. Pokojne aj tá, po ktorej nasledovalo dlhé ticho.",
+        "Od koho pieseň je a koho v nej treba spomenúť."
+      ]
+    },
+    stihove: {
+      h2: "Skúška: refrén o jedných ponožkách",
+      belezhka: "Lucku, Matúša aj premočenú túru sme si vymysleli. Na svadbe vašich priateľov zaznie to, čo sa stalo im.",
+      red: [
+        "V Tatrách lialo z každej strany,",
+        "slnko malo iné plány.",
+        "Ponožky ti, Lucka, dal",
+        "Matúš. Späť ich nedostal!",
+        "Dnes sú vaše, teplá vlna,",
+        "na svadbe je sála plná."
+      ]
+    },
+    stil: {
+      h2: "Ktorý štýl zvládne celú svadbu",
+      tochki: [
+        ["Ľudovka", "Cimbal a husle, keď sú v sále kroje a starí rodičia poznajú každý tanec."],
+        ["Balada", "Na prvý tanec alebo na chvíľu, keď si nevesta hľadá vreckovku."],
+        ["Country, trampská", "Na svadbu pri chate, kde sa večer aj tak skončí pri ohni."],
+        ["Pop", "Keď chcete, aby sa refrén chytil aj pri stole, kde nikto nikoho nepozná."]
+      ]
+    },
+    koga: {
+      h2: "Dajte ju do programu včas",
+      p: [
+        "Pieseň vám príde do 24 hodín od zaplatenia, no svadobný deň nie je dobrý na skúšanie techniky. Objednajte ju aspoň týždeň vopred, vypočujte si ju a súbor potom pošlite DJ-ovi alebo kapele. Ak sa meno nespieva tak, ako má, jednu opravu máte zadarmo.",
+        "Vhodná chvíľa je po hlavnom jedle, keď sa ešte sedí, ale už sa počúva. Druhá možnosť je krátko pred polnocou, skôr než sa začne čepčenie. Povedzte o tom aspoň jednému človeku, ktorý má program v rukách, inak pieseň zapadne medzi hry a tombolu."
+      ]
+    },
+    vaprosi: [
+      ["Koľko stojí pieseň na svadbu a dokedy ju dostanem?", "Stojí 19,90 € a v tejto cene je celá svadobná pieseň v MP3, jej text a vlastná stránka s obalom, všetko e-mailom do 24 hodín od zaplatenia. Ak termín nedodržíme, peniaze vraciame. K tomu máte jednu opravu zadarmo. Refrén, najviac 30 sekúnd, si vypočujete ešte pred platbou a nič za to neplatíte."],
+      ["Môžeme sa na darček zložiť viacerí?", "Pravdaže. Objednáva a platí jeden, ostatní mu pošlú svoje príhody. Do piesne dáme spoločné meno, napríklad „partia z internátu“."],
+      ["Mladomanželia napísali, že dary nechcú. Čo teraz?", "Pieseň nezaberie miesto v byte a nikto ju nebude musieť vymieňať. Odkaz na ňu vložte do pohľadnice, vytlačený text môžete pribaliť."],
+      ["Aká drzá môže byť pieseň na svadbu?", "Taká, aby sa na nej zasmiala aj nevesta. Ak váhate, dajte príhodu najprv prečítať jej sestre alebo svedkyni."],
+      ["Hodí sa aj ako poďakovanie rodičom od mladomanželov?", "Áno. Vtedy nám napíšte, za čo im ďakujete vy dvaja, a pustite ju pred tancom s rodičmi."]
+    ],
+    krajH2: "Čo viete o tých dvoch len vy?",
+    krajP: "Napíšte nám to tak, ako by ste to rozprávali pri stole. Úryvok refrénu príde zadarmo a kým sa nerozhodnete, neplatíte nič."
+  },
+  // За мама (24.12.2026). Мама Ярка и разсадът са измислени. Deň matiek — втората неделя на май, в Словакия отново след 1989 г., преди това MDŽ 8 март:
+  // teraz.sk/slovensko/den-matiek-spaja-tradicie-celeho-sve/961498-clanok.html, noviny.sk/slovensko/791309.
+  {
+    key: "mama",
+    fail: "piesen-pre-mamu.html",
+    title: "Pieseň pre mamu ako darček, 19,90 € | {MARKA}",
+    opis: "Pieseň pre mamu s jej vetami, záhradou a vašimi spomienkami. Na Deň matiek, narodeniny či len tak. Hotová do 24 hodín od zaplatenia.",
+    ime: "Pieseň pre mamu",
+    h1: 'Pieseň pre mamu, <span class="grad-text">ktorá o sebe nikdy nehovorí</span>',
+    lead: 'Spýtajte sa jej, ako sa má, a dozviete sa, čo robia susedia. O nej nám preto napíšte vy. My to zložíme do piesne a <strong class="garancia">do 24 hodín od zaplatenia ju máte v e-maile, inak vám peniaze vraciame.</strong>',
+    povod: "За мама",
+    razkazPh: "Napríklad: mama Jarka má od marca na každom okne priesady paradajok a nikto nesmie vetrať. Keď odchádzam, volá za mnou cez celý dvor, nech sa ozvem, keď prídem domov…",
+    zaPh: "mama Jarka",
+    uvod: {
+      h2: "Druhá májová nedeľa a všetky ostatné",
+      p: [
+        "Deň matiek pripadá na Slovensku na druhú nedeľu v máji. Kto vyrastal pred rokom 1989, pamätá si skôr 8. marec a Medzinárodný deň žien. Ak vaša mama dodnes čaká na ten marcový karafiát, pokojne jej pieseň pustite vtedy.",
+        "Mamy sa ťažko obdarúvajú. Novú panvicu odložia, poukaz do kúpeľov im prepadne a parfum šetria. Pieseň sa šetriť nedá. Možno ju pustí najprv susede, potom sestre a vám sa prizná až o týždeň, že si ju prehrala aj sama."
+      ]
+    },
+    kakvo: {
+      h2: "Spomeňte si na ňu v obyčajný utorok",
+      tochki: [
+        "Oslovenie, na ktoré sa otočí: mama, mami, mamka, mamina.",
+        "Čo robí rukami, kým sa s vami rozpráva.",
+        "Za čo vás karhala a dnes to isté hovoríte svojim deťom.",
+        "Kde ju nájdete v sobotu ráno: na trhu, v záhrade, pri krížovke.",
+        "Chvíľa, keď sa vás zastala alebo vám nechala zapnuté svetlo.",
+        "Sen, o ktorom hovorí len napoly vážne, trebárs o vlastnom skleníku."
+      ]
+    },
+    stihove: {
+      h2: "Refrén pre záhradníčku",
+      belezhka: "Mama Jarka je vymyslená, jej paradajky takisto. Text ukazuje, ako sa z jednej zvyčajnej vety stane refrén.",
+      red: [
+        "V marci okná nevetráme,",
+        "priesady tam spia pri mame.",
+        "„Zavolaj, keď prídeš domov!“",
+        "kričíš za mnou spoza stromov.",
+        "Volám, mami, všetko v suchu",
+        "a mám teplo v pravom uchu."
+      ]
+    },
+    stil: {
+      h2: "Čo by si mama pustila sama",
+      tochki: [
+        ["Retro, šláger", "Pre mamu, ktorá pri varení spieva s rádiom a slová vie lepšie než spevák."],
+        ["S gitarou", "Keď jej chcete niečo povedať a nepotrebujete na to orchester."],
+        ["Heligónka", "Pre mamu z dediny, kde sa pri harmonike schádza celá ulica."],
+        ["Balada", "Na chvíľu, keď zostanete v kuchyni len vy dvaja."]
+      ]
+    },
+    koga: {
+      h2: "Objednať v týždni, pustiť v nedeľu",
+      p: [
+        "Na Deň matiek nám napíšte najneskôr v stredu či vo štvrtok. Pieseň je hotová do 24 hodín od zaplatenia a zvyšné dni sú vaša rezerva: na vypočutie, na jednu opravu zadarmo a na dohodu so súrodencami, kto príde s koláčom.",
+        "Mama si väčšinou odmietne sadnúť, kým nie je umytý riad. Umyte ho teda vy a potom pieseň zapnite. Ak žijete v zahraničí, zavolajte jej cez video, pošlite odkaz na stránku piesne a nechajte ju počúvať. Pri tom výraze budete radi, že ste zavolali s kamerou."
+      ]
+    },
+    vaprosi: [
+      ["Koľko stojí pieseň pre mamu na mieru?", "Cena je 19,90 € a je konečná. Do 24 hodín od zaplatenia vám e-mailom pošleme MP3 s celou piesňou, text a odkaz na jej vlastnú stránku s obalom. Ak to nestihneme, peniaze vám vrátime. Jedna oprava je zadarmo, rovnako aj úryvok refrénu do 30 sekúnd, ktorý si vypočujete skôr, než zaplatíte."],
+      ["Mama neznáša, keď je stredobodom pozornosti. Nebude jej to trápne?", "Vyberte pokojnejší štýl a pustite jej pieseň, keď budete sami. V texte sa budeme držať jej záhrady a zvykov, chválospevy vynecháme."],
+      ["Môže byť pieseň od vnúčat pre starú mamu?", "Môže. Napíšte nám, ako ju deti volajú, čo im varí a čo im dovolí, hoci vy ste to nikdy nesmeli."],
+      ["Vychovala ma teta. Zložíte pieseň aj pre ňu?", "Radi. Stačí, keď nám napíšete, ako ju oslovujete a čo pre vás znamená. Slovo „mama“ použijeme, len ak ho použijete vy."],
+      ["Mama nemá e-mail ani smartfón. Ako jej pieseň dám?", "Všetko príde vám. MP3 si uložte do svojho telefónu alebo na USB kľúč a text jej vytlačte väčším písmom."]
+    ],
+    krajH2: "Zavolali ste jej už, že ste doma?",
+    krajP: "Zavolajte a dobre počúvajte. Jednu jej vetu nám potom pošlite, refrén si vypočujete zadarmo."
   }
 ];
