@@ -26,7 +26,8 @@ export const ezikoviVrazki = (tekusht) => Object.entries(IMENA).filter(([k]) => 
 /* Страниците по повод на чужди езици: tools/ezici/povodi/<код>.mjs. Ключът ги свързва с
    английската страница, а оттам (karta.json) и с българската — за взаимния hreflang. */
 export const POVODI_EN = { rozhden: "birthday-song.html", svatba: "wedding-song.html", godishnina: "anniversary-song.html", mama: "song-for-mom.html", tatko: "song-for-dad.html", valentin: "valentines-day-song.html" };
-/* pl, it, es, de имат и петте повода; останалите засега само рожден ден (22.12.2026, вечерта). */
+/* pl, it, es, de имат и петте повода; езиците в ЕС и руски — рожден ден, сватба и мама (24.12.2026);
+   tr, uk, ar, zh, pt-br само рожден ден: там още не рекламираме. Проверка: povodi/proveri.mjs <код>. */
 export const POVODI_EZICI = ["pl", "it", "es", "de", "fr", "nl", "pt", "ro", "cs", "sk", "hu", "hr", "sl", "el", "ru", "sv", "da", "fi", "lt", "lv", "et", "tr", "uk", "ar", "zh", "pt-br"];
 export const POVODI = {};
 /* Свети Валентин (22.12.2026): по един файл в tools/ezici/valentin/. Без ar (празникът там е спорен)

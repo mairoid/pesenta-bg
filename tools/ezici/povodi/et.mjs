@@ -79,7 +79,7 @@ export default [
     key: "svatba",
     fail: "pulmalaul-pruutpaarile.html",
     title: "Pulmalaul pruutpaari nimede ja looga | {MARKA}",
-    opis: "Isikupärane pulmalaul: pruutpaari nimed, kohtumise lugu ja teie soovid. Hind 19,90 €, valmis 24 tunni jooksul pärast maksmist. Katkend enne tasuta.",
+    opis: "Isikupärane pulmalaul: pruutpaari nimed, kohtumise lugu ja teie soovid. Hind 19,90 €, valmis 24 tunni jooksul pärast maksmist. Enne saate tasuta katkendi.",
     ime: "Pulmalaul",
     h1: 'Pulmalaul, mis räägib <span class="grad-text">just sellest paarist</span>',
     lead: 'Kes kirjutas esimesena ja kes ootas kolm päeva, enne kui vastas? Pange lugu kirja ja pruutpaar saab oma laulu. <strong class="garancia">See on valmis 24 tunni jooksul pärast maksmist, muidu saate raha tagasi.</strong>',

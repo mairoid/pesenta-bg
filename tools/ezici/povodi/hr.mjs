@@ -85,7 +85,7 @@ export default [
     uvod: {
       h2: "Kad svatovi misle da su sve već čuli",
       p: [
-        "Prvo mladoženji izvedu lažnu mladenku, zatim netko traži otkup za ukradenu cipelu, a večera još nije ni počela. Na hrvatskim se svadbama voli igra. Pjesma o koloni za trajekt i jednoj lubenici samo je nastavlja za stolom, s time da su ovaj put glavni likovi stvarni.",
+        "Prvo mladoženji izvedu lažnu mladenku, zatim netko traži otkup za ukradenu cipelu, a večera još nije ni počela. Na hrvatskim se svadbama voli igra. Pjesma o koloni za trajekt i jednoj lubenici samo je nastavlja za stolom, s tim da su ovaj put glavni likovi stvarni.",
         "Takva se ideja lako rodi u glavi kume ili kuma: govor treba održati, a papir se već tjedan dana gužva u džepu. Pjesmu mogu pokloniti i roditelji, kolege s posla ili prijatelji koji ne stižu na vjenčanje jer žive u Dublinu ili Münchenu.",
         "Ako je iznenađenje od mladoženje za mladenku ili obrnuto, recite nam odmah. Tada tekst govori „ti i ja”, a ne „njih dvoje”."
       ]
@@ -195,7 +195,7 @@ export default [
       h2: "Dan ranije bolje je nego dan kasnije",
       p: [
         "Za drugu nedjelju u svibnju naručite pjesmu do četvrtka. Gotova je za 24 sata nakon plaćanja, pa je u petak možete preslušati i, ako treba, zatražiti besplatan ispravak. Braću i sestre obavijestite na vrijeme, da vam ne predbace kako ste opet bili brži.",
-        "Najljepše je kad ste zajedno, uz kavu poslije ručka. Ako vas dijeli more ili granica, pošaljite joj poveznicu i nazovite je na video. Računajte s tim da ćete gledati strop. Neka vas to ne brine, čut ćete kad se nasmije."
+        "Najljepše je kad ste zajedno, uz kavu poslije ručka. Ako vas dijeli more ili granica, pošaljite joj poveznicu i nazovite je videopozivom. Računajte s tim da ćete gledati strop. Neka vas to ne brine, čut ćete kad se nasmije."
       ]
     },
     vaprosi: [

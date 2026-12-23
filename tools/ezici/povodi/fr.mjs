@@ -80,7 +80,7 @@ export default [
     h1: 'Une chanson de mariage personnalisée, <span class="grad-text">rien que pour ces deux-là</span>',
     lead: 'Comment se sont-ils rencontrés, et lequel des deux a fait semblant de ne rien remarquer ? Écrivez-le-nous, et les mariés auront leur chanson, paroles et musique, <strong class="garancia">prête dans les 24 heures après le paiement, ou nous vous remboursons.</strong>',
     povod: "Сватба",
-    razkazPh: "Par exemple : dans le train de Nantes, Antoine dormait à la place de Claire. Elle n’a pas osé le réveiller et a voyagé dans le couloir. Il s’est excusé à l’arrivée. Ils se marient en juin…",
+    razkazPh: "Par exemple : dans le train de Nantes, Antoine dormait sur le siège réservé par Claire. Elle n’a pas osé le réveiller et a voyagé dans le couloir. Il s’est excusé à l’arrivée. Ils se marient en juin…",
     zaPh: "Claire et Antoine",
     uvod: {
       h2: "Entre le « oui » à la mairie et la pièce montée",
@@ -178,7 +178,7 @@ export default [
       belezhka: "Sylvie et ses boîtes sont inventées, et ce refrain aussi. Votre mère a sûrement une autre spécialité.",
       red: [
         "Maman, j’ai fini ton gratin,",
-        "tes trois boîtes sont dans l’entrée.",
+        "tes boîtes sont là, dans l’entrée.",
         "Je te les rends demain matin,",
         "la bleue s’est encore égarée.",
         "Tu dis : « Garde-les, ce n’est rien »,",

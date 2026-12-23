@@ -120,7 +120,7 @@ export default [
         ["Ballade", "voor de ceremonie, of voor een openingsdans zonder ingewikkelde pasjes."],
         ["Luisterlied / kleinkunst", "voor tijdens het diner, als iedereen het verhaal van begin tot eind moet kunnen volgen."],
         ["Feestmuziek / meezinger", "voor het avondfeest, ook voor gasten die het paar nog niet zo goed kennen."],
-        ["Dance / disco", "als de dj er meteen mee door moet kunnen draaien."]
+        ["Dance / disco", "als de dj daarna meteen door moet kunnen draaien."]
       ]
     },
     koga: {
@@ -187,7 +187,7 @@ export default [
       ]
     },
     stil: {
-      h2: "Waar zingt zij in de auto mee?",
+      h2: "Wat zingt zij mee in de auto?",
       tochki: [
         ["Met akoestische gitaar", "voor een warm lied dat niet plechtig wordt."],
         ["Levenslied", "voor een moeder die van accordeon houdt en een traan niet wegstopt."],

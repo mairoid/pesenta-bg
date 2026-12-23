@@ -200,14 +200,14 @@ export default [
       h2: "Cu câteva zile înainte de 8 martie sau de prima duminică din mai",
       p: [
         "Trimiteți povestea cam cu patru zile înainte. Ascultați refrenul, plătiți, iar cântecul vine în cel mult 24 de ore. Vă rămâne timp și pentru corectura gratuită, dacă pe mama o cheamă Doina, dar toată strada îi zice Doinița.",
-        "Dacă lucrați în străinătate, nu trimiteți linkul fără să spuneți nimic. Sunați-o pe video, rugați-o să se așeze și porniți cântecul cât vă vedeți amândoi pe ecran. Dacă sunteți acasă, așteptați până strânge altcineva masa în locul ei."
+        "Dacă lucrați în străinătate, nu trimiteți linkul fără să spuneți nimic. Sunați-o pe video, rugați-o să se așeze și porniți cântecul cât timp vă vede pe ecran. Dacă sunteți acasă, așteptați până strânge altcineva masa în locul ei."
       ]
     },
     vaprosi: [
       ["Ce primește mama și cât costă cadoul?", "Primiți pe e-mail melodia întreagă în MP3, versurile și o pagină numai a ei, cu copertă, toate la prețul final de 19,90 €. Sunt gata în 24 de ore de la plată, altfel vă returnăm banii. Înainte să plătiți, ascultați gratuit până la 30 de secunde din refren, iar o corectură este inclusă."],
       ["Suntem trei frați și fiecare își amintește altceva. Cum facem?", "Scrieți fiecare câte un rând și treceți numele lângă el. Așa poate spune cântecul cine a spart geamul și cine a fost bănuit pe nedrept."],
       ["Se poate și pentru bunica sau pentru soacră?", "Da. Pentru bunica scrieți cum îi ziceți acasă: buni, mamaie, bunicuța. Despre soacră povestiți-ne ceva frumos ce a făcut pentru dumneavoastră, iar în formular alegeți „Altă ocazie”."],
-      ["Mama nu se descurcă pe internet. Cum îl ascultă?", "Salvați-i fișierul MP3 pe telefon sau pe un stick USB, dacă are radio cu mufă. Versurile le puteți tipări cu litere mari."],
+      ["Mama nu se descurcă pe internet. Cum îl ascultă?", "Salvați-i fișierul MP3 pe telefon sau pe un stick USB, dacă are un radio cu intrare USB. Versurile le puteți tipări cu litere mari."],
       ["Mama nu mai este printre noi. Pot comanda un cântec în amintirea ei?", "Da. Alegeți „Altă ocazie” și spuneți-ne ce amintire vreți să păstrați și cât de liniștit să fie cântecul. Nu adăugăm nimic ce nu ne-ați povestit."]
     ],
     krajH2: "Ce i-ați spune mamei dacă ar sta cinci minute jos?",

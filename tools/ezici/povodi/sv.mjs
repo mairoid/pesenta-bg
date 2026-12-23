@@ -79,7 +79,7 @@ export default [
     opis: "Ge brudparet en egen bröllopslåt om hur de träffades. Med namn, på svenska, för 19,90 €. Klar inom 24 timmar efter betalning.",
     ime: "Bröllopslåt",
     h1: 'En bröllopslåt som bara kan handla om <span class="grad-text">det här brudparet</span>',
-    lead: 'Du vet hur det gick till när de blev ihop. Skriv ner det, så får hela middagen höra historien med musik till. <strong class="garancia">Klar inom 24 timmar efter betalning, annars får du pengarna tillbaka.</strong>',
+    lead: 'Du vet hur det gick till när de blev ihop. Skriv ner det, så får alla gäster höra historien med musik till. <strong class="garancia">Klar inom 24 timmar efter betalning, annars får du pengarna tillbaka.</strong>',
     povod: "Сватба",
     razkazPh: "Till exempel: Jonas skulle köpa Elins gamla soffa på annons. Den gick inte att få ner för trappan, så han stannade på kaffe. Nu gifter de sig, och soffan står kvar …",
     zaPh: "Elin och Jonas",

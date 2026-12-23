@@ -174,7 +174,7 @@ export default [
       h2: "Refrén pre záhradníčku",
       belezhka: "Mama Jarka je vymyslená, jej paradajky takisto. Text ukazuje, ako sa z jednej zvyčajnej vety stane refrén.",
       red: [
-        "V marci okná nevetráme,",
+        "V marci doma nevetráme,",
         "priesady tam spia pri mame.",
         "„Zavolaj, keď prídeš domov!“",
         "kričíš za mnou spoza stromov.",

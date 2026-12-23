@@ -77,7 +77,7 @@ export default [
     title: "Pesem za poroko kot poročno darilo | {MARKA}",
     opis: "Pesem za poroko z imenoma mladoporočencev in zgodbo, kako sta se našla. Poročno darilo za 19,90 €, pripravljeno v 24 urah po plačilu.",
     ime: "Pesem za poroko",
-    h1: 'Poročno darilo, ki se poje: <span class="grad-text">pesem o nevesti in ženinu</span>',
+    h1: 'Poročno darilo, ki zapoje: <span class="grad-text">pesem o nevesti in ženinu</span>',
     lead: 'Kje sta se spoznala, kdo je koga osvajal in kaj o tem pravi priča? Napišite nam po resnici, mi pa bomo naredili pesem za njun dan. <strong class="garancia">Dobite jo v 24 urah po plačilu, sicer vam denar vrnemo.</strong>',
     povod: "Сватба",
     razkazPh: "Na primer: Blaž je prišel k Neži popravit pralni stroj. Delal je že po prvem obisku, vendar je Blaž prišel pogledat še dvakrat. Septembra se poročita …",
@@ -85,7 +85,7 @@ export default [
     uvod: {
       h2: "Šranga, svatje in ena sama pesem",
       p: [
-        "V marsikaterem slovenskem kraju fantje še vedno postavijo šrango. Ženin mora plačati odkupnino, včasih pa tudi nacepiti drva, preden dobi nevesto nazaj. Kdor to zdrži, bo prenesel tudi pesem o tem, kako je trikrat popravljal pralni stroj, ki je delal že po prvem obisku.",
+        "V marsikaterem slovenskem kraju fantje še vedno postavijo šrango. Ženin mora plačati odkupnino, včasih pa tudi nacepiti drva, preden sme nevesto odpeljati. Kdor to zdrži, bo prenesel tudi pesem o tem, kako je trikrat popravljal pralni stroj, ki je delal že po prvem obisku.",
         "Podarijo jo lahko priči, starši, sodelavci ali prijatelji, ki so zgodbo spremljali od blizu. Prav pride zlasti dvema vrstama ljudi: tistim, ki vedo preveč za kratko voščilo, in tistim, ki jim pred mikrofonom zmanjka glasu.",
         "Pesem lahko naroči tudi eden od mladoporočencev za drugega. Takrat bo besedilo pelo o »naju«, zato nam povejte, kdo pripoveduje."
       ]

@@ -110,8 +110,8 @@ export default [
       h2: "Aino, Eetu ja pyörä, joka oli kunnossa",
       belezhka: "Aino, Eetu ja ehjä polkupyörä ovat keksittyjä, samoin laulun rivit. Teidän häälaulunne kertoo siitä, mitä oikeasti tapahtui.",
       red: [
-        "Maanantaina puhki kumi,",
-        "tiistaina jo satoi lumi.",
+        "Maanantaina ketju poikki,",
+        "tiistaina taas vaihde loikki.",
         "Torstaina ei vikaa lain,",
         "Aino naurahteli vain.",
         "Eetu kahvin pöytään toi,",
@@ -170,7 +170,7 @@ export default [
       tochki: [
         "Miten häntä kutsutte: äiti, äiskä, mutsi vai jotain ihan omaa.",
         "Lause, jonka hän sanoo aina, kun lähdette.",
-        "Ruoka, joka ei onnistu kenenkään muun reseptillä.",
+        "Ruoka, joka ei onnistu keneltäkään muulta.",
         "Asia, jonka hän teki teidän vuoksenne ja jonka tajusitte vasta aikuisena.",
         "Mitä hän tekee, kun kukaan ei tarvitse häntä: ristikot, kuoro, puutarha, dekkarit.",
         "Sisarusten ja lastenlasten nimet, jos laulu tulee kaikilta."

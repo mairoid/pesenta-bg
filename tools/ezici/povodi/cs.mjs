@@ -86,7 +86,7 @@ export default [
       h2: "Talíř je rozbitý, střepy zametené. Co teď?",
       p: [
         "Česká svatba má svůj program. Rozbije se talíř, novomanželé společně zametou střepy a pak se krmí polévkou z jednoho talíře. Hosté se baví, fotograf běhá kolem stolu. Písnička o jednom sporném hřibu do toho zapadne snadno, protože je o těch samých dvou lidech.",
-        "Objednat ji může svědkyně, bratr, rodiče i parta z vysoké. Hodí se hlavně pro ty, kdo by měli pronést přípitek a při té představě se jim třesou kolena. Místo proslovu stačí říct dvě věty a kývnout na DJ.",
+        "Objednat ji může svědkyně, bratr, rodiče i parta z vysoké. Hodí se hlavně pro ty, kdo mají pronést přípitek a komu se při té představě třesou kolena. Místo proslovu stačí říct dvě věty a kývnout na DJ.",
         "A když ji chce pro nevěstu tajně ženich? I to jde. Jen nám napište, že vypráví on, aby text neříkal „oni dva“, ale „my“."
       ]
     },
@@ -126,7 +126,7 @@ export default [
       h2: "Kam ji ve svatebním dni zařadit",
       p: [
         "Objednejte ji týden nebo dva před svatbou. Samotná písnička přijde do 24 hodin od zaplacení, ale DJ nebo kapela budou rádi, když soubor dostanou včas a vyzkoušejí ho na své aparatuře. Zbude i čas na jednu opravu zdarma.",
-        "Dobré místo je po obědě, než se rozlije první kolo kávy, nebo těsně před krájením dortu. Na začátku hostiny lidé hledají svá místa a kolem půlnoci už text nikdo nevnímá. S jedním svědkem se domluvte, ať dohlédne, že novomanželé zrovna nejsou venku na focení."
+        "Dobré místo je po obědě, než se rozlije první kolo kávy, nebo těsně před krájením dortu. Na začátku hostiny lidé hledají svá místa a kolem půlnoci už text nikdo nevnímá. S jedním svědkem se domluvte, ať ohlídá, aby novomanželé zrovna nebyli venku na focení."
       ]
     },
     vaprosi: [
@@ -185,7 +185,7 @@ export default [
     stil: {
       h2: "Co má máma naladěné v kuchyni",
       tochki: [
-        ["Retro hity", "Pokud si u žehlení zpívá písničky, na které chodila do tanečních."],
+        ["Retro hity", "Pokud si u žehlení zpívá písničky, na které tancovala v tanečních."],
         ["S kytarou", "Prosté poděkování, u kterého je rozumět každému slovu."],
         ["Pop", "Pro mámu, která nechce brečet, ale smát se."],
         ["Dětská písnička", "Když přejí malé děti a chtějí si ji celou zazpívat taky."]
@@ -199,7 +199,7 @@ export default [
       ]
     },
     vaprosi: [
-      ["Kolik stojí písnička pro maminku a kdy ji dostanu?", "19,90 € a víc už se nedoplácí. Do 24 hodin od zaplacení vám do e-mailu přijde celá písnička v MP3, text a odkaz na vlastní stránku s obalem, jinak vám peníze vrátíme. V ceně je i jedna oprava. Ukázku refrénu do 30 sekund dostanete zdarma, ještě než zaplatíte."],
+      ["Kolik stojí písnička pro maminku a kdy ji dostanu?", "19,90 € a nic dalšího se nedoplácí. Do 24 hodin od zaplacení vám do e-mailu přijde celá písnička v MP3, text a odkaz na vlastní stránku s obalem, jinak vám peníze vrátíme. V ceně je i jedna oprava. Ukázku refrénu do 30 sekund dostanete zdarma, ještě než zaplatíte."],
       ["Může být písnička pro babičku nebo tchyni?", "Může. Napište nám, jak jí říkáte a co spolu podnikáte. U tchyně doporučujeme vtip nejdřív vyzkoušet doma."],
       ["Jsme tři sourozenci a každý chceme něco jiného.", "Pošlete od každého jednu vzpomínku. Text pak zpívá za všechny, takže se v něm objeví „my“ a nikdo nezůstane stranou."],
       ["Máma bude mít šedesát. Dá se písnička použít i k tomu?", "Ano. Napište nám, že jde o narozeniny, a hlavně jestli chce to číslo slyšet nahlas."],

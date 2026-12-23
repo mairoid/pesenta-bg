@@ -199,7 +199,7 @@ export default [
       h2: "Kad daina suspėtų iki pirmojo gegužės sekmadienio",
       p: [
         "Rašykite mums ne vėliau kaip trečiadienį prieš Motinos dieną. Tada liks laiko perklausyti ištrauką, apmokėti ir, jei prireiks, pakeisti vieną žodį. Brolius ir seseris apklauskite anksčiau, nes kas nors visada atsako paskutinis.",
-        "Paleiskite dainą, kai mama pagaliau atsisės ir nebebėgs žiūrėti pyrago. Jei gyvenate toli, pirma paskambinkite, o nuorodą atsiųskite kalbėdamiesi. Taip išgirsite, ką ji pasakys po pirmojo posmo."
+        "Paleiskite dainą, kai mama pagaliau atsisės ir nebebėgs žiūrėti pyrago. Jei gyvenate toli, pirma paskambinkite, o nuorodą nusiųskite kalbėdamiesi. Taip išgirsite, ką ji pasakys po pirmojo posmo."
       ]
     },
     vaprosi: [

@@ -109,7 +109,7 @@ export default [
         "Elakadt a locsolóvers,",
         "Máté szeme körbejárt,",
         "Eszter nevetett, de tűrte,",
-        "és a végéig kivárt.",
+        "és a végszóig csak várt.",
         "Ma egy rövid szó is elég,",
         "ezt az egyet tudja jól,",
         "s amíg minden vendég koccint,",
@@ -133,7 +133,7 @@ export default [
       ]
     },
     vaprosi: [
-      ["Mennyibe kerül egy esküvői dal, és mikorra készül el?", "19,90 €, további költség nincs. A fizetéstől számított 24 órán belül e-mailben megkapja a teljes dalt MP3-ban, a szövegét és egy borítós oldalt, amelyet a párnak is elküldhet. Ha nem készülünk el, visszaadjuk a pénzét. Egy javítás ingyenes, a refrénből pedig még fizetés előtt, díjmentesen meghallgathat legfeljebb 30 másodpercet."],
+      ["Mennyibe kerül egy esküvői dal, és mikorra készül el?", "19,90 €, további költség nincs. A fizetéstől számított 24 órán belül e-mailben megkapja a teljes dalt MP3-ban, a szövegét és egy borítóképes oldalt, amelyet a párnak is elküldhet. Ha nem készülünk el, visszaadjuk a pénzét. Egy javítás ingyenes, a refrénből pedig még fizetés előtt, díjmentesen meghallgathat legfeljebb 30 másodpercet."],
       ["Mi magunk is kérhetünk dalt a nyitótáncunkhoz?", "Igen. Írják meg, hogy táncolni szeretnének rá, és hogy lassú vagy élénkebb tempót képzelnek el. Az MP3-mal otthon is tudnak gyakorolni."],
       ["Hogyan adjuk át, ha a pár pénzt kért nászajándékba?", "Tegye a dal linkjét a boríték mellé, egy kártyára írva vagy QR-kódként. A pénzt elköltik, a dalt az első évfordulójukon is meghallgathatják."],
       ["A menyasszony családja nem beszél magyarul. Működik így is?", "A neveket ők is felismerik. A refrént érdemes lefordítani, és kitenni az asztalukra. A dalszöveget ehhez a dallal együtt megkapja."],
@@ -205,7 +205,7 @@ export default [
       ]
     },
     vaprosi: [
-      ["Mit kap anyukám, és mennyibe kerül a dal?", "Egy teljes dalt az Ön emlékeiből, összesen 19,90 €-ért: MP3-at, dalszöveget és egy saját, borítós oldalt, amelyet telefonon is megnyithat. A fizetés után 24 órán belül e-mailben küldjük, különben visszajár a pénze. Egy javítás benne van az árban, a refrén legfeljebb 30 másodperces részletét pedig fizetés előtt, ingyen meghallgathatja."],
+      ["Mit kap anyukám, és mennyibe kerül a dal?", "Egy teljes dalt az Ön emlékeiből, összesen 19,90 €-ért: MP3-at, dalszöveget és egy saját, borítóképes oldalt, amelyet telefonon is megnyithat. A fizetés után 24 órán belül e-mailben küldjük, különben visszajár a pénze. Egy javítás benne van az árban, a refrén legfeljebb 30 másodperces részletét pedig fizetés előtt, ingyen meghallgathatja."],
       ["Nagymamának vagy anyósnak is kérhetem?", "Igen. Az űrlapon válassza a „Más alkalom” lehetőséget, és írja meg, hogyan szólítja: nagyi, mama, Kati néni? A megszólítás sokat számít."],
       ["Hárman vagyunk testvérek. Mindenki szerepelhet benne?", "Igen, három név még jól énekelhető. Mindenki írjon egy saját emléket, és tegye mellé a nevét, hogy ne keverjük össze, ki mászott fel a cseresznyefára."],
       ["Anyukám könnyen elsírja magát. Lehet vidám a dal?", "Persze. Kérjen gyorsabb zenét, és írjon a mondásairól. Egyetlen meghatóbb sor elég, azt is elhagyjuk, ha úgy kéri."],

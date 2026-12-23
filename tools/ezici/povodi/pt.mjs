@@ -125,7 +125,7 @@ export default [
     koga: {
       h2: "Fale primeiro com o DJ",
       p: [
-        "Com uma ou duas semanas de avanço, tudo fica mais tranquilo. A canção demora até 24 horas após o pagamento; o resto do tempo serve para a ouvir com calma, pedir a correção gratuita e entregar o MP3 a quem trata do som.",
+        "Com uma ou duas semanas de antecedência, tudo fica mais tranquilo. A canção demora até 24 horas após o pagamento; o resto do tempo serve para a ouvir com calma, pedir a correção gratuita e entregar o MP3 a quem trata do som.",
         "O corte do bolo é uma boa altura, porque os convidados se juntam e olham todos para o mesmo lado. A seguir ao discurso do padrinho também resulta. Durante as entradas é que não: há demasiada conversa e demasiados rissóis. Se a ideia for ouvi-la na igreja, pergunte antes ao pároco se é possível passar uma gravação."
       ]
     },

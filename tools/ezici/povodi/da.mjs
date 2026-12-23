@@ -134,7 +134,7 @@ export default [
       ["Hvad koster en bryllupssang, og hvad følger med?", "En bryllupssang koster 19,90 €. Senest 24 timer efter betaling får du en e-mail med hele sangen som mp3, sangteksten og et link til sangens egen side med cover. Én rettelse er med i prisen. Du kan høre op til 30 sekunder af omkvædet gratis, før du betaler."],
       ["Kan den erstatte min tale?", "Ja. Rejs dig, sig to sætninger om, hvem du er, og sæt sangen i gang. Så har du holdt tale på under et minut."],
       ["Kan brudeparret danse til den?", "Ja, skriv, at det er meningen, og om de helst vil danse roligt eller hurtigt. Selve brudevalsen har sin egen faste musik, så brug sangen til dansen bagefter."],
-      ["Hvor groft må vi drille gommen?", "Så groft, at brudens mormor også kan grine. Et cykelstyrt er fint. Ekskærester og polterabenden hører til et andet sted."],
+      ["Hvor groft må vi drille gommen?", "Så groft, at brudens mormor også kan grine. Et cykelstyrt er fint. Ekskærester og polterabenden hører hjemme et andet sted."],
       ["Vi kender kun den ene halvdel af parret godt. Hvad gør vi?", "Ring til den andens søster eller bedste ven, og bed om én historie. Ellers kommer sangen til at handle om gommen med bruden som gæst."]
     ],
     krajH2: "Hvilken historie bliver altid fortalt om de to?",
