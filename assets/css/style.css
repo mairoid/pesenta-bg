@@ -2944,12 +2944,13 @@ body.podarak {
   margin: 0 0 var(--sp-2);
 }
 
-/* Лентата е 3 пиксела на вид, но кутията ѝ е 17 с прозрачно поле отгоре и
-   отдолу — пръстът я хваща, без ивицата да надебелява. Същият похват като
+/* Лентата е 6 пиксела на вид, но кутията ѝ е 32 с прозрачно поле отгоре и
+   отдолу — пръстът я хваща (23.12.2026: беше 3 на 17 и никой не разбираше, че се тегли). Същият похват като
    в решетката с песните; там научихме, че 4 пиксела не се улучват. */
 .podarak-meta .progress {
-  height: 17px;
-  padding: 7px 0;
+  height: 32px;
+  margin: -8px 0;
+  padding: 13px 0;
   background: none;
   border-radius: 0;
   overflow: visible;
@@ -2959,32 +2960,27 @@ body.podarak {
 .podarak-meta .progress::before {
   content: "";
   position: absolute;
-  inset: 7px 0;
-  background: rgba(255, 255, 255, 0.12);
-  border-radius: 2px;
+  inset: 13px 0;
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 3px;
 }
 .podarak-meta .progress-fill {
-  inset: 7px 100% 7px 0;
-  border-radius: 2px;
+  inset: 13px 100% 13px 0;
+  border-radius: 3px;
   z-index: 1;
 }
 .podarak-meta .progress-fill::after {
   content: "";
   position: absolute;
-  right: -5px;
+  right: -7px;
   top: 50%;
-  width: 10px;
-  height: 10px;
+  width: 14px;
+  height: 14px;
   transform: translateY(-50%);
   border-radius: 50%;
   background: #fff;
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
-  opacity: 0;
-  transition: opacity var(--dur-fast) var(--ease);
 }
-.podarak-player:hover .progress-fill::after,
-.podarak-player.playing .progress-fill::after,
-.podarak-meta .progress.scrubbing .progress-fill::after { opacity: 1; }
 .podarak-meta .progress:focus-visible { outline: 2px solid var(--kekhlibar); outline-offset: 3px; }
 .podarak-meta .time {
   display: block;
@@ -3079,6 +3075,7 @@ body.podarak {
   .strofa p { font-size: 18px; }
   .strofa-pripev p { font-size: 19px; }
   .podarak-red { flex-wrap: wrap; }
+  .podarak-player { flex-basis: 100%; }  /* лентата заема целия ред, „Свали“ слиза отдолу */
   .podarak-svali { margin-left: 68px; }
 }
 

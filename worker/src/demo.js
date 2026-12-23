@@ -113,8 +113,10 @@ h1{margin:0 0 18px;font-family:Unbounded,sans-serif;font-size:26px;line-height:1
 .in{flex:1;min-width:0}
 .ime{margin:0;font-family:Unbounded,sans-serif;font-size:16px;line-height:1.3;font-weight:700}
 .pr{margin:4px 0 0;font-size:11px;line-height:1.3;letter-spacing:.16em;text-transform:uppercase;color:#ff7aa8}
-.vl{display:flex;align-items:flex-end;gap:3px;height:26px;margin-top:12px;overflow:hidden}
-.vl i{flex:none;width:3px;border-radius:2px;background:#3E3B5E;transition:background-color .15s}
+.vl{position:relative;display:flex;align-items:flex-end;gap:2px;height:50px;margin:0 0 -12px;padding:12px 0;cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+.vl::after{content:"";position:absolute;left:var(--p,0%);top:8px;bottom:8px;width:4px;margin-left:-2px;border-radius:2px;background:#fff}
+.vl:focus-visible{outline:2px solid #ff7aa8;outline-offset:2px;border-radius:8px}
+.vl i{flex:1 1 0;min-width:0;border-radius:2px;background:#3E3B5E;transition:background-color .15s}
 .vl i.on{background:var(--c)}
 .cn{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:2px 0 16px}
 .nv{font-family:Unbounded,sans-serif;font-size:26px;line-height:1;font-weight:700}
@@ -138,7 +140,7 @@ ${nastroyki ? NASTROYKI_CSS : ""}
 <div class="pl" id="pl"><button class="bt" id="b" aria-label="${D.pusni}">&#9654;</button><div class="in">
 <p class="ime">${esc(d.zaglavie)}</p>
 <p class="pr">${D.pripev}<span id="v">${dalzh ? " · " + dalzh : ""}</span></p>
-<div class="vl" id="w" aria-hidden="true">${lenti}</div></div></div>
+<div class="vl" id="w" role="slider" tabindex="0" aria-label="${D.pripev}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">${lenti}</div></div></div>
 <audio id="a" src="/demo/${m.token}.mp3" preload="metadata"></audio>
 <p class="t">${D.samoPripev} ${D.cyala}</p>
 <div class="cn"><span class="nv">${esc(nova)}</span>${stara ? '<s class="st">' + esc(stara) + "</s>" : ""}${kod ? '<span class="kd">−' + (Number(d.pct) || 10) + ' % · ' + esc(kod) + "</span>" : ""}</div>
@@ -153,15 +155,25 @@ const a=document.getElementById('a'),b=document.getElementById('b'),v=document.g
 const f=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
 const mix=t=>{const x=[255,77,141],y=[255,161,77];return 'rgb('+x.map((c,k)=>Math.round(c+(y[k]-c)*t)).join(',')+')'};
 L.forEach((e,i)=>e.style.setProperty('--c',mix(i/(L.length-1))));
-const pokaji=p=>{const n=Math.round(p*L.length);L.forEach((e,i)=>e.classList.toggle('on',i<n))};
-pokaji(.25);
+const w=document.getElementById('w');let tegli=0,chaka=-1;
+const pokaji=p=>{const n=Math.round(p*L.length);L.forEach((e,i)=>e.classList.toggle('on',i<n));w.style.setProperty('--p',p*100+'%');w.setAttribute('aria-valuenow',Math.round(p*100));
+if(a.duration){v.textContent=' · '+f(p*a.duration)+' / '+f(a.duration);w.setAttribute('aria-valuetext',f(p*a.duration)+' / '+f(a.duration))}};
+/* Превъртане (23.12.2026): дърпане или докосване по вълната, стрелките на клавиатурата.
+   Докосване, преди песента да е тръгнала, я пуска оттам. Мястото се пази, докато дойдат данните. */
+const kade=e=>{const r=w.getBoundingClientRect();return Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))};
+const otidi=p=>{if(a.duration)a.currentTime=Math.min(p*a.duration,a.duration-.05);else chaka=p};
+w.onpointerdown=e=>{if(e.button)return;tegli=1;try{w.setPointerCapture(e.pointerId)}catch(x){}pokaji(kade(e));e.preventDefault()};
+w.onpointermove=e=>{if(tegli)pokaji(kade(e))};
+w.onpointerup=e=>{if(!tegli)return;tegli=0;otidi(kade(e));if(a.paused&&!a.played.length)a.play()};
+w.onpointercancel=()=>{tegli=0;pokaji(a.duration?a.currentTime/a.duration:0)};
+w.onkeydown=e=>{const k={ArrowRight:3,ArrowUp:3,ArrowLeft:-3,ArrowDown:-3}[e.key];if(e.key==='Home')otidi(0);else if(k&&a.duration)otidi(Math.max(0,a.currentTime+k)/a.duration);else if(e.key===' '||e.key==='Enter')t();else return;e.preventDefault()};
 const t=()=>{a.paused?a.play():a.pause()};
-document.getElementById('pl').onclick=e=>{if(!b.contains(e.target))t()};b.onclick=t;
+document.getElementById('pl').onclick=e=>{if(!b.contains(e.target)&&!w.contains(e.target))t()};b.onclick=t;
 a.onplay=()=>{b.innerHTML='&#10074;&#10074;';b.setAttribute('aria-label','${D.spri}')};
 a.onpause=()=>{b.innerHTML='&#9654;';b.setAttribute('aria-label','${D.pusni}')};
 a.onended=()=>{a.onpause();pokaji(1)};
-a.ontimeupdate=()=>{if(a.duration){pokaji(a.currentTime/a.duration);v.textContent=' · '+f(a.currentTime)+' / '+f(a.duration)}};
-a.onloadedmetadata=()=>{if(!a.played.length)v.textContent=' · '+f(a.duration)};
+a.ontimeupdate=()=>{if(a.duration&&!tegli)pokaji(a.currentTime/a.duration)};
+a.onloadedmetadata=()=>{if(chaka>=0){const p=chaka;chaka=-1;otidi(p)}else if(!a.played.length)v.textContent=' · '+f(a.duration)};
 if(location.search.includes('zapis='))history.replaceState(null,'',location.pathname+location.search.replace(/&zapis=\w+/,'')+location.hash);
 const br={},S=e=>{if(br[e])return;br[e]=1;try{navigator.sendBeacon('/sabitie',new Blob([JSON.stringify({e,p:'/demo',d:'${ezik}'})],{type:'text/plain;charset=UTF-8'}))}catch(x){}};
 S('Sample Open');a.addEventListener('playing',()=>S('Sample Play'));document.querySelector('.cta').addEventListener('click',()=>S('Sample Pay Click'));

@@ -160,6 +160,10 @@
       .reveal-wave i { animation: none; }
     }
 
+    .reveal-lenta { display: flex; align-items: center; gap: var(--sp-3); width: 100%; max-width: 420px; color: var(--muted); font-size: var(--fs-sm); font-variant-numeric: tabular-nums; }
+    .reveal-lenta[hidden] { display: none; }
+    .reveal-lenta input { flex: 1; min-width: 0; height: 32px; margin: 0; accent-color: var(--pink); cursor: pointer; }
+
     .reveal-audio-note { color: var(--muted); font-size: var(--fs-sm); }
 
     /* QR кодът е нарочно чисто черно на бяло — контрастът е това, което
@@ -257,9 +261,14 @@
           <i style="height:95%;animation-delay:0.1s;"></i>
           <i style="height:45%;animation-delay:0.3s;"></i>
         </div>
+        <div class="reveal-lenta" id="reveal-lenta" hidden>
+          <span id="reveal-sega">0:00</span>
+          <input type="range" id="reveal-prevarti" min="0" max="1000" value="0" aria-label="Превърти песента">
+          <span id="reveal-obshto">0:00</span>
+        </div>
         <p class="reveal-audio-note" id="reveal-audio-note" hidden>Записът пристига съвсем скоро — провери отново след малко.</p>
       </div>
-      <audio id="reveal-audio" preload="none"></audio>
+      <audio id="reveal-audio" preload="metadata"></audio>
 
       <!-- Кодът е PRIYATELI20, защото съществува реално — създаден е в Stripe
            и стои в PROMOS на order.js. Името му („приятели") пасва точно на
@@ -505,6 +514,25 @@
     audioEl.addEventListener("ended", function () {
       wave.classList.remove("playing");
     });
+    /* Превъртане напред и назад (23.12.2026). Показва се, щом се знае дължината. */
+    var lenta = document.getElementById("reveal-lenta");
+    var prevarti = document.getElementById("reveal-prevarti");
+    var sega = document.getElementById("reveal-sega");
+    var tegli = false;
+    var vreme = function (s) { s = Math.floor(s); return Math.floor(s / 60) + ":" + ("0" + (s % 60)).slice(-2); };
+    audioEl.addEventListener("loadedmetadata", function () {
+      if (!isFinite(audioEl.duration)) return;
+      document.getElementById("reveal-obshto").textContent = vreme(audioEl.duration);
+      lenta.hidden = false;
+    });
+    audioEl.addEventListener("timeupdate", function () {
+      if (tegli || !audioEl.duration) return;
+      prevarti.value = Math.round(audioEl.currentTime / audioEl.duration * 1000);
+      sega.textContent = vreme(audioEl.currentTime);
+      prevarti.setAttribute("aria-valuetext", sega.textContent);
+    });
+    prevarti.addEventListener("input", function () { tegli = true; sega.textContent = vreme(prevarti.value / 1000 * audioEl.duration); });
+    prevarti.addEventListener("change", function () { tegli = false; audioEl.currentTime = prevarti.value / 1000 * audioEl.duration; });
     /* Записът може да липсва на сървъра дори когато линкът е коректен —
        грациозно деградираме до същата бележка, както при липсващ параметър. */
     audioEl.addEventListener("error", function () {

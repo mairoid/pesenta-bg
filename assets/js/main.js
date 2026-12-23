@@ -299,6 +299,11 @@
     var trackTitle = titleEl ? titleEl.textContent.trim() : srcUrl.split("/").pop();
 
     var vlacha = false;   /* тегли ли се в момента лентата — вж. превъртането долу */
+    var chaka = -1;       /* къде да скочи, щом дойдат данните на песента */
+    /* Дължината от HTML-а („3:30“): лентата показва времето и преди да е свален звукът. */
+    var chasti = (time.textContent.match(/^\s*(\d+):(\d\d)\s*$/) || []);
+    var otHtml = chasti.length ? Number(chasti[1]) * 60 + Number(chasti[2]) : 0;
+    function dalzhina() { return audio.duration || otHtml; }
 
     function pause() {
       audio.pause();
@@ -323,11 +328,12 @@
     players.push({ audio: audio, pause: pause });
 
     audio.addEventListener("loadedmetadata", function () {
+      if (chaka >= 0) { audio.currentTime = chaka * audio.duration; chaka = -1; return; }
       time.textContent = fmt(audio.duration);
     });
 
     audio.addEventListener("timeupdate", function () {
-      if (vlacha) return;   /* човекът тегли — не му отнемай лентата изпод пръста */
+      if (vlacha || chaka >= 0) return;   /* човекът тегли — не му отнемай лентата изпод пръста */
       if (audio.duration) {
         var pct = (audio.currentTime / audio.duration) * 100;
         fill.style.right = (100 - pct) + "%";
@@ -378,7 +384,7 @@
 
     function risuvai(del) {
       fill.style.right = (100 - del * 100) + "%";
-      if (audio.duration) time.textContent = fmt(del * audio.duration);
+      if (dalzhina()) time.textContent = fmt(del * dalzhina());
       kazhiStoinost(del);
     }
 
@@ -392,8 +398,10 @@
       }
     }
 
+    /* До 23.12.2026 лентата мълчеше, докато песента не тръгне. Сега докосването ѝ я пуска оттам. */
     bar.addEventListener("pointerdown", function (e) {
-      if (!audio.duration) return;
+      if (e.button) return;
+      ensureSrc();
       vlacha = true;
       bar.classList.add("scrubbing");
       try { bar.setPointerCapture(e.pointerId); } catch (x) {}
@@ -411,11 +419,15 @@
       vlacha = false;
       bar.classList.remove("scrubbing");
       try { bar.releasePointerCapture(e.pointerId); } catch (x) {}
-      audio.currentTime = delOtDaleche(e.clientX) * audio.duration;
+      var del = delOtDaleche(e.clientX);
+      if (audio.duration) audio.currentTime = del * audio.duration;
+      else chaka = del;
+      if (audio.paused && !audio.played.length) toggle();
     }
     bar.addEventListener("pointerup", pusni);
     bar.addEventListener("pointercancel", function (e) {
       vlacha = false;
+      risuvai(audio.duration ? audio.currentTime / audio.duration : 0);
       bar.classList.remove("scrubbing");
       try { bar.releasePointerCapture(e.pointerId); } catch (x) {}
     });
