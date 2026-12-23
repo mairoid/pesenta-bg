@@ -969,6 +969,7 @@
           /* 18.11.2026: името — за личното обръщение в напомнянето („Здравей, Петя,“). */
           ime: d.name || "",
           plan: state.plan,
+          izbor: (document.getElementById("h-pod") || { getAttribute: function () {} }).getAttribute("data-izbor") || "",
           snimki: snimki.length,
           landing: atr("psn_landing"),
           ref_parvi: atr("psn_ref"),

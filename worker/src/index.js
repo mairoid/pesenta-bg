@@ -29,6 +29,7 @@
    не намират default export. Съдържанието ѝ не е пипано. */
 import { ezikOtVid, imaPrevod, tekstove } from "./ezici.js";
 import { MARKA, podatelMarka } from "./marka.js";
+import { pratiPoluchihme, varnatiCron } from "./poluchihme.js";
 import qrcode from "./qrcode.cjs";
 import { ADMIN_HTML } from "./admin.js";
 import { renderKartichka, renderPesenChaka } from "./kartichka.js";
@@ -195,6 +196,7 @@ export default {
   async scheduled(event, env, ctx) {
     ctx.waitUntil(napomniNeplateni(env).catch(() => {}));
     ctx.waitUntil(sledDemoCron(env, SLED_DEMO_POM).catch(() => {}));
+    ctx.waitUntil(varnatiCron(env).catch((e) => console.log("poluchihme: varnatiCron", String(e && e.message || e))));
     ctx.waitUntil(vaucherCron(env).catch(() => {}));
     ctx.waitUntil(otkazCron(env, { brevo, pratiVatreshno }).catch(() => {}));
   }
@@ -955,6 +957,8 @@ async function handleBrief(request, env, ctx) {
     }
     return json({ ok: true });
   }
+
+  if (!platena) vavFon(ctx, pratiPoluchihme(env, telo, SLED_DEMO_POM));
 
   if (nov || dovarshena || platena) {
     const zaglavie = dovarshena ? "Тръгна към касата — " : (zapochnata ? "Започната поръчка, не е натиснал бутона — " : "Разказ за песен — ");

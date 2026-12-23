@@ -118,6 +118,7 @@ for (const z of process.argv.slice(2).length ? process.argv.slice(2) : ["de", "e
     if (drug) await klik("#btn-otkas"); await spi(1200);   /* в en/order.html разказът не се иска */
     const o = brifove().filter((x) => /иска откъс/.test(x.vid)).at(-1);
     ok(o && o.vid === `пълна форма (${Z}) · иска откъс`, "вид: " + o?.vid);
+    ok(o && /·/.test(o.izbor || "") && (o.izbor && (/^(RU|UK|BG)$/.test(Z) || !/[а-я]/i.test(o.izbor))), "избраното за писмото, на езика: " + o?.izbor);
     if (drug && !process.env.PRAZEN) ok(o && /grillt/.test(JSON.stringify(o)), "разказът е в брифа");
     ok(await js(`!document.querySelector("#otkas-gotovo").hidden && document.querySelector("#otkas-email").textContent==="proba@example.com"`), "екранът „получихме“ с имейла"); await snimka(z + "-gotovo.png");
     ok(!greshki.length, "без грешки в конзолата", greshki.join("\n"));

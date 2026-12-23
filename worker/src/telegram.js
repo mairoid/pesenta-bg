@@ -381,6 +381,13 @@ export async function demoBelezhka(db, orderNo, tekst, nowIso) {
   return { ok: true, tekst: chist, predi: red.status, status: nov, iskano };
 }
 
+/* Писмото „Получихме историята“ се е върнало (poluchihme.js). */
+export const izvestiGreshenAdres = (env, orderNo, email) => tg(env, "sendMessage", {
+  chat_id: String(env.TELEGRAM_CHAT_ID), link_preview_options: { is_disabled: true },
+  text: "✉️ ГРЕШЕН ИМЕЙЛ · " + orderNo + "\nПисмото до " + email + " се върна. Сигурно има правописна грешка в адреса. " +
+    "Откъс няма да се прави сам. Ако знаеш верния адрес или телефона, пиши му."
+});
+
 /* Клиентът е сменил настройките след откъса (nastroyki.js). Ново демо не тръгва само:
    бутонът dnast го поисква. Разказът се реже — целият е в брифа. */
 export async function izvestiNastroyki(env, orderNo, razliki) {

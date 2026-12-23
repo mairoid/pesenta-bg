@@ -483,6 +483,7 @@
     if (povod) red.push(pokaz(povod));
     if (nastr) red.push(nastr.getAttribute("data-kratko") || pokaz(nastr));
     if (stilove.length) red.push(stilove.map(function (c) { return c.querySelector(".lb").textContent; }).join(" + "));
+    $("h-pod").setAttribute("data-izbor", red.join(" · "));   /* order.js го праща с брифа: избраното, както го вижда човекът */
     slozhi($("h-pod"), red.length ? red.join(" · ") : T("Сглобява се, докато отговаряш", "It comes together as you answer"));
     slozhi($("zagl-ime"), zaMen ? T("Как се казваш?", "What's your name?") : T("Как се казва?", "What's their name?"));
     slozhi($("zagl-razkaz"), ime ? sas("Разкажи ни за ", "Tell us about ", ime) : (CHUZHD && zaMen ? T("", "Tell us about yourself") : T("Разкажи ни за човека", "Tell us about them")));
