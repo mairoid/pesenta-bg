@@ -106,7 +106,8 @@
   };
 
   /* Промо кодове: код → процент отстъпка. Същият списък стои и в payments.js (promos) —
-     plati.html смята цената по него. Сменят се на двете места и в Stripe. */
+     plati.html смята цената по него. Сменят се на двете места и в Stripe. Има ли кодът край в
+     Stripe, същият час влиза и в promosDo (payments.js). */
   var PROMOS = {
     "PESEN10": 10,
     "SONG10": 10,
@@ -119,6 +120,12 @@
   function promoVazhi() {
     return !!state.promoPct && (state.plan === "pesen" || PROMOS_VIDEO.indexOf(state.promoCode) !== -1);
   }
+  /* Код с краен срок (23.12.2026). Срокът е само в payments.js (promosDo). Връща деня, на който е
+     изтекъл („23.12“), или "", докато важи. */
+  function promoIzteche(code) {
+    var c = window.PESENTA_PAYMENTS;
+    return (c && c.promoIzteche && c.promoIzteche(code)) || "";
+  }
 
   /* ============ Състояние ============ */
 
@@ -126,7 +133,8 @@
     step: 1,
     plan: "pesen",
     promoCode: null,
-    promoPct: 0
+    promoPct: 0,
+    promoIztekal: null   /* въведен, но вече изтекъл код — цената е редовната и пише защо */
   };
   /* Броят на стъпките идва от страницата (13.11.2026): poruchka.html има три,
      poruchay.html — пет, по един въпрос на екран. Кодът е общ за двете. */
@@ -345,8 +353,35 @@
     if (e.key === "Enter") { e.preventDefault(); applyPromo(); }
   });
 
+  function iztekalTekst() {
+    return t2("Кодът " + state.promoIztekal + " изтече на " + promoIzteche(state.promoIztekal), "Promo code " + state.promoIztekal + " has expired");
+  }
+  function promoSpri(code) {
+    state.promoCode = null;
+    state.promoPct = 0;
+    state.promoIztekal = code;
+    promoMsg.textContent = "✖ " + iztekalTekst();
+    promoMsg.className = "promo-msg err";
+  }
+  /* Формата може да е отворена преди края на кода и довършена след него. Затова проверяваме пак при
+     всяко „Напред“ и щом човекът се върне в раздела. true = сумата току-що се е сменила: това
+     натискане не продължава към касата, докато човекът не види новата цена. */
+  function promoProveri() {
+    if (!state.promoCode || !promoIzteche(state.promoCode)) return false;
+    var predi = calcTotal().total;
+    promoSpri(state.promoCode);
+    renderSummary();
+    if (state.step === TOTAL_STEPS) renderReview();
+    return calcTotal().total !== predi;
+  }
+  function promoGreshka() {
+    showError(t2(iztekalTekst() + " и цената вече е редовната. Натисни пак, за да продължиш.", "Promo code " + state.promoIztekal + " has expired, so the regular price applies. Tap again to continue."));
+    errBox.scrollIntoView({ block: "center" });   /* бутонът е най-долу, а съобщението може да е над екрана */
+  }
+
   function applyPromo() {
     var code = val("promo").toUpperCase();
+    state.promoIztekal = null;
     if (!code) {
       state.promoCode = null;
       state.promoPct = 0;
@@ -355,7 +390,9 @@
       renderSummary();
       return;
     }
-    if (PROMOS[code]) {
+    if (PROMOS[code] && promoIzteche(code)) {
+      promoSpri(code);
+    } else if (PROMOS[code]) {
       state.promoCode = code;
       state.promoPct = PROMOS[code];
       promoMsg.textContent = t2("✔ Кодът е приложен: −" + state.promoPct + "% отстъпка", "✔ Code applied: −" + state.promoPct + "%");
@@ -391,6 +428,10 @@
     }
     if (state.promoPct && !promoVazhi()) {
       html += '<div class="row" style="font-size:0.85rem;"><span>' + t2("Код " + state.promoCode + " важи само за песента без видео", "Code " + state.promoCode + " applies to the song without video only") + "</span><span></span></div>";
+    }
+    /* .iztekal: оттук forma.js взима реда и за лентата с цената под бутона */
+    if (state.promoIztekal) {
+      html += '<div class="row iztekal" style="font-size:0.85rem;"><span>' + iztekalTekst() + "</span><span></span></div>";
     }
     html += '<div class="row total"><span>' + t2("Общо", "Total") + "</span><span>" + eur(t.total) + "</span></div>";
     html += '<div class="row" style="font-size:0.85rem;"><span>' + t2("Плаща се при поръчката — фактура веднага", "Paid when you order — receipt by email right away") + "</span><span></span></div>";
@@ -487,11 +528,14 @@
        името, но то остава aria-invalid="true" и четецът продължава да го
        обявява за грешно. clearError() иначе се вика само при смяна на стъпка. */
     clearError();
+    var novaCena = promoProveri();
     var err = validateStep(state.step) || (state.step === TOTAL_STEPS ? razkazGreshka(false) : null);
     if (err) { funiya("Order Step", "спира: " + err.field); showError(err.msg, err.field); return; }
     if (state.step < TOTAL_STEPS) {
       funiya("Order Step", "стъпка " + (state.step + 1));
       goTo(state.step + 1);
+    } else if (novaCena) {
+      promoGreshka();
     } else {
       submitOrder();
     }
@@ -1081,8 +1125,10 @@
   }
   if (btnOtkas && otkasGotovo) btnOtkas.addEventListener("click", function () {
     clearError();
+    var novaCena = promoProveri();
     var err = validateStep(TOTAL_STEPS, true) || razkazGreshka(true);
     if (err) { funiya("Order Step", "откъс спира: " + err.field); showError(err.msg, err.field); return; }
+    if (novaCena) { promoGreshka(); return; }
     otkasIzprati();
   });
 
@@ -1135,6 +1181,7 @@
   });
   document.addEventListener("visibilitychange", function () {
     if (document.visibilityState === "hidden") ranoZapishi();
+    else promoProveri();
   });
 
   function podgotviPismo(d, orderNo, t, brief) {
@@ -1611,6 +1658,7 @@
     var bo2 = document.getElementById("btn-otkas");
     if (bo2) bo2.disabled = false;
     pokazhiSledKasa();
+    promoProveri();
     form.dispatchEvent(new Event("input", { bubbles: true }));   /* forma.js пише своя надпис */
   });
 

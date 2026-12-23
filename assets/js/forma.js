@@ -437,6 +437,12 @@
     var popust = ob && ob.querySelector(".row.discount");
     var parvi = ob && ob.querySelector(".row span:last-child");
     var obshto = ob && ob.querySelector(".row.total span:last-child");
+    /* Изтекъл код (23.12.2026): редовната цена и защо, вместо кодът мълчаливо да не е хванал. */
+    var iztekal = ob && ob.querySelector(".row.iztekal span");
+    if (iztekal && obshto) {
+      var zashto = iztekal.textContent.replace(/[<>&"]/g, "");
+      return "<b>" + suma(obshto) + "</b> · " + zashto.charAt(0).toLowerCase() + zashto.slice(1);
+    }
     var kod = (($("promo") || {}).value || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
     if (popust && parvi && obshto && kod) {
       var predi = suma(parvi), sled = suma(obshto);
