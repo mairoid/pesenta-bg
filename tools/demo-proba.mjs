@@ -6,7 +6,7 @@ import fs from "node:fs";
 import { DatabaseSync } from "node:sqlite";
 import worker, { demoZadarzha, napomniNeplateni } from "../worker/src/index.js";
 import { pratiDemo, spriDemo, demoPlatena, statusTekst } from "../worker/src/telegram.js";
-import { demoMatch, handleDemo } from "../worker/src/demo.js";
+import { demoMatch, handleDemo, parviKuplet } from "../worker/src/demo.js";
 import { demoReshenie, vtoriOtkas, demoCena, demoPismo, demoNadpis, DEMO_NA_DEN } from "./demo.mjs";
 
 let gr = 0, ok = 0;
@@ -399,6 +399,26 @@ glava("бележки към неплатени, „Пробвай пак“, /s
   proveri(demoReshenie(r(30), SEGA, { ...I, platilDrug: true }).reshenie === "propusni", "поискано, но вече платил → не");
   proveri(demoReshenie(r(30, { email: "" }), SEGA, I).reshenie === "propusni", "поискано, но без имейл → не");
   proveri(demoReshenie(r(30, {}, { ezik: "English" }), SEGA, I).reshenie === "demo", "поискано, на друг език → да");
+}
+
+glava("страницата с откъса, вариант Б (OTKAS_VARIANT)");
+{
+  const K = "[Intro]\nЕй!\n\n[Verse 1]\nПърви ред\nвтори ред (тихо)\nтрети <b>ред</b>\nчетвърти\nпети\n\n[Chorus]\nпее се\nпак се пее\nи пак\n\n[Verse 2]\nдруго\nи друго\nи трето\n\n[Chorus]\nпее се\nпак се пее\nи пак";
+  proveri(parviKuplet(K).join("|") === "Първи ред|втори ред|трети <b>ред</b>|четвърти", "куплетът: 4 реда, без етикети и бележки", parviKuplet(K));
+  const bez = "пее се\nпак се пее\nи пак\n\nпърво\nвторо\nтрето\n\nпее се\nпак се пее\nи пак";
+  proveri(parviKuplet(bez).join("|") === "първо|второ|трето", "без етикети: повтореният припев не минава за куплет", parviKuplet(bez));
+  proveri(parviKuplet("един ред").length === 0 && parviKuplet(null).length === 0, "няма сигурен куплет → празно");
+  const T = "abababababababab", papka = (o) => r2.set("demo/" + T + ".json", JSON.stringify({ zaglavie: "Проба", porachka: "PSN-X", staraCena: "19,90 €", novaCena: "17,91 €", pct: 10, plashtane: "https://pesenta-nap.pesenta-nap.workers.dev/kasa/pesen?prefilled_promo_code=PESEN10", ...o }));
+  const str = async (v, suno) => (await handleDemo(new Request("https://w/demo/" + T), { ...env, OTKAS_VARIANT: v, DB: { prepare: () => ({ bind: () => ({ first: async () => ({ tekst: K, suno_v1: suno }) }) }) } }, demoMatch("/demo/" + T))).text();
+  papka({});
+  const h = await str("b", "s1");
+  proveri(h.includes("Вземи цялата песен") && h.includes("Същата песен") && h.includes("А ето как започва") && h.includes("трети &lt;b&gt;ред") && !h.includes("Хайде да я запеем"), "Б: бутон, куплет, екраниран текст");
+  proveri(!(await str("b", null)).includes("Същата песен") && !(await str("b", null)).includes("А ето как започва"), "Б: сменени настройки → без „същата песен“ и без стария куплет");
+  proveri((await str("", "s1")).includes("Хайде да я запеем"), "празен вариант → старата страница");
+  papka({ plashtane: "https://pesenta-nap.pesenta-nap.workers.dev/kasa/pesenVideo" });
+  proveri((await str("b", "s1")).includes("Вземи песента и видеото"), "Б: поръчка с видео → бутонът го казва");
+  papka({ ezik: "de" });
+  proveri(!(await str("b", "s1")).includes("Вземи"), "друг език → без промяна");
 }
 
 console.log(gr ? "FAIL: " + gr + " паднаха, " + ok + " минаха" : "OK: " + ok + " проверки");

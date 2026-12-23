@@ -118,11 +118,12 @@ export async function handleDemo(request, env, m) {
     sashtata = !!(r && r.suno_v1);
     if (variant === "b" && sashtata) kuplet = parviKuplet(r.tekst);
   }
+  const sVideo = /\/kasa\/pesenVideo|fZuaEYbT26Uj/.test(d.plashtane || "");   /* поръчката е с видео */
   const redCena = '<div class="cn"><span class="nv">' + esc(nova) + "</span>" + (stara ? '<s class="st">' + esc(stara) + "</s>" : "") +
     (kod ? '<span class="kd2">−' + (Number(d.pct) || 10) + " % с код " + esc(kod) + "</span>" : "") + "</div>";
-  const butonPlati = '<a class="cta" href="' + esc(plashtane) + '">Вземи цялата песен · <span class="nb">' + esc(nova) + "</span></a>" +
+  const butonPlati = '<a class="cta" href="' + esc(plashtane) + '">' + (sVideo ? "Вземи песента и видеото" : "Вземи цялата песен") + ' · <span class="nb">' + esc(nova) + "</span></a>" +
     '<p class="ms sr">Плащаш с карта на защитената страница на Stripe.' + (kod ? " Кодът е вече приложен." : "") + "</p>";
-  const poluchavash = '<ul class="po"><li>' + (sashtata ? "Същата песен, цялата, с всички куплети" : "Цялата песен, с куплетите от твоята история") + '</li><li>MP3 и текстът на имейла ти до 24 часа, или ти връщаме парите</li>' +
+  const poluchavash = '<ul class="po"><li>' + (sashtata ? "Същата песен, цялата, с всички куплети" : "Цялата песен, с куплетите от твоята история") + '</li>' + (sVideo ? "<li>Видео към песента, с твоите снимки или с подходящи за нея</li>" : "") + '<li>MP3 и текстът на имейла ти до 24 часа, или ти връщаме парите</li>' +
     "<li>Лична страница, която да препратиш</li><li>Една безплатна корекция, ако нещо не е точно</li></ul>";
   const sredata = !variant ? "" : (variant === "b" && kuplet.length
     ? '<section class="ku"><p class="pr">А ето как започва</p><p class="kt">' + kuplet.map(esc).join("<br>") + '</p><p class="kn">Останалото ще го чуеш в цялата песен.</p></section>'
