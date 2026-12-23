@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="bg">
+<!-- Песен или видео поздрав — сравнителна страница за въпроса „песен по поръчка или видео поздрав:
+     кое е по-добър подарък“ (2026-12-23). Цените на другите подаръци са с източник и дата в бележката към черновата. -->
+<head>
+  <meta charset="UTF-8">
+  <script>document.documentElement.classList.add("js");setTimeout(function(){if(!window.__reveal)document.documentElement.classList.remove("js")},4000)</script>
+  <!-- resizes-content: при отворена клавиатура layout-ът се свива, вместо да се
+       скролва — фиксираните елементи сядат НАД клавиатурата, не под нея.
+       Безопасно е: в style.css няма нито една vh-базирана височина. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#0b0a1a">
+  <meta name="application-name" content="Песента">
+  <meta name="apple-mobile-web-app-title" content="Песента">
+  <title>Песен или видео поздрав? Цени, срокове и кое за кого е</title>
+  <meta name="description" content="Песен по поръчка, видео поздрав от известен човек, ваучер или вещ с име: цена, срок и за кого е всяко. И кога песента не е добрият избор.">
+  <link rel="canonical" href="https://pesenta.bg/pesen-ili-video-pozdrav.html">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <!-- PNG резерви: Safari на iOS не ползва SVG фавикон, а apple-touch-icon
+       не бива да е прозрачен — иначе iOS го слага върху черно. -->
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="bg_BG">
+  <meta property="og:site_name" content="Песента">
+  <meta property="og:title" content="Песен или видео поздрав? Цени, срокове и кое за кого е">
+  <meta property="og:description" content="Песен по поръчка, видео поздрав от известен човек, ваучер или вещ с име: цена, срок и за кого е всяко. И кога песента не е добрият избор.">
+  <meta property="og:url" content="https://pesenta.bg/pesen-ili-video-pozdrav.html">
+  <meta property="og:image" content="https://pesenta.bg/assets/img/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/jpeg">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Песен или видео поздрав? Цени, срокове и кое за кого е">
+  <meta name="twitter:description" content="Песен по поръчка, видео поздрав от известен човек, ваучер или вещ с име: цена, срок и за кого е всяко. И кога песента не е добрият избор.">
+  <meta name="twitter:image" content="https://pesenta.bg/assets/img/og-image.jpg">
+
+  <!-- Шрифтове -->
+  <!-- Критичните (кирилски) шрифтове тръгват веднага, вместо да чакат CSS-а -->
+  <link rel="preload" href="assets/fonts/unbounded-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- Латинските подмножества (пунктуацията, цифрите) са БЕЗ preload (05.11.2026):
+       четирите preload-а се бореха за трафика със style.css и първият текст излизаше
+       0,56 s по-късно (HTTP/2, бавно 4G, CPU ×4, медиана от 9 мерения). С „нисък
+       приоритет“ (fetchpriority=low) печалбата по HTTP/2 е нула. Цената: пунктуацията
+       в заглавията за миг е с резервния шрифт (метрично изравнен — нищо не подскача). -->
+  <link rel="stylesheet" href="assets/css/fonts.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <style>
+    /* Сравнителната таблица: на телефон всеки ред става карта, както .legal table.karti в style.css. */
+    .sravnenie { width: 100%; border-collapse: collapse; margin: var(--sp-6) 0 0; font-size: var(--fs-md); line-height: 1.5; }
+    .sravnenie caption { text-align: left; color: var(--muted); font-size: var(--fs-sm); padding-bottom: var(--sp-3); }
+    .sravnenie th, .sravnenie td { text-align: left; vertical-align: top; padding: var(--sp-4) var(--sp-3); border-top: 1px solid var(--border); }
+    .sravnenie thead th { color: var(--muted); font-size: var(--fs-sm); font-weight: 600; border-top: 0; padding-top: 0; }
+    .sravnenie tbody th { color: var(--text); font-weight: 700; padding-left: 0; }
+    .sravnenie tbody th span { display: block; color: var(--muted); font-weight: 400; font-size: var(--fs-sm); }
+    .sravnenie td { color: var(--muted); }
+    .sravnenie td:nth-of-type(1) { color: var(--text); font-weight: 600; }
+    .izbor { list-style: none; margin: 0; padding: 0; }
+    .izbor li { padding: var(--sp-3) 0; border-top: 1px solid var(--border); }
+    .izbor li:last-child { border-bottom: 1px solid var(--border); }
+    .izbor a { color: var(--orange); }
+    @media (min-width: 900px) { .sravnenie { width: calc(100% + 120px); margin-inline: -60px; } .sravnenie tbody th { padding-left: var(--sp-3); } .sravnenie caption { padding-left: var(--sp-3); } }
+    @media (max-width: 700px) {
+      .sravnenie, .sravnenie tbody, .sravnenie tr, .sravnenie th, .sravnenie td, .sravnenie caption { display: block; }
+      .sravnenie thead { display: none; } /* името на колоната идва от data-label; иначе четецът го казва два пъти */
+      .sravnenie tr { border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); padding: var(--sp-4); margin-bottom: var(--sp-3); }
+      .sravnenie th, .sravnenie td { border: 0; padding: 0; }
+      .sravnenie tbody th { font-size: var(--fs-lg); margin-bottom: var(--sp-3); }
+      .sravnenie td { display: grid; grid-template-columns: 7.2rem 1fr; gap: var(--sp-3); padding: var(--sp-1) 0; }
+      .sravnenie td::before { content: attr(data-label); color: var(--muted); font-weight: 400; font-size: var(--fs-sm); padding-top: 0.1em; }
+    }
+  </style>
+
+  <!-- Structured data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Песен по поръчка или видео поздрав: кой подарък да избереш",
+    "description": "Песен по поръчка, видео поздрав от известен човек, ваучер или вещ с име: цена, срок и за кого е всяко. И кога песента не е добрият избор.",
+    "inLanguage": "bg",
+    "mainEntityOfPage": "https://pesenta.bg/pesen-ili-video-pozdrav.html",
+    "image": "https://pesenta.bg/assets/img/og-image.jpg",
+    "datePublished": "2026-12-23",
+    "dateModified": "2026-12-23",
+    "author": {
+      "@type": "Organization",
+      "name": "Песента",
+      "url": "https://pesenta.bg/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Песента",
+      "url": "https://pesenta.bg/",
+      "email": "sales@pesenta.bg"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Кое е по-лично: песен по поръчка или видео поздрав?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Песента, когато знаеш истории за човека: в нея влизат името му, случките и шегите ви. Видео поздравът е по-силен, когато човекът е фен на точно този певец, актьор или ютубър, защото тогава подаръкът е самата среща с него."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Кое е по-евтино?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "При нас песен по поръчка струва 19,90 €. При трите български страници за видео поздрав, които отворихме на 23.12.2026, цените са 30 €, 35,28 € и 100 €. Видяхме и пакет за 360 €, при който известният човек идва лично."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Кое става по-бързо?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Песента при нас е готова до 24 часа, иначе връщаме парите. При видео поздравите видяхме срок до 3 работни дни и до 7 дни. Най-бърз е електронният ваучер: идва на имейла веднага след плащането."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Струва ли си песен, направена с изкуствен интелект?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Зависи какво ще разкажеш. Музиката и гласът при нас са с изкуствен интелект и го казваме открито. Лична я прави историята: ако в нея има две-три истински случки, човекът чува себе си. Ако разказът е с общи думи, песента ще е хубава, но не негова."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Мога ли да съчетая песента с друг подарък?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Да. Песента идва по имейл, затова върви добре с нещо за разопаковане: малка вещ в кутията и песента, пусната от телефона, докато я отваря."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Не знам историята на човека. Какво да подаря?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Ваучер. Ако искаш пак да е песен, има ваучер за песен за 19,90 €: идва като PDF на имейла ти до минути, без срок, а човекът сам разказва историята си."
+        }
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Начало",
+        "item": "https://pesenta.bg/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Песен по поръчка или видео поздрав"
+      }
+    ]
+  }
+  </script>
+  <!-- Cloudflare Web Analytics. Без бисквитки и без localStorage — затова
+       сайтът пак няма нужда от банер за съгласие. Смени Plausible, който
+       зареждаше скрипт на всяка страница, но домейнът никога не беше
+       регистриран — тоест месеци наред всеки посетител плащаше заявка към
+       чужд сървър, а нищо не се записваше. -->
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon='{"token": "902a1340b733442da0ef0ebfe90903dc"}'></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Към съдържанието</a>
+
+<a class="novo-lenta" href="podarak-v-poslednia-moment.html?utm_source=lenta&amp;utm_campaign=24chasa"><span class="novo-znak">24 ЧАСА</span> Закъсня с подаръка? Подари песен <span class="strelka" aria-hidden="true">→</span></a>
+<header class="site-header">
+  <div class="container header-in">
+    <a class="logo" href="index.html" aria-label="Песента — начало">
+      <img src="assets/img/logo.svg" alt="Песента — песен по поръчка" width="190" height="44">
+    </a>
+    <a class="btn btn-primary nav-cta" href="./#order" aria-label="Поръчай песен">Поръчай</a>
+    <button class="nav-toggle" aria-label="Меню" aria-expanded="false">☰</button>
+    <nav class="main-nav" aria-label="Основна навигация" style="display:flex;position:static;padding:0;background:none;border:none;box-shadow:none;">
+      <a href="index.html#demo">Демо песни</a>
+      <a href="index.html#povodi">Поводи</a>
+      <a href="index.html#ceni">Цени</a>
+      <a href="novini/">Новини</a>
+      <a class="nav-vaucher" href="vaucher.html">Ваучер<span class="novo-znak">НОВО</span></a>
+      <a class="lang-switch" href="en/" hreflang="en" lang="en" aria-label="English version">EN</a>
+      <a class="btn btn-primary" href="./#order" aria-label="Поръчай песен"><span>Поръчай<span class="btn-dop"> песен</span></span></a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <article class="article" style="padding-bottom:0;">
+    <h1>Песен по поръчка или <span class="grad-text">видео поздрав</span>: кой подарък да избереш</h1>
+    <p class="nakratko"><strong>Накратко:</strong> избери песен по поръчка, ако знаеш истории за човека и искаш подаръкът да е за него: при нас е 19,90&nbsp;€ и е готова до 24&nbsp;часа. Избери видео поздрав, ако човекът е фен на някого известен: видяхме цени от 30 до 100&nbsp;€ и срок до седмица. Не знаеш какво обича? Ваучерът идва веднага. Държиш да има какво да разопакова? Вземи вещ с неговото име.</p>
+
+    <p>Ние правим песните, така че не сме безпристрастни. Затова по-долу са истински цени и срокове, а накрая е написано и кога песента не е добрият избор.</p>
+
+    <h2 id="sravnenie">Четирите подаръка един до друг</h2>
+    <table class="sravnenie" role="table">
+      <caption>Четири лични подаръка: цена, срок и за кого са</caption>
+      <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Подарък</th><th role="columnheader" scope="col">Цена</th><th role="columnheader" scope="col">Кога е готов</th><th role="columnheader" scope="col">Какво остава</th><th role="columnheader" scope="col">За кого е</th></tr></thead>
+      <tbody role="rowgroup">
+        <tr role="row"><th role="rowheader" scope="row">Песен по поръчка <span>при нас</span></th><td role="cell" data-label="Цена">19,90&nbsp;€</td><td role="cell" data-label="Кога е готов">до 24&nbsp;часа, по имейл</td><td role="cell" data-label="Какво остава">MP3, текстът и лична страница на песента</td><td role="cell" data-label="За кого е">за човек, чиито истории знаеш</td></tr>
+        <tr role="row"><th role="rowheader" scope="row">Видео поздрав <span>от известен човек</span></th><td role="cell" data-label="Цена">от 30 до 100&nbsp;€</td><td role="cell" data-label="Кога е готов">до 3&nbsp;работни дни или до 7&nbsp;дни, според човека</td><td role="cell" data-label="Какво остава">видео; свали го веднага, на едно място връзката важи 30&nbsp;дни</td><td role="cell" data-label="За кого е">за истински фен на този човек</td></tr>
+        <tr role="row"><th role="rowheader" scope="row">Ваучер <span>за преживяване</span></th><td role="cell" data-label="Цена">от около 10 до няколкостотин евро</td><td role="cell" data-label="Кога е готов">електронният идва веднага</td><td role="cell" data-label="Какво остава">преживяването; провери срока на ваучера, видяхме една година</td><td role="cell" data-label="За кого е">за човек, който обича сам да избира</td></tr>
+        <tr role="row"><th role="rowheader" scope="row">Вещ с име <span>гравюра, снимка, надпис</span></th><td role="cell" data-label="Цена">от около 4 до 40&nbsp;€; гравиран часовник или нож е повече</td><td role="cell" data-label="Кога е готов">6–7&nbsp;работни дни с доставката, по-бързо срещу доплащане</td><td role="cell" data-label="Какво остава">предмет, който стои пред очите</td><td role="cell" data-label="За кого е">за човек, който обича да разопакова</td></tr>
+      </tbody>
+    </table>
+    <p class="article-note">Цените и сроковете на другите подаръци са от български сайтове, отворени на 23.12.2026. Може да са се променили, затова ги провери, преди да поръчаш.</p>
+
+    <h2>Каква е разликата между песента и видео поздрава</h2>
+    <p><strong>Във видеото звездата е известният човек. В песента звездата е този, на когото я подаряваш.</strong></p>
+    <p>Видео поздравът е среща с любимец. Работи, когато човекът гледа всяко негово видео или знае песните му наизуст. Ако само е чувал името, остава мил поздрав от непознат.</p>
+    <p>Песента работи по друг начин. Разказваш ни как се запознахте, какво повтаря все и коя случка още ви разсмива, а това влиза в куплетите. Името му е в припева. Не му трябва да е фен на никого, трябва ти да го познаваш.</p>
+    <p>Общото е, че и двете идват по имейл и могат да се пуснат пред всички на масата.</p>
+
+    <h2>Избери според случая</h2>
+    <ul class="izbor">
+      <li><strong>„Има си всичко“, но има и какво да се разказва за него.</strong> Песен.</li>
+      <li><strong>Луд е по един певец, актьор или ютубър.</strong> Видео поздрав от него.</li>
+      <li><strong>Колега или шеф, когото не познаваш отблизо.</strong> Ваучер. Или събери от екипа по една случка и стават <a href="podarak-za-shef.html">песен от всички</a>.</li>
+      <li><strong>Обича да разопакова и пази вещи.</strong> Вещ с име, снимка или гравюра.</li>
+      <li><strong>Поводът е утре.</strong> Песен до 24&nbsp;часа или електронен ваучер.</li>
+      <li><strong>Поводът е след час.</strong> Електронен ваучер. Има и <a href="vaucher.html">ваучер за песен</a>: 19,90&nbsp;€, PDF до минути.</li>
+    </ul>
+
+    <h2>Кога песента не е добрият избор</h2>
+    <ul class="izbor">
+      <li><strong>Не знаеш нищо лично за човека.</strong> С общи думи излиза хубава песен, но не негова.</li>
+      <li><strong>Не обича да е център на вниманието.</strong> Пусни му я насаме или избери нещо по-тихо.</li>
+      <li><strong>Държиш да пее жив изпълнител.</strong> При нас музиката и гласът са <a href="pesen-s-izkustven-intelekt.html">с изкуствен интелект</a>. За жив глас потърси музикант или студио.</li>
+      <li><strong>Трябва да има кутия.</strong> Песента е файл и страница. Сложи в кутията малка вещ и пусни песента, докато я отваря.</li>
+    </ul>
+
+    <div class="article-cta">
+      <p><strong>Сещаш се за случка, която само вие двамата разбирате? Значи имаш песен.</strong></p>
+      <a class="btn btn-primary" href="./#order">Поръчай песен за 19,90&nbsp;€</a>
+    </div>
+  </article>
+
+  <!-- ДЕМО ПЕСНИ — три от публичните на началната; подаръчните не се ползват -->
+  <section class="section" id="demo">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2>Чуй как звучи</h2>
+        <p>Три от публичните ни песни, всяка по нечия история.</p>
+      </div>
+      <div class="tracks-list">
+        <div class="track-row player reveal" data-src="assets/audio/za-teb-brate-tutso.mp3" role="button" tabindex="0" aria-label="Пусни „За теб, брате Туцо“">
+          <button class="play-btn" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+          <img class="track-thumb" src="assets/img/cover-tutso.jpg" srcset="assets/img/cover-tutso-400.jpg 400w, assets/img/cover-tutso.jpg 600w" sizes="(max-width: 760px) 46vw, (max-width: 980px) 30vw, 260px" alt="" loading="lazy" width="600" height="600">
+          <div class="track-info">
+            <h3>За теб, брате Туцо</h3>
+            <span>За приятел · песен-послание</span>
+          </div>
+          <div class="progress" aria-hidden="true"><div class="progress-fill"></div></div>
+          <span class="time">5:06</span>
+        </div>
+        <div class="track-row player reveal" data-src="assets/audio/rocco-di-catania.mp3" role="button" tabindex="0" aria-label="Пусни „Rocco di Catania“">
+          <button class="play-btn" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+          <img class="track-thumb" src="assets/img/cover-rocco.jpg" srcset="assets/img/cover-rocco-400.jpg 400w, assets/img/cover-rocco.jpg 600w" sizes="(max-width: 760px) 46vw, (max-width: 980px) 30vw, 260px" alt="" loading="lazy" width="600" height="600">
+          <div class="track-info">
+            <h3>Rocco di Catania</h3>
+            <span>Италиански вайб · серенада с усмивка</span>
+          </div>
+          <div class="progress" aria-hidden="true"><div class="progress-fill"></div></div>
+          <span class="time">3:34</span>
+        </div>
+        <div class="track-row player reveal" data-src="assets/audio/za-teb-brate-vladi.mp3" role="button" tabindex="0" aria-label="Пусни „За теб, брате Влади“">
+          <button class="play-btn" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+          <img class="track-thumb" src="assets/img/cover-vladi.jpg" srcset="assets/img/cover-vladi-400.jpg 400w, assets/img/cover-vladi.jpg 600w" sizes="(max-width: 760px) 46vw, (max-width: 980px) 30vw, 260px" alt="" loading="lazy" width="600" height="600">
+          <div class="track-info">
+            <h3>За теб, брате Влади</h3>
+            <span>За приятел · песен-послание</span>
+          </div>
+          <div class="progress" aria-hidden="true"><div class="progress-fill"></div></div>
+          <span class="time">4:27</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="vaprosi">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2>Често задавани въпроси</h2>
+      </div>
+      <div class="faq-list reveal">
+        <details class="faq-item">
+          <summary>Кое е по-лично: песен по поръчка или видео поздрав?</summary>
+          <div class="faq-body">Песента, когато знаеш истории за човека: в нея влизат името му, случките и шегите ви. Видео поздравът е по-силен, когато човекът е фен на точно този певец, актьор или ютубър, защото тогава подаръкът е самата среща с него.</div>
+        </details>
+        <details class="faq-item">
+          <summary>Кое е по-евтино?</summary>
+          <div class="faq-body">При нас песен по поръчка струва 19,90&nbsp;€. При трите български страници за видео поздрав, които отворихме на 23.12.2026, цените са 30&nbsp;€, 35,28&nbsp;€ и 100&nbsp;€. Видяхме и пакет за 360&nbsp;€, при който известният човек идва лично.</div>
+        </details>
+        <details class="faq-item">
+          <summary>Кое става по-бързо?</summary>
+          <div class="faq-body">Песента при нас е готова до 24&nbsp;часа, иначе връщаме парите. При видео поздравите видяхме срок до 3&nbsp;работни дни и до 7&nbsp;дни. Най-бърз е електронният ваучер: идва на имейла веднага след плащането.</div>
+        </details>
+        <details class="faq-item">
+          <summary>Струва ли си песен, направена с изкуствен интелект?</summary>
+          <div class="faq-body">Зависи какво ще разкажеш. Музиката и гласът при нас са с изкуствен интелект и го казваме открито. Лична я прави историята: ако в нея има две-три истински случки, човекът чува себе си. Ако разказът е с общи думи, песента ще е хубава, но не негова.</div>
+        </details>
+        <details class="faq-item">
+          <summary>Мога ли да съчетая песента с друг подарък?</summary>
+          <div class="faq-body">Да. Песента идва по имейл, затова върви добре с нещо за разопаковане: малка вещ в кутията и песента, пусната от телефона, докато я отваря.</div>
+        </details>
+        <details class="faq-item">
+          <summary>Не знам историята на човека. Какво да подаря?</summary>
+          <div class="faq-body">Ваучер. Ако искаш пак да е песен, има ваучер за песен за 19,90&nbsp;€: идва като PDF на имейла ти до минути, без срок, а човекът сам разказва историята си.</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- svarzani -->
+  <section class="section svarzani" id="svarzani">
+    <div class="container">
+      <div class="section-head">
+        <h2>Още по темата</h2>
+      </div>
+      <ul class="svarzani-list">
+        <li><a href="podarak-za-chovek-koyto-ima-vsichko.html">Подарък за човек, който има всичко</a> <span>— девет подаръка в безплатен списък</span></li>
+        <li><a href="podarak-v-poslednia-moment.html">Подарък в последния момент</a> <span>— какво още става за днес и за утре</span></li>
+        <li><a href="novini/kakvo-da-razkazhesh-lichna-pesen.html">Какво да разкажеш, за да стане песента лична</a> <span>— 12 идеи, преди да поръчаш</span></li>
+        <li><a href="pesen-s-izkustven-intelekt.html">Песен с изкуствен интелект по твоята история</a> <span>— какво прави програмата и какво правим ние</span></li>
+        <li><a href="vaucher.html">Ваучер за песен</a> <span>— когато не знаеш историята</span></li>
+      </ul>
+    </div>
+  </section>
+  <!-- /svarzani -->
+
+  <!-- CTA -->
+  <section class="section">
+    <div class="container">
+      <div class="cta-band reveal">
+        <h2>Избра песента? Разкажи ни за човека.</h2>
+        <p>Формата отнема 5&nbsp;минути, песента е готова до 24&nbsp;часа.</p>
+        <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+          <a class="btn btn-primary btn-lg" href="./#order">Поръчай сега — 19,90 €</a>
+          <a class="btn btn-ghost btn-lg" href="#demo">Чуй примери</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col" style="max-width: 320px;">
+        <img src="assets/img/logo.svg" alt="Песента" width="160" height="37" style="margin-bottom: 1rem;">
+        <p>Персонализирани песни по поръчка за всеки повод. Твоята история, нашата музика.</p>
+        <div class="footer-social">
+    <a href="https://www.tiktok.com/@pesentabg" target="_blank" rel="noopener" aria-label="Песента в TikTok">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.53.02C13.84 0 15.14.01 16.44 0c.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+    </a>
+    <a href="https://www.instagram.com/pesenta.bg/" target="_blank" rel="noopener" aria-label="Песента в Instagram">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41-.56-.22-.96-.48-1.38-.9-.42-.42-.68-.82-.9-1.38-.16-.42-.36-1.06-.41-2.23-.06-1.27-.07-1.65-.07-4.85s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41 1.27-.06 1.65-.07 4.85-.07M12 0C8.74 0 8.33.01 7.05.07c-1.28.06-2.15.26-2.91.56-.79.31-1.46.72-2.13 1.39C1.35 2.68.94 3.35.63 4.14c-.3.76-.5 1.63-.56 2.91C.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.28.26 2.15.56 2.91.31.79.72 1.46 1.39 2.13.67.67 1.34 1.08 2.13 1.39.76.3 1.63.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.28-.06 2.15-.26 2.91-.56.79-.31 1.46-.72 2.13-1.39.67-.67 1.08-1.34 1.39-2.13.3-.76.5-1.63.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.28-.26-2.15-.56-2.91-.31-.79-.72-1.46-1.39-2.13C20.32 1.35 19.65.94 18.86.63c-.76-.3-1.63-.5-2.91-.56C15.67.01 15.26 0 12 0zm0 5.84A6.16 6.16 0 1 0 12 18.16 6.16 6.16 0 0 0 12 5.84zm0 10.16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.41-10.44a1.44 1.44 0 1 1-2.88 0 1.44 1.44 0 0 1 2.88 0z"/></svg>
+    </a>
+    <a href="https://www.facebook.com/pesenta.bg" target="_blank" rel="noopener" aria-label="Песента във Facebook">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.68 0H1.32C.59 0 0 .59 0 1.32v21.36C0 23.41.59 24 1.32 24h11.5v-9.29H9.69v-3.62h3.13V8.41c0-3.1 1.89-4.79 4.66-4.79 1.32 0 2.46.1 2.79.14v3.24h-1.92c-1.5 0-1.79.72-1.79 1.76v2.31h3.59l-.47 3.62h-3.12V24h6.12c.73 0 1.32-.59 1.32-1.32V1.32C24 .59 23.41 0 22.68 0z"/></svg>
+    </a>
+    <a href="https://www.youtube.com/@pesenta" target="_blank" rel="noopener" aria-label="Песента в YouTube">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2s-.23-1.64-.94-2.36c-.9-.94-1.91-.95-2.37-1C16.89 2.5 12 2.5 12 2.5h-.01s-4.89 0-8.19.34c-.46.05-1.47.06-2.37 1C.72 4.56.5 6.2.5 6.2S.26 8.13.26 10.06v1.72c0 1.93.24 3.86.24 3.86s.23 1.64.94 2.36c.9.94 2.08.91 2.6 1.01 1.89.18 8 .24 8 .24s4.89-.01 8.19-.35c.46-.05 1.47-.06 2.37-1 .71-.72.94-2.36.94-2.36s.24-1.93.24-3.86v-1.72c0-1.93-.24-3.86-.24-3.86zM9.75 14.85V7.85l6.5 3.5-6.5 3.5z"/></svg>
+    </a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <details class="footer-fold">
+          <summary>Навигация <span class="n">(9)</span><span class="arrow" aria-hidden="true">▾</span></summary>
+          <div class="footer-links">
+            <a href="index.html#kak-raboti">Как работи</a>
+            <a href="index.html#demo">Демо песни</a>
+            <a href="index.html#ceni">Цени</a>
+            <a href="novini/">Музикални новини</a>
+            <a href="za-nas.html">За нас</a>
+            <a href="rodeni-dnes.html">Родени на този ден</a>
+            <a href="podarak-v-poslednia-moment.html">В последния момент</a>
+            <a href="vaucher.html">Ваучер за песен</a>
+            <a href="./#order">Поръчай песен</a>
+          </div>
+        </details>
+      </div>
+      <div class="footer-col">
+        <details class="footer-fold">
+          <summary>Поводи <span class="n">(20)</span><span class="arrow" aria-hidden="true">▾</span></summary>
+          <div class="footer-links">
+            <a href="podarak-pesen-za-rojden-den.html">Подарък за рожден ден</a>
+            <a href="podarak-pesen-za-svatba.html">Подарък за сватба</a>
+            <a href="podarak-pesen-za-ergensko.html">Подарък за ергенско парти</a>
+            <a href="podarak-pesen-za-mominsko.html">Подарък за моминско парти</a>
+            <a href="podarak-pesen-za-godishnina.html">Подарък за годишнина</a>
+            <a href="podarak-pesen-za-bebeski.html">Подарък за бебе</a>
+            <a href="podarak-pesen-za-krashtene.html">Подарък за кръщене</a>
+            <a href="podarak-pesen-za-jubilej.html">Подарък за юбилей</a>
+            <a href="podarak-pesen-za-pensionirane.html">Подарък за пенсиониране</a>
+            <a href="podarak-pesen-za-godej.html">Подарък за годеж</a>
+            <a href="podarak-pesen-za-abiturientski-bal.html">Подарък за абитуриент</a>
+            <a href="podarak-pesen-za-imen-den.html">Подарък за имен ден</a>
+            <a href="podarak-pesen-za-mama.html">Подарък за мама</a>
+            <a href="podarak-pesen-za-palnoletie.html">Подарък за 18-и рожден ден</a>
+            <a href="podarak-pesen-za-firmeno.html">Подарък за фирмено събитие</a>
+            <a href="podarak-pesen-za-diplomirane.html">Подарък за дипломиране</a>
+            <a href="podarak-pesen-za-nov-dom.html">Подарък за нов дом</a>
+            <a href="podarak-pesen-za-uchitel.html">Подарък за учител</a>
+            <a href="podarak-pesen-za-kumove.html">Подарък за кумовете</a>
+            <a href="podarak-pesen-za-lovec.html">Подарък за ловец</a>
+          </div>
+        </details>
+      </div>
+      <div class="footer-col">
+        <details class="footer-fold">
+          <summary>За кого <span class="n">(13)</span><span class="arrow" aria-hidden="true">▾</span></summary>
+          <div class="footer-links">
+            <a href="podarak-za-tatko.html">Подарък за татко</a>
+            <a href="podarak-za-baba.html">Подарък за баба</a>
+            <a href="podarak-za-dyado.html">Подарък за дядо</a>
+            <a href="podarak-za-sestra.html">Подарък за сестра</a>
+            <a href="podarak-za-brat.html">Подарък за брат</a>
+            <a href="podarak-za-saprug.html">Подарък за съпруг</a>
+            <a href="podarak-za-sapruga.html">Подарък за съпруга</a>
+            <a href="podarak-za-gadzhe.html">Подарък за гадже</a>
+            <a href="podarak-za-priyatelka.html">Подарък за приятелка</a>
+            <a href="podarak-za-shef.html">Подарък за шеф и колега</a>
+            <a href="podarak-za-trenyor.html">Подарък за треньор</a>
+            <a href="podarak-za-krastnik.html">Подарък за кръстник</a>
+            <a href="podarak-za-futbolen-fen.html">Подарък за футболен фен</a>
+          </div>
+        </details>
+      </div>
+      <div class="footer-col">
+        <details class="footer-fold">
+          <summary>Календар <span class="n">(9)</span><span class="arrow" aria-hidden="true">▾</span></summary>
+          <div class="footer-links">
+            <a href="imen-den-dnes.html">Кой има имен ден днес</a>
+            <a href="podarak-za-tsvetnitsa.html">Подарък за Цветница</a>
+            <a href="podarak-za-gergyovden.html">Подарък за Гергьовден</a>
+            <a href="podarak-za-nikulden.html">Подарък за Никулден</a>
+            <a href="podarak-za-ivanovden.html">Подарък за Ивановден</a>
+            <a href="podarak-za-dimitrovden.html">Подарък за Димитровден</a>
+            <a href="podarak-za-koleda.html">Подарък за Коледа</a>
+            <a href="podarak-za-nova-godina.html">Подарък за Нова година</a>
+            <a href="podarak-za-sveti-valentin.html">Подарък за Свети Валентин</a>
+          </div>
+        </details>
+      </div>
+      <div class="footer-col">
+        <details class="footer-fold">
+          <summary>Контакти <span class="n">(4)</span><span class="arrow" aria-hidden="true">▾</span></summary>
+          <div class="footer-links">
+            <a href="mailto:sales@pesenta.bg">sales@pesenta.bg</a>
+            <a href="tel:+359899456326">+359 899 456 326</a>
+            <a href="usloviya.html">Общи условия</a>
+            <a href="poveritelnost.html">Поверителност</a>
+          </div>
+        </details>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © <span id="year">2026</span> Pesenta.bg — „БАУФИЗИК“ ЕООД, ЕИК 207427793. Всички права запазени. <a href="/poveritelnost.html#biskvitki">Бисквитки</a> · <a href="/otkaz.html">Откажете се от договора тук</a>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/main.js" defer></script>
+<!-- Плаващ бутон за връзка: Viber на мобилно (+359899456326 — ПЛЕЙСХОЛЪР номер, смени с реалния), имейл при десктоп -->
+<a class="float-contact float-contact--mobile" href="viber://chat?number=+359899456326" aria-label="Пиши ни във Viber">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+</a>
+<a class="float-contact float-contact--desktop" href="mailto:sales@pesenta.bg" aria-label="Пиши ни на имейл">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+</a>
+</body>
+</html>
