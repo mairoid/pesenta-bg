@@ -30,6 +30,15 @@ export function brifEmail(poleta) {
 /* Става ли тази неплатена поръчка за демо. r = ред от briefs с poleta като обект;
    k = { platilDrug, demoNaImeil, dnes } — това, което се пита от базата.
    Връща { reshenie: "chakay" | "propusni" | "demo", prichini, minuti, email }. */
+/* Може ли още един откъс на същия адрес. 23.12.2026, Мирослав: „Да, до два на адрес“ — само ако
+   човекът сам го е поискал („иска откъс“) и разказът е нов. razkazi = разказите на вече направените. */
+export const DEMOTA_NA_ADRES = 2;
+export function vtoriOtkas(r, razkazi) {
+  if (!razkazi.length) return true;
+  const c = (x) => String(x || "").replace(/\s+/g, " ").trim().toLowerCase(), nov = c(r.razkaz);
+  return /иска откъс/.test(r.vid || "") && razkazi.length < DEMOTA_NA_ADRES && !!nov && !razkazi.some((x) => c(x) === nov);
+}
+
 export function demoReshenie(r, segaMs, k) {
   k = k || {};
   const p = r.poleta || {};

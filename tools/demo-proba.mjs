@@ -7,7 +7,7 @@ import { DatabaseSync } from "node:sqlite";
 import worker, { demoZadarzha, napomniNeplateni } from "../worker/src/index.js";
 import { pratiDemo, spriDemo, demoPlatena, statusTekst } from "../worker/src/telegram.js";
 import { demoMatch, handleDemo } from "../worker/src/demo.js";
-import { demoReshenie, demoCena, demoPismo, demoNadpis, DEMO_NA_DEN } from "./demo.mjs";
+import { demoReshenie, vtoriOtkas, demoCena, demoPismo, demoNadpis, DEMO_NA_DEN } from "./demo.mjs";
 
 let gr = 0, ok = 0;
 const proveri = (u, o, p) => { if (u) ok++; else { gr++; console.log("    ✗ " + o + (p === undefined ? "" : " → " + JSON.stringify(p))); } };
@@ -88,6 +88,9 @@ glava("правилата");
   proveri(demoReshenie(r(30, { event_date: "2026-12-24" }), SEGA).reshenie === "demo", "поводът предстои — да");
   proveri(demoReshenie(r(30), SEGA, { platilDrug: true }).reshenie === "propusni", "платил с друга поръчка — не");
   proveri(demoReshenie(r(30), SEGA, { demoNaImeil: true }).reshenie === "propusni", "вече е получил демо — не");
+  const o = (razkaz, vid) => ({ vid: vid || "пълна форма · иска откъс", razkaz });
+  proveri(vtoriOtkas(o("нов"), ["стар"]) && vtoriOtkas(o("", "x"), []), "втори откъс с нов разказ — да; първи — винаги");
+  proveri(!vtoriOtkas(o(" Стар "), ["стар"]) && !vtoriOtkas(o(""), ["стар"]) && !vtoriOtkas(o("нов"), ["а", "б"]) && !vtoriOtkas(o("нов", "пълна форма · започната"), ["стар"]), "същият или празен разказ, трети откъс, непоискан — не");
   proveri(demoReshenie(r(30), SEGA, { dnes: DEMO_NA_DEN + 20 }).reshenie === "demo", "таван за деня няма (от 11.12)");
   proveri(demoReshenie(r(30), SEGA, { dnes: DEMO_NA_DEN - 1 }).reshenie === "demo", "под тавана — да");
 }

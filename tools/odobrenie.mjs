@@ -58,7 +58,7 @@ import os from "node:os";
 import path from "node:path";
 import crypto from "node:crypto";
 import { prochetiSpec, napraviVideo, KREDITI_LIST } from "./video.mjs";
-import { demoReshenie, demoPismo, demoCena, demoNadpis, brifEmail, DEMO_MAX_CH, DEMO_DNI_NA_IMEIL, DEMO_MIN_SEK, DEMO_MAX_SEK, SLUG_RE } from "./demo.mjs";
+import { demoReshenie, vtoriOtkas, demoPismo, demoCena, demoNadpis, brifEmail, DEMO_MAX_CH, DEMO_DNI_NA_IMEIL, DEMO_MIN_SEK, DEMO_MAX_SEK, SLUG_RE } from "./demo.mjs";
 import { IME_NA_EZIK, ezikNaPesenta, ezikOtVid, imaPrevod } from "../worker/src/ezici.js";
 import { chuzhdaPesen } from "./izpyato.mjs";
 import { langKod } from "../worker/src/ezik-html.js";
@@ -558,8 +558,8 @@ function demoKontekst(r) {
   const dnes = new Date().toISOString().slice(0, 10);
   return {
     platilDrug: !!(email && sql(`SELECT 1 AS x FROM sales WHERE lower(customer_email)=${lit(email)} AND created_at>=${lit(r.created_at)} LIMIT 1`).length),
-    demoNaImeil: !!(email && sql(`SELECT 1 AS x FROM demota WHERE email=${lit(email)} AND order_no<>${lit(r.order_no)} AND created_at>=${lit(predi)}
-        AND status NOT IN ('propusnato','platena') LIMIT 1`).length),
+    demoNaImeil: !!email && !vtoriOtkas(r, sql(`SELECT b.razkaz FROM demota d LEFT JOIN briefs b ON b.order_no=d.order_no WHERE lower(d.email)=${lit(email)}
+        AND d.order_no<>${lit(r.order_no)} AND d.created_at>=${lit(predi)} AND d.status NOT IN ('propusnato','platena')`).map((x) => x.razkaz)),
     dnes: (sql(`SELECT COUNT(*) AS n FROM demota WHERE created_at>=${lit(dnes)} AND order_no<>${lit(r.order_no)} AND status<>'propusnato'`)[0] || {}).n || 0
   };
 }
