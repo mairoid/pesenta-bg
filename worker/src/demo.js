@@ -23,10 +23,13 @@ const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&":
 /* Първият куплет от вече написания текст: първата строфа от поне три реда, която не се повтаря
    (повтаря се припевът). Етикетите [Verse 1] и бележките (тихо) не се показват. Няма ли сигурен
    куплет — празно и страницата минава без него. */
+/* Етикет без скоби на отделен ред: „Куплет 1“, „Припев:“ (23.12.2026 излизаше като стих). */
+const GOL_ETIKET = /^\s*(?:куплет|строфа|припев|пред-?припев|бридж|мост|интро|аутро|финал|verse|pre-?chorus|chorus|hook|bridge|intro|outro)\s*\d*\s*[:.]?\s*$/i;
+
 export function parviKuplet(tekst) {
   const strofi = String(tekst || "").replace(/\r/g, "").split(/\n\s*\n/).map((b) => {
-    const etiket = (b.match(/^\s*\[([^\]]+)\]/) || [])[1] || "";
-    const redove = b.split("\n").map((l) => l.replace(/\[[^\]]*\]|\([^)]*\)/g, "").trim()).filter(Boolean);
+    const etiket = (b.match(/^\s*\[([^\]]+)\]/) || [])[1] || b.split("\n").find((l) => GOL_ETIKET.test(l)) || "";
+    const redove = b.split("\n").map((l) => l.replace(/\[[^\]]*\]|\([^)]*\)/g, "").trim()).filter((l) => l && !GOL_ETIKET.test(l));
     return { pripev: /chorus|припев|hook/i.test(etiket), redove, klyuch: redove.join("|").toLowerCase() };
   }).filter((x) => x.redove.length >= 3);
   const broi = {};

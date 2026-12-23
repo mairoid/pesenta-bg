@@ -42,7 +42,7 @@ export function sledDemoPismo(d) {
     nastr: "See or change the song settings",
     dolu: "With you within 24 hours, or you get your money back.",
     sluchka: '<b style="color:#F4F2FF;">Want to add something?</b> Reply with a sentence or two: a funny moment, a favourite saying, something only the two of you know. We\'ll put it in the verses.',
-    zashto: "We're writing because you started a song with us. This is the last email about this order. " + toploVrazka(d.bez || BEZ_PISMA + "No%20emails", bezPismaTekst("en")[0])
+    zashto: "We're writing because you started a song with us. " + toploVrazka(d.bez || BEZ_PISMA + "No%20emails", bezPismaTekst("en")[0])
   } : {
     subject: za ? "Да довършим ли песента за " + za + "?" : "Да довършим ли песента ти?",
     pleyar: za ? "Песента за " + zaH : "Твоята песен", pripev: "Припев", pusni: "Пусни припева", nad: "Оферта за теб",
@@ -53,7 +53,7 @@ export function sledDemoPismo(d) {
     nastr: "Виж или промени настройките на песента",
     dolu: "При теб до 24 часа след плащането — или ти връщаме парите.",
     sluchka: '<b style="color:#F4F2FF;">Искаш да добавиш нещо?</b> Отговори с едно-две изречения: смешна случка, любима дума, нещо, което само вие си знаете. Ще го сложим в куплетите.',
-    zashto: "Пишем ти, защото започна поръчка на песен при нас. Това е последното писмо за нея. " + toploVrazka(d.bez || BEZ_PISMA + encodeURIComponent("Без писма"), bezPismaTekst("bg")[0])
+    zashto: "Пишем ти, защото започна поръчка на песен при нас. " + toploVrazka(d.bez || BEZ_PISMA + encodeURIComponent("Без писма"), bezPismaTekst("bg")[0])
   };
   return { subject: T.subject, html: toploPismo({
     lang: en ? "en" : "bg", subject: T.subject, nadzaglavie: T.nad, zaglavie: esc(T.subject), zashto: T.zashto, predi: T.ostava,

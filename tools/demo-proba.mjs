@@ -407,6 +407,9 @@ glava("страницата с откъса, вариант Б (OTKAS_VARIANT)")
   proveri(parviKuplet(K).join("|") === "Първи ред|втори ред|трети <b>ред</b>|четвърти", "куплетът: 4 реда, без етикети и бележки", parviKuplet(K));
   const bez = "пее се\nпак се пее\nи пак\n\nпърво\nвторо\nтрето\n\nпее се\nпак се пее\nи пак";
   proveri(parviKuplet(bez).join("|") === "първо|второ|трето", "без етикети: повтореният припев не минава за куплет", parviKuplet(bez));
+  const gol = "Куплет 1\nа едно\nа две\nа три\n\nПрипев:\nб едно\nб две\nб три\n\nКуплет 2\nв едно\nв две\nв три";
+  proveri(parviKuplet(gol).join("|") === "а едно|а две|а три", "„Куплет 1“ без скоби не е стих", parviKuplet(gol));
+  proveri(parviKuplet(gol.replace(/^[\s\S]*?\n\n/, "") + "\n\nг едно\nг две\nг три")[0] === "в едно", "„Припев:“ без скоби не минава за куплет");
   proveri(parviKuplet("един ред").length === 0 && parviKuplet(null).length === 0, "няма сигурен куплет → празно");
   const T = "abababababababab", papka = (o) => r2.set("demo/" + T + ".json", JSON.stringify({ zaglavie: "Проба", porachka: "PSN-X", staraCena: "19,90 €", novaCena: "17,91 €", pct: 10, plashtane: "https://pesenta-nap.pesenta-nap.workers.dev/kasa/pesen?prefilled_promo_code=PESEN10", ...o }));
   const str = async (v, suno) => (await handleDemo(new Request("https://w/demo/" + T), { ...env, OTKAS_VARIANT: v, DB: { prepare: () => ({ bind: () => ({ first: async () => ({ tekst: K, suno_v1: suno }) }) }) } }, demoMatch("/demo/" + T))).text();
