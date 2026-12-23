@@ -7,6 +7,8 @@ import { DatabaseSync } from "node:sqlite";
 import worker, { demoZadarzha, napomniNeplateni } from "../worker/src/index.js";
 import { pratiDemo, spriDemo, demoPlatena, statusTekst } from "../worker/src/telegram.js";
 import { demoMatch, handleDemo, parviKuplet } from "../worker/src/demo.js";
+import { OTKAS } from "../worker/src/ezici/otkas.js";
+import { EZICI_PREVOD } from "../worker/src/ezici.js";
 import { demoReshenie, vtoriOtkas, demoCena, demoPismo, demoNadpis, DEMO_NA_DEN } from "./demo.mjs";
 
 let gr = 0, ok = 0;
@@ -420,8 +422,18 @@ glava("страницата с откъса, вариант Б (OTKAS_VARIANT)")
   proveri((await str("", "s1")).includes("Хайде да я запеем"), "празен вариант → старата страница");
   papka({ plashtane: "https://pesenta-nap.pesenta-nap.workers.dev/kasa/pesenVideo" });
   proveri((await str("b", "s1")).includes("Вземи песента и видеото"), "Б: поръчка с видео → бутонът го казва");
+  for (const e of ["en", ...EZICI_PREVOD]) {
+    papka({ ezik: e });
+    const n = OTKAS[e], x = (await str("b", "s1")).replace(/<bdi dir="ltr">|<\/bdi>/g, ""), y = (await str("b", null)).replace(/<bdi dir="ltr">|<\/bdi>/g, ""), tyalo = x.slice(x.indexOf("<main"), x.indexOf("<script>"));
+    const chuzhdo = tyalo.replace(/<p [^>]*class="kt"[\s\S]*?<\/p>/, "").replace(/>Проба</, "><").replace(/PSN-X/, "");
+    proveri(n && n.length === 10 && [0, 1, 2, 3, 4, 5, 7, 8, 9].every((i) => x.includes(n[i])) && x.includes("−10 % · PESEN10") && y.includes(n[6]) && !y.includes(n[3]) && !x.includes("undefined"), "Б на " + e + ": всички текстове");
+    proveri(["ru", "uk"].includes(e) || !/[а-яА-Я]/.test(chuzhdo), "Б на " + e + ": няма български");
+  }
+  papka({ ezik: "de", plashtane: "https://pesenta-nap.pesenta-nap.workers.dev/kasa/pesenVideo" });
+  proveri((await str("b", "s1")).includes("Singen wir es ganz!"), "чужд език с видео → старата страница");
   papka({ ezik: "de" });
-  proveri(!(await str("b", "s1")).includes("Вземи"), "друг език → без промяна");
+  proveri((await str("", "s1")).includes("Singen wir es ganz!"), "чужд език, празен вариант → старата страница");
+  proveri(parviKuplet("Refrain:\na\nb\nc\n\nStrophe 1\nd\ne\nf\n\nStrophe 2\ng\nh\ni")[0] === "d", "етикети без скоби на немски");
 }
 
 console.log(gr ? "FAIL: " + gr + " паднаха, " + ok + " минаха" : "OK: " + ok + " проверки");

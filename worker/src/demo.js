@@ -8,6 +8,7 @@
 
 import { kamKasata } from "./kasa.js";
 import { imaDemo, tekstoveDemo } from "./ezici.js";
+import { OTKAS } from "./ezici/otkas.js";
 import { langKod, naglasiEzik } from "./ezik-html.js";
 import { nastroykiBlok, NASTROYKI_CSS } from "./nastroyki.js";
 import { saytVrazka } from "./pismo-toplo.js";
@@ -24,13 +25,15 @@ const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&":
    (повтаря се припевът). Етикетите [Verse 1] и бележките (тихо) не се показват. Няма ли сигурен
    куплет — празно и страницата минава без него. */
 /* Етикет без скоби на отделен ред: „Куплет 1“, „Припев:“ (23.12.2026 излизаше като стих). */
-const GOL_ETIKET = /^\s*(?:куплет|строфа|припев|пред-?припев|бридж|мост|интро|аутро|финал|verse|pre-?chorus|chorus|hook|bridge|intro|outro)\s*\d*\s*[:.]?\s*$/i;
+const PRIPEV = "припев|приспів|chorus|hook|refrain|refrén|refren|refrein|refrän|refrään|estribillo|ritornello|refrão|omkvædet|omkvæd|kertosäe|priedainis|piedziedājums|pripjev|nakarat|ρεφρέν|اللازمة|لازمة|副歌";
+const GOL_ETIKET = new RegExp("^\\s*(?:куплет|строфа|пред-?припев|бридж|мост|интро|аутро|финал|verse|pre-?chorus|bridge|intro|outro|strophe|couplet|estrofa|strofa|strofă|zwrotka|sloka|sloha|kitica|versszak|säkeistö|salm|pants|posmas|vers|kıta|κουπλέ|مقطع|主歌|" + PRIPEV + ")\\s*\\d*\\s*[:.：]?\\s*$", "iu");
+const E_PRIPEV = new RegExp(PRIPEV, "iu");
 
 export function parviKuplet(tekst) {
   const strofi = String(tekst || "").replace(/\r/g, "").split(/\n\s*\n/).map((b) => {
     const etiket = (b.match(/^\s*\[([^\]]+)\]/) || [])[1] || b.split("\n").find((l) => GOL_ETIKET.test(l)) || "";
     const redove = b.split("\n").map((l) => l.replace(/\[[^\]]*\]|\([^)]*\)/g, "").trim()).filter((l) => l && !GOL_ETIKET.test(l));
-    return { pripev: /chorus|припев|hook/i.test(etiket), redove, klyuch: redove.join("|").toLowerCase() };
+    return { pripev: E_PRIPEV.test(etiket), redove, klyuch: redove.join("|").toLowerCase() };
   }).filter((x) => x.redove.length >= 3);
   const broi = {};
   strofi.forEach((x) => { broi[x.klyuch] = (broi[x.klyuch] || 0) + 1; });
@@ -112,25 +115,27 @@ export async function handleDemo(request, env, m) {
   const dalzh = sek > 0 ? Math.floor(sek / 60) + ":" + String(sek % 60).padStart(2, "0") : "";
   const zaglavieGore = D.zaglavie(esc(d.ime));
   const nastroyki = ezik === "bg" ? await nastroykiBlok(env, m.token, d, new URL(request.url)) : "";
-  /* Два варианта за избор (23.12.2026), само на български: "a" — ясна каса, "b" — и първият куплет.
-     Без env.OTKAS_VARIANT страницата е досегашната. */
-  const variant = ezik === "bg" && /^[ab]$/.test(env.OTKAS_VARIANT || "") ? env.OTKAS_VARIANT : "";
+  const sVideo = /\/kasa\/pesenVideo|fZuaEYbT26Uj/.test(d.plashtane || "");   /* поръчката е с видео */
+  /* Два варианта за избор (23.12.2026; на чуждите езици от 24.12.2026, текстовете са в ezici/otkas.js):
+     "a" — ясна каса, "b" — и първият куплет. Без env.OTKAS_VARIANT страницата е досегашната.
+     Видео на чужд език не се продава: такава поръчка също остава на досегашната. */
+  const O = ezik === "bg" ? null : OTKAS[ezik], [oB, oStripe, oKod, oKak, oOst, oSashta, oCyala, oMp3, oStr, oKor] = O || [];
+  const variant = (ezik === "bg" || (O && !sVideo)) && /^[ab]$/.test(env.OTKAS_VARIANT || "") ? env.OTKAS_VARIANT : "";
   let kuplet = [], sashtata = false;   /* пазим ли песента от откъса — смени ли човекът настройките, suno_v1 е празно */
   if (variant && env.DB) {
     const r = await env.DB.prepare("SELECT tekst, suno_v1 FROM demota WHERE order_no=?").bind(d.porachka || "").first().catch(() => null);
     sashtata = !!(r && r.suno_v1);
     if (variant === "b" && sashtata) kuplet = parviKuplet(r.tekst);
   }
-  const sVideo = /\/kasa\/pesenVideo|fZuaEYbT26Uj/.test(d.plashtane || "");   /* поръчката е с видео */
   const redCena = '<div class="cn"><span class="nv">' + esc(nova) + "</span>" + (stara ? '<s class="st">' + esc(stara) + "</s>" : "") +
-    (kod ? '<span class="kd2">−' + (Number(d.pct) || 10) + " % с код " + esc(kod) + "</span>" : "") + "</div>";
-  const butonPlati = '<a class="cta" href="' + esc(plashtane) + '">' + (sVideo ? "Вземи песента и видеото" : "Вземи цялата песен") + ' · <span class="nb">' + esc(nova) + "</span></a>" +
-    '<p class="ms sr">Плащаш с карта на защитената страница на Stripe.' + (kod ? " Кодът е вече приложен." : "") + "</p>";
-  const poluchavash = '<ul class="po"><li>' + (sashtata ? "Същата песен, цялата, с всички куплети" : "Цялата песен, с куплетите от твоята история") + '</li>' + (sVideo ? "<li>Видео към песента, с твоите снимки или с подходящи за нея</li>" : "") + '<li>MP3 и текстът на имейла ти до 24 часа, или ти връщаме парите</li>' +
+    (kod ? '<span class="kd2">−' + (Number(d.pct) || 10) + (O ? " % · " : " % с код ") + esc(kod) + "</span>" : "") + "</div>";
+  const butonPlati = '<a class="cta" href="' + esc(plashtane) + '">' + (O ? oB : sVideo ? "Вземи песента и видеото" : "Вземи цялата песен") + ' · <span class="nb">' + esc(nova) + "</span></a>" +
+    '<p class="ms sr">' + (O ? oStripe : "Плащаш с карта на защитената страница на Stripe.") + (kod ? " " + (O ? oKod : "Кодът е вече приложен.") : "") + "</p>";
+  const poluchavash = O ? '<ul class="po">' + [sashtata ? oSashta : oCyala, oMp3, oStr, oKor].map((x) => "<li>" + x + "</li>").join("") + "</ul>" : '<ul class="po"><li>' + (sashtata ? "Същата песен, цялата, с всички куплети" : "Цялата песен, с куплетите от твоята история") + '</li>' + (sVideo ? "<li>Видео към песента, с твоите снимки или с подходящи за нея</li>" : "") + '<li>MP3 и текстът на имейла ти до 24 часа, или ти връщаме парите</li>' +
     "<li>Лична страница, която да препратиш</li><li>Една безплатна корекция, ако нещо не е точно</li></ul>";
   const sredata = !variant ? "" : (variant === "b" && kuplet.length
-    ? '<section class="ku"><p class="pr">А ето как започва</p><p class="kt">' + kuplet.map(esc).join("<br>") + '</p><p class="kn">Останалото ще го чуеш в цялата песен.</p></section>'
-    : '<p class="t">Това е само припевът. Останалата част от песента те чака.</p>') + redCena + butonPlati + poluchavash;
+    ? '<section class="ku"><p class="pr">' + (O ? oKak : "А ето как започва") + '</p><p class="kt">' + kuplet.map(esc).join("<br>") + '</p><p class="kn">' + (O ? oOst : "Останалото ще го чуеш в цялата песен.") + "</p></section>"
+    : '<p class="t">' + (O ? D.samoPripev : "Това е само припевът. Останалата част от песента те чака.") + "</p>") + redCena + butonPlati + poluchavash;
   const VIS = [6, 10, 16, 22, 14, 8, 12, 20, 26, 18, 10, 6, 12, 18, 24, 16, 9, 14, 22, 26, 20, 12, 8, 14, 20, 16, 10, 6, 11, 17, 23, 15, 9, 13, 19, 24];
   const lenti = VIS.map((h) => '<i style="height:' + h + 'px"></i>').join("");
   const html = `<!doctype html><html lang="${langKod(ezik)}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -173,8 +178,8 @@ ${variant ? `.pl{margin-bottom:22px}.cn{margin-bottom:14px}
 .nb{white-space:nowrap}.cta{padding:18px 10px}
 .sr{text-align:center;margin-bottom:20px}
 .po{list-style:none;margin:0 0 8px;padding:0}
-.po li{position:relative;padding:7px 0 7px 28px;font-size:15px;line-height:1.5;color:#d4d0ea}
-.po li::before{content:"";position:absolute;left:4px;top:11px;width:7px;height:12px;border:solid #ff7aa8;border-width:0 2px 2px 0;transform:rotate(42deg)}
+.po li{position:relative;padding:7px 0;padding-inline-start:28px;font-size:15px;line-height:1.5;color:#d4d0ea}
+.po li::before{content:"";position:absolute;inset-inline-start:4px;top:11px;width:7px;height:12px;border:solid #ff7aa8;border-width:0 2px 2px 0;transform:rotate(42deg)}
 .ku{margin:0 0 22px;padding:2px 0 0}
 .kt{margin:10px 0 0;font-size:18px;line-height:1.6;color:#F4F2FF}
 .kn{margin:8px 0 0;font-size:14px;line-height:1.5;color:#a9a4c9}
