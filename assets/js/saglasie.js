@@ -92,13 +92,16 @@
     pusnat = true;
 
     var q = new URLSearchParams(location.search);
-    var sid = STR_KUPUVANE.test(location.pathname) ? q.get("session_id") : null;
+    /* 23.12.2026: адресът се чисти на ВСЯКА страница със session_id (и /de/thank-you, /tr/thank-you …),
+       не само на българските. Продажба за Meta се брои пак само на STR_KUPUVANE. */
+    var tayna = q.get("session_id");
+    var sid = STR_KUPUVANE.test(location.pathname) ? tayna : null;
     var adres = location.href;
 
     /* session_id отваря документа за продажбата, а Meta записва адреса на страницата.
        Затова адресът е без параметри, докато пикселът работи. Страницата вече е прочела
        номера си, а след това адресът се връща, за да не се счупи презареждането. */
-    if (sid) {
+    if (tayna) {
       vrashtane(location.pathname);
       /* Иначе следващата страница получава адреса с номера като „откъде идваш“, а пикселът го чете. */
       var ref = document.createElement("meta");
@@ -137,7 +140,7 @@
     var s = document.createElement("script");
     s.async = true;
     s.src = "https://connect.facebook.net/en_US/fbevents.js";
-    function vurni() { if (sid) setTimeout(function () { vrashtane(adres); }, 3000); }
+    function vurni() { if (tayna) setTimeout(function () { vrashtane(adres); }, 3000); }
     s.onload = vurni;
     s.onerror = vurni;
     document.head.appendChild(s);
