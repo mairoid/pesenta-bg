@@ -81,6 +81,17 @@ window.PESENTA_PAYMENTS = {
   promos: { "PESEN10": 10, "SONG10": 10, "PRIYATELI20": 20, "KOLEDA50": 50 },
   /* Кои от тях важат и за песен с видео (22.12.2026). Копие на PROMOS_VIDEO в order.js. */
   promosVideo: ["PRIYATELI20", "SONG10"],
+  /* Краен срок на код (23.12.2026). Стои САМО тук; четат го order.js, text-order.js и plati.html.
+     Часът е същият като expires_at на кода в Stripe: след него касата пуска поръчката без
+     отстъпка, а сайтът иначе още би обещавал по-ниската цена. Код без ред тук няма край. */
+  promosDo: { "KOLEDA50": "2026-12-23T23:59:00+02:00" },
+  /* Денят, на който кодът е изтекъл („23.12“), или "", докато важи. Денят е от самия низ, за да
+     е българският и при клиент в друг часови пояс. */
+  promoIzteche: function (kod) {
+    var kray = this.promosDo[kod];
+    if (!kray || Date.now() < Date.parse(kray)) return "";
+    return kray.slice(8, 10) + "." + kray.slice(5, 7);
+  },
 
   /* Показни данни за страницата за плащане */
   plans: {

@@ -219,7 +219,11 @@
      формата да беше обещала отстъпката, и кодът се пишеше втори път в Stripe. Непознат
      код се пренебрегва — цената остава пълна, както я вижда и Stripe. */
   var promo = (params.get("promo") || "").trim().toUpperCase();
-  var promoPct = (cfg.promos && cfg.promos[promo]) || 0;
+  /* Изтекъл код (23.12.2026): срокът е в payments.js (promosDo). Касата вече не дава отстъпката —
+     цената е пълната и един ред казва защо. */
+  var izteche = cfg.promoIzteche ? cfg.promoIzteche(promo) : "";
+  var iztekal = izteche ? "Кодът " + promo + " изтече на " + izteche : "";
+  var promoPct = (!izteche && cfg.promos && cfg.promos[promo]) || 0;
   /* С видеото важат само кодовете от promosVideo (PRIYATELI20, 22.12.2026) — другите
      касата ги отказва, затова и тук не се показва отстъпка. */
   if (planKey !== "pesen" && !(planKey === "pesenVideo" && (cfg.promosVideo || []).indexOf(promo) !== -1)) promoPct = 0;
@@ -230,6 +234,7 @@
   if (orderNo) html += '<div class="row"><span>Поръчка</span><span>' + esc(orderNo) + "</span></div>";
   html += '<div class="row"><span>Пакет „' + esc(plan.label) + '“</span><span>' + eur(plan.price) + "</span></div>";
   if (promo) html += '<div class="row discount"><span>Промо код ' + esc(promo) + " (−" + promoPct + "%)</span><span>−" + eur(discount) + "</span></div>";
+  if (iztekal) html += '<div class="row"><span>' + esc(iztekal) + "</span></div>";
   html += '<div class="row total"><span>Общо</span><span>' + eur(total) + "</span></div>";
   box.innerHTML = html;
 
@@ -245,7 +250,12 @@
     /* blagodarim.html препраща към en/thank-you.html, ако последната поръчка е от
        английския сайт — тук пишем, че тази е от българския. */
     try { localStorage.setItem("pesenta_lang", "bg"); } catch (e) {}
-    document.getElementById("pay-btn").href = url;
+    var payBtn = document.getElementById("pay-btn");
+    payBtn.href = url;
+    /* Страница, отворена преди края на кода: натискането след него първо показва новата цена. */
+    if (promo && cfg.promoIzteche) payBtn.addEventListener("click", function (e) {
+      if (cfg.promoIzteche(promo)) { e.preventDefault(); window.location.reload(); }
+    });
     document.getElementById("pay-active").hidden = false;
   } else {
     document.getElementById("pay-inactive").hidden = false;

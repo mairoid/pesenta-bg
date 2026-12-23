@@ -58,9 +58,14 @@
      тръгва към Stripe попълнен (prefilled_promo_code). Самата отстъпка я прави Stripe;
      списъкът е в payments.js (promos), копие на PROMOS в order.js. */
   var promoKod = null;
+  /* Код с краен срок (23.12.2026): срокът е в payments.js (promosDo). Денят, на който е изтекъл, или "". */
+  function promoIzteche(kod) {
+    var c = window.PESENTA_PAYMENTS;
+    return (!EN && c && c.promoIzteche && c.promoIzteche(kod)) || "";
+  }
   function promoProcent(kod) {
     var c = window.PESENTA_PAYMENTS;
-    return (!EN && c && c.promos && c.promos[kod]) || 0;
+    return (!EN && c && c.promos && !promoIzteche(kod) && c.promos[kod]) || 0;
   }
   /* В стотинки, за да излезе същото число като в Stripe: 19,90 − 10% = 17,91. */
   function cenaTekst() {
@@ -655,6 +660,13 @@
     var losh = !kod ? "Напиши кода." :
       (kod.length > 40 || !/^[A-Z0-9-]+$/.test(kod)) ? "Кодът е от латински букви, цифри и тирета — както е на ваучера." : "";
     if (losh) { kodSaobshtenie(losh, "err"); if (otVrazka) vaucherBanner(losh, true); return Promise.resolve(false); }
+    /* Изтекъл промо код: казваме го тук — Worker-ът би отговорил „Няма такъв код“. */
+    if (promoIzteche(kod)) {
+      promoKod = null;
+      vaucherRezhim(null);
+      kodSaobshtenie("Кодът " + kod + " изтече на " + promoIzteche(kod) + ". Цената е " + cenaTekst() + " €.", "err");
+      return Promise.resolve(false);
+    }
     /* Промо код за отстъпка: познава се тук, без заявка към Worker-а (той знае само
        ваучерите и би отговорил „няма такъв“). Плащането остава — само с по-ниска цена. */
     var pct = promoProcent(kod);
@@ -845,7 +857,7 @@
     }
     /* ?promo=PESEN10 — код за отстъпка от връзка (04.12.2026). Не носи име, остава в адреса. */
     var promoUrl = (q.get("promo") || "").trim().toUpperCase();
-    if (!kodUrl && promoUrl && kodBox && kodInp && promoProcent(promoUrl)) {
+    if (!kodUrl && promoUrl && kodBox && kodInp && (promoProcent(promoUrl) || promoIzteche(promoUrl))) {
       otvoriKod();
       proveriKod(promoUrl);
     }
@@ -917,6 +929,14 @@
     var inv = invoiceData();
     if (inv && (!inv.name || !inv.addr)) {
       fail(t("За фактура са нужни име (или фирма) и адрес.", "For an invoice we need a name (or company) and an address.")); return;
+    }
+    /* Кодът е изтекъл, докато формата е стояла отворена: първо новата цена, после касата. */
+    if (promoKod && promoIzteche(promoKod.kod)) {
+      var staraCena = cenaTekst(), iztekal = promoKod.kod;
+      proveriKod(iztekal);
+      if (cenaTekst() !== staraCena) {
+        fail("Кодът " + iztekal + " изтече на " + promoIzteche(iztekal) + " и цената вече е редовната. Натисни пак, за да продължиш."); return;
+      }
     }
     /* Името НЕ се иска тук — Stripe го събира на своята страница. Имейлът
        се иска от 13.10.2026, за да може на неплатила поръчка да се пише.
