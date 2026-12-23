@@ -9,7 +9,7 @@ import { novKlyuch } from "../worker/src/nastroyki.js";
 
 export const DEMO_MIN_MIN = 15;         // толкова минути след брифа не се пипа: клиентът може още да плаща
 export const DEMO_MAX_CH = 24;          // по-стар бриф не получава демо
-export const DEMO_MAX_CH_ISKANO = 72;   // когато Мирослав сам го поиска: докато вървят напомнянията
+export const DEMO_MAX_CH_ISKANO = 168;  // когато Мирослав сам го поиска (23.12.2026: „пусни демота за всички“; беше 72)
 export const DEMO_NA_DEN = 5;          // таван на демата за едно денонощие (всяко е 20 + 1 кредита в Suno)
 export const DEMO_DNI_NA_IMEIL = 30;    // едно демо на адрес за толкова дни
 export const DEMO_MIN_SEK = 12;
@@ -37,7 +37,7 @@ export function demoReshenie(r, segaMs, k) {
   const minuti = Math.round((segaMs - Date.parse(r.created_at)) / 60000);
   const prichini = [];
   /* k.poIskane (09.12.2026): Мирослав сам е поискал демото от Telegram. Тогава падат моите
-     предпазни числа — възрастта до 24 ч (остава 72 ч, колкото вървят напомнянията), късият
+     предпазни числа — възрастта до 24 ч (остава една седмица), късият
      разказ, „едно демо на адрес“, таванът за деня и изчакването от 15 минути. Остават
      нещата, при които демо няма смисъл или не може да се прати. */
   const isk = !!k.poIskane;

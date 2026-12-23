@@ -391,7 +391,7 @@ glava("бележки към неплатени, „Пробвай пак“, /s
   const I = { poIskane: true };
   proveri(demoReshenie(r(5), SEGA, I).reshenie === "demo", "поискано: не чака 15-те минути");
   proveri(demoReshenie(r(30, { razkaz: "две думи" }, { razkaz: "две думи" }), SEGA, I).reshenie === "demo", "поискано: къс разказ не спира");
-  proveri(demoReshenie(r(30 * 60), SEGA, I).reshenie === "demo" && demoReshenie(r(80 * 60), SEGA, I).reshenie === "propusni", "поискано: до 72 часа, после не");
+  proveri(demoReshenie(r(30 * 60), SEGA, I).reshenie === "demo" && demoReshenie(r(170 * 60), SEGA, I).reshenie === "propusni", "поискано: до една седмица, после не");
   proveri(demoReshenie(r(30), SEGA, { ...I, demoNaImeil: true, dnes: DEMO_NA_DEN }).reshenie === "demo", "поискано: таванът за деня и „едно на адрес“ не спират");
   proveri(demoReshenie(r(30), SEGA, { ...I, platilDrug: true }).reshenie === "propusni", "поискано, но вече платил → не");
   proveri(demoReshenie(r(30, { email: "" }), SEGA, I).reshenie === "propusni", "поискано, но без имейл → не");
