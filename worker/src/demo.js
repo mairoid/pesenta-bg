@@ -20,6 +20,22 @@ export function demoMatch(pathname) {
 
 const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
+/* Първият куплет от вече написания текст: първата строфа от поне три реда, която не се повтаря
+   (повтаря се припевът). Етикетите [Verse 1] и бележките (тихо) не се показват. Няма ли сигурен
+   куплет — празно и страницата минава без него. */
+export function parviKuplet(tekst) {
+  const strofi = String(tekst || "").replace(/\r/g, "").split(/\n\s*\n/).map((b) => {
+    const etiket = (b.match(/^\s*\[([^\]]+)\]/) || [])[1] || "";
+    const redove = b.split("\n").map((l) => l.replace(/\[[^\]]*\]|\([^)]*\)/g, "").trim()).filter(Boolean);
+    return { pripev: /chorus|припев|hook/i.test(etiket), redove, klyuch: redove.join("|").toLowerCase() };
+  }).filter((x) => x.redove.length >= 3);
+  const broi = {};
+  strofi.forEach((x) => { broi[x.klyuch] = (broi[x.klyuch] || 0) + 1; });
+  if (strofi.length < 3) return [];
+  const k = strofi.find((x) => !x.pripev && broi[x.klyuch] === 1);
+  return k ? k.redove.slice(0, 4) : [];
+}
+
 export async function handleDemo(request, env, m) {
   if (!env.PESNI) return new Response("Няма хранилище", { status: 500 });
   if (m.mp3) {
@@ -93,6 +109,24 @@ export async function handleDemo(request, env, m) {
   const dalzh = sek > 0 ? Math.floor(sek / 60) + ":" + String(sek % 60).padStart(2, "0") : "";
   const zaglavieGore = D.zaglavie(esc(d.ime));
   const nastroyki = ezik === "bg" ? await nastroykiBlok(env, m.token, d, new URL(request.url)) : "";
+  /* Два варианта за избор (23.12.2026), само на български: "a" — ясна каса, "b" — и първият куплет.
+     Без env.OTKAS_VARIANT страницата е досегашната. */
+  const variant = ezik === "bg" && /^[ab]$/.test(env.OTKAS_VARIANT || "") ? env.OTKAS_VARIANT : "";
+  let kuplet = [], sashtata = false;   /* пазим ли песента от откъса — смени ли човекът настройките, suno_v1 е празно */
+  if (variant && env.DB) {
+    const r = await env.DB.prepare("SELECT tekst, suno_v1 FROM demota WHERE order_no=?").bind(d.porachka || "").first().catch(() => null);
+    sashtata = !!(r && r.suno_v1);
+    if (variant === "b" && sashtata) kuplet = parviKuplet(r.tekst);
+  }
+  const redCena = '<div class="cn"><span class="nv">' + esc(nova) + "</span>" + (stara ? '<s class="st">' + esc(stara) + "</s>" : "") +
+    (kod ? '<span class="kd2">−' + (Number(d.pct) || 10) + " % с код " + esc(kod) + "</span>" : "") + "</div>";
+  const butonPlati = '<a class="cta" href="' + esc(plashtane) + '">Вземи цялата песен · <span class="nb">' + esc(nova) + "</span></a>" +
+    '<p class="ms sr">Плащаш с карта на защитената страница на Stripe.' + (kod ? " Кодът е вече приложен." : "") + "</p>";
+  const poluchavash = '<ul class="po"><li>' + (sashtata ? "Същата песен, цялата, с всички куплети" : "Цялата песен, с куплетите от твоята история") + '</li><li>MP3 и текстът на имейла ти до 24 часа, или ти връщаме парите</li>' +
+    "<li>Лична страница, която да препратиш</li><li>Една безплатна корекция, ако нещо не е точно</li></ul>";
+  const sredata = !variant ? "" : (variant === "b" && kuplet.length
+    ? '<section class="ku"><p class="pr">А ето как започва</p><p class="kt">' + kuplet.map(esc).join("<br>") + '</p><p class="kn">Останалото ще го чуеш в цялата песен.</p></section>'
+    : '<p class="t">Това е само припевът. Останалата част от песента те чака.</p>') + redCena + butonPlati + poluchavash;
   const VIS = [6, 10, 16, 22, 14, 8, 12, 20, 26, 18, 10, 6, 12, 18, 24, 16, 9, 14, 22, 26, 20, 12, 8, 14, 20, 16, 10, 6, 11, 17, 23, 15, 9, 13, 19, 24];
   const lenti = VIS.map((h) => '<i style="height:' + h + 'px"></i>').join("");
   const html = `<!doctype html><html lang="${langKod(ezik)}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -130,7 +164,17 @@ h1{margin:0 0 18px;font-family:Unbounded,sans-serif;font-size:26px;line-height:1
 .pd b{display:block;margin:0 0 6px;font-family:Unbounded,sans-serif;font-size:17px;font-weight:700;color:#ff7aa8}
 .pd a{color:#a9a4c9;text-decoration:none}
 .dn{margin:18px 0 0;font-size:11px;line-height:1.5;letter-spacing:.18em;text-transform:uppercase;color:#a9a4c9}
-${nastroyki ? NASTROYKI_CSS : ""}
+${variant ? `.pl{margin-bottom:22px}.cn{margin-bottom:14px}
+.kd2{font-size:14px;font-weight:700;color:#ffb27a}
+.nb{white-space:nowrap}.cta{padding:18px 10px}
+.sr{text-align:center;margin-bottom:20px}
+.po{list-style:none;margin:0 0 8px;padding:0}
+.po li{position:relative;padding:7px 0 7px 28px;font-size:15px;line-height:1.5;color:#d4d0ea}
+.po li::before{content:"";position:absolute;left:4px;top:11px;width:7px;height:12px;border:solid #ff7aa8;border-width:0 2px 2px 0;transform:rotate(42deg)}
+.ku{margin:0 0 22px;padding:2px 0 0}
+.kt{margin:10px 0 0;font-size:18px;line-height:1.6;color:#F4F2FF}
+.kn{margin:8px 0 0;font-size:14px;line-height:1.5;color:#a9a4c9}
+` : ""}${nastroyki ? NASTROYKI_CSS : ""}
 @media (max-width:480px){.k{padding:24px 22px 0}h1{font-size:23px}.pl{padding:16px;gap:14px}}
 </style></head><body><main class="k">
 <a href="https://pesenta.bg"><img class="logo" src="https://pesenta.bg/assets/img/logo-mail-v1-podpis.png" width="157" height="30" alt="pesenta.bg"></a>
@@ -142,10 +186,10 @@ ${nastroyki ? NASTROYKI_CSS : ""}
 <p class="pr">${D.pripev}<span id="v">${dalzh ? " · " + dalzh : ""}</span></p>
 <div class="vl" id="w" role="slider" tabindex="0" aria-label="${D.pripev}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">${lenti}</div></div></div>
 <audio id="a" src="/demo/${m.token}.mp3" preload="metadata"></audio>
-<p class="t">${D.samoPripev} ${D.cyala}</p>
+${variant ? sredata : `<p class="t">${D.samoPripev} ${D.cyala}</p>
 <div class="cn"><span class="nv">${esc(nova)}</span>${stara ? '<s class="st">' + esc(stara) + "</s>" : ""}${kod ? '<span class="kd">−' + (Number(d.pct) || 10) + ' % · ' + esc(kod) + "</span>" : ""}</div>
 <a class="cta" href="${esc(plashtane)}">${D.buton}</a>
-${kod ? '<p class="ms">' + (ezik !== "bg" ? D.kod : kod === "PESEN10" ? "Кодът е вече приложен за тази песен. Важи и за други песни." : "Кодът е вече приложен за тази песен.") + "</p>" : ""}
+${kod ? '<p class="ms">' + (ezik !== "bg" ? D.kod : kod === "PESEN10" ? "Кодът е вече приложен за тази песен. Важи и за други песни." : "Кодът е вече приложен за тази песен.") + "</p>" : ""}`}
 ${nastroyki}
 <div class="ln"></div>
 <div class="pd"><b>${D.podpis}</b><a href="tel:+359899456326" style="color:#C9C5E2">+359 899 456 326</a> · <a href="mailto:sales@pesenta.bg">sales@pesenta.bg</a> · ${D.porachka} ${esc(d.porachka)}</div>
