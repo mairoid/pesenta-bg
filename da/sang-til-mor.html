@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8">
+  <!-- Прави се от tools/ezici-stranici.mjs — промените се правят там. -->
+  <script>document.documentElement.classList.add("js");setTimeout(function(){if(!window.__reveal)document.documentElement.classList.remove("js")},4000)</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#0b0a1a">
+  <meta name="application-name" content="Sangen">
+  <meta name="apple-mobile-web-app-title" content="Sangen">
+  <title>Sang til mor – gave til mors dag og fødselsdag | Sangen</title>
+  <meta name="description" content="Giv din mor en personlig sang om hende, som I kender hende derhjemme. Til mors dag eller fødselsdag, 19,90 €, klar senest 24 timer efter betaling.">
+  <link rel="canonical" href="https://pesenta.bg/da/sang-til-mor.html">
+  <!-- hreflang -->
+  <link rel="alternate" hreflang="bg" href="https://pesenta.bg/podarak-pesen-za-mama.html">
+  <link rel="alternate" hreflang="en" href="https://pesenta.bg/en/song-for-mom.html">
+  <link rel="alternate" hreflang="pl" href="https://pesenta.bg/pl/piosenka-dla-mamy.html">
+  <link rel="alternate" hreflang="it" href="https://pesenta.bg/it/canzone-per-la-mamma.html">
+  <link rel="alternate" hreflang="es" href="https://pesenta.bg/es/cancion-para-mama.html">
+  <link rel="alternate" hreflang="de" href="https://pesenta.bg/de/lied-fuer-mama.html">
+  <link rel="alternate" hreflang="fr" href="https://pesenta.bg/fr/chanson-pour-maman.html">
+  <link rel="alternate" hreflang="nl" href="https://pesenta.bg/nl/lied-voor-mama.html">
+  <link rel="alternate" hreflang="pt" href="https://pesenta.bg/pt/musica-para-a-mae.html">
+  <link rel="alternate" hreflang="ro" href="https://pesenta.bg/ro/cantec-pentru-mama.html">
+  <link rel="alternate" hreflang="cs" href="https://pesenta.bg/cs/pisnicka-pro-maminku.html">
+  <link rel="alternate" hreflang="sk" href="https://pesenta.bg/sk/piesen-pre-mamu.html">
+  <link rel="alternate" hreflang="hu" href="https://pesenta.bg/hu/dal-anyukanak-anyak-napjara.html">
+  <link rel="alternate" hreflang="hr" href="https://pesenta.bg/hr/pjesma-za-mamu.html">
+  <link rel="alternate" hreflang="sl" href="https://pesenta.bg/sl/pesem-za-mamo.html">
+  <link rel="alternate" hreflang="el" href="https://pesenta.bg/el/tragoudi-gia-ti-mama.html">
+  <link rel="alternate" hreflang="ru" href="https://pesenta.bg/ru/pesnya-dlya-mamy.html">
+  <link rel="alternate" hreflang="sv" href="https://pesenta.bg/sv/sang-till-mamma.html">
+  <link rel="alternate" hreflang="da" href="https://pesenta.bg/da/sang-til-mor.html">
+  <link rel="alternate" hreflang="fi" href="https://pesenta.bg/fi/laulu-aidille.html">
+  <link rel="alternate" hreflang="lt" href="https://pesenta.bg/lt/daina-mamai.html">
+  <link rel="alternate" hreflang="lv" href="https://pesenta.bg/lv/dziesma-mammai.html">
+  <link rel="alternate" hreflang="et" href="https://pesenta.bg/et/laul-emale.html">
+  <link rel="alternate" hreflang="x-default" href="https://pesenta.bg/en/song-for-mom.html">
+  <!-- /hreflang -->
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="da_DK">
+  <meta property="og:site_name" content="Sangen">
+  <meta property="og:title" content="Sang til mor – gave til mors dag og fødselsdag | Sangen">
+  <meta property="og:description" content="Giv din mor en personlig sang om hende, som I kender hende derhjemme. Til mors dag eller fødselsdag, 19,90 €, klar senest 24 timer efter betaling.">
+  <meta property="og:url" content="https://pesenta.bg/da/sang-til-mor.html">
+  <meta property="og:image" content="https://pesenta.bg/assets/img/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="../assets/fonts/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/fonts.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <style>
+    .nav-cta { white-space: nowrap; }
+    .ez-primer { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-8); align-items: start; max-width: 900px; margin: 0 auto; }
+    .ez-primer h3 { margin: 0 0 var(--sp-3); }
+    .ez-primer blockquote { margin: 0; color: var(--muted); }
+    .ez-stih { font-size: var(--fs-xl); line-height: 1.6; margin: 0; }
+    .ez-pleyar { margin-top: var(--sp-8); max-width: 34rem; background: var(--surface-strong); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: var(--sp-4); }
+    .ez-pleyar .player { margin: 0; cursor: pointer; }
+    .ez-pleyar .play-btn { width: 56px; height: 56px; }
+    .ez-ime { flex: 1; min-width: 0; }
+    .ez-ime span { display: block; color: var(--muted); font-size: var(--fs-sm); margin: 2px 0 var(--sp-3); }
+    .ez-forma { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: var(--sp-6); scroll-margin-top: 90px; }
+    .ez-forma h2 { font-size: var(--fs-2xl); margin: 0 0 var(--sp-5); }
+    .ez-forma .btn { width: 100%; }
+    .ez-forma .btn + .btn { margin-top: var(--sp-3); }
+    .ez-forma .hint { color: var(--muted); font-size: var(--fs-sm); margin: var(--sp-3) 0 0; }
+    .hero-grid.ez { align-items: start; }
+    .ez-forma.nachalo { margin: 0; }
+    .ez-forma .nachalo-zag { margin: 0 0 var(--sp-1); }
+    .ez-forma .nachalo-plochki { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: none; }
+    .ez-forma .nachalo-plochka { min-height: 88px; font-size: var(--fs-sm); padding: 10px 4px; hyphens: auto; }
+    .nachalo-cena { margin: var(--sp-5) 0 0; text-align: center; }
+    .ez-kraj { text-align: center; }
+    .ez-povodi { display: flex; flex-wrap: wrap; gap: var(--sp-3); justify-content: center; margin: var(--sp-5) 0 0; }
+    .ez-tekst { max-width: 760px; }
+    .ez-tekst h2 { margin: 0 0 var(--sp-4); }
+    .ez-tekst p, .ez-tekst ul { margin: 0 0 var(--sp-4); }
+    .ez-tekst ul { padding-inline-start: 1.25em; }
+    .ez-tekst li + li { margin-top: var(--sp-2); }
+    .ez-tekst .ez-stih { margin: 0 0 var(--sp-3); }
+    @media (max-width: 768px) { .ez-primer { grid-template-columns: 1fr; } .ez-forma { padding: var(--sp-5) var(--sp-4); } }
+    @media (max-width: 480px) { .ez-forma .field-row { grid-template-columns: 1fr; gap: 0; } }
+  </style>
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://pesenta.bg/da/sang-til-mor.html#page",
+   "url": "https://pesenta.bg/da/sang-til-mor.html",
+   "name": "Sang til mor – gave til mors dag og fødselsdag | Sangen",
+   "description": "Giv din mor en personlig sang om hende, som I kender hende derhjemme. Til mors dag eller fødselsdag, 19,90 €, klar senest 24 timer efter betaling.",
+   "inLanguage": "da",
+   "publisher": {
+    "@id": "https://pesenta.bg/#org"
+   },
+   "about": {
+    "@id": "https://pesenta.bg/da/#service"
+   }
+  },
+  {
+   "@type": "Service",
+   "@id": "https://pesenta.bg/da/#service",
+   "name": "Personlig sang på dansk",
+   "serviceType": "Personlig sang på dansk",
+   "provider": {
+    "@id": "https://pesenta.bg/#org"
+   },
+   "description": "En personlig sang på dansk ud fra kundens historie: tekst, musik og indspilning. Klar senest 24 timer efter betaling, 19,90 €, én gratis rettelse.",
+   "url": "https://pesenta.bg/da/",
+   "areaServed": [
+    {
+     "@type": "Country",
+     "name": "DK"
+    }
+   ],
+   "availableLanguage": "da",
+   "offers": {
+    "@type": "Offer",
+    "price": "19.90",
+    "priceCurrency": "EUR",
+    "url": "https://pesenta.bg/da/#order",
+    "availability": "https://schema.org/InStock"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Personlig sang på dansk",
+     "item": "https://pesenta.bg/da/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Sang til mor",
+     "item": "https://pesenta.bg/da/sang-til-mor.html"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "inLanguage": "da",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Hvad koster en personlig sang til mor, og hvad får jeg?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Du betaler 19,90 € for hele sangen som mp3, sangteksten, en side med cover, som kun er til hendes sang, og én gratis rettelse. Alt kommer på din e-mail senest 24 timer efter betaling. Inden da får du op til 30 sekunder af omkvædet gratis, så du kan høre, om det ligner hende."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Kan jeg bestille en sang til min mormor, farmor eller svigermor?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Ja. Skriv, hvad du kalder hende, og hvordan I kender hinanden. En svigermor må gerne få en sang, der ikke lyder, som om du er vokset op hos hende."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Hun bliver let rørt. Kan vi undgå tårer?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Vi kan holde os til det sjove, hvis du skriver det. Men vi kan ikke love noget, så hav en serviet klar."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Min mor bor på plejehjem og husker ikke så godt. Giver det mening?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Det kan det. Vælg noget fra hendes unge år, brug navne, hun kender, og bed om et roligt tempo. Spørg personalet, om de vil afspille mp3-filen for hende, når du ikke er der."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Kan sangen handle om en mor, vi har mistet?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Ja. Skriv om hende, som du vil huske hende, og fortæl, om sangen skal være stille eller lys. Vi tager kun det med, du har skrevet."
+     }
+    }
+   ]
+  }
+ ]
+}
+  </script>
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon='{"token": "902a1340b733442da0ef0ebfe90903dc"}'></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Gå til indhold</a>
+<header class="site-header">
+  <div class="container header-in">
+    <a class="logo" href="./" aria-label="Sangen – forside">
+      <img src="../assets/img/logo-da.svg" alt="Sangen" width="153" height="44">
+    </a>
+    <a class="btn btn-primary nav-cta" href="#order" aria-label="Bestil en sang">Bestil</a>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false">☰</button>
+    <nav class="main-nav" aria-label="Hovednavigation">
+      <a href="./#primer">Eksempel</a>
+      <a href="./#kak">Sådan gør du</a>
+      <a href="./#cena">Pris</a>
+      <a href="./#vaprosi">Spørgsmål</a>
+      <a class="btn btn-primary" href="#order">Bestil en sang</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="container hero-grid ez">
+      <div>
+        <span class="kicker">Sang til mor</span>
+        <h1>En sang til mor, der siger det, <span class="grad-text">I glemmer at sige</span></h1>
+        <p class="lead">Hun ringer for at høre, om du har fået bestilt tid hos tandlægen. Hun har altid en pose, du skal have med hjem. Fortæl om hende, så laver vi sangen. <strong class="garancia">Den er klar senest 24 timer efter betaling, ellers får du pengene tilbage.</strong></p>
+        <div class="ez-pleyar">
+          <div class="player" data-src="../assets/audio/da-henrik-flaget.mp3" role="button" tabindex="0" aria-label="Afspil smagsprøven »Henrik, det er dagen«">
+            <button class="play-btn" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+            <div class="ez-ime"><strong>Hør omkvædet</strong><span>Henrik, det er dagen · 50-års fødselsdag · dansktop med harmonika og guitar</span>
+              <div class="progress" aria-hidden="true"><div class="progress-fill"></div></div></div>
+            <span class="time">0:16</span>
+          </div>
+        </div>
+      </div>
+      <div class="ez-forma nachalo" id="order">
+        <h2 class="nachalo-zag" id="nachalo-zag">Hvad er anledningen?</h2>
+        <p class="nachalo-pod">Vælg en, så går vi videre.</p>
+        <svg class="ikona-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs><linearGradient id="ikona-grad" gradientUnits="userSpaceOnUse" x1="4" y1="3" x2="20" y2="21"><stop offset="0" stop-color="#ff4d8d"/><stop offset="1" stop-color="#ffa14d"/></linearGradient></defs></svg>
+        <div class="nachalo-plochki" role="group" aria-labelledby="nachalo-zag">
+          <a class="nachalo-plochka" href="order.html?za=roditel&amp;povod=%D0%A0%D0%BE%D0%B6%D0%B4%D0%B5%D0%BD%20%D0%B4%D0%B5%D0%BD"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="g" d="M12 3.300c1.050 1.150 1.500 1.900 1.500 2.650a1.500 1.500 0 0 1-3 0c0-.75.45-1.500 1.500-2.650z"/><path class="t" d="M12 11.300V8.700"/><rect class="g" x="4" y="11.300" width="16" height="8.700" rx="2.400"/><path class="o" d="M4.300 14.900c1.280 1.100 2.560 1.100 3.850 0s2.570-1.100 3.850 0 2.570 1.100 3.850 0 2.570-1.100 3.850 0"/><path class="t" d="M2.800 20h18.400"/></svg><span>Fødselsdag</span></a>
+          <a class="nachalo-plochka" href="order.html?za=roditel&amp;povod=%D0%AE%D0%B1%D0%B8%D0%BB%D0%B5%D0%B9"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="gr" d="M8 4h7.400l-.62 5.700a3.100 3.100 0 0 1-6.160 0z"/><path class="h" d="M10 6.200l.25 2.600"/><path class="t" d="M11.700 13.200V20M8.600 20h6.200"/><path class="t" d="M19.200 3.600v3.600M17.400 5.400H21"/></svg><span>Rund fødselsdag</span></a>
+          <a class="nachalo-plochka" href="order.html?za=roditel&amp;povod=%D0%9A%D0%BE%D0%BB%D0%B5%D0%B4%D0%B0"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="gr" d="M12 5.4l3.3 4h-1.6l3.4 4.2h-1.7l3.6 4.6H5l3.600-4.600H6.900l3.400-4.200H8.700z"/><path class="t" d="M12 18.200v2.800"/><path class="w" d="M12 1.600l.62 1.530 1.530.62-1.530.62L12 5.900l-.62-1.530-1.530-.62 1.530-.62z"/></svg><span>Jul</span></a>
+          <a class="nachalo-plochka" href="order.html?za=roditel&amp;povod=%D0%93%D0%BE%D0%B4%D0%B8%D1%88%D0%BD%D0%B8%D0%BD%D0%B0"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="g" transform="translate(-1.700 2.900) scale(.82)" d="M12 20.6c-.3 0-.56-.1-.78-.3C7.4 17 3.6 13.9 3.6 10.1 3.6 7.5 5.6 5.4 8.1 5.4c1.55 0 2.95.78 3.9 2.05.95-1.27 2.35-2.05 3.9-2.05 2.5 0 4.5 2.1 4.5 4.7 0 3.8-3.8 6.9-7.62 10.2-.22.2-.48.3-.78.3z"/><path class="h" d="M5.100 12.300c-.6.250-1 .800-1.050 1.500"/><path class="t" d="M17.900 9.300s-3.300-2.100-3.300-4.450a1.800 1.800 0 0 1 3.300-1 1.800 1.800 0 0 1 3.300 1c0 2.350-3.300 4.450-3.300 4.450z"/></svg><span>Bryllupsdag / årsdag</span></a>
+          <a class="nachalo-plochka" href="order.html?za=roditel&amp;povod=%D0%A8%D0%B5%D0%B3%D0%B0%20%2F%20%D0%98%D0%B7%D0%BD%D0%B5%D0%BD%D0%B0%D0%B4%D0%B0"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="g" cx="12" cy="12" r="8.700"/><path class="d" d="M7.700 10.400c.45-.8 1.450-.8 1.900 0M14.400 10.400c.45-.8 1.450-.8 1.900 0"/><path class="df" d="M7.600 13.200h8.800c.25 0 .43.230.37.470C16.200 16 14.300 17.500 12 17.500s-4.200-1.500-4.770-3.830c-.06-.240.12-.470.37-.470z"/></svg><span>Bare for sjov</span></a>
+          <a class="nachalo-plochka" href="order.html?za=roditel"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="g" cx="5.3" cy="12" r="2.2"/><circle class="g" cx="12" cy="12" r="2.2"/><circle class="g" cx="18.7" cy="12" r="2.2"/></svg><span>Anden anledning</span></a>
+        </div>
+        <p class="nachalo-cena"><b>19,90 €</b> · klar senest 24 timer efter betaling eller pengene tilbage</p>
+        <p class="hint">Du betaler på Stripes sikre side. Smagsprøven er omkvædet fra din sang, op til 30 sekunder, én pr. adresse, og den koster ikke noget. Skal du bruge en faktura til et firma? Skriv til os på <a href="mailto:sales@pesenta.bg" style="color:var(--orange);text-decoration:underline;">sales@pesenta.bg</a>, før du betaler.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container ez-tekst reveal">
+      <h2>Buketten fra tanken har hun fået</h2>
+      <p>Mors dag ligger den anden søndag i maj, og siden 1929 har danskerne især fejret den med en blomst. Den skik er der ikke noget i vejen med. Men blomsten siger ikke, hvem den er til, og det gør en sang om et øre på en skærm.</p>
+      <p>Måske siger hun, at det er for meget. Så hører hun den en gang til, bare lige for at få det sidste med.</p>
+      <p>Sangen kan sagtens vente til hendes fødselsdag, eller den kan komme på en tirsdag, fordi du kom til at tænke på hende i køen i supermarkedet.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container ez-tekst reveal">
+      <h2>Små ting, der er store hjemme hos jer</h2>
+      <ul>
+        <li>Hvad du kalder hende: mor, mams eller hendes fornavn</li>
+        <li>Det første, hun spørger om, når du træder ind ad døren</li>
+        <li>En ret, som aldrig smager helt rigtigt, når du selv laver den</li>
+        <li>En dag, hvor hun reddede situationen uden at gøre et nummer ud af det</li>
+        <li>Hendes egne glæder: koret, højbedene, krimierne, veninderne om torsdagen</li>
+        <li>Hvem I er, der giver sangen, med navne på børn og børnebørn</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container ez-tekst reveal">
+      <h2>Omkvæd til et videoopkald</h2>
+      <p class="ez-stih">Mor, jeg ser dit højre øre<br>og en smule af dit hår.<br>Det er nok, jeg kan jo høre,<br>at du ler, og at det går.<br>Vend nu skærmen. Dér er du!<br>Tak for alt, mor, før og nu.</p>
+      <p class="hint">Mor Birthe og hendes øre er fri fantasi, og teksten er kun et eksempel. Din mor har helt sikkert sit eget nummer.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container ez-tekst reveal">
+      <h2>Hvad skruer hun op for i køkkenet?</h2>
+      <ul>
+        <li><strong>Vise</strong>: Når det skal lyde som en snak over kaffen, med plads til et smil.</li>
+        <li><strong>Dansktop</strong>: Til moren, der kan synge med på omkvædet, næsten før det er begyndt.</li>
+        <li><strong>Soul / funk</strong>: Hvis hun danser, mens hun rører i sovsen.</li>
+        <li><strong>Børnesang</strong>: Når det er de små, der giver gaven og vil synge for hende.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container ez-tekst reveal">
+      <h2>Så er du klar den anden søndag i maj</h2>
+      <p>Bestil senest onsdagen før mors dag, så er der tid til at høre omkvædet, betale og få rettet et ord. Er I flere søskende, så skriv til hinanden allerede om mandagen. Den ene husker campingferien, den anden husker, hvem der glemte teltpløkkerne.</p>
+      <p>Spil sangen, når hun har sat sig. Det kan godt tage lidt tid. Bor du langt væk, så ring først, og send linket, mens I taler sammen. Så hører du selv, hvornår hun griner.</p>
+    </div>
+  </section>
+
+  <section class="section" id="vaprosi">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-eyebrow"><span class="kicker">Kort og ærligt</span></span>
+        <h2>Spørgsmål og svar</h2>
+      </div>
+      <div class="faq-list reveal">
+        <details class="faq-item"><summary>Hvad koster en personlig sang til mor, og hvad får jeg?</summary><div class="faq-body">Du betaler 19,90 € for hele sangen som mp3, sangteksten, en side med cover, som kun er til hendes sang, og én gratis rettelse. Alt kommer på din e-mail senest 24 timer efter betaling. Inden da får du op til 30 sekunder af omkvædet gratis, så du kan høre, om det ligner hende.</div></details>
+        <details class="faq-item"><summary>Kan jeg bestille en sang til min mormor, farmor eller svigermor?</summary><div class="faq-body">Ja. Skriv, hvad du kalder hende, og hvordan I kender hinanden. En svigermor må gerne få en sang, der ikke lyder, som om du er vokset op hos hende.</div></details>
+        <details class="faq-item"><summary>Hun bliver let rørt. Kan vi undgå tårer?</summary><div class="faq-body">Vi kan holde os til det sjove, hvis du skriver det. Men vi kan ikke love noget, så hav en serviet klar.</div></details>
+        <details class="faq-item"><summary>Min mor bor på plejehjem og husker ikke så godt. Giver det mening?</summary><div class="faq-body">Det kan det. Vælg noget fra hendes unge år, brug navne, hun kender, og bed om et roligt tempo. Spørg personalet, om de vil afspille mp3-filen for hende, når du ikke er der.</div></details>
+        <details class="faq-item"><summary>Kan sangen handle om en mor, vi har mistet?</summary><div class="faq-body">Ja. Skriv om hende, som du vil huske hende, og fortæl, om sangen skal være stille eller lys. Vi tager kun det med, du har skrevet.</div></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container ez-kraj reveal">
+      <h2>En sang til enhver anledning</h2>
+      <p class="ez-povodi"><a class="btn btn-ghost" href="personlig-foedselsdagssang.html">Fødselsdagssang</a>
+      <a class="btn btn-ghost" href="bryllupssang-til-brudeparret.html">Bryllupssang</a>
+      <a class="btn btn-ghost" href="sang-til-valentinsdag.html">Sang til valentinsdag</a></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container ez-kraj reveal">
+      <h2>Hvornår ringede hun sidst?</h2>
+      <p>Skriv ned, hvad hun sagde, også det med tandlægen. Du kan høre et gratis omkvæd om hende, før du bestemmer dig.</p>
+      <p><a class="btn btn-primary btn-lg" href="#order">Bestil en sang</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col" style="max-width:320px;">
+        <img src="../assets/img/logo-da.svg" alt="Sangen" width="129" height="37" loading="lazy">
+        <p class="ot-pesenta"><a href="../da/" dir="auto">fra pesenta.bg</a></p>
+        <p>Personlige sange. Din historie, vores musik.</p>
+      </div>
+      <div class="footer-col">
+        <div class="footer-links">
+          <a href="mailto:sales@pesenta.bg">sales@pesenta.bg</a>
+          <a href="../en/terms.html" hreflang="en">Handelsbetingelser (engelsk)</a>
+          <a href="../en/privacy.html" hreflang="en">Privatlivspolitik (engelsk)</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-links">
+          <a href="../" hreflang="bg" lang="bg">Български</a>
+          <a href="../en/" hreflang="en" lang="en">English</a>
+          <a href="./">Sangen – forside</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © <span id="year">2026</span> Pesenta.bg — BAUFIZIK EOOD, ЕИК 207427793, Veliko Tarnovo, Bulgaria. Alle rettigheder forbeholdes.
+    </div>
+    <div class="footer-bottom footer-ezici"><a href="/" hreflang="bg" lang="bg">Български</a> <a href="/en/" hreflang="en" lang="en">English</a> <a href="/ru/" hreflang="ru" lang="ru">Русский</a> <a href="/el/" hreflang="el" lang="el">Ελληνικά</a> <a href="/de/" hreflang="de" lang="de">Deutsch</a> <a href="/fr/" hreflang="fr" lang="fr">Français</a> <a href="/it/" hreflang="it" lang="it">Italiano</a> <a href="/es/" hreflang="es" lang="es">Español</a> <a href="/pt/" hreflang="pt" lang="pt">Português (Portugal)</a> <a href="/nl/" hreflang="nl" lang="nl">Nederlands</a> <a href="/pl/" hreflang="pl" lang="pl">Polski</a> <a href="/cs/" hreflang="cs" lang="cs">Čeština</a> <a href="/sk/" hreflang="sk" lang="sk">Slovenčina</a> <a href="/hu/" hreflang="hu" lang="hu">Magyar</a> <a href="/ro/" hreflang="ro" lang="ro">Română</a> <a href="/hr/" hreflang="hr" lang="hr">Hrvatski</a> <a href="/sl/" hreflang="sl" lang="sl">Slovenščina</a> <a href="/lt/" hreflang="lt" lang="lt">Lietuvių</a> <a href="/lv/" hreflang="lv" lang="lv">Latviešu</a> <a href="/et/" hreflang="et" lang="et">Eesti</a> <a href="/fi/" hreflang="fi" lang="fi">Suomi</a> <a href="/sv/" hreflang="sv" lang="sv">Svenska</a> <a href="/tr/" hreflang="tr" lang="tr">Türkçe</a> <a href="/uk/" hreflang="uk" lang="uk">Українська</a> <a href="/ar/" hreflang="ar" lang="ar">العربية</a> <a href="/zh/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a> <a href="/pt-br/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></div>
+  </div>
+</footer>
+
+<script src="../assets/js/main.js" defer></script>
+</body>
+</html>

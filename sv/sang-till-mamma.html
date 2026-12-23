@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <!-- Прави се от tools/ezici-stranici.mjs — промените се правят там. -->
+  <script>document.documentElement.classList.add("js");setTimeout(function(){if(!window.__reveal)document.documentElement.classList.remove("js")},4000)</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#0b0a1a">
+  <meta name="application-name" content="Låten">
+  <meta name="apple-mobile-web-app-title" content="Låten">
+  <title>Sång till mamma på mors dag eller födelsedagen | Låten</title>
+  <meta name="description" content="En personlig sång till mamma, full av sådant som bara ni i familjen känner till. Present till mors dag för 19,90 €, klar inom 24 timmar efter betalning.">
+  <link rel="canonical" href="https://pesenta.bg/sv/sang-till-mamma.html">
+  <!-- hreflang -->
+  <link rel="alternate" hreflang="bg" href="https://pesenta.bg/podarak-pesen-za-mama.html">
+  <link rel="alternate" hreflang="en" href="https://pesenta.bg/en/song-for-mom.html">
+  <link rel="alternate" hreflang="pl" href="https://pesenta.bg/pl/piosenka-dla-mamy.html">
+  <link rel="alternate" hreflang="it" href="https://pesenta.bg/it/canzone-per-la-mamma.html">
+  <link rel="alternate" hreflang="es" href="https://pesenta.bg/es/cancion-para-mama.html">
+  <link rel="alternate" hreflang="de" href="https://pesenta.bg/de/lied-fuer-mama.html">
+  <link rel="alternate" hreflang="fr" href="https://pesenta.bg/fr/chanson-pour-maman.html">
+  <link rel="alternate" hreflang="nl" href="https://pesenta.bg/nl/lied-voor-mama.html">
+  <link rel="alternate" hreflang="pt" href="https://pesenta.bg/pt/musica-para-a-mae.html">
+  <link rel="alternate" hreflang="ro" href="https://pesenta.bg/ro/cantec-pentru-mama.html">
+  <link rel="alternate" hreflang="cs" href="https://pesenta.bg/cs/pisnicka-pro-maminku.html">
+  <link rel="alternate" hreflang="sk" href="https://pesenta.bg/sk/piesen-pre-mamu.html">
+  <link rel="alternate" hreflang="hu" href="https://pesenta.bg/hu/dal-anyukanak-anyak-napjara.html">
+  <link rel="alternate" hreflang="hr" href="https://pesenta.bg/hr/pjesma-za-mamu.html">
+  <link rel="alternate" hreflang="sl" href="https://pesenta.bg/sl/pesem-za-mamo.html">
+  <link rel="alternate" hreflang="el" href="https://pesenta.bg/el/tragoudi-gia-ti-mama.html">
+  <link rel="alternate" hreflang="ru" href="https://pesenta.bg/ru/pesnya-dlya-mamy.html">
+  <link rel="alternate" hreflang="sv" href="https://pesenta.bg/sv/sang-till-mamma.html">
+  <link rel="alternate" hreflang="da" href="https://pesenta.bg/da/sang-til-mor.html">
+  <link rel="alternate" hreflang="fi" href="https://pesenta.bg/fi/laulu-aidille.html">
+  <link rel="alternate" hreflang="lt" href="https://pesenta.bg/lt/daina-mamai.html">
+  <link rel="alternate" hreflang="lv" href="https://pesenta.bg/lv/dziesma-mammai.html">
+  <link rel="alternate" hreflang="et" href="https://pesenta.bg/et/laul-emale.html">
+  <link rel="alternate" hreflang="x-default" href="https://pesenta.bg/en/song-for-mom.html">
+  <!-- /hreflang -->
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="sv_SE">
+  <meta property="og:site_name" content="Låten">
+  <meta property="og:title" content="Sång till mamma på mors dag eller födelsedagen | Låten">
+  <meta property="og:description" content="En personlig sång till mamma, full av sådant som bara ni i familjen känner till. Present till mors dag för 19,90 €, klar inom 24 timmar efter betalning.">
+  <meta property="og:url" content="https://pesenta.bg/sv/sang-till-mamma.html">
+  <meta property="og:image" content="https://pesenta.bg/assets/img/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="../assets/fonts/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/fonts.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <style>
+    .nav-cta { white-space: nowrap; }
+    .ez-primer { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-8); align-items: start; max-width: 900px; margin: 0 auto; }
+    .ez-primer h3 { margin: 0 0 var(--sp-3); }
+    .ez-primer blockquote { margin: 0; color: var(--muted); }
+    .ez-stih { font-size: var(--fs-xl); line-height: 1.6; margin: 0; }
+    .ez-pleyar { margin-top: var(--sp-8); max-width: 34rem; background: var(--surface-strong); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: var(--sp-4); }
+    .ez-pleyar .player { margin: 0; cursor: pointer; }
+    .ez-pleyar .play-btn { width: 56px; height: 56px; }
+    .ez-ime { flex: 1; min-width: 0; }
+    .ez-ime span { display: block; color: var(--muted); font-size: var(--fs-sm); margin: 2px 0 var(--sp-3); }
+    .ez-forma { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: var(--sp-6); scroll-margin-top: 90px; }
+    .ez-forma h2 { font-size: var(--fs-2xl); margin: 0 0 var(--sp-5); }
+    .ez-forma .btn { width: 100%; }
+    .ez-forma .btn + .btn { margin-top: var(--sp-3); }
+    .ez-forma .hint { color: var(--muted); font-size: var(--fs-sm); margin: var(--sp-3) 0 0; }
+    .hero-grid.ez { align-items: start; }
+    .ez-forma.nachalo { margin: 0; }
+    .ez-forma .nachalo-zag { margin: 0 0 var(--sp-1); }
+    .ez-forma .nachalo-plochki { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: none; }
+    .ez-forma .nachalo-plochka { min-height: 88px; font-size: var(--fs-sm); padding: 10px 4px; hyphens: auto; }
+    .nachalo-cena { margin: var(--sp-5) 0 0; text-align: center; }
+    .ez-kraj { text-align: center; }
+    .ez-povodi { display: flex; flex-wrap: wrap; gap: var(--sp-3); justify-content: center; margin: var(--sp-5) 0 0; }
+    .ez-tekst { max-width: 760px; }
+    .ez-tekst h2 { margin: 0 0 var(--sp-4); }
+    .ez-tekst p, .ez-tekst ul { margin: 0 0 var(--sp-4); }
+    .ez-tekst ul { padding-inline-start: 1.25em; }
+    .ez-tekst li + li { margin-top: var(--sp-2); }
+    .ez-tekst .ez-stih { margin: 0 0 var(--sp-3); }
+    @media (max-width: 768px) { .ez-primer { grid-template-columns: 1fr; } .ez-forma { padding: var(--sp-5) var(--sp-4); } }
+    @media (max-width: 480px) { .ez-forma .field-row { grid-template-columns: 1fr; gap: 0; } }
+  </style>
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://pesenta.bg/sv/sang-till-mamma.html#page",
+   "url": "https://pesenta.bg/sv/sang-till-mamma.html",
+   "name": "Sång till mamma på mors dag eller födelsedagen | Låten",
+   "description": "En personlig sång till mamma, full av sådant som bara ni i familjen känner till. Present till mors dag för 19,90 €, klar inom 24 timmar efter betalning.",
+   "inLanguage": "sv",
+   "publisher": {
+    "@id": "https://pesenta.bg/#org"
+   },
+   "about": {
+    "@id": "https://pesenta.bg/sv/#service"
+   }
+  },
+  {
+   "@type": "Service",
+   "@id": "https://pesenta.bg/sv/#service",
+   "name": "Personlig låt på svenska",
+   "serviceType": "Personlig låt på svenska",
+   "provider": {
+    "@id": "https://pesenta.bg/#org"
+   },
+   "description": "En personlig låt på svenska av kundens berättelse: text, musik och inspelning. Klar inom 24 timmar efter betalning, 19,90 €, en kostnadsfri rättning.",
+   "url": "https://pesenta.bg/sv/",
+   "areaServed": [
+    {
+     "@type": "Country",
+     "name": "SE"
+    },
+    {
+     "@type": "Country",
+     "name": "FI"
+    }
+   ],
+   "availableLanguage": "sv",
+   "offers": {
+    "@type": "Offer",
+    "price": "19.90",
+    "priceCurrency": "EUR",
+    "url": "https://pesenta.bg/sv/#order",
+    "availability": "https://schema.org/InStock"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Personlig låt på svenska",
+     "item": "https://pesenta.bg/sv/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Sång till mamma",
+     "item": "https://pesenta.bg/sv/sang-till-mamma.html"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "inLanguage": "sv",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Hur beställer man en personlig sång till mamma, och vad kostar det?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Du fyller i formuläret med namn, några minnen och en musikstil. Vi mejlar ett gratis smakprov av refrängen på upp till 30 sekunder. Vill du ha hela sången betalar du 19,90 €, och inom 24 timmar efter betalning får du den som MP3 med låttext och en egen sida med omslag. En rättning ingår."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Jag har två mammor. Kan båda vara med?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Ja, i samma sång. Skriv vad du kallar dem och ge oss en egen historia om var och en. Ska de få varsin sång gör du två beställningar."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Går det att göra en sång till mormor, farmor eller bonusmamma?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Ja. Tala om vad hon är för dig och vilket ord du använder. Vi skriver inte bonusmamma om du bara säger Lena."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Min mamma tycker att sådant här är larvigt. Vad gör jag?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Välj humorn. Låt sången handla om frysen, parkeringen eller hennes åsikter om grannens häck, och spara det fina till en enda rad."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Kan sången vara till minne av en mamma som har gått bort?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Ja. Berätta om henne i din egen takt och skriv om du vill att sången ska vara stilla eller ljus. Ta bara med det du själv vill höra igen."
+     }
+    }
+   ]
+  }
+ ]
+}
+  </script>
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon='{"token": "902a1340b733442da0ef0ebfe90903dc"}'></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Till innehållet</a>
+<header class="site-header">
+  <div class="container header-in">
+    <a class="logo" href="./" aria-label="Låten – startsida">
+      <img src="../assets/img/logo-sv.svg" alt="Låten" width="133" height="44">
+    </a>
+    <a class="btn btn-primary nav-cta" href="#order" aria-label="Beställ en låt">Beställ</a>
+    <button class="nav-toggle" aria-label="Meny" aria-expanded="false">☰</button>
+    <nav class="main-nav" aria-label="Huvudmeny">
+      <a href="./#primer">Exempel</a>
+      <a href="./#kak">Så går det till</a>
+      <a href="./#cena">Pris</a>
+      <a href="./#vaprosi">Frågor</a>
+      <a class="btn btn-primary" href="#order">Beställ en låt</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="container hero-grid ez">
+      <div>
+        <span class="kicker">Sång till mamma</span>
+        <h1>En sång till mamma om <span class="grad-text">allt hon tror att ingen märker</span></h1>
+        <p class="lead">Matlådorna, lapparna, samtalen som börjar med ”jag ska inte störa”. Skriv vad din mamma brukar göra, så blir det en sång. <strong class="garancia">Den är klar inom 24 timmar efter betalning, annars betalar vi tillbaka.</strong></p>
+        <div class="ez-pleyar">
+          <div class="player" data-src="../assets/audio/sv-lasse-grillen.mp3" role="button" tabindex="0" aria-label="Spela smakprovet ”Lasse, grillen brinner”">
+            <button class="play-btn" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+            <div class="ez-ime"><strong>Lyssna på refrängen</strong><span>Lasse, grillen brinner · 60-årsdag · dansband med dragspel och gitarr</span>
+              <div class="progress" aria-hidden="true"><div class="progress-fill"></div></div></div>
+            <span class="time">0:19</span>
+          </div>
+        </div>
+      </div>
+      <div class="ez-forma nachalo" id="order">
+        <h2 class="nachalo-zag" id="nachalo-zag">Vad är det för tillfälle?</h2>
+        <p class="nachalo-pod">Välj en så går vi vidare.</p>
+        <svg class="ikona-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs><linearGradient id="ikona-grad" gradientUnits="userSpaceOnUse" x1="4" y1="3" x2="20" y2="21"><stop offset="0" stop-color="#ff4d8d"/><stop offset="1" stop-color="#ffa14d"/></linearGradient></defs></svg>
+        <div class="nachalo-plochki" role="group" aria-labelledby="nachalo-zag">
+          <a class="nachalo-plochka" href="order.html?za=roditel&amp;povod=%D0%A0%D0%BE%D0%B6%D0%B4%D0%B5%D0%BD%20%D0%B4%D0%B5%D0%BD"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="g" d="M12 3.300c1.050 1.150 1.500 1.900 1.500 2.650a1.500 1.500 0 0 1-3 0c0-.75.45-1.500 1.500-2.650z"/><path class="t" d="M12 11.300V8.700"/><rect class="g" x="4" y="11.300" width="16" height="8.700" rx="2.400"/><path class="o" d="M4.300 14.900c1.280 1.100 2.560 1.100 3.850 0s2.570-1.100 3.850 0 2.570 1.100 3.850 0 2.570-1.100 3.850 0"/><path class="t" d="M2.800 20h18.400"/></svg><span>Födelsedag</span></a>
+          <a class="nachalo-plochka" href="order.html?za=roditel&amp;povod=%D0%AE%D0%B1%D0%B8%D0%BB%D0%B5%D0%B9"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="gr" d="M8 4h7.400l-.62 5.700a3.100 3.100 0 0 1-6.160 0z"/><path class="h" d="M10 6.200l.25 2.600"/><path class="t" d="M11.700 13.200V20M8.600 20h6.200"/><path class="t" d="M19.200 3.600v3.600M17.400 5.400H21"/></svg><span>Jämn födelsedag</span></a>
+          <a class="nachalo-plochka" href="order.html?za=roditel&amp;povod=%D0%9A%D0%BE%D0%BB%D0%B5%D0%B4%D0%B0"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="gr" d="M12 5.4l3.3 4h-1.6l3.4 4.2h-1.7l3.6 4.6H5l3.600-4.600H6.900l3.400-4.200H8.700z"/><path class="t" d="M12 18.200v2.800"/><path class="w" d="M12 1.600l.62 1.530 1.530.62-1.530.62L12 5.900l-.62-1.530-1.530-.62 1.530-.62z"/></svg><span>Jul</span></a>
+          <a class="nachalo-plochka" href="order.html?za=roditel&amp;povod=%D0%93%D0%BE%D0%B4%D0%B8%D1%88%D0%BD%D0%B8%D0%BD%D0%B0"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="g" transform="translate(-1.700 2.900) scale(.82)" d="M12 20.6c-.3 0-.56-.1-.78-.3C7.4 17 3.6 13.9 3.6 10.1 3.6 7.5 5.6 5.4 8.1 5.4c1.55 0 2.95.78 3.9 2.05.95-1.27 2.35-2.05 3.9-2.05 2.5 0 4.5 2.1 4.5 4.7 0 3.8-3.8 6.9-7.62 10.2-.22.2-.48.3-.78.3z"/><path class="h" d="M5.100 12.300c-.6.250-1 .800-1.050 1.500"/><path class="t" d="M17.900 9.300s-3.300-2.100-3.300-4.450a1.800 1.800 0 0 1 3.300-1 1.800 1.800 0 0 1 3.300 1c0 2.350-3.300 4.450-3.300 4.450z"/></svg><span>Årsdag / bröllopsdag</span></a>
+          <a class="nachalo-plochka" href="order.html?za=roditel&amp;povod=%D0%A8%D0%B5%D0%B3%D0%B0%20%2F%20%D0%98%D0%B7%D0%BD%D0%B5%D0%BD%D0%B0%D0%B4%D0%B0"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="g" cx="12" cy="12" r="8.700"/><path class="d" d="M7.700 10.400c.45-.8 1.450-.8 1.900 0M14.400 10.400c.45-.8 1.450-.8 1.900 0"/><path class="df" d="M7.600 13.200h8.800c.25 0 .43.230.37.470C16.200 16 14.300 17.500 12 17.500s-4.200-1.500-4.770-3.830c-.06-.240.12-.470.37-.470z"/></svg><span>Bara för skoj</span></a>
+          <a class="nachalo-plochka" href="order.html?za=roditel"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="g" cx="5.3" cy="12" r="2.2"/><circle class="g" cx="12" cy="12" r="2.2"/><circle class="g" cx="18.7" cy="12" r="2.2"/></svg><span>Annat tillfälle</span></a>
+        </div>
+        <p class="nachalo-cena"><b>19,90 €</b> · klar inom 24 timmar efter betalning eller pengarna tillbaka</p>
+        <p class="hint">Du betalar på Stripes säkra sida. Smakprovet är refrängen i din låt, upp till 30 sekunder, ett per adress, och det kostar ingenting. Behöver du en faktura till ett företag? Skriv till oss före betalningen på <a href="mailto:sales@pesenta.bg" style="color:var(--orange);text-decoration:underline;">sales@pesenta.bg</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container ez-tekst reveal">
+      <h2>Hon har redan en vas</h2>
+      <p>Mors dag infaller sista söndagen i maj i Sverige. Dagen har firats sedan 1919, och en tidig tanke var att barnen skulle sköta hushållet medan mamma vilade. Frukost på sängen hör till än i dag, liksom köket som hon får städa efteråt.</p>
+      <p>En sång lämnar ingen disk efter sig. Den kan handla om glassburkarna i frysen, om skjutsen till träningen i snömodd eller om hur hon låtsades sova tills du kom hem. Tala om att du minns det.</p>
+      <p>Du behöver inte heller vänta till maj. En 60-årsdag, en pensionering eller en trist söndag i november duger lika bra.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container ez-tekst reveal">
+      <h2>Leta i minnet, eller i hennes frys</h2>
+      <ul>
+        <li>Vad du kallar henne: mamma, morsan, mams</li>
+        <li>Hur hon börjar ett telefonsamtal, och hur lång tid det tar att avsluta det</li>
+        <li>Maten som du fortfarande ringer och frågar om receptet på</li>
+        <li>Något hon gjorde när du var liten och som du förstod först som vuxen</li>
+        <li>Vad hon gör när hon får vara i fred: korsord, kören, växthuset, vinterbad</li>
+        <li>Namnen på syskon och barnbarn, om de är med och ger bort sången</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container ez-tekst reveal">
+      <h2>En refräng ur frysen</h2>
+      <p class="ez-stih">Mamma, det står ”glass” på burken,<br>under locket finns det sås.<br>Alla vet vem som är skurken,<br>frysen borde ha ett lås!<br>Ändå står vi här på rad<br>med en sked, och du blir glad.</p>
+      <p class="hint">Mamma Gunilla är uppdiktad, precis som burkarna. Vi skrev raderna för att visa hur en vardagssak kan bli refräng.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container ez-tekst reveal">
+      <h2>Vad brukar hon nynna på?</h2>
+      <ul>
+        <li><strong>Visa med akustisk gitarr</strong>: Om sången ska låta som om ni satt på verandan och pratade.</li>
+        <li><strong>Svensk pop</strong>: Till mamman som höjer volymen i bilen och kan alla texter nästan rätt.</li>
+        <li><strong>Dansband</strong>: Om hon fortfarande har dansskorna i bagageluckan.</li>
+        <li><strong>Barnvisa</strong>: När avsändaren är fem år och vill sjunga med.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container ez-tekst reveal">
+      <h2>Klart till sista söndagen i maj</h2>
+      <p>Beställ gärna senast onsdagen före mors dag. Då finns det tid att samla minnen från syskonen, höra refrängen och ändra något om det behövs. Kommer du på det först på lördagen räknar du 24 timmar från betalningen och spelar den till kvällskaffet.</p>
+      <p>Bjud på kaffe, sätt telefonen på bordet och säg ingenting. Bor hon långt bort ringer du ett videosamtal och spelar sången från din sida, så att du får se hennes min. Skicka länken efteråt.</p>
+    </div>
+  </section>
+
+  <section class="section" id="vaprosi">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-eyebrow"><span class="kicker">Kort och ärligt</span></span>
+        <h2>Frågor och svar</h2>
+      </div>
+      <div class="faq-list reveal">
+        <details class="faq-item"><summary>Hur beställer man en personlig sång till mamma, och vad kostar det?</summary><div class="faq-body">Du fyller i formuläret med namn, några minnen och en musikstil. Vi mejlar ett gratis smakprov av refrängen på upp till 30 sekunder. Vill du ha hela sången betalar du 19,90 €, och inom 24 timmar efter betalning får du den som MP3 med låttext och en egen sida med omslag. En rättning ingår.</div></details>
+        <details class="faq-item"><summary>Jag har två mammor. Kan båda vara med?</summary><div class="faq-body">Ja, i samma sång. Skriv vad du kallar dem och ge oss en egen historia om var och en. Ska de få varsin sång gör du två beställningar.</div></details>
+        <details class="faq-item"><summary>Går det att göra en sång till mormor, farmor eller bonusmamma?</summary><div class="faq-body">Ja. Tala om vad hon är för dig och vilket ord du använder. Vi skriver inte bonusmamma om du bara säger Lena.</div></details>
+        <details class="faq-item"><summary>Min mamma tycker att sådant här är larvigt. Vad gör jag?</summary><div class="faq-body">Välj humorn. Låt sången handla om frysen, parkeringen eller hennes åsikter om grannens häck, och spara det fina till en enda rad.</div></details>
+        <details class="faq-item"><summary>Kan sången vara till minne av en mamma som har gått bort?</summary><div class="faq-body">Ja. Berätta om henne i din egen takt och skriv om du vill att sången ska vara stilla eller ljus. Ta bara med det du själv vill höra igen.</div></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container ez-kraj reveal">
+      <h2>En låt för varje tillfälle</h2>
+      <p class="ez-povodi"><a class="btn btn-ghost" href="personlig-fodelsedagssang.html">Födelsedagssång</a>
+      <a class="btn btn-ghost" href="personlig-brollopslat.html">Bröllopslåt</a>
+      <a class="btn btn-ghost" href="lat-till-alla-hjartans-dag.html">Låt till alla hjärtans dag</a></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container ez-kraj reveal">
+      <h2>Vad står det på burkarna hos din mamma?</h2>
+      <p>Skriv det första du kommer att tänka på. Refrängen får du provlyssna på gratis, och resten kan du bestämma sedan.</p>
+      <p><a class="btn btn-primary btn-lg" href="#order">Beställ en låt</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col" style="max-width:320px;">
+        <img src="../assets/img/logo-sv.svg" alt="Låten" width="112" height="37" loading="lazy">
+        <p class="ot-pesenta"><a href="../sv/" dir="auto">från pesenta.bg</a></p>
+        <p>Personliga låtar. Din berättelse, vår musik.</p>
+      </div>
+      <div class="footer-col">
+        <div class="footer-links">
+          <a href="mailto:sales@pesenta.bg">sales@pesenta.bg</a>
+          <a href="../en/terms.html" hreflang="en">Villkor (engelska)</a>
+          <a href="../en/privacy.html" hreflang="en">Integritetspolicy (engelska)</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-links">
+          <a href="../" hreflang="bg" lang="bg">Български</a>
+          <a href="../en/" hreflang="en" lang="en">English</a>
+          <a href="./">Låten – startsida</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © <span id="year">2026</span> Pesenta.bg — BAUFIZIK EOOD, ЕИК 207427793, Veliko Tarnovo, Bulgaria. Alla rättigheter förbehållna.
+    </div>
+    <div class="footer-bottom footer-ezici"><a href="/" hreflang="bg" lang="bg">Български</a> <a href="/en/" hreflang="en" lang="en">English</a> <a href="/ru/" hreflang="ru" lang="ru">Русский</a> <a href="/el/" hreflang="el" lang="el">Ελληνικά</a> <a href="/de/" hreflang="de" lang="de">Deutsch</a> <a href="/fr/" hreflang="fr" lang="fr">Français</a> <a href="/it/" hreflang="it" lang="it">Italiano</a> <a href="/es/" hreflang="es" lang="es">Español</a> <a href="/pt/" hreflang="pt" lang="pt">Português (Portugal)</a> <a href="/nl/" hreflang="nl" lang="nl">Nederlands</a> <a href="/pl/" hreflang="pl" lang="pl">Polski</a> <a href="/cs/" hreflang="cs" lang="cs">Čeština</a> <a href="/sk/" hreflang="sk" lang="sk">Slovenčina</a> <a href="/hu/" hreflang="hu" lang="hu">Magyar</a> <a href="/ro/" hreflang="ro" lang="ro">Română</a> <a href="/hr/" hreflang="hr" lang="hr">Hrvatski</a> <a href="/sl/" hreflang="sl" lang="sl">Slovenščina</a> <a href="/lt/" hreflang="lt" lang="lt">Lietuvių</a> <a href="/lv/" hreflang="lv" lang="lv">Latviešu</a> <a href="/et/" hreflang="et" lang="et">Eesti</a> <a href="/fi/" hreflang="fi" lang="fi">Suomi</a> <a href="/da/" hreflang="da" lang="da">Dansk</a> <a href="/tr/" hreflang="tr" lang="tr">Türkçe</a> <a href="/uk/" hreflang="uk" lang="uk">Українська</a> <a href="/ar/" hreflang="ar" lang="ar">العربية</a> <a href="/zh/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a> <a href="/pt-br/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></div>
+  </div>
+</footer>
+
+<script src="../assets/js/main.js" defer></script>
+</body>
+</html>

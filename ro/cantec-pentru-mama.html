@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <!-- Прави се от tools/ezici-stranici.mjs — промените се правят там. -->
+  <script>document.documentElement.classList.add("js");setTimeout(function(){if(!window.__reveal)document.documentElement.classList.remove("js")},4000)</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#0b0a1a">
+  <meta name="application-name" content="Cântecul">
+  <meta name="apple-mobile-web-app-title" content="Cântecul">
+  <title>Cântec pentru mama, cadou cu numele și vorbele ei | Cântecul</title>
+  <meta name="description" content="Un cântec pentru mama, de 8 martie, de Ziua Mamei sau de ziua ei, scris din amintirile dumneavoastră. 19,90 €, gata în 24 de ore de la plată.">
+  <link rel="canonical" href="https://pesenta.bg/ro/cantec-pentru-mama.html">
+  <!-- hreflang -->
+  <link rel="alternate" hreflang="bg" href="https://pesenta.bg/podarak-pesen-za-mama.html">
+  <link rel="alternate" hreflang="en" href="https://pesenta.bg/en/song-for-mom.html">
+  <link rel="alternate" hreflang="pl" href="https://pesenta.bg/pl/piosenka-dla-mamy.html">
+  <link rel="alternate" hreflang="it" href="https://pesenta.bg/it/canzone-per-la-mamma.html">
+  <link rel="alternate" hreflang="es" href="https://pesenta.bg/es/cancion-para-mama.html">
+  <link rel="alternate" hreflang="de" href="https://pesenta.bg/de/lied-fuer-mama.html">
+  <link rel="alternate" hreflang="fr" href="https://pesenta.bg/fr/chanson-pour-maman.html">
+  <link rel="alternate" hreflang="nl" href="https://pesenta.bg/nl/lied-voor-mama.html">
+  <link rel="alternate" hreflang="pt" href="https://pesenta.bg/pt/musica-para-a-mae.html">
+  <link rel="alternate" hreflang="ro" href="https://pesenta.bg/ro/cantec-pentru-mama.html">
+  <link rel="alternate" hreflang="cs" href="https://pesenta.bg/cs/pisnicka-pro-maminku.html">
+  <link rel="alternate" hreflang="sk" href="https://pesenta.bg/sk/piesen-pre-mamu.html">
+  <link rel="alternate" hreflang="hu" href="https://pesenta.bg/hu/dal-anyukanak-anyak-napjara.html">
+  <link rel="alternate" hreflang="hr" href="https://pesenta.bg/hr/pjesma-za-mamu.html">
+  <link rel="alternate" hreflang="sl" href="https://pesenta.bg/sl/pesem-za-mamo.html">
+  <link rel="alternate" hreflang="el" href="https://pesenta.bg/el/tragoudi-gia-ti-mama.html">
+  <link rel="alternate" hreflang="ru" href="https://pesenta.bg/ru/pesnya-dlya-mamy.html">
+  <link rel="alternate" hreflang="sv" href="https://pesenta.bg/sv/sang-till-mamma.html">
+  <link rel="alternate" hreflang="da" href="https://pesenta.bg/da/sang-til-mor.html">
+  <link rel="alternate" hreflang="fi" href="https://pesenta.bg/fi/laulu-aidille.html">
+  <link rel="alternate" hreflang="lt" href="https://pesenta.bg/lt/daina-mamai.html">
+  <link rel="alternate" hreflang="lv" href="https://pesenta.bg/lv/dziesma-mammai.html">
+  <link rel="alternate" hreflang="et" href="https://pesenta.bg/et/laul-emale.html">
+  <link rel="alternate" hreflang="x-default" href="https://pesenta.bg/en/song-for-mom.html">
+  <!-- /hreflang -->
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ro_RO">
+  <meta property="og:site_name" content="Cântecul">
+  <meta property="og:title" content="Cântec pentru mama, cadou cu numele și vorbele ei | Cântecul">
+  <meta property="og:description" content="Un cântec pentru mama, de 8 martie, de Ziua Mamei sau de ziua ei, scris din amintirile dumneavoastră. 19,90 €, gata în 24 de ore de la plată.">
+  <meta property="og:url" content="https://pesenta.bg/ro/cantec-pentru-mama.html">
+  <meta property="og:image" content="https://pesenta.bg/assets/img/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="../assets/fonts/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/fonts.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <style>
+    .nav-cta { white-space: nowrap; }
+    .ez-primer { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-8); align-items: start; max-width: 900px; margin: 0 auto; }
+    .ez-primer h3 { margin: 0 0 var(--sp-3); }
+    .ez-primer blockquote { margin: 0; color: var(--muted); }
+    .ez-stih { font-size: var(--fs-xl); line-height: 1.6; margin: 0; }
+    .ez-pleyar { margin-top: var(--sp-8); max-width: 34rem; background: var(--surface-strong); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: var(--sp-4); }
+    .ez-pleyar .player { margin: 0; cursor: pointer; }
+    .ez-pleyar .play-btn { width: 56px; height: 56px; }
+    .ez-ime { flex: 1; min-width: 0; }
+    .ez-ime span { display: block; color: var(--muted); font-size: var(--fs-sm); margin: 2px 0 var(--sp-3); }
+    .ez-forma { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: var(--sp-6); scroll-margin-top: 90px; }
+    .ez-forma h2 { font-size: var(--fs-2xl); margin: 0 0 var(--sp-5); }
+    .ez-forma .btn { width: 100%; }
+    .ez-forma .btn + .btn { margin-top: var(--sp-3); }
+    .ez-forma .hint { color: var(--muted); font-size: var(--fs-sm); margin: var(--sp-3) 0 0; }
+    .hero-grid.ez { align-items: start; }
+    .ez-forma.nachalo { margin: 0; }
+    .ez-forma .nachalo-zag { margin: 0 0 var(--sp-1); }
+    .ez-forma .nachalo-plochki { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: none; }
+    .ez-forma .nachalo-plochka { min-height: 88px; font-size: var(--fs-sm); padding: 10px 4px; hyphens: auto; }
+    .nachalo-cena { margin: var(--sp-5) 0 0; text-align: center; }
+    .ez-kraj { text-align: center; }
+    .ez-povodi { display: flex; flex-wrap: wrap; gap: var(--sp-3); justify-content: center; margin: var(--sp-5) 0 0; }
+    .ez-tekst { max-width: 760px; }
+    .ez-tekst h2 { margin: 0 0 var(--sp-4); }
+    .ez-tekst p, .ez-tekst ul { margin: 0 0 var(--sp-4); }
+    .ez-tekst ul { padding-inline-start: 1.25em; }
+    .ez-tekst li + li { margin-top: var(--sp-2); }
+    .ez-tekst .ez-stih { margin: 0 0 var(--sp-3); }
+    @media (max-width: 768px) { .ez-primer { grid-template-columns: 1fr; } .ez-forma { padding: var(--sp-5) var(--sp-4); } }
+    @media (max-width: 480px) { .ez-forma .field-row { grid-template-columns: 1fr; gap: 0; } }
+  </style>
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://pesenta.bg/ro/cantec-pentru-mama.html#page",
+   "url": "https://pesenta.bg/ro/cantec-pentru-mama.html",
+   "name": "Cântec pentru mama, cadou cu numele și vorbele ei | Cântecul",
+   "description": "Un cântec pentru mama, de 8 martie, de Ziua Mamei sau de ziua ei, scris din amintirile dumneavoastră. 19,90 €, gata în 24 de ore de la plată.",
+   "inLanguage": "ro",
+   "publisher": {
+    "@id": "https://pesenta.bg/#org"
+   },
+   "about": {
+    "@id": "https://pesenta.bg/ro/#service"
+   }
+  },
+  {
+   "@type": "Service",
+   "@id": "https://pesenta.bg/ro/#service",
+   "name": "Cântec personalizat în română",
+   "serviceType": "Cântec personalizat în română",
+   "provider": {
+    "@id": "https://pesenta.bg/#org"
+   },
+   "description": "Un cântec personalizat în limba română, din povestea clientului: versuri, muzică și înregistrare. Gata în 24 de ore de la plată, 19,90 €, o corectură gratuită.",
+   "url": "https://pesenta.bg/ro/",
+   "areaServed": [
+    {
+     "@type": "Country",
+     "name": "RO"
+    },
+    {
+     "@type": "Country",
+     "name": "MD"
+    }
+   ],
+   "availableLanguage": "ro",
+   "offers": {
+    "@type": "Offer",
+    "price": "19.90",
+    "priceCurrency": "EUR",
+    "url": "https://pesenta.bg/ro/#order",
+    "availability": "https://schema.org/InStock"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Cântec personalizat în română",
+     "item": "https://pesenta.bg/ro/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Cântec pentru mama",
+     "item": "https://pesenta.bg/ro/cantec-pentru-mama.html"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "inLanguage": "ro",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Ce primește mama și cât costă cadoul?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Primiți pe e-mail melodia întreagă în MP3, versurile și o pagină numai a ei, cu copertă, toate la prețul final de 19,90 €. Sunt gata în 24 de ore de la plată, altfel vă returnăm banii. Înainte să plătiți, ascultați gratuit până la 30 de secunde din refren, iar o corectură este inclusă."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Suntem trei frați și fiecare își amintește altceva. Cum facem?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Scrieți fiecare câte un rând și treceți numele lângă el. Așa poate spune cântecul cine a spart geamul și cine a fost bănuit pe nedrept."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Se poate și pentru bunica sau pentru soacră?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Da. Pentru bunica scrieți cum îi ziceți acasă: buni, mamaie, bunicuța. Despre soacră povestiți-ne ceva frumos ce a făcut pentru dumneavoastră, iar în formular alegeți „Altă ocazie”."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Mama nu se descurcă pe internet. Cum îl ascultă?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Salvați-i fișierul MP3 pe telefon sau pe un stick USB, dacă are un radio cu intrare USB. Versurile le puteți tipări cu litere mari."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Mama nu mai este printre noi. Pot comanda un cântec în amintirea ei?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Da. Alegeți „Altă ocazie” și spuneți-ne ce amintire vreți să păstrați și cât de liniștit să fie cântecul. Nu adăugăm nimic ce nu ne-ați povestit."
+     }
+    }
+   ]
+  }
+ ]
+}
+  </script>
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon='{"token": "902a1340b733442da0ef0ebfe90903dc"}'></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Salt la conținut</a>
+<header class="site-header">
+  <div class="container header-in">
+    <a class="logo" href="./" aria-label="Cântecul – pagina principală">
+      <img src="../assets/img/logo-ro.svg" alt="Cântecul" width="171" height="44">
+    </a>
+    <a class="btn btn-primary nav-cta" href="#order" aria-label="Comandați un cântec">Comandați</a>
+    <button class="nav-toggle" aria-label="Meniu" aria-expanded="false">☰</button>
+    <nav class="main-nav" aria-label="Navigare principală">
+      <a href="./#primer">Exemplu</a>
+      <a href="./#kak">Cum funcționează</a>
+      <a href="./#cena">Preț</a>
+      <a href="./#vaprosi">Întrebări</a>
+      <a class="btn btn-primary" href="#order">Comandați un cântec</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="container hero-grid ez">
+      <div>
+        <span class="kicker">Cântec pentru mama</span>
+        <h1>Cadou pentru mama: <span class="grad-text">un cântec numai despre ea</span></h1>
+        <p class="lead">Mama ține minte ce mâncați, ce purtați și când ați răcit ultima dată. Acum e rândul dumneavoastră să povestiți despre ea, iar noi facem din povestire un cântec, <strong class="garancia">gata în 24 de ore de la plată, sau primiți banii înapoi.</strong></p>
+        <div class="ez-pleyar">
+          <div class="player" data-src="../assets/audio/ro-nelu-sa-traiesti.mp3" role="button" tabindex="0" aria-label="Redați fragmentul „Nelu, să trăiești!”">
+            <button class="play-btn" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+            <div class="ez-ime"><strong>Ascultați refrenul</strong><span>Nelu, să trăiești! · 60 de ani · muzică de petrecere cu acordeon și vioară</span>
+              <div class="progress" aria-hidden="true"><div class="progress-fill"></div></div></div>
+            <span class="time">0:18</span>
+          </div>
+        </div>
+      </div>
+      <div class="ez-forma nachalo" id="order">
+        <h2 class="nachalo-zag" id="nachalo-zag">Care este ocazia?</h2>
+        <p class="nachalo-pod">Alegeți o variantă și mergem mai departe.</p>
+        <svg class="ikona-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs><linearGradient id="ikona-grad" gradientUnits="userSpaceOnUse" x1="4" y1="3" x2="20" y2="21"><stop offset="0" stop-color="#ff4d8d"/><stop offset="1" stop-color="#ffa14d"/></linearGradient></defs></svg>
+        <div class="nachalo-plochki" role="group" aria-labelledby="nachalo-zag">
+          <a class="nachalo-plochka" href="order.html?za=roditel&amp;povod=%D0%A0%D0%BE%D0%B6%D0%B4%D0%B5%D0%BD%20%D0%B4%D0%B5%D0%BD"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="g" d="M12 3.300c1.050 1.150 1.500 1.900 1.500 2.650a1.500 1.500 0 0 1-3 0c0-.75.45-1.500 1.500-2.650z"/><path class="t" d="M12 11.300V8.700"/><rect class="g" x="4" y="11.300" width="16" height="8.700" rx="2.400"/><path class="o" d="M4.300 14.900c1.280 1.100 2.560 1.100 3.850 0s2.570-1.100 3.850 0 2.570 1.100 3.850 0 2.570-1.100 3.850 0"/><path class="t" d="M2.800 20h18.400"/></svg><span>Zi de naștere</span></a>
+          <a class="nachalo-plochka" href="order.html?za=roditel&amp;povod=%D0%AE%D0%B1%D0%B8%D0%BB%D0%B5%D0%B9"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="gr" d="M8 4h7.400l-.62 5.700a3.100 3.100 0 0 1-6.160 0z"/><path class="h" d="M10 6.200l.25 2.600"/><path class="t" d="M11.700 13.200V20M8.600 20h6.200"/><path class="t" d="M19.200 3.600v3.600M17.400 5.400H21"/></svg><span>Vârstă rotundă</span></a>
+          <a class="nachalo-plochka" href="order.html?za=roditel&amp;povod=%D0%9A%D0%BE%D0%BB%D0%B5%D0%B4%D0%B0"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="gr" d="M12 5.4l3.3 4h-1.6l3.4 4.2h-1.7l3.6 4.6H5l3.600-4.600H6.900l3.400-4.200H8.700z"/><path class="t" d="M12 18.200v2.800"/><path class="w" d="M12 1.600l.62 1.530 1.530.62-1.530.62L12 5.900l-.62-1.530-1.530-.62 1.530-.62z"/></svg><span>Crăciun</span></a>
+          <a class="nachalo-plochka" href="order.html?za=roditel&amp;povod=%D0%93%D0%BE%D0%B4%D0%B8%D1%88%D0%BD%D0%B8%D0%BD%D0%B0"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="g" transform="translate(-1.700 2.900) scale(.82)" d="M12 20.6c-.3 0-.56-.1-.78-.3C7.4 17 3.6 13.9 3.6 10.1 3.6 7.5 5.6 5.4 8.1 5.4c1.55 0 2.95.78 3.9 2.05.95-1.27 2.35-2.05 3.9-2.05 2.5 0 4.5 2.1 4.5 4.7 0 3.8-3.8 6.9-7.62 10.2-.22.2-.48.3-.78.3z"/><path class="h" d="M5.100 12.300c-.6.250-1 .800-1.050 1.500"/><path class="t" d="M17.900 9.300s-3.300-2.100-3.300-4.450a1.800 1.800 0 0 1 3.300-1 1.800 1.800 0 0 1 3.300 1c0 2.350-3.300 4.450-3.300 4.450z"/></svg><span>Aniversarea căsătoriei</span></a>
+          <a class="nachalo-plochka" href="order.html?za=roditel&amp;povod=%D0%A8%D0%B5%D0%B3%D0%B0%20%2F%20%D0%98%D0%B7%D0%BD%D0%B5%D0%BD%D0%B0%D0%B4%D0%B0"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="g" cx="12" cy="12" r="8.700"/><path class="d" d="M7.700 10.400c.45-.8 1.450-.8 1.900 0M14.400 10.400c.45-.8 1.450-.8 1.900 0"/><path class="df" d="M7.600 13.200h8.800c.25 0 .43.230.37.470C16.200 16 14.300 17.500 12 17.500s-4.200-1.500-4.770-3.830c-.06-.240.12-.470.37-.470z"/></svg><span>Pur și simplu</span></a>
+          <a class="nachalo-plochka" href="order.html?za=roditel"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="g" cx="5.3" cy="12" r="2.2"/><circle class="g" cx="12" cy="12" r="2.2"/><circle class="g" cx="18.7" cy="12" r="2.2"/></svg><span>Altă ocazie</span></a>
+        </div>
+        <p class="nachalo-cena"><b>19,90 €</b> · în 24 de ore de la plată sau banii înapoi</p>
+        <p class="hint">Plata se face pe pagina securizată Stripe. Fragmentul este refrenul cântecului dumneavoastră, până la 30 de secunde, unul singur pentru fiecare adresă; pentru el nu plătiți nimic. Aveți nevoie de factură pe firmă? Scrieți-ne înainte de plată la <a href="mailto:sales@pesenta.bg" style="color:var(--orange);text-decoration:underline;">sales@pesenta.bg</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container ez-tekst reveal">
+      <h2>În martie, în mai sau într-o marți oarecare</h2>
+      <p>De 8 martie se dau flori femeilor din familie, așa că mama, bunica și învățătoarea primesc adesea același buchet. În România, Ziua Mamei are și o dată a ei: prima duminică din mai. Mulți o uită, deci un telefon în dimineața aceea e deja o surpriză.</p>
+      <p>În Republica Moldova, 8 martie este zi liberă și familia se poate strânge la masă. Oriunde ați fi, cântecul nu are nevoie de o dată din calendar. Poate să vină și într-o marți, când mama credea că ați sunat doar ca să întrebați cum se face umplutura la sarmale.</p>
+      <p>Nu căutați cuvinte mari. Scrieți cum vă aștepta la poartă, ce fredona când călca rufe sau de ce scaunul ei de la masă e mereu gol.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container ez-tekst reveal">
+      <h2>Câteva întrebări despre mama</h2>
+      <ul>
+        <li>Cum îi spuneți: mama, mami, mămica?</li>
+        <li>Cu ce vorbă vă întâmpină când intrați pe ușă?</li>
+        <li>La ce mâncare a ei v-ați gândit ultima dată când erați departe?</li>
+        <li>Ce a făcut pentru dumneavoastră fără să se laude vreodată?</li>
+        <li>Ce îi place numai ei: grădina, integramele, serialul de seară, corul?</li>
+        <li>Cine mai semnează cadoul: frați, surori, nepoți, tata?</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container ez-tekst reveal">
+      <h2>Refren pentru o mamă care nu stă jos</h2>
+      <p class="ez-stih">Mamă, stai și tu la masă,<br>lasă oala, lasă tot!<br>Toți copiii sunt acasă,<br>eu spăl vasele, că pot.<br>„Vin acum”, ne zici de-o oră,<br>dar pe scaun nu te-ai pus.<br>Șorțul tău îl ia o noră,<br>stai, că ciorba ți-am adus!</p>
+      <p class="hint">Pe mama Doina am inventat-o noi, împreună cu masa și cu versurile. Mama dumneavoastră are sigur alt obicei, la fel de bun de cântat.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container ez-tekst reveal">
+      <h2>Ce ascultă mama când e singură în bucătărie?</h2>
+      <ul>
+        <li><strong>Muzică ușoară (retro)</strong>: dacă știe pe de rost șlagărele tinereții ei.</li>
+        <li><strong>Cu chitară acustică</strong>: dacă vreți să sune ca o vorbă spusă la cafea.</li>
+        <li><strong>Muzică populară</strong>: dacă dă radioul mai tare când începe o sârbă.</li>
+        <li><strong>Cântec pentru copii</strong>: dacă îl dăruiesc cei mici și vor să cânte cu ea.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container ez-tekst reveal">
+      <h2>Cu câteva zile înainte de 8 martie sau de prima duminică din mai</h2>
+      <p>Trimiteți povestea cam cu patru zile înainte. Ascultați refrenul, plătiți, iar cântecul vine în cel mult 24 de ore. Vă rămâne timp și pentru corectura gratuită, dacă pe mama o cheamă Doina, dar toată strada îi zice Doinița.</p>
+      <p>Dacă lucrați în străinătate, nu trimiteți linkul fără să spuneți nimic. Sunați-o pe video, rugați-o să se așeze și porniți cântecul cât timp vă vede pe ecran. Dacă sunteți acasă, așteptați până strânge altcineva masa în locul ei.</p>
+    </div>
+  </section>
+
+  <section class="section" id="vaprosi">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-eyebrow"><span class="kicker">Scurt și sincer</span></span>
+        <h2>Întrebări și răspunsuri</h2>
+      </div>
+      <div class="faq-list reveal">
+        <details class="faq-item"><summary>Ce primește mama și cât costă cadoul?</summary><div class="faq-body">Primiți pe e-mail melodia întreagă în MP3, versurile și o pagină numai a ei, cu copertă, toate la prețul final de 19,90 €. Sunt gata în 24 de ore de la plată, altfel vă returnăm banii. Înainte să plătiți, ascultați gratuit până la 30 de secunde din refren, iar o corectură este inclusă.</div></details>
+        <details class="faq-item"><summary>Suntem trei frați și fiecare își amintește altceva. Cum facem?</summary><div class="faq-body">Scrieți fiecare câte un rând și treceți numele lângă el. Așa poate spune cântecul cine a spart geamul și cine a fost bănuit pe nedrept.</div></details>
+        <details class="faq-item"><summary>Se poate și pentru bunica sau pentru soacră?</summary><div class="faq-body">Da. Pentru bunica scrieți cum îi ziceți acasă: buni, mamaie, bunicuța. Despre soacră povestiți-ne ceva frumos ce a făcut pentru dumneavoastră, iar în formular alegeți „Altă ocazie”.</div></details>
+        <details class="faq-item"><summary>Mama nu se descurcă pe internet. Cum îl ascultă?</summary><div class="faq-body">Salvați-i fișierul MP3 pe telefon sau pe un stick USB, dacă are un radio cu intrare USB. Versurile le puteți tipări cu litere mari.</div></details>
+        <details class="faq-item"><summary>Mama nu mai este printre noi. Pot comanda un cântec în amintirea ei?</summary><div class="faq-body">Da. Alegeți „Altă ocazie” și spuneți-ne ce amintire vreți să păstrați și cât de liniștit să fie cântecul. Nu adăugăm nimic ce nu ne-ați povestit.</div></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container ez-kraj reveal">
+      <h2>Un cântec pentru fiecare ocazie</h2>
+      <p class="ez-povodi"><a class="btn btn-ghost" href="cantec-personalizat-zi-de-nastere.html">Cântec de ziua de naștere</a>
+      <a class="btn btn-ghost" href="cantec-personalizat-nunta.html">Cântec de nuntă</a>
+      <a class="btn btn-ghost" href="cantec-valentines-day-dragobete.html">Cântec de Valentine's Day și Dragobete</a></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container ez-kraj reveal">
+      <h2>Ce i-ați spune mamei dacă ar sta cinci minute jos?</h2>
+      <p>Scrieți-ne exact asta, fără să căutați rime. De ele ne ocupăm noi, iar refrenul îl ascultați gratuit.</p>
+      <p><a class="btn btn-primary btn-lg" href="#order">Comandați un cântec</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col" style="max-width:320px;">
+        <img src="../assets/img/logo-ro.svg" alt="Cântecul" width="144" height="37" loading="lazy">
+        <p class="ot-pesenta"><a href="../ro/" dir="auto">de la pesenta.bg</a></p>
+        <p>Cântece personalizate. Povestea dumneavoastră, muzica noastră.</p>
+      </div>
+      <div class="footer-col">
+        <div class="footer-links">
+          <a href="mailto:sales@pesenta.bg">sales@pesenta.bg</a>
+          <a href="../en/terms.html" hreflang="en">Termeni și condiții (engleză)</a>
+          <a href="../en/privacy.html" hreflang="en">Confidențialitate (engleză)</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-links">
+          <a href="../" hreflang="bg" lang="bg">Български</a>
+          <a href="../en/" hreflang="en" lang="en">English</a>
+          <a href="./">Cântecul – pagina principală</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © <span id="year">2026</span> Pesenta.bg — BAUFIZIK EOOD, ЕИК 207427793, Veliko Tarnovo, Bulgaria. Toate drepturile rezervate.
+    </div>
+    <div class="footer-bottom footer-ezici"><a href="/" hreflang="bg" lang="bg">Български</a> <a href="/en/" hreflang="en" lang="en">English</a> <a href="/ru/" hreflang="ru" lang="ru">Русский</a> <a href="/el/" hreflang="el" lang="el">Ελληνικά</a> <a href="/de/" hreflang="de" lang="de">Deutsch</a> <a href="/fr/" hreflang="fr" lang="fr">Français</a> <a href="/it/" hreflang="it" lang="it">Italiano</a> <a href="/es/" hreflang="es" lang="es">Español</a> <a href="/pt/" hreflang="pt" lang="pt">Português (Portugal)</a> <a href="/nl/" hreflang="nl" lang="nl">Nederlands</a> <a href="/pl/" hreflang="pl" lang="pl">Polski</a> <a href="/cs/" hreflang="cs" lang="cs">Čeština</a> <a href="/sk/" hreflang="sk" lang="sk">Slovenčina</a> <a href="/hu/" hreflang="hu" lang="hu">Magyar</a> <a href="/hr/" hreflang="hr" lang="hr">Hrvatski</a> <a href="/sl/" hreflang="sl" lang="sl">Slovenščina</a> <a href="/lt/" hreflang="lt" lang="lt">Lietuvių</a> <a href="/lv/" hreflang="lv" lang="lv">Latviešu</a> <a href="/et/" hreflang="et" lang="et">Eesti</a> <a href="/fi/" hreflang="fi" lang="fi">Suomi</a> <a href="/sv/" hreflang="sv" lang="sv">Svenska</a> <a href="/da/" hreflang="da" lang="da">Dansk</a> <a href="/tr/" hreflang="tr" lang="tr">Türkçe</a> <a href="/uk/" hreflang="uk" lang="uk">Українська</a> <a href="/ar/" hreflang="ar" lang="ar">العربية</a> <a href="/zh/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a> <a href="/pt-br/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></div>
+  </div>
+</footer>
+
+<script src="../assets/js/main.js" defer></script>
+</body>
+</html>

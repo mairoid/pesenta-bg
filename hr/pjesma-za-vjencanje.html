@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+  <meta charset="UTF-8">
+  <!-- Прави се от tools/ezici-stranici.mjs — промените се правят там. -->
+  <script>document.documentElement.classList.add("js");setTimeout(function(){if(!window.__reveal)document.documentElement.classList.remove("js")},4000)</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#0b0a1a">
+  <meta name="application-name" content="Pjesma">
+  <meta name="apple-mobile-web-app-title" content="Pjesma">
+  <title>Pjesma za vjenčanje, dar mladencima | Pjesma</title>
+  <meta name="description" content="Pjesma za vjenčanje po narudžbi: imena mladenaca, njihov prvi susret i šala koju svatovi razumiju. 19,90 €, za 24 sata nakon plaćanja.">
+  <link rel="canonical" href="https://pesenta.bg/hr/pjesma-za-vjencanje.html">
+  <!-- hreflang -->
+  <link rel="alternate" hreflang="bg" href="https://pesenta.bg/podarak-pesen-za-svatba.html">
+  <link rel="alternate" hreflang="en" href="https://pesenta.bg/en/wedding-song.html">
+  <link rel="alternate" hreflang="pl" href="https://pesenta.bg/pl/piosenka-na-slub-i-wesele.html">
+  <link rel="alternate" hreflang="it" href="https://pesenta.bg/it/canzone-matrimonio-personalizzata.html">
+  <link rel="alternate" hreflang="es" href="https://pesenta.bg/es/cancion-boda-personalizada.html">
+  <link rel="alternate" hreflang="de" href="https://pesenta.bg/de/persoenliches-hochzeitslied.html">
+  <link rel="alternate" hreflang="fr" href="https://pesenta.bg/fr/chanson-mariage-personnalisee.html">
+  <link rel="alternate" hreflang="nl" href="https://pesenta.bg/nl/persoonlijk-bruiloftslied.html">
+  <link rel="alternate" hreflang="pt" href="https://pesenta.bg/pt/cancao-casamento-personalizada.html">
+  <link rel="alternate" hreflang="ro" href="https://pesenta.bg/ro/cantec-personalizat-nunta.html">
+  <link rel="alternate" hreflang="cs" href="https://pesenta.bg/cs/svatebni-pisnicka-na-miru.html">
+  <link rel="alternate" hreflang="sk" href="https://pesenta.bg/sk/piesen-na-svadbu.html">
+  <link rel="alternate" hreflang="hu" href="https://pesenta.bg/hu/eskuvoi-dal-rendelesre.html">
+  <link rel="alternate" hreflang="hr" href="https://pesenta.bg/hr/pjesma-za-vjencanje.html">
+  <link rel="alternate" hreflang="sl" href="https://pesenta.bg/sl/pesem-za-poroko.html">
+  <link rel="alternate" hreflang="el" href="https://pesenta.bg/el/tragoudi-gia-gamo.html">
+  <link rel="alternate" hreflang="ru" href="https://pesenta.bg/ru/pesnya-na-svadbu-na-zakaz.html">
+  <link rel="alternate" hreflang="sv" href="https://pesenta.bg/sv/personlig-brollopslat.html">
+  <link rel="alternate" hreflang="da" href="https://pesenta.bg/da/bryllupssang-til-brudeparret.html">
+  <link rel="alternate" hreflang="fi" href="https://pesenta.bg/fi/haalaulu-haaparille.html">
+  <link rel="alternate" hreflang="lt" href="https://pesenta.bg/lt/daina-vestuvems.html">
+  <link rel="alternate" hreflang="lv" href="https://pesenta.bg/lv/dziesma-kazam.html">
+  <link rel="alternate" hreflang="et" href="https://pesenta.bg/et/pulmalaul-pruutpaarile.html">
+  <link rel="alternate" hreflang="x-default" href="https://pesenta.bg/en/wedding-song.html">
+  <!-- /hreflang -->
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="hr_HR">
+  <meta property="og:site_name" content="Pjesma">
+  <meta property="og:title" content="Pjesma za vjenčanje, dar mladencima | Pjesma">
+  <meta property="og:description" content="Pjesma za vjenčanje po narudžbi: imena mladenaca, njihov prvi susret i šala koju svatovi razumiju. 19,90 €, za 24 sata nakon plaćanja.">
+  <meta property="og:url" content="https://pesenta.bg/hr/pjesma-za-vjencanje.html">
+  <meta property="og:image" content="https://pesenta.bg/assets/img/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="../assets/fonts/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/fonts.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <style>
+    .nav-cta { white-space: nowrap; }
+    .ez-primer { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-8); align-items: start; max-width: 900px; margin: 0 auto; }
+    .ez-primer h3 { margin: 0 0 var(--sp-3); }
+    .ez-primer blockquote { margin: 0; color: var(--muted); }
+    .ez-stih { font-size: var(--fs-xl); line-height: 1.6; margin: 0; }
+    .ez-pleyar { margin-top: var(--sp-8); max-width: 34rem; background: var(--surface-strong); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: var(--sp-4); }
+    .ez-pleyar .player { margin: 0; cursor: pointer; }
+    .ez-pleyar .play-btn { width: 56px; height: 56px; }
+    .ez-ime { flex: 1; min-width: 0; }
+    .ez-ime span { display: block; color: var(--muted); font-size: var(--fs-sm); margin: 2px 0 var(--sp-3); }
+    .ez-forma { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: var(--sp-6); scroll-margin-top: 90px; }
+    .ez-forma h2 { font-size: var(--fs-2xl); margin: 0 0 var(--sp-5); }
+    .ez-forma .btn { width: 100%; }
+    .ez-forma .btn + .btn { margin-top: var(--sp-3); }
+    .ez-forma .hint { color: var(--muted); font-size: var(--fs-sm); margin: var(--sp-3) 0 0; }
+    .hero-grid.ez { align-items: start; }
+    .ez-forma.nachalo { margin: 0; }
+    .ez-forma .nachalo-zag { margin: 0 0 var(--sp-1); }
+    .ez-forma .nachalo-plochki { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: none; }
+    .ez-forma .nachalo-plochka { min-height: 88px; font-size: var(--fs-sm); padding: 10px 4px; hyphens: auto; }
+    .nachalo-cena { margin: var(--sp-5) 0 0; text-align: center; }
+    .ez-kraj { text-align: center; }
+    .ez-povodi { display: flex; flex-wrap: wrap; gap: var(--sp-3); justify-content: center; margin: var(--sp-5) 0 0; }
+    .ez-tekst { max-width: 760px; }
+    .ez-tekst h2 { margin: 0 0 var(--sp-4); }
+    .ez-tekst p, .ez-tekst ul { margin: 0 0 var(--sp-4); }
+    .ez-tekst ul { padding-inline-start: 1.25em; }
+    .ez-tekst li + li { margin-top: var(--sp-2); }
+    .ez-tekst .ez-stih { margin: 0 0 var(--sp-3); }
+    @media (max-width: 768px) { .ez-primer { grid-template-columns: 1fr; } .ez-forma { padding: var(--sp-5) var(--sp-4); } }
+    @media (max-width: 480px) { .ez-forma .field-row { grid-template-columns: 1fr; gap: 0; } }
+  </style>
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://pesenta.bg/hr/pjesma-za-vjencanje.html#page",
+   "url": "https://pesenta.bg/hr/pjesma-za-vjencanje.html",
+   "name": "Pjesma za vjenčanje, dar mladencima | Pjesma",
+   "description": "Pjesma za vjenčanje po narudžbi: imena mladenaca, njihov prvi susret i šala koju svatovi razumiju. 19,90 €, za 24 sata nakon plaćanja.",
+   "inLanguage": "hr",
+   "publisher": {
+    "@id": "https://pesenta.bg/#org"
+   },
+   "about": {
+    "@id": "https://pesenta.bg/hr/#service"
+   }
+  },
+  {
+   "@type": "Service",
+   "@id": "https://pesenta.bg/hr/#service",
+   "name": "Pjesma po narudžbi na hrvatskom jeziku",
+   "serviceType": "Pjesma po narudžbi na hrvatskom jeziku",
+   "provider": {
+    "@id": "https://pesenta.bg/#org"
+   },
+   "description": "Osobna pjesma na hrvatskom prema priči naručitelja: stihovi, glazba i snimka. Gotova za 24 sata nakon plaćanja, 19,90 €, jedan besplatan ispravak.",
+   "url": "https://pesenta.bg/hr/",
+   "areaServed": [
+    {
+     "@type": "Country",
+     "name": "HR"
+    }
+   ],
+   "availableLanguage": "hr",
+   "offers": {
+    "@type": "Offer",
+    "price": "19.90",
+    "priceCurrency": "EUR",
+    "url": "https://pesenta.bg/hr/#order",
+    "availability": "https://schema.org/InStock"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Pjesma po narudžbi na hrvatskom jeziku",
+     "item": "https://pesenta.bg/hr/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Pjesma za vjenčanje",
+     "item": "https://pesenta.bg/hr/pjesma-za-vjencanje.html"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "inLanguage": "hr",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Koliko košta pjesma za vjenčanje i kada stiže?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Plaćate 19,90 € i nema doplata. Najkasnije 24 sata nakon plaćanja e-mailom dobivate cijelu pjesmu u MP3-u, stihove i osobnu stranicu pjesme s naslovnicom, a ako zakasnimo, vraćamo novac. Uključen je jedan besplatan ispravak. Refren do 30 sekundi čujete besplatno prije nego što išta platite."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Može li to biti pjesma za prvi ples?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Može. Napišite nam želite li valcer, laganu baladu ili nešto brže, pa mladenci mogu vježbati uz gotov MP3."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Kako pokloniti pjesmu ako nismo na vjenčanju?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Pošaljite poveznicu kumu i dogovorite trenutak u kojem će je pustiti. Mladenci je kasnije mogu ponovno otvoriti na stranici pjesme."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Smijemo li spomenuti obje obitelji?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Smijete. Najbolje zvuči ako navedete mjesta ili prezimena, na primjer „Horvati iz Siska”, umjesto dvadeset imena zaredom."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Što ako mladenci već imaju dijete?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Onda je i ono dio priče. Pošaljite nam ime i jednu njegovu rečenicu, mogla bi postati najbolji stih."
+     }
+    }
+   ]
+  }
+ ]
+}
+  </script>
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon='{"token": "902a1340b733442da0ef0ebfe90903dc"}'></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Na sadržaj</a>
+<header class="site-header">
+  <div class="container header-in">
+    <a class="logo" href="./" aria-label="Pjesma — početna">
+      <img src="../assets/img/logo-hr.svg" alt="Pjesma" width="150" height="44">
+    </a>
+    <a class="btn btn-primary nav-cta" href="#order" aria-label="Naručite pjesmu">Naruči</a>
+    <button class="nav-toggle" aria-label="Izbornik" aria-expanded="false">☰</button>
+    <nav class="main-nav" aria-label="Glavna navigacija">
+      <a href="./#primer">Primjer</a>
+      <a href="./#kak">Kako to ide</a>
+      <a href="./#cena">Cijena</a>
+      <a href="./#vaprosi">Pitanja</a>
+      <a class="btn btn-primary" href="#order">Naručite pjesmu</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="container hero-grid ez">
+      <div>
+        <span class="kicker">Pjesma za vjenčanje</span>
+        <h1>Pjesma za vjenčanje <span class="grad-text">koju nema nijedan drugi par</span></h1>
+        <p class="lead">Vi znate gdje su se mladenci sreli i tko je koga dulje nagovarao. Mi od toga radimo pjesmu za njihov dan. <strong class="garancia">Stiže za 24 sata nakon plaćanja, inače vam vraćamo novac.</strong></p>
+        <div class="ez-pleyar">
+          <div class="player" data-src="../assets/audio/hr-pusti-barku.mp3" role="button" tabindex="0" aria-label="Pusti isječak „Pusti barku, Ante”">
+            <button class="play-btn" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+            <div class="ez-ime"><strong>Poslušajte refren</strong><span>Pusti barku, Ante · 50. rođendan · dalmatinski pop s mandolinom i gitarom</span>
+              <div class="progress" aria-hidden="true"><div class="progress-fill"></div></div></div>
+            <span class="time">0:17</span>
+          </div>
+        </div>
+      </div>
+      <div class="ez-forma nachalo" id="order">
+        <h2 class="nachalo-zag" id="nachalo-zag">Za koga je pjesma?</h2>
+        <p class="nachalo-pod">Samo odaberite i idemo dalje.</p>
+        <svg class="ikona-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs><linearGradient id="ikona-grad" gradientUnits="userSpaceOnUse" x1="4" y1="3" x2="20" y2="21"><stop offset="0" stop-color="#ff4d8d"/><stop offset="1" stop-color="#ffa14d"/></linearGradient></defs></svg>
+        <div class="nachalo-plochki" role="group" aria-labelledby="nachalo-zag">
+          <a class="nachalo-plochka" href="order.html?za=polovinka&amp;povod=%D0%A1%D0%B2%D0%B0%D1%82%D0%B1%D0%B0"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="g" d="M12 20.6c-.3 0-.56-.1-.78-.3C7.4 17 3.6 13.9 3.6 10.1 3.6 7.5 5.6 5.4 8.1 5.4c1.55 0 2.95.78 3.9 2.05.95-1.27 2.35-2.05 3.9-2.05 2.5 0 4.5 2.1 4.5 4.7 0 3.8-3.8 6.9-7.62 10.2-.22.2-.48.3-.78.3z"/><path class="h" d="M7.9 8.3c-1 .15-1.75.95-1.8 2"/></svg><span>Partner / Partnerica</span></a>
+          <a class="nachalo-plochka" href="order.html?za=roditel&amp;povod=%D0%A1%D0%B2%D0%B0%D1%82%D0%B1%D0%B0"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="g" d="M5.6 10.7 12 5.3l6.4 5.4v7.8a1.5 1.5 0 0 1-1.5 1.5H7.1a1.5 1.5 0 0 1-1.5-1.5z"/><path class="t" d="M3.2 11.1 12 3.6l8.8 7.5"/><path class="w" d="M12 17.3c-.13 0-.26-.04-.36-.13-1.45-1.2-2.8-2.27-2.8-3.72a1.7 1.7 0 0 1 3.16-.9 1.7 1.7 0 0 1 3.16.9c0 1.45-1.35 2.52-2.8 3.72-.1.09-.23.13-.36.13z"/></svg><span>Mama / Tata</span></a>
+          <a class="nachalo-plochka" href="order.html?za=priyatel&amp;povod=%D0%A1%D0%B2%D0%B0%D1%82%D0%B1%D0%B0"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="t" cx="16.9" cy="8.6" r="2.7"/><path class="t" d="M17.3 14c2.3.25 3.9 2.1 4.1 4.7"/><circle class="g" cx="9" cy="8" r="3.5"/><path class="g" d="M2.8 19.2c.25-3.5 2.9-5.9 6.2-5.9s5.95 2.4 6.2 5.9c.03.45-.32.8-.75.8H3.55c-.43 0-.78-.35-.75-.8z"/></svg><span>Prijatelj / Prijateljica</span></a>
+          <a class="nachalo-plochka" href="order.html?za=brat&amp;povod=%D0%A1%D0%B2%D0%B0%D1%82%D0%B1%D0%B0"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="t" cx="16.6" cy="13.2" r="4.9"/><path class="t" d="M15 14.6c.45.7 1.05 1.05 1.75 1.05s1.3-.35 1.75-1.05"/><circle class="w" cx="15" cy="12" r=".8"/><circle class="w" cx="18.5" cy="12" r=".8"/><circle class="g" cx="7.7" cy="10.8" r="5.5"/><path class="d" d="M5.7 12.3c.5.85 1.2 1.25 2 1.25s1.5-.4 2-1.25"/><circle class="df" cx="5.9" cy="9.5" r=".9"/><circle class="df" cx="9.5" cy="9.5" r=".9"/></svg><span>Brat / Sestra</span></a>
+          <a class="nachalo-plochka" href="order.html?za=baba&amp;povod=%D0%A1%D0%B2%D0%B0%D1%82%D0%B1%D0%B0"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="t" d="M4.3 11.5 5.5 7.1c.2-.7.8-1.15 1.5-1.15M19.7 11.5l-1.2-4.4c-.2-.7-.8-1.15-1.5-1.15"/><circle class="g" cx="6.9" cy="14.8" r="3.9"/><circle class="g" cx="17.1" cy="14.8" r="3.9"/><path class="t" d="M10.7 14.1c.75-.8 1.85-.8 2.6 0"/><path class="h" d="M5 13.4c.3-.7.9-1.15 1.6-1.25M15.2 13.4c.3-.7.9-1.15 1.6-1.25"/></svg><span>Baka / Djed</span></a>
+          <a class="nachalo-plochka" href="order.html?za=dete&amp;povod=%D0%A1%D0%B2%D0%B0%D1%82%D0%B1%D0%B0"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="g" d="M12 2.8c3.3 0 6 2.6 6 5.9 0 3.5-2.8 6.5-6 6.5s-6-3-6-6.5c0-3.3 2.7-5.9 6-5.9z"/><path class="h" d="M9.2 6.3c-.75.65-1.15 1.5-1.2 2.5"/><path class="t" d="M11 15.3h2l-1 1.5z"/><path class="t" d="M12 16.8c-1.6 1.5 1.6 2.7 0 4.4"/></svg><span>Sin / Kći</span></a>
+          <a class="nachalo-plochka" href="order.html?za=kolega&amp;povod=%D0%A1%D0%B2%D0%B0%D1%82%D0%B1%D0%B0"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="t" d="M9 7.5V6.2c0-.94.76-1.7 1.7-1.7h2.6c.94 0 1.7.76 1.7 1.7v1.3"/><path class="t" d="M3.3 12.6v-2.5a2.6 2.6 0 0 1 2.6-2.6h12.2a2.6 2.6 0 0 1 2.6 2.6v2.5"/><path class="g" d="M2.5 12.6h19v4.5a2.9 2.9 0 0 1-2.9 2.9H5.4a2.9 2.9 0 0 1-2.9-2.9z"/><rect class="w" x="10.4" y="11.1" width="3.2" height="3.4" rx="1"/></svg><span>Kolega / Kolegica</span></a>
+          <a class="nachalo-plochka" href="order.html?za=men&amp;povod=%D0%A1%D0%B2%D0%B0%D1%82%D0%B1%D0%B0"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="g" cx="11" cy="8.2" r="3.7"/><path class="g" d="M4 19.6c.3-3.7 3.2-6.2 7-6.2s6.7 2.5 7 6.2c.03.22-.15.4-.37.4H4.37c-.22 0-.4-.18-.37-.4z"/><path class="t" d="M19.3 2.8l.55 1.65 1.65.55-1.65.55-.55 1.65-.55-1.65L17.1 5l1.65-.55z"/></svg><span>Za mene</span></a>
+          <a class="nachalo-plochka" href="order.html?povod=%D0%A1%D0%B2%D0%B0%D1%82%D0%B1%D0%B0"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="g" cx="5.3" cy="12" r="2.2"/><circle class="g" cx="12" cy="12" r="2.2"/><circle class="g" cx="18.7" cy="12" r="2.2"/></svg><span>Netko drugi</span></a>
+        </div>
+        <p class="nachalo-cena"><b>19,90 €</b> · za 24 sata nakon plaćanja ili vraćamo novac</p>
+        <p class="hint">Plaćanje na sigurnoj stranici Stripea. Isječak je refren vaše pjesme, do 30 sekundi, jedan po adresi; za njega ne plaćate ništa. Trebate račun na tvrtku? Pišite nam na <a href="mailto:sales@pesenta.bg" style="color:var(--orange);text-decoration:underline;">sales@pesenta.bg</a> prije plaćanja.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container ez-tekst reveal">
+      <h2>Kad svatovi misle da su sve već čuli</h2>
+      <p>Prvo mladoženji izvedu lažnu mladenku, zatim netko traži otkup za ukradenu cipelu, a večera još nije ni počela. Na hrvatskim se svadbama voli igra. Pjesma o koloni za trajekt i jednoj lubenici samo je nastavlja za stolom, s tim da su ovaj put glavni likovi stvarni.</p>
+      <p>Takva se ideja lako rodi u glavi kume ili kuma: govor treba održati, a papir se već tjedan dana gužva u džepu. Pjesmu mogu pokloniti i roditelji, kolege s posla ili prijatelji koji ne stižu na vjenčanje jer žive u Dublinu ili Münchenu.</p>
+      <p>Ako je iznenađenje od mladoženje za mladenku ili obrnuto, recite nam odmah. Tada tekst govori „ti i ja”, a ne „njih dvoje”.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container ez-tekst reveal">
+      <h2>Što kumovi znaju, a mi trebamo čuti</h2>
+      <ul>
+        <li>Imena mladenaca i nadimke koje podnose i pred svekrvom.</li>
+        <li>Mjesto na kojem je počelo: more, faks, posao, tuđa svadba.</li>
+        <li>Tko je prvi rekao „volim te”, a tko se pravio da nije čuo.</li>
+        <li>Njihovu vječnu temu za raspravu, od klime u spavaćoj sobi do parkiranja.</li>
+        <li>Kako je izgledala prosidba i je li prsten bio u pravom džepu.</li>
+        <li>Tko daruje pjesmu i što se pred svatovima ne spominje.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container ez-tekst reveal">
+      <h2>Refren iz kolone za trajekt</h2>
+      <p class="ez-stih">Lubenica, sok i smijeh,<br>ne ponuditi je grijeh!<br>Propustili ste taj brod,<br>al’ se skupio sav rod.<br>Nek’ kolona samo stoji,<br>Petra, Dario, sad ste svoji!</p>
+      <p class="hint">Petru, Darija i njihovu lubenicu izmislili smo, kao i tekst. Vaši mladenci imaju svoju priču.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container ez-tekst reveal">
+      <h2>Od crkve do zadnjeg stola</h2>
+      <ul>
+        <li><strong>Tamburaška</strong>: Kad se u sali pjeva na nogama i nitko ne pita koliko je sati.</li>
+        <li><strong>Dalmatinska, uz mandolinu</strong>: Za vjenčanje uz more, s večerom na otvorenom.</li>
+        <li><strong>Balada</strong>: Za prvi ples ili trenutak kad roditelji traže maramice.</li>
+        <li><strong>Disko / dance</strong>: Za otvaranje podija, da i zadnji stol odloži vilice.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container ez-tekst reveal">
+      <h2>Kome javiti i kada pustiti</h2>
+      <p>Ostavite si barem tjedan dana. Pjesma je gotova za 24 sata nakon plaćanja, ali bend ili DJ želi datoteku dobiti prije subote, a vi ćete možda poželjeti iskoristiti besplatan ispravak. Provjerite i tko ima raspored večeri, jer se svadbeni program zna promijeniti triput.</p>
+      <p>Pustite je između glavnog jela i torte, dok su svi još u sali. Za vrijeme dočeka gostiju nitko neće čuti stihove. Dobra je i za djevojačku ili momačku večer, samo tada tekst smije biti malo bezobrazniji, a kum mora obećati da neće snimati.</p>
+    </div>
+  </section>
+
+  <section class="section" id="vaprosi">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-eyebrow"><span class="kicker">Kratko i iskreno</span></span>
+        <h2>Pitanja i odgovori</h2>
+      </div>
+      <div class="faq-list reveal">
+        <details class="faq-item"><summary>Koliko košta pjesma za vjenčanje i kada stiže?</summary><div class="faq-body">Plaćate 19,90 € i nema doplata. Najkasnije 24 sata nakon plaćanja e-mailom dobivate cijelu pjesmu u MP3-u, stihove i osobnu stranicu pjesme s naslovnicom, a ako zakasnimo, vraćamo novac. Uključen je jedan besplatan ispravak. Refren do 30 sekundi čujete besplatno prije nego što išta platite.</div></details>
+        <details class="faq-item"><summary>Može li to biti pjesma za prvi ples?</summary><div class="faq-body">Može. Napišite nam želite li valcer, laganu baladu ili nešto brže, pa mladenci mogu vježbati uz gotov MP3.</div></details>
+        <details class="faq-item"><summary>Kako pokloniti pjesmu ako nismo na vjenčanju?</summary><div class="faq-body">Pošaljite poveznicu kumu i dogovorite trenutak u kojem će je pustiti. Mladenci je kasnije mogu ponovno otvoriti na stranici pjesme.</div></details>
+        <details class="faq-item"><summary>Smijemo li spomenuti obje obitelji?</summary><div class="faq-body">Smijete. Najbolje zvuči ako navedete mjesta ili prezimena, na primjer „Horvati iz Siska”, umjesto dvadeset imena zaredom.</div></details>
+        <details class="faq-item"><summary>Što ako mladenci već imaju dijete?</summary><div class="faq-body">Onda je i ono dio priče. Pošaljite nam ime i jednu njegovu rečenicu, mogla bi postati najbolji stih.</div></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container ez-kraj reveal">
+      <h2>Pjesma za svaku prigodu</h2>
+      <p class="ez-povodi"><a class="btn btn-ghost" href="pjesma-za-rodendan-po-narudzbi.html">Pjesma za rođendan</a>
+      <a class="btn btn-ghost" href="pjesma-za-mamu.html">Pjesma za mamu</a>
+      <a class="btn btn-ghost" href="pjesma-za-valentinovo.html">Pjesma za Valentinovo</a></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container ez-kraj reveal">
+      <h2>Kume, kako stoji s govorom?</h2>
+      <p>Ako još nije napisan, pošaljite nam zgodu koju ste htjeli ispričati. Refren najprije poslušajte besplatno.</p>
+      <p><a class="btn btn-primary btn-lg" href="#order">Naručite pjesmu</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col" style="max-width:320px;">
+        <img src="../assets/img/logo-hr.svg" alt="Pjesma" width="126" height="37" loading="lazy">
+        <p class="ot-pesenta"><a href="../hr/" dir="auto">od pesenta.bg</a></p>
+        <p>Pjesme po narudžbi. Vaša priča, naša glazba.</p>
+      </div>
+      <div class="footer-col">
+        <div class="footer-links">
+          <a href="mailto:sales@pesenta.bg">sales@pesenta.bg</a>
+          <a href="../en/terms.html" hreflang="en">Uvjeti (engl.)</a>
+          <a href="../en/privacy.html" hreflang="en">Privatnost (engl.)</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-links">
+          <a href="../" hreflang="bg" lang="bg">Български</a>
+          <a href="../en/" hreflang="en" lang="en">English</a>
+          <a href="./">Pjesma — početna</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © <span id="year">2026</span> Pesenta.bg — BAUFIZIK EOOD, ЕИК 207427793, Veliko Tarnovo, Bulgaria. Sva prava pridržana.
+    </div>
+    <div class="footer-bottom footer-ezici"><a href="/" hreflang="bg" lang="bg">Български</a> <a href="/en/" hreflang="en" lang="en">English</a> <a href="/ru/" hreflang="ru" lang="ru">Русский</a> <a href="/el/" hreflang="el" lang="el">Ελληνικά</a> <a href="/de/" hreflang="de" lang="de">Deutsch</a> <a href="/fr/" hreflang="fr" lang="fr">Français</a> <a href="/it/" hreflang="it" lang="it">Italiano</a> <a href="/es/" hreflang="es" lang="es">Español</a> <a href="/pt/" hreflang="pt" lang="pt">Português (Portugal)</a> <a href="/nl/" hreflang="nl" lang="nl">Nederlands</a> <a href="/pl/" hreflang="pl" lang="pl">Polski</a> <a href="/cs/" hreflang="cs" lang="cs">Čeština</a> <a href="/sk/" hreflang="sk" lang="sk">Slovenčina</a> <a href="/hu/" hreflang="hu" lang="hu">Magyar</a> <a href="/ro/" hreflang="ro" lang="ro">Română</a> <a href="/sl/" hreflang="sl" lang="sl">Slovenščina</a> <a href="/lt/" hreflang="lt" lang="lt">Lietuvių</a> <a href="/lv/" hreflang="lv" lang="lv">Latviešu</a> <a href="/et/" hreflang="et" lang="et">Eesti</a> <a href="/fi/" hreflang="fi" lang="fi">Suomi</a> <a href="/sv/" hreflang="sv" lang="sv">Svenska</a> <a href="/da/" hreflang="da" lang="da">Dansk</a> <a href="/tr/" hreflang="tr" lang="tr">Türkçe</a> <a href="/uk/" hreflang="uk" lang="uk">Українська</a> <a href="/ar/" hreflang="ar" lang="ar">العربية</a> <a href="/zh/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a> <a href="/pt-br/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></div>
+  </div>
+</footer>
+
+<script src="../assets/js/main.js" defer></script>
+</body>
+</html>

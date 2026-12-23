@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <!-- Прави се от tools/ezici-stranici.mjs — промените се правят там. -->
+  <script>document.documentElement.classList.add("js");setTimeout(function(){if(!window.__reveal)document.documentElement.classList.remove("js")},4000)</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#0b0a1a">
+  <meta name="application-name" content="Песня">
+  <meta name="apple-mobile-web-app-title" content="Песня">
+  <title>Песня для мамы на 8 Марта и юбилей | Песня</title>
+  <meta name="description" content="Песня в подарок маме с её словечками и вашими воспоминаниями: на 8 Марта, День матери или юбилей. 19,90 €, за 24 часа после оплаты.">
+  <link rel="canonical" href="https://pesenta.bg/ru/pesnya-dlya-mamy.html">
+  <!-- hreflang -->
+  <link rel="alternate" hreflang="bg" href="https://pesenta.bg/podarak-pesen-za-mama.html">
+  <link rel="alternate" hreflang="en" href="https://pesenta.bg/en/song-for-mom.html">
+  <link rel="alternate" hreflang="pl" href="https://pesenta.bg/pl/piosenka-dla-mamy.html">
+  <link rel="alternate" hreflang="it" href="https://pesenta.bg/it/canzone-per-la-mamma.html">
+  <link rel="alternate" hreflang="es" href="https://pesenta.bg/es/cancion-para-mama.html">
+  <link rel="alternate" hreflang="de" href="https://pesenta.bg/de/lied-fuer-mama.html">
+  <link rel="alternate" hreflang="fr" href="https://pesenta.bg/fr/chanson-pour-maman.html">
+  <link rel="alternate" hreflang="nl" href="https://pesenta.bg/nl/lied-voor-mama.html">
+  <link rel="alternate" hreflang="pt" href="https://pesenta.bg/pt/musica-para-a-mae.html">
+  <link rel="alternate" hreflang="ro" href="https://pesenta.bg/ro/cantec-pentru-mama.html">
+  <link rel="alternate" hreflang="cs" href="https://pesenta.bg/cs/pisnicka-pro-maminku.html">
+  <link rel="alternate" hreflang="sk" href="https://pesenta.bg/sk/piesen-pre-mamu.html">
+  <link rel="alternate" hreflang="hu" href="https://pesenta.bg/hu/dal-anyukanak-anyak-napjara.html">
+  <link rel="alternate" hreflang="hr" href="https://pesenta.bg/hr/pjesma-za-mamu.html">
+  <link rel="alternate" hreflang="sl" href="https://pesenta.bg/sl/pesem-za-mamo.html">
+  <link rel="alternate" hreflang="el" href="https://pesenta.bg/el/tragoudi-gia-ti-mama.html">
+  <link rel="alternate" hreflang="ru" href="https://pesenta.bg/ru/pesnya-dlya-mamy.html">
+  <link rel="alternate" hreflang="sv" href="https://pesenta.bg/sv/sang-till-mamma.html">
+  <link rel="alternate" hreflang="da" href="https://pesenta.bg/da/sang-til-mor.html">
+  <link rel="alternate" hreflang="fi" href="https://pesenta.bg/fi/laulu-aidille.html">
+  <link rel="alternate" hreflang="lt" href="https://pesenta.bg/lt/daina-mamai.html">
+  <link rel="alternate" hreflang="lv" href="https://pesenta.bg/lv/dziesma-mammai.html">
+  <link rel="alternate" hreflang="et" href="https://pesenta.bg/et/laul-emale.html">
+  <link rel="alternate" hreflang="x-default" href="https://pesenta.bg/en/song-for-mom.html">
+  <!-- /hreflang -->
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="Песня">
+  <meta property="og:title" content="Песня для мамы на 8 Марта и юбилей | Песня">
+  <meta property="og:description" content="Песня в подарок маме с её словечками и вашими воспоминаниями: на 8 Марта, День матери или юбилей. 19,90 €, за 24 часа после оплаты.">
+  <meta property="og:url" content="https://pesenta.bg/ru/pesnya-dlya-mamy.html">
+  <meta property="og:image" content="https://pesenta.bg/assets/img/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="../assets/fonts/unbounded-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/fonts.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <style>
+    .nav-cta { white-space: nowrap; }
+    .ez-primer { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-8); align-items: start; max-width: 900px; margin: 0 auto; }
+    .ez-primer h3 { margin: 0 0 var(--sp-3); }
+    .ez-primer blockquote { margin: 0; color: var(--muted); }
+    .ez-stih { font-size: var(--fs-xl); line-height: 1.6; margin: 0; }
+    .ez-pleyar { margin-top: var(--sp-8); max-width: 34rem; background: var(--surface-strong); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: var(--sp-4); }
+    .ez-pleyar .player { margin: 0; cursor: pointer; }
+    .ez-pleyar .play-btn { width: 56px; height: 56px; }
+    .ez-ime { flex: 1; min-width: 0; }
+    .ez-ime span { display: block; color: var(--muted); font-size: var(--fs-sm); margin: 2px 0 var(--sp-3); }
+    .ez-forma { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: var(--sp-6); scroll-margin-top: 90px; }
+    .ez-forma h2 { font-size: var(--fs-2xl); margin: 0 0 var(--sp-5); }
+    .ez-forma .btn { width: 100%; }
+    .ez-forma .btn + .btn { margin-top: var(--sp-3); }
+    .ez-forma .hint { color: var(--muted); font-size: var(--fs-sm); margin: var(--sp-3) 0 0; }
+    .hero-grid.ez { align-items: start; }
+    .ez-forma.nachalo { margin: 0; }
+    .ez-forma .nachalo-zag { margin: 0 0 var(--sp-1); }
+    .ez-forma .nachalo-plochki { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: none; }
+    .ez-forma .nachalo-plochka { min-height: 88px; font-size: var(--fs-sm); padding: 10px 4px; hyphens: auto; }
+    .nachalo-cena { margin: var(--sp-5) 0 0; text-align: center; }
+    .ez-kraj { text-align: center; }
+    .ez-povodi { display: flex; flex-wrap: wrap; gap: var(--sp-3); justify-content: center; margin: var(--sp-5) 0 0; }
+    .ez-tekst { max-width: 760px; }
+    .ez-tekst h2 { margin: 0 0 var(--sp-4); }
+    .ez-tekst p, .ez-tekst ul { margin: 0 0 var(--sp-4); }
+    .ez-tekst ul { padding-inline-start: 1.25em; }
+    .ez-tekst li + li { margin-top: var(--sp-2); }
+    .ez-tekst .ez-stih { margin: 0 0 var(--sp-3); }
+    @media (max-width: 768px) { .ez-primer { grid-template-columns: 1fr; } .ez-forma { padding: var(--sp-5) var(--sp-4); } }
+    @media (max-width: 480px) { .ez-forma .field-row { grid-template-columns: 1fr; gap: 0; } }
+  </style>
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://pesenta.bg/ru/pesnya-dlya-mamy.html#page",
+   "url": "https://pesenta.bg/ru/pesnya-dlya-mamy.html",
+   "name": "Песня для мамы на 8 Марта и юбилей | Песня",
+   "description": "Песня в подарок маме с её словечками и вашими воспоминаниями: на 8 Марта, День матери или юбилей. 19,90 €, за 24 часа после оплаты.",
+   "inLanguage": "ru",
+   "publisher": {
+    "@id": "https://pesenta.bg/#org"
+   },
+   "about": {
+    "@id": "https://pesenta.bg/ru/#service"
+   }
+  },
+  {
+   "@type": "Service",
+   "@id": "https://pesenta.bg/ru/#service",
+   "name": "Песня на заказ на русском языке",
+   "serviceType": "Песня на заказ на русском языке",
+   "provider": {
+    "@id": "https://pesenta.bg/#org"
+   },
+   "description": "Персональная песня на русском по истории клиента: слова, музыка и запись. Готова за 24 часа после оплаты, 19,90 €, одна бесплатная правка.",
+   "url": "https://pesenta.bg/ru/",
+   "areaServed": [
+    {
+     "@type": "Country",
+     "name": "BG"
+    },
+    {
+     "@type": "Country",
+     "name": "DE"
+    },
+    {
+     "@type": "Country",
+     "name": "EE"
+    },
+    {
+     "@type": "Country",
+     "name": "LV"
+    },
+    {
+     "@type": "Country",
+     "name": "LT"
+    },
+    {
+     "@type": "Country",
+     "name": "CY"
+    }
+   ],
+   "availableLanguage": "ru",
+   "offers": {
+    "@type": "Offer",
+    "price": "19.90",
+    "priceCurrency": "EUR",
+    "url": "https://pesenta.bg/ru/#order",
+    "availability": "https://schema.org/InStock"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Песня на заказ на русском языке",
+     "item": "https://pesenta.bg/ru/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Песня для мамы",
+     "item": "https://pesenta.bg/ru/pesnya-dlya-mamy.html"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "inLanguage": "ru",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Как заказать песню для мамы и сколько это стоит?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Заполните форму: имя, повод, несколько историй и стиль. Бесплатный отрывок припева, до 30 секунд, придёт на email. Если он вам понравится, вы платите 19,90 € и за 24 часа после оплаты получаете песню в MP3, текст и личную страницу с обложкой. Одна правка входит в цену."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Мама не дружит с телефоном. Как она будет слушать?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Запишите MP3 на флешку: её читают многие магнитолы, телевизоры и колонки. Или попросите внуков, они справятся за минуту. По почте мы ничего не отправляем."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Можно ли заказать песню для бабушки или свекрови?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Конечно. Напишите, кем она вам приходится и как вы к ней обращаетесь: на «ты», на «вы», по имени-отчеству."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Мы с мамой не очень умеем говорить о чувствах. Не будет ли неловко?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Скажите нам об этом прямо. Тогда песня расскажет о делах: о варенье, проводах на вокзале, подшитых шторах. Одной тёплой строчки в конце хватит."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Мамы уже нет. Можно ли сделать песню в память о ней?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Можно. Расскажите, какой вы её помните, и напишите, должна ли песня быть тихой или светлой. Спешить не нужно, пишите столько, сколько захочется."
+     }
+    }
+   ]
+  }
+ ]
+}
+  </script>
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon='{"token": "902a1340b733442da0ef0ebfe90903dc"}'></script>
+</head>
+<body>
+<a class="skip-link" href="#main">К содержанию</a>
+<header class="site-header">
+  <div class="container header-in">
+    <a class="logo" href="./" aria-label="Песня — главная">
+      <img src="../assets/img/logo-ru.svg" alt="Песня" width="137" height="44">
+    </a>
+    <a class="btn btn-primary nav-cta" href="#order" aria-label="Заказать песню">Заказать</a>
+    <button class="nav-toggle" aria-label="Меню" aria-expanded="false">☰</button>
+    <nav class="main-nav" aria-label="Основная навигация">
+      <a href="./#primer">Пример</a>
+      <a href="./#kak">Как это работает</a>
+      <a href="./#cena">Цена</a>
+      <a href="./#vaprosi">Вопросы</a>
+      <a class="btn btn-primary" href="#order">Заказать песню</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="container hero-grid ez">
+      <div>
+        <span class="kicker">Песня для мамы</span>
+        <h1>Песня для мамы <span class="grad-text">её же словами</span></h1>
+        <p class="lead">Что мама говорит в дверях, что кладёт вам в сумку и о чём спрашивает по телефону? Всё это уже почти песня, осталось рассказать нам. <strong class="garancia">Песня готова за 24 часа после оплаты, иначе вернём деньги.</strong></p>
+        <div class="ez-pleyar">
+          <div class="player" data-src="../assets/audio/ru-natasha-tantsuem.mp3" role="button" tabindex="0" aria-label="Включить отрывок «Наташа, танцуем»">
+            <button class="play-btn" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+            <div class="ez-ime"><strong>Послушайте припев</strong><span>Наташа, танцуем · 50 лет · поп с аккордеоном и гитарой</span>
+              <div class="progress" aria-hidden="true"><div class="progress-fill"></div></div></div>
+            <span class="time">0:19</span>
+          </div>
+        </div>
+      </div>
+      <div class="ez-forma nachalo" id="order">
+        <h2 class="nachalo-zag" id="nachalo-zag">Какой повод?</h2>
+        <p class="nachalo-pod">Нажмите, и пойдём дальше.</p>
+        <svg class="ikona-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs><linearGradient id="ikona-grad" gradientUnits="userSpaceOnUse" x1="4" y1="3" x2="20" y2="21"><stop offset="0" stop-color="#ff4d8d"/><stop offset="1" stop-color="#ffa14d"/></linearGradient></defs></svg>
+        <div class="nachalo-plochki" role="group" aria-labelledby="nachalo-zag">
+          <a class="nachalo-plochka" href="order.html?za=roditel&amp;povod=%D0%A0%D0%BE%D0%B6%D0%B4%D0%B5%D0%BD%20%D0%B4%D0%B5%D0%BD"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="g" d="M12 3.300c1.050 1.150 1.500 1.900 1.500 2.650a1.500 1.500 0 0 1-3 0c0-.75.45-1.500 1.500-2.650z"/><path class="t" d="M12 11.300V8.700"/><rect class="g" x="4" y="11.300" width="16" height="8.700" rx="2.400"/><path class="o" d="M4.300 14.900c1.280 1.100 2.560 1.100 3.850 0s2.570-1.100 3.850 0 2.570 1.100 3.850 0 2.570-1.100 3.850 0"/><path class="t" d="M2.800 20h18.400"/></svg><span>День рождения</span></a>
+          <a class="nachalo-plochka" href="order.html?za=roditel&amp;povod=%D0%AE%D0%B1%D0%B8%D0%BB%D0%B5%D0%B9"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="gr" d="M8 4h7.400l-.62 5.700a3.100 3.100 0 0 1-6.160 0z"/><path class="h" d="M10 6.200l.25 2.600"/><path class="t" d="M11.700 13.200V20M8.600 20h6.200"/><path class="t" d="M19.200 3.600v3.600M17.400 5.400H21"/></svg><span>Юбилей</span></a>
+          <a class="nachalo-plochka" href="order.html?za=roditel&amp;povod=%D0%9A%D0%BE%D0%BB%D0%B5%D0%B4%D0%B0"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="gr" d="M12 5.4l3.3 4h-1.6l3.4 4.2h-1.7l3.6 4.6H5l3.600-4.600H6.900l3.400-4.200H8.700z"/><path class="t" d="M12 18.200v2.800"/><path class="w" d="M12 1.600l.62 1.530 1.530.62-1.530.62L12 5.900l-.62-1.530-1.530-.62 1.530-.62z"/></svg><span>Рождество</span></a>
+          <a class="nachalo-plochka" href="order.html?za=roditel&amp;povod=%D0%93%D0%BE%D0%B4%D0%B8%D1%88%D0%BD%D0%B8%D0%BD%D0%B0"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="g" transform="translate(-1.700 2.900) scale(.82)" d="M12 20.6c-.3 0-.56-.1-.78-.3C7.4 17 3.6 13.9 3.6 10.1 3.6 7.5 5.6 5.4 8.1 5.4c1.55 0 2.95.78 3.9 2.05.95-1.27 2.35-2.05 3.9-2.05 2.5 0 4.5 2.1 4.5 4.7 0 3.8-3.8 6.9-7.62 10.2-.22.2-.48.3-.78.3z"/><path class="h" d="M5.100 12.300c-.6.250-1 .800-1.050 1.500"/><path class="t" d="M17.900 9.300s-3.300-2.100-3.300-4.450a1.800 1.800 0 0 1 3.300-1 1.800 1.800 0 0 1 3.300 1c0 2.350-3.300 4.450-3.300 4.450z"/></svg><span>Годовщина</span></a>
+          <a class="nachalo-plochka" href="order.html?za=roditel&amp;povod=%D0%A8%D0%B5%D0%B3%D0%B0%20%2F%20%D0%98%D0%B7%D0%BD%D0%B5%D0%BD%D0%B0%D0%B4%D0%B0"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="g" cx="12" cy="12" r="8.700"/><path class="d" d="M7.700 10.400c.45-.8 1.450-.8 1.900 0M14.400 10.400c.45-.8 1.450-.8 1.900 0"/><path class="df" d="M7.600 13.200h8.800c.25 0 .43.230.37.470C16.200 16 14.300 17.500 12 17.500s-4.200-1.500-4.770-3.830c-.06-.240.12-.470.37-.470z"/></svg><span>Просто так</span></a>
+          <a class="nachalo-plochka" href="order.html?za=roditel"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="g" cx="5.3" cy="12" r="2.2"/><circle class="g" cx="12" cy="12" r="2.2"/><circle class="g" cx="18.7" cy="12" r="2.2"/></svg><span>Другой повод</span></a>
+        </div>
+        <p class="nachalo-cena"><b>19,90 €</b> · за 24 часа после оплаты или вернём деньги</p>
+        <p class="hint">Оплата на защищённой странице Stripe. Отрывок — это припев вашей песни, до 30 секунд, один на адрес; платить за него не нужно. Нужен счёт на фирму? Напишите на <a href="mailto:sales@pesenta.bg" style="color:var(--orange);text-decoration:underline;">sales@pesenta.bg</a> до оплаты.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container ez-tekst reveal">
+      <h2>«Ничего мне не надо, лучше приезжайте»</h2>
+      <p>Знакомый ответ на вопрос о подарке? Духи мама бережёт для особого случая, новый халат лежит в шкафу. Песню про запас не отложишь: её слушают сразу, а потом включают соседке.</p>
+      <p>Главный мамин день для многих из нас — 8 Марта, с мимозой или тюльпанами. В Болгарии это и есть праздник матери. В Германии, Латвии и Эстонии День матери приходится на второе воскресенье мая, в Литве на первое, а в России на последнее воскресенье ноября. Если семья живёт в разных странах, поводов у вас несколько.</p>
+      <p>Можно обойтись и без календаря. Обычный четверг, звонок, а вместо «как дела» — песня.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container ez-tekst reveal">
+      <h2>Вспомните маму в мелочах</h2>
+      <ul>
+        <li>Как вы её зовёте: мама, мамуля, мам</li>
+        <li>Её вечная фраза, которую вы теперь говорите своим детям</li>
+        <li>Блюдо, рецепт которого звучит как «муки сколько возьмёт»</li>
+        <li>Поступок, за который вы так и не сказали спасибо</li>
+        <li>Чем она занята, когда никто не просит о помощи: рассада, кроссворды, сериал, бассейн</li>
+        <li>Имена детей и внуков, если песня от всех</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container ez-tekst reveal">
+      <h2>Припев про четырнадцать банок</h2>
+      <p class="ez-stih">Мама, банки я верну,<br>вот доем ещё одну!<br>Знаю: в сумке между книг<br>новая возникнет вмиг.<br>Кухня, вишня, в окнах свет —<br>адреса роднее нет.</p>
+      <p class="hint">Маму Людмилу мы сочинили вместе с вареньем и припевом. Это образец, а в вашей песне будет ваша мама.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container ez-tekst reveal">
+      <h2>Что мама поёт, когда думает, что её не слышно?</h2>
+      <ul>
+        <li><strong>Ретро, эстрада</strong>: если она помнит все слова песен своей молодости</li>
+        <li><strong>Романс</strong>: для мамы, которая любит театр, стихи и тихие вечера</li>
+        <li><strong>Бардовская, под гитару</strong>: если в её альбоме есть фото у костра, а гитара до сих пор висит на стене</li>
+        <li><strong>Шансон</strong>: когда хочется сказать о серьёзном простыми словами</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container ez-tekst reveal">
+      <h2>К 8 Марта, к юбилею, к воскресному чаю</h2>
+      <p>К 8 Марта удобно заказать песню до четвёртого числа, к майскому Дню матери — до среды перед праздником. Сама песня готова за 24 часа после оплаты, остальные дни пригодятся, чтобы собрать воспоминания у братьев и сестёр и, если нужно, поправить слово.</p>
+      <p>Если мама рядом, поставьте чайник, усадите её и только потом включайте, иначе она прослушает припев у раковины. Если далеко, позвоните по видео и запустите песню со своей стороны. Ссылку отправьте после разговора: возможно, она захочет послушать ещё раз, уже одна.</p>
+    </div>
+  </section>
+
+  <section class="section" id="vaprosi">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-eyebrow"><span class="kicker">Коротко и честно</span></span>
+        <h2>Вопросы и ответы</h2>
+      </div>
+      <div class="faq-list reveal">
+        <details class="faq-item"><summary>Как заказать песню для мамы и сколько это стоит?</summary><div class="faq-body">Заполните форму: имя, повод, несколько историй и стиль. Бесплатный отрывок припева, до 30 секунд, придёт на email. Если он вам понравится, вы платите 19,90 € и за 24 часа после оплаты получаете песню в MP3, текст и личную страницу с обложкой. Одна правка входит в цену.</div></details>
+        <details class="faq-item"><summary>Мама не дружит с телефоном. Как она будет слушать?</summary><div class="faq-body">Запишите MP3 на флешку: её читают многие магнитолы, телевизоры и колонки. Или попросите внуков, они справятся за минуту. По почте мы ничего не отправляем.</div></details>
+        <details class="faq-item"><summary>Можно ли заказать песню для бабушки или свекрови?</summary><div class="faq-body">Конечно. Напишите, кем она вам приходится и как вы к ней обращаетесь: на «ты», на «вы», по имени-отчеству.</div></details>
+        <details class="faq-item"><summary>Мы с мамой не очень умеем говорить о чувствах. Не будет ли неловко?</summary><div class="faq-body">Скажите нам об этом прямо. Тогда песня расскажет о делах: о варенье, проводах на вокзале, подшитых шторах. Одной тёплой строчки в конце хватит.</div></details>
+        <details class="faq-item"><summary>Мамы уже нет. Можно ли сделать песню в память о ней?</summary><div class="faq-body">Можно. Расскажите, какой вы её помните, и напишите, должна ли песня быть тихой или светлой. Спешить не нужно, пишите столько, сколько захочется.</div></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container ez-kraj reveal">
+      <h2>Песня для любого повода</h2>
+      <p class="ez-povodi"><a class="btn btn-ghost" href="pesnya-na-den-rozhdeniya-na-zakaz.html">Песня на день рождения</a>
+      <a class="btn btn-ghost" href="pesnya-na-svadbu-na-zakaz.html">Песня на свадьбу</a>
+      <a class="btn btn-ghost" href="pesnya-dlya-lyubimogo-na-14-fevralya.html">Песня на День святого Валентина</a></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container ez-kraj reveal">
+      <h2>Какую мамину фразу вы слышите чаще всего?</h2>
+      <p>Запишите её слово в слово. С неё вполне может начаться припев, и послушать его вы сможете ещё до оплаты.</p>
+      <p><a class="btn btn-primary btn-lg" href="#order">Заказать песню</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col" style="max-width:320px;">
+        <img src="../assets/img/logo-ru.svg" alt="Песня" width="115" height="37" loading="lazy">
+        <p class="ot-pesenta"><a href="../ru/" dir="auto">от pesenta.bg</a></p>
+        <p>Песни на заказ. Ваша история, наша музыка.</p>
+      </div>
+      <div class="footer-col">
+        <div class="footer-links">
+          <a href="mailto:sales@pesenta.bg">sales@pesenta.bg</a>
+          <a href="../en/terms.html" hreflang="en">Условия (англ.)</a>
+          <a href="../en/privacy.html" hreflang="en">Конфиденциальность (англ.)</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-links">
+          <a href="../" hreflang="bg" lang="bg">Български</a>
+          <a href="../en/" hreflang="en" lang="en">English</a>
+          <a href="./">Песня — главная</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © <span id="year">2026</span> Pesenta.bg — BAUFIZIK EOOD, ЕИК 207427793, Veliko Tarnovo, Bulgaria. Все права защищены.
+    </div>
+    <div class="footer-bottom footer-ezici"><a href="/" hreflang="bg" lang="bg">Български</a> <a href="/en/" hreflang="en" lang="en">English</a> <a href="/el/" hreflang="el" lang="el">Ελληνικά</a> <a href="/de/" hreflang="de" lang="de">Deutsch</a> <a href="/fr/" hreflang="fr" lang="fr">Français</a> <a href="/it/" hreflang="it" lang="it">Italiano</a> <a href="/es/" hreflang="es" lang="es">Español</a> <a href="/pt/" hreflang="pt" lang="pt">Português (Portugal)</a> <a href="/nl/" hreflang="nl" lang="nl">Nederlands</a> <a href="/pl/" hreflang="pl" lang="pl">Polski</a> <a href="/cs/" hreflang="cs" lang="cs">Čeština</a> <a href="/sk/" hreflang="sk" lang="sk">Slovenčina</a> <a href="/hu/" hreflang="hu" lang="hu">Magyar</a> <a href="/ro/" hreflang="ro" lang="ro">Română</a> <a href="/hr/" hreflang="hr" lang="hr">Hrvatski</a> <a href="/sl/" hreflang="sl" lang="sl">Slovenščina</a> <a href="/lt/" hreflang="lt" lang="lt">Lietuvių</a> <a href="/lv/" hreflang="lv" lang="lv">Latviešu</a> <a href="/et/" hreflang="et" lang="et">Eesti</a> <a href="/fi/" hreflang="fi" lang="fi">Suomi</a> <a href="/sv/" hreflang="sv" lang="sv">Svenska</a> <a href="/da/" hreflang="da" lang="da">Dansk</a> <a href="/tr/" hreflang="tr" lang="tr">Türkçe</a> <a href="/uk/" hreflang="uk" lang="uk">Українська</a> <a href="/ar/" hreflang="ar" lang="ar">العربية</a> <a href="/zh/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a> <a href="/pt-br/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></div>
+  </div>
+</footer>
+
+<script src="../assets/js/main.js" defer></script>
+</body>
+</html>
