@@ -8,9 +8,10 @@
   <meta name="application-name" content="Песента">
   <meta name="apple-mobile-web-app-title" content="Песента">
   <title>За Галя и Румен — Вие сте нашият дом | Песента</title>
-  <meta name="description" content="Песен за 40-ата годишнина от сватбата на Галя и Румен. Послушай я, прочети текста и я свали.">
+  <meta name="description" content="Песен за 40-ата годишнина от сватбата на Галя и Румен. Гледай клипа, послушай я, прочети текста и я свали.">
 
-  <!-- ЧАСТНА страница. PSN-261218-9738 — синовете за родителите си Галя и Румен, 40 години от сватбата, 18.12.2026.
+  <!-- ЧАСТНА страница. PSN-261218-9738 — цялото семейство за Галя и Румен, 40 години от сватбата, 18.12.2026.
+       Нов текст по корекциите на клиента и клип в страницата: 23.12.2026.
        Виждат я те. Затова noindex, nofollow, няма я в sitemap.xml и НИЩО на сайта не сочи към нея.
        Илюстрацията е по снимките от поръчката (акварел, KIE nano-banana-pro, номерът на колата е изчистен). -->
   <meta name="robots" content="noindex, nofollow">
@@ -22,9 +23,9 @@
   <meta property="og:type" content="music.song">
   <meta property="og:locale" content="bg_BG">
   <meta property="og:title" content="Вие сте нашият дом — песен за Галя и Румен">
-  <meta property="og:description" content="Вие сте нашият дом, мамо и тате. От децата — за Галя и Румен.">
+  <meta property="og:description" content="Вие сте нашият дом — на всички ни. От цялото семейство за Галя и Румен.">
   <meta property="og:url" content="https://pesenta.bg/pesni/vie-ste-nashiyat-dom.html">
-  <meta property="og:image" content="https://pesenta.bg/assets/img/og-vie-ste-nashiyat-dom.jpg?v=1bac2aa3">
+  <meta property="og:image" content="https://pesenta.bg/assets/img/og-vie-ste-nashiyat-dom.jpg?v=4f8a21ac">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:type" content="image/jpeg">
@@ -44,10 +45,10 @@
     "name": "Вие сте нашият дом",
     "byArtist": { "@type": "Organization", "name": "Pesenta.bg" },
     "inLanguage": "bg",
-    "duration": "PT4M22S",
+    "duration": "PT4M23S",
     "genre": "поп балада, пиано, китара и струнни",
-    "image": "https://pesenta.bg/assets/img/og-vie-ste-nashiyat-dom.jpg?v=1bac2aa3",
-    "audio": "https://pesenta.bg/assets/audio/vie-ste-nashiyat-dom.mp3?v=b6a37f73",
+    "image": "https://pesenta.bg/assets/img/og-vie-ste-nashiyat-dom.jpg?v=4f8a21ac",
+    "audio": "https://pesenta.bg/assets/audio/vie-ste-nashiyat-dom.mp3?v=5be1b103",
     "url": "https://pesenta.bg/pesni/vie-ste-nashiyat-dom.html"
   }
   </script>
@@ -56,6 +57,14 @@
        сайтът пак няма нужда от банер за съгласие. -->
   <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js"
           data-cf-beacon='{"token": "902a1340b733442da0ef0ebfe90903dc"}'></script>
+  <!-- Само за страниците с клип — затова тук, а не в style.css. Рамката повтаря .podarak-kadar. -->
+  <style>
+    .podarak-klip { margin: 0; border-radius: 14px; overflow: hidden; line-height: 0; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55); background: #000; }
+    .podarak-klip video { width: 100%; height: auto; aspect-ratio: 16 / 9; display: block; }
+    .podarak-svalyane { flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: var(--sp-2); }
+    .podarak-svalyane .podarak-svali { margin-left: 0; }
+    @media (max-width: 520px) { .podarak-svalyane { align-items: flex-start; margin-left: 68px; gap: var(--sp-4); } }
+  </style>
 </head>
 <body class="podarak">
 
@@ -66,32 +75,36 @@
   <div class="podarak-posveshtenie">
     <h1>За Галя и Румен</h1>
     <p class="podarak-poslanie">Вие сте нашият дом</p>
-    <p class="podarak-ot">от децата</p>
+    <p class="podarak-ot">от цялото семейство</p>
   </div>
 
-  <!-- БЕЗ клас .reveal, както в останалите страници-подарък. -->
-  <figure class="podarak-kadar">
-    <img src="../assets/img/pesen-vie-ste-nashiyat-dom-hero.jpg?v=67c793cb"
-         srcset="../assets/img/pesen-vie-ste-nashiyat-dom-hero-600.jpg?v=50dce720 600w, ../assets/img/pesen-vie-ste-nashiyat-dom-hero.jpg?v=67c793cb 1200w"
-         sizes="(max-width: 768px) 100vw, 720px" fetchpriority="high"
-         alt="Акварелен колаж: възрастна двойка се държи за ръце на маса със сватбена снимка на стената, торта и свещи; около тях млада жена звъни на врата, а млад мъж отваря в кафяв халат; сватбено тържество с танц; вечеря с фламбирани пържоли край морето и външна тоалетна; мъж оправя развалена кола в жегата до бременна жена под дърво; семейство с две момчета на поляна; баба и дядо с две внучета. Илюстрация."
-         width="1200" height="670">
+  <!-- preload="none": клипът не се тегли, преди някой да го пусне; постерът стои дотогава. -->
+  <figure class="podarak-klip">
+    <video controls playsinline preload="none" width="1280" height="720"
+           poster="../assets/img/pesen-vie-ste-nashiyat-dom-klip-poster.jpg?v=01d5b47b"
+           aria-label="Клип към „Вие сте нашият дом“: ваши снимки и рисувани сцени по текста на песента — сватбата на леля Татяна, вратата и кафявият халат, Албена, колата, момчетата, внучките и тортата за рубинената сватба.">
+      <source src="../assets/video/vie-ste-nashiyat-dom.mp4?v=707d1b80" type="video/mp4">
+    </video>
   </figure>
 
   <div class="podarak-red">
     <!-- Свалянето е ИЗВЪН .player нарочно: main.js слага клик върху целия
          елемент и щракването по линка щеше да пуска и песента. -->
-    <div class="podarak-player player" data-src="../assets/audio/vie-ste-nashiyat-dom.mp3?v=b6a37f73"
+    <div class="podarak-player player" data-src="../assets/audio/vie-ste-nashiyat-dom.mp3?v=5be1b103"
          role="button" tabindex="0" aria-label="Пусни „Вие сте нашият дом“">
       <button class="play-btn" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
       <div class="podarak-meta">
         <h2 class="track-h">Вие сте нашият дом</h2>
         <div class="progress" aria-hidden="true"><div class="progress-fill"></div></div>
-        <span class="time">4:22</span>
+        <span class="time">4:23</span>
       </div>
     </div>
-    <a class="podarak-svali" href="../assets/audio/vie-ste-nashiyat-dom.mp3?v=b6a37f73"
-       download="Вие сте нашият дом — Песента.mp3">Свали</a>
+    <div class="podarak-svalyane">
+      <a class="podarak-svali" href="../assets/audio/vie-ste-nashiyat-dom.mp3?v=5be1b103"
+         download="Вие сте нашият дом — Песента.mp3">Свали песента</a>
+      <a class="podarak-svali" href="../assets/video/vie-ste-nashiyat-dom.mp4?v=707d1b80"
+         download="Вие сте нашият дом — клип.mp4">Свали клипа</a>
+    </div>
   </div>
 
   <!-- Без маркерите и без изписването за генератора — те не са правопис.
@@ -99,7 +112,7 @@
   <div class="podarak-tekst">
 
     <div class="strofa strofa-tiho">
-      <p>Мамо... тате... тази песен е за вас.</p>
+      <p>Румен... Галя... тази песен е за вас — от всички нас.</p>
     </div>
 
     <div class="strofa">
@@ -110,7 +123,7 @@
     </div>
 
     <div class="strofa strofa-predpripev">
-      <p>Не винаги лесно, не винаги гладко —</p>
+      <p>Не винаги лесно, не винаги гладко —</p>
       <p>но с вас и трудното става сладко.</p>
     </div>
 
@@ -118,22 +131,22 @@
       <p>Румен и Галя — четирийсет години,</p>
       <p>ръка в ръка — през радост и през зими.</p>
       <p>За грижите и обичта — благодарим ви,</p>
-      <p>вие сте нашият дом, мамо и тате!</p>
+      <p>вие сте нашият дом — на всички ни!</p>
     </div>
 
     <div class="strofa">
-      <p>Мама звъни на вратата,</p>
-      <p>татко отваря — в кафявия халат!</p>
-      <p>Тя непозната, и той непознат...</p>
-      <p>а днес се смее цялата къща.</p>
+      <p>Галя звъни на вратата,</p>
+      <p>Румен отваря — в кафявия халат!</p>
+      <p>Двама непознати на един праг...</p>
+      <p>а заедно изградиха цял един свят.</p>
       <p>После Албена — тоалетна навън,</p>
       <p>пържоли в пламък вечер, като в сън.</p>
-      <p>На връщане колата спря насред жегата,</p>
-      <p>а мама — бременна... Издържаха двамата.</p>
+      <p>На връщане колата се развали,</p>
+      <p>но двамата нищо не ги раздели.</p>
     </div>
 
     <div class="strofa strofa-predpripev">
-      <p>Не винаги лесно, не винаги гладко —</p>
+      <p>Не винаги лесно, не винаги гладко —</p>
       <p>но с вас и трудното става сладко.</p>
     </div>
 
@@ -141,23 +154,23 @@
       <p>Румен и Галя — четирийсет години,</p>
       <p>ръка в ръка — през радост и през зими.</p>
       <p>За грижите и обичта — благодарим ви,</p>
-      <p>вие сте нашият дом, мамо и тате!</p>
+      <p>вие сте нашият дом — на всички ни!</p>
     </div>
 
     <div class="strofa">
-      <p>Савко и Митко, Рая и Теди —</p>
-      <p>тях обичате най-много на света.</p>
-      <p>„Чичо Мустак“ ти викаха децата —</p>
-      <p>а ние ти викаме просто: тате.</p>
+      <p>Бяхте млади, влюбени, само двама —</p>
+      <p>после станахте татко и мама.</p>
+      <p>„Чичо Мустак“ ти викаха децата,</p>
+      <p>а за Рая и Теди сте дядо и баба!</p>
     </div>
 
     <div class="strofa strofa-pripev">
       <p>Румен и Галя — четирийсет години,</p>
       <p>ръка в ръка — през радост и през зими.</p>
       <p>За грижите и обичта — благодарим ви,</p>
-      <p>вие сте нашият дом, мамо и тате!</p>
-      <p>Честита рубинена сватба —</p>
-      <p>обичаме ви! Децата ви.</p>
+      <p>вие сте нашият дом — на всички ни!</p>
+      <p>Честита рубинена сватба —</p>
+      <p>обичаме ви! Цялото семейство.</p>
     </div>
 
     <div class="strofa strofa-tiho">
@@ -167,8 +180,8 @@
   </div>
 
   <div class="podarak-kraj">
-    <p class="podarak-red-kraj">Честита рубинена сватба, мамо и тате!</p>
-    <p class="podarak-imena">Савко и Митко</p>
+    <p class="podarak-red-kraj">Честита рубинена сватба!</p>
+    <p class="podarak-imena">Цялото семейство</p>
   </div>
 
   <!-- Знакът е подпис, не реклама. -->
@@ -180,5 +193,19 @@
 </main>
 
 <script src="../assets/js/main.js" defer></script>
+<!-- Клипът и плейърът са с един и същ звук: пусне ли се едното, другото спира. -->
+<script>
+  (function () {
+    var v = document.querySelector(".podarak-klip video");
+    var p = document.querySelector(".podarak-player");
+    if (!v || !p) return;
+    /* sam: кликът е от нас, не от човек — иначе слушателят долу би спрял и самото видео. */
+    var sam = false;
+    v.addEventListener("play", function () {
+      if (p.classList.contains("playing")) { sam = true; p.click(); sam = false; }
+    });
+    p.addEventListener("click", function () { if (!sam && !v.paused) v.pause(); }, true);
+  })();
+</script>
 </body>
 </html>
