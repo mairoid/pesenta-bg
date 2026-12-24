@@ -3738,3 +3738,16 @@ h1, h2, h3, h4, p, li { overflow-wrap: break-word; }
   .toplo .nachalo-plochka { transition: none; }
   .toplo .nachalo-plochka:hover, .toplo .nachalo-plochka:focus-visible { transform: none; }
 }
+
+/* ---------- Примерна песен на страниците за имен ден (24.12.2026) ----------
+   Същият плейър, но на един ред: малка корица вляво, заглавие вдясно. */
+.imen-primer { margin: var(--sp-8) 0; padding: var(--sp-5); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 18px; background: rgba(255, 255, 255, 0.03); }
+.imen-primer[hidden] { display: none; }
+.article .imen-primer h2 { margin: 0 0 var(--sp-2); font-size: var(--fs-xl); }
+.imen-primer .track-row { grid-template: auto / 112px 1fr; align-items: center; margin: var(--sp-4) 0 var(--sp-5); }
+.imen-primer .track-info { grid-area: 1 / 2; padding: var(--sp-3) var(--sp-4); }
+.imen-primer .track-row .play-btn { width: 52px; height: 52px; opacity: 1; visibility: visible; }
+.imen-primer .track-row .time { grid-area: 1 / 2; place-self: end; margin: var(--sp-2) var(--sp-3); }
+.imen-primer .track-row .progress { display: block; grid-area: 1 / 1 / 2 / 3; align-self: end; margin: 0; }
+.article .imen-primer .imen-primer-belezhka { margin: var(--sp-3) 0 0; font-size: var(--fs-sm); color: var(--muted); }
+@media (max-width: 560px) { .imen-primer .btn { width: 100%; justify-content: center; } }

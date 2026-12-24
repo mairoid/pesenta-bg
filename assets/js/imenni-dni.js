@@ -108,6 +108,14 @@
     return true;
   }
 
+  /* Примерна песен преди голям имен ден: видима само от data-ot до data-do включително (24.12.2026). */
+  (function () {
+    var dn = sofiaDnes(), k = pad(dn.m) + "-" + pad(dn.d);
+    document.querySelectorAll(".imen-primer[data-ot]").forEach(function (b) {
+      b.hidden = !(k >= b.getAttribute("data-ot") && k <= b.getAttribute("data-do"));
+    });
+  })();
+
   fetch(SRC, { cache: "no-cache" })
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(function (data) { if (!data || !data.fiksirani || !data.podvizhni) throw new Error("данни"); if (!pokaji(data)) throw new Error("празно"); })
