@@ -39,7 +39,7 @@ export function stranicaEzik(d, obrazec) {
   meta("application-name", S.marka); meta("apple-mobile-web-app-title", S.marka);
   smeni(/<title>[^<]*<\/title>/, "<title>" + za + " — " + zag + " | " + S.marka + "</title>");
   meta("description", S.opisanie);
-  smeni(/<!-- ЧАСТНА страница\.[\s\S]*?-->/, "<!-- ЧАСТНА страница. " + d.nomer + ". Клиентът е от формата на " + S.lang + ", затова и обвивката е на този език.\n       Затова noindex, nofollow, няма я в sitemap.xml и НИЩО на сайта не сочи към нея. -->");
+  smeni(/<!-- ЧАСТНА страница\.[\s\S]*?-->/, "<!-- ЧАСТНА страница. Клиентът е от формата на " + S.lang + ", затова и обвивката е на този език.\n       Затова noindex, nofollow, няма я в sitemap.xml и НИЩО на сайта не сочи към нея. -->");
   smeni(/<link rel="canonical" href="[^"]*">/, '<link rel="canonical" href="' + url + '">');
   meta("og:locale", S.locale); meta("og:title", d.zaglavie + " — " + S.za(d.zaKogo)); meta("og:description", S.opisanie);
   meta("og:url", url); meta("og:image", d.og);
