@@ -5,7 +5,7 @@ var R = "D:/My Documents 2026/Cyber Hora/pesenta.bg/";
 var gr = 0;
 function lo(u) { gr++; console.log("    ✗ " + u); }
 
-["babo-asi", "cyal-edin-svyat", "nashiyat-otbor", "chestit-krasi", "nazdrave-salute-sherefe", "za-sekundi", "kade-sa-kapachkite", "kade-sa-kapachkite-2", "s-teb-vseki-den-e-yuli", "bez-kray", "lelya-svetla", "za-teb-e-tazi-pesen-stelche", "stelche-slanchitse", "tsartsorkov-ti-me-zapali", "day-gaz-lyubomire", "doktor-karov", "noshtna-smyana", "vseki-mig-do-teb", "sluchayno-shtastie", "pat-i-krila", "miro-tira", "moyat-shofyor", "za-odnim-stolom", "pak-teb-shte-izbera", "ruka-za-ruka", "vie-ste-nashiyat-dom", "marti-znaesh-si", "marti-znaesh-si-2", "dvechkite", "siyana-nashata-vila", "nay-krasiviyat-podarak"].forEach(function (slug) {
+["babo-asi", "cyal-edin-svyat", "nashiyat-otbor", "chestit-krasi", "nazdrave-salute-sherefe", "za-sekundi", "kade-sa-kapachkite", "kade-sa-kapachkite-2", "s-teb-vseki-den-e-yuli", "bez-kray", "lelya-svetla", "za-teb-e-tazi-pesen-stelche", "stelche-slanchitse", "tsartsorkov-ti-me-zapali", "day-gaz-lyubomire", "doktor-karov", "noshtna-smyana", "vseki-mig-do-teb", "sluchayno-shtastie", "pat-i-krila", "miro-tira", "moyat-shofyor", "za-odnim-stolom", "pak-teb-shte-izbera", "ruka-za-ruka", "vie-ste-nashiyat-dom", "marti-znaesh-si", "marti-znaesh-si-2", "dvechkite", "siyana-nashata-vila", "nay-krasiviyat-podarak", "s-tebe-vseki-den-e-koleda"].forEach(function (slug) {
   console.log("  == " + slug + " ==");
   var f = R + "pesni/" + slug + ".html";
   var syr = fs.readFileSync(f, "utf8");
